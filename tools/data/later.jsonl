@@ -635,10 +635,90 @@
 {"path": "newstarwarship/newstarwarshipservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
 {"path": "perfect/perfectservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
 {"path": "petwarehousev2/petwarehouse.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
-{"path": "presentmojibyvip/presentmojibyvip.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
 {"path": "secretstore/secretstore.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
 {"path": "xiaotianguess/xiaotianguess.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
 {"path": "extraactivity/extraactivityservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
 {"path": "kingteam/kingteamservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
 {"path": "shoppingpanel/shoppingpanel_service.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
 {"path": "stoptime/stoptime_service.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "loader_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "npc/npcservice_ext.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "npcbuddy/npcbuddyconfig.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "baseservice/sceneinit_ext.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "gameking/gameking_arrow.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "scene/stonehill_mov.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020000.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020010.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020011.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020013.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020016.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020017.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020086.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020095.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020108.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020110.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020116.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020122.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020141.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020182.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020205.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020209.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020221.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020222.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020278.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020293.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020295.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020317.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020319.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020361.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020363.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020368.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020442.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020484.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020495.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020511.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020521.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020602.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020642.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020664.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020688.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020694.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020719.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020775.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020865.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020877.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a020954.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a021328.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a021318.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "skin/a021454.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "pet/petdictionarydataservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "battle/ui_res_msg_scroll_ctrl.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "stargodv3/stargodservice_res_mini.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "battle/battle_pk.swf", "why": "a file the live battle module (battle/battle) asks for in every battle; the 2014 copy is lost (or there was none)"}
+{"path": "battle/catch_res.swf", "why": "a file the live battle module (battle/battle) asks for in every battle; the 2014 copy is lost (or there was none)"}
+{"path": "battle/common_res.swf", "why": "a file the live battle module (battle/battle) asks for in every battle; the 2014 copy is lost (or there was none)"}
+{"path": "battle/gaincoolpetstone_res.swf", "why": "a file the live battle module (battle/battle) asks for in every battle; the 2014 copy is lost (or there was none)"}
+{"path": "battle/gainexp_res.swf", "why": "a file the live battle module (battle/battle) asks for in every battle; the 2014 copy is lost (or there was none)"}
+{"path": "battle/noenoughfp_res.swf", "why": "a file the live battle module (battle/battle) asks for in every battle; the 2014 copy is lost (or there was none)"}
+{"path": "battle/ui_res.swf", "why": "a file the live battle module (battle/battle) asks for in every battle; the 2014 copy is lost (or there was none)"}
+{"path": "music/ms_fight.swf", "why": "a file the live battle module (battle/battle) asks for in every battle; the 2014 copy is lost (or there was none)"}
+{"path": "battle/battle_common_effect.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "battle/battle_summon_default.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "battle/buffer_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "battle/digit/damage_health.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "battle/digit/damage_shield.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "battlebuffer/buffer10000.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "battle/battle_uniqueskill_effect.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "battleeffect/effect100010.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "battleeffect/effect100025.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "robot/robotassistservice_ext.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "battleaction/action_default.swf", "why": "a default file the live battle module (battle/battle) falls back on when a battle figure, skill effect or change of figure has no file; the 2014 copy is lost"}
+{"path": "battlechangeavatar/battlechangeavatar_default.swf", "why": "a default file the live battle module (battle/battle) falls back on when a battle figure, skill effect or change of figure has no file; the 2014 copy is lost"}
+{"path": "battleeffect/effect_default.swf", "why": "a default file the live battle module (battle/battle) falls back on when a battle figure, skill effect or change of figure has no file; the 2014 copy is lost"}
+{"path": "interact/petattribute_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "robot/qiqibubble/qiqibubble4.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "robot/qiqibubble/qiqibubble5.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "robot/qiqibubble/qiqibubble7.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "robot/roboticonresource_vip1.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "petpackage/petpackage_resv2.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "usercard/usercard_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}

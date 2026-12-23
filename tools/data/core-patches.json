@@ -85,7 +85,7 @@
  },
  {
   "class": "mmo.play.scene.AbstractScene",
-  "why": "a scene's own setup and leaving (onJoinRoom, onInitedRoom, onLeaveRoom) that throws, because a later service it calls is not ready, is told to the page and the scene opens or closes without that part",
+  "why": "a scene's own setup and leaving (onJoinRoom, onInitedRoom, onLeaveRoom) that throws, because a later service it calls is not ready, is told to the page and the scene opens or closes without that part; a scene whose 2014 picture was put back walks on that picture's areas (mmo.revival.WalkAreas2014), not on the later file's walk mask",
   "replace": [
    [
     "      final public function handleJoinRoom() : void\n      {\n         this.initRoom();\n         this.onJoinRoom();\n      }\n      \n      final public function handleInited() : void\n      {\n         this.onInitedRoom();\n      }",
@@ -94,11 +94,29 @@
    [
     "      final public function handleDispose() : void\n      {\n         this.onLeaveRoom();\n         this.disposeRoom();\n      }",
     "      final public function handleDispose() : void\n      {\n         try\n         {\n            this.onLeaveRoom();\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"onLeaveRoom of \" + getQualifiedClassName(this) + \" threw: \" + e.message);\n         }\n         this.disposeRoom();\n      }"
+   ],
+   [
+    "         _loc9_.draw(this.obStruction,null,null,null,new Rectangle(0,0,this._configHelper.getSceneWidth(),this._configHelper.getSceneHeight()));\n",
+    "         _loc9_.draw(this.obStruction,null,null,null,new Rectangle(0,0,this._configHelper.getSceneWidth(),this._configHelper.getSceneHeight()));\n         WalkAreas2014.apply(this,_loc9_);\n"
    ]
   ],
   "import": [
    "mmo.revival.Trace",
-   "flash.utils.getQualifiedClassName"
+   "flash.utils.getQualifiedClassName",
+   "mmo.revival.WalkAreas2014"
+  ]
+ },
+ {
+  "class": "mmo.play.scene.SceneBase",
+  "why": "an exit of a scene to a place of later years (a door of the 2024 scene file to a scene the 2014 configuration does not know: the 超级 islands of 梦之岛 …) is left shut instead of leading to a scene that cannot load",
+  "replace": [
+   [
+    "         var _loc6_:IBumpHandler = new SceneEntranceHandler(param2,param3,param5);\n         this._addEntranceHandler(_loc6_,param1,param4);\n         var _loc7_:String = ConfigReader.instance.getSceneDescription(param2);",
+    "         var _loc7_:String = ConfigReader.instance.getSceneDescription(param2);\n         if(_loc7_ == null && param5 == null)\n         {\n            Trace.log(\"scene: an exit to \" + param2 + \", a place the 2014 configuration does not know, is left shut\");\n            return;\n         }\n         var _loc6_:IBumpHandler = new SceneEntranceHandler(param2,param3,param5);\n         this._addEntranceHandler(_loc6_,param1,param4);"
+   ]
+  ],
+  "import": [
+   "mmo.revival.Trace"
   ]
  }
 ]

@@ -22,3 +22,6 @@ FamilyBlessService
 ExtraActivityService
 CiYuanShengshi
 AllStar
+# The battle screen asks it for each fighter (FighterInfo: job, power), the 2014 dictionary data
+# being the <play> file pet/petdictionarydata.swf.
+PetDictionaryDataService

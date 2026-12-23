@@ -457,7 +457,14 @@ def write_core_list(out: str, classes: set[str], dropped: set[str] = frozenset()
         if n in dropped:
             continue
         p = os.path.join(out, *n.split(".")) + ".as"
-        if os.path.exists(p) and re.search(r"^\s*public\s+(?:final\s+|dynamic\s+)*(?:class|interface)\b", open(p, encoding="utf-8").read(), re.M):
+        # Classes, interfaces and the global functions of the live play.swf (optValue …: a
+        # function no kept class calls would be left out, and the live modules call it).
+        if not os.path.exists(p):
+            continue
+        src = open(p, encoding="utf-8").read()
+        short = n.rsplit(".", 1)[-1]
+        if re.search(r"^\s*public\s+(?:final\s+|dynamic\s+)*(?:class|interface)\b", src, re.M) or (
+                n.startswith("mmo.play.globalfunctions.") and re.search(r"^\s{0,3}public\s+function\s+" + re.escape(short) + r"\b", src, re.M)):
             names.append(n)
     os.makedirs(os.path.join(out, "mmo", "revival"), exist_ok=True)
     with open(os.path.join(out, "mmo", "revival", "CoreClasses.as"), "w", encoding="utf-8") as f:
@@ -472,6 +479,7 @@ def compile_loop(a, take, stub, empty, write, dropped) -> int:
     # Compile, and stub what the compiler rejects, until it compiles.
     seen_rounds: list[frozenset] = []
     emptied: set[str] = set()
+    deovered: set[str] = set()
     for rnd in range(a.max_rounds):
         res = subprocess.run(["sh", os.path.join(ROOT, "rebuild", "build", "build-core.sh")], capture_output=True, text=True)
         errs = [(m.group(1), f"line {m.group(2)}: {m.group(3)}") for m in re.finditer(r"^(/\S+?\.as)\((\d+)\): col: \d+ (?:Syntax error|Error): (.*)$", res.stdout + res.stderr, re.M)]
@@ -498,8 +506,16 @@ def compile_loop(a, take, stub, empty, write, dropped) -> int:
         if not newly:
             for n, m in list(bad.items())[:15]:
                 print("  ", n, m)
-            # Stubs that still fail: empty them.
+            # Stubs that still fail: first without "override" (a stub whose parent is a later
+            # engine's empty shell, a FairyGUI GComponent …, overrides nothing: its methods stay, so
+            # that the live modules' classes that extend it and override them still load), then empty.
             for n in bad:
+                dest = os.path.join(a.out, *n.split(".")) + ".as"
+                if n in stub and n not in deovered and re.search(r"\boverride\s", open(dest, encoding="utf-8").read()):
+                    deovered.add(n)
+                    text = open(dest, encoding="utf-8").read()
+                    open(dest, "w", encoding="utf-8").write(re.sub(r"\boverride\s+", "", text))
+                    continue
                 if n in take or n in empty:
                     emptied.add(n)
                     dest = os.path.join(a.out, *n.split(".")) + ".as"

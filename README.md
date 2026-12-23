@@ -33,7 +33,7 @@ Early. What works now:
   protocol (salt `0x58`): the server answers `logOK` and the client reads it.
 - The classes of the lost libraries that the 2014 modules use (4,469, from the
   live libraries' decompiled code, `rebuild/gen/core`) and the 2014 service
-  table (237 services) are rebuilt; after the login the game loads `play.swf`
+  table (243 services) are rebuilt; after the login the game loads `play.swf`
   (rebuilt), the 2014 boot files and services behind the 2014 loading screen.
 - The first room, 奥奇广场 (`square`), opens with the player in it. Under the
   game, the page has a travel bar: 世界地图 opens the world map, and a list of
@@ -54,7 +54,18 @@ Early. What works now:
   redrawn after 2014, so its backdrop is rebuilt from that same January 2014
   screenshot (`tools/restore_scene_art.py`).
 
-Not yet: the player wears nothing (the starting clothes of 2014 are not known),
+- Walking and the scenes' exits work (walk into 奥奇广场's boat to reach 商业街); each scene plays
+  its 2014 music (the page's 音乐 button turns it off); the world map's bar of common places is
+  the one of 2013–2014, rebuilt from a January 2013 screenshot.
+- Battles: the wild 精灵 of the 2014 configuration stand in their scenes (风铃路口's 一叶兽 …);
+  click one to fight it. The battle module is the live one rebuilt for the 2014 client, with the
+  2014 loading screen, backgrounds, battle figures and skill effects; the server fights by simple
+  rules of this project (the 2014 server is lost). Under the game, the 工具箱 gives any 精灵 of
+  2014 at a level (the first three of the bag fight) and the 沙盒 sets up a fight against 精灵
+  of your choice (both are for testing, as in aola-revival).
+
+Not yet: the player wears nothing (the starting clothes of 2014 are not known), battles bring
+nothing (no catching, experience or evolution) and the game's own 精灵 panel does not open,
 several buttons of the bar open nothing yet (their services wait for server
 answers or stop on an error), other scenes redrawn after 2014 (the town around
 奥奇广场) still show their later pictures, for want of a clean 2014 picture. [docs/FEATURES.md](docs/FEATURES.md) lists each service and scene
@@ -70,8 +81,8 @@ Requirements: Node.js 22.18 or newer, Java 11 or newer, Python 3, `curl` and
 ```bash
 python3 tools/fetch_game.py   # download the game files into game/ (百田's CDN and the Wayback Machine)
 npm ci
+pip install opencv-contrib-python-headless   # once (the 2013–2014 pictures are cut with OpenCV)
 npm run build:swf             # compile the rebuilt modules into build/rebuilt/
-pip install opencv-contrib-python-headless   # once, for the next line
 python3 tools/restore_scene_art.py            # put the 2014 backdrops back into redrawn scenes
 npm run build                 # assemble the site in dist/
 npm run serve                 # serve dist/ at http://127.0.0.1:8080/

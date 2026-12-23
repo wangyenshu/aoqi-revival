@@ -92,12 +92,12 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
       - run: npm test
+      - name: OpenCV (the 2014 pictures cut from screenshots)
+        run: pip install --quiet --break-system-packages opencv-contrib-python-headless numpy || pip install --quiet opencv-contrib-python-headless numpy
       - name: Build the rebuilt SWF modules
         run: npm run build:swf
       - name: Put back the 2014 art of redrawn scenes
-        run: |
-          pip install --quiet --break-system-packages opencv-contrib-python-headless numpy || pip install --quiet opencv-contrib-python-headless numpy
-          python3 tools/restore_scene_art.py
+        run: python3 tools/restore_scene_art.py
       # The game files are hard-linked into dist/ (no second copy on the disk): the archive of the
       # site (upload-pages-artifact, tar --hard-dereference) and git take their contents.
       - name: Build the static site

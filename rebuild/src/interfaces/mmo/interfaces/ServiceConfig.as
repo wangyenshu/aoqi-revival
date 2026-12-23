@@ -1,7 +1,7 @@
 // REBUILT: the 2014 service table (lost with library/interfaces.swf?140929), written by
 // tools/gen_service_config.py: the rows of the live table whose module is in the 2014 manifest or
 // whose service the 2014 configuration starts, the later services of tools/data/later-services.txt,
-// and the rebuilt login.
+// the stand-ins of tools/data/standin-services.txt (no module) and the rebuilt login.
 package mmo.interfaces
 {
    import flash.events.EventDispatcher;
@@ -30,6 +30,7 @@ package mmo.interfaces
    import mmo.interfaces.campfight.ICampFightService;
    import mmo.interfaces.campwar.ICampWarService;
    import mmo.interfaces.catalog.IBookService;
+   import mmo.interfaces.changepetskin.IChangePetSkinService;
    import mmo.interfaces.chargeactivity.IChargeActivity;
    import mmo.interfaces.chat.IChatService;
    import mmo.interfaces.ciyuanshengshi.ICiYuanShengshi;
@@ -92,6 +93,7 @@ package mmo.interfaces
    import mmo.interfaces.jewel.IJewelService;
    import mmo.interfaces.kingroad.IKingRoadService;
    import mmo.interfaces.kingteam.IKingTeamService;
+   import mmo.interfaces.league.ILeagueService;
    import mmo.interfaces.learnreform.ILearnReformService;
    import mmo.interfaces.login.IActivateService;
    import mmo.interfaces.login.IRegisterService;
@@ -152,6 +154,7 @@ package mmo.interfaces
    import mmo.interfaces.moneycat.IMoneyCatService;
    import mmo.interfaces.mood.IMoodService;
    import mmo.interfaces.multipetmelee.IMultiPetMeleeService;
+   import mmo.interfaces.multipleformpet.IMultipleFormPetService;
    import mmo.interfaces.music.IMusic;
    import mmo.interfaces.navigate.INavigateService;
    import mmo.interfaces.newactivity.INewActivityService;
@@ -164,17 +167,20 @@ package mmo.interfaces
    import mmo.interfaces.onepiece.IOnePiece;
    import mmo.interfaces.perfect.IPerfectService;
    import mmo.interfaces.pet.data.IPetDataService;
+   import mmo.interfaces.pet.data.IPetDictionaryDataService;
    import mmo.interfaces.pet.fight.IWildPet;
    import mmo.interfaces.pet.godattributes.IGodAttributes;
    import mmo.interfaces.pet.peticon.IPetIcon;
    import mmo.interfaces.pet.ride.IRideService;
    import mmo.interfaces.petcollection.IPetCollection;
+   import mmo.interfaces.petdragon.IPetDragonService;
    import mmo.interfaces.petfb.IPetFbService;
    import mmo.interfaces.petfollow.IPetFollowPanel;
    import mmo.interfaces.pethatch.IPetHatch;
    import mmo.interfaces.petmarket.IPetMarketService;
    import mmo.interfaces.petpackage.IPetPackage;
    import mmo.interfaces.petpark.IPetParkService;
+   import mmo.interfaces.pettitle.IPetTitleService;
    import mmo.interfaces.petwarehouse.IPetWarehouseService;
    import mmo.interfaces.playermovestateservice.IPlayerMoveStateService;
    import mmo.interfaces.powertower.IPowerTowerService;
@@ -321,6 +327,7 @@ package mmo.interfaces
          new ServiceInfo("MusicService",IMusic,"mmo.sound.MusicService","sounds/musicservice",SINGLE_LOCATOR),
          new ServiceInfo("WildPetService",IWildPet,"mmo.wildpet.WildPetService","pet/wildpetservice",SINGLE_LOCATOR),
          new ServiceInfo("PetDataService",IPetDataService,"mmo.pet.dataservice.PetDataService","pet/petdataservice",SINGLE_LOCATOR),
+         new ServiceInfo("PetDictionaryDataService",IPetDictionaryDataService,"mmo.pet.petdictionarydata.PetDictionaryDataService","pet/petdictionarydataservice",SINGLE_LOCATOR),
          new ServiceInfo("PetPackage",IPetPackage,"mmo.petpackage.PetPackageService","petpackage/petpackage",SINGLE_LOCATOR),
          new ServiceInfo("PetWarehouseService",IPetWarehouseService,"mmo.petwarehousev2.PetWarehouseService","petwarehousev2/petwarehouse",SINGLE_LOCATOR),
          new ServiceInfo("PetHatch",IPetHatch,"mmo.pethatch.PetHatchService","pethatch/pethatch_service",SINGLE_LOCATOR),
@@ -334,7 +341,6 @@ package mmo.interfaces
          new ServiceInfo("NpcService",INpcService,"mmo.npcservice.NpcService","npc/npcservice",SINGLE_LOCATOR),
          new ServiceInfo("TaskExtManager",ITaskExtManager,"mmo.taskextmanager.TaskExtManager","task/taskextmanager",SINGLE_LOCATOR),
          new ServiceInfo("TaskHelper",ITaskHelper,"mmo.taskservice.taskhelper.TaskHelper","task/taskservice",SINGLE_LOCATOR),
-         new ServiceInfo("AntiAddictionService",IAntiAddiction,"mmo.antiaddiction.AntiAddictionService","antiaddiction/antiaddiction",SINGLE_LOCATOR),
          new ServiceInfo("AntiCheatService",IAntiCheatService,"mmo.anticheat.AntiCheatService","anticheat/anticheatservice",SINGLE_LOCATOR),
          new ServiceInfo("PetIconService",IPetIcon,"mmo.peticon.PetIconService","pet/peticon",SINGLE_LOCATOR),
          new ServiceInfo("FormationService",IFormationService,"mmo.formation.FormationService","formation/formationservice",SINGLE_LOCATOR),
@@ -468,7 +474,13 @@ package mmo.interfaces
          new ServiceInfo("StopTimeService",IStopTimeService,"mmo.stoptime.StopTimeService","stoptime/stoptime_service",SINGLE_LOCATOR),
          new ServiceInfo("ExtraActivityService",IExtraActivityService,"mmo.extraactivity.ExtraActivityService","extraactivity/extraactivityservice",SINGLE_LOCATOR),
          new ServiceInfo("SceneService",ISceneService,"mmo.scene.SceneService","scene/sceneservice",SINGLE_LOCATOR),
-         new ServiceInfo("HouseFurnitureService",IHouseFurnitureService,"mmo.housefurniture.HouseFurnitureService","house/housefurnitureservice",SINGLE_LOCATOR)
+         new ServiceInfo("HouseFurnitureService",IHouseFurnitureService,"mmo.housefurniture.HouseFurnitureService","house/housefurnitureservice",SINGLE_LOCATOR),
+         new ServiceInfo("MultipleFormPetService",IMultipleFormPetService,"mmo.revival.standin.MultipleFormPetService2014","",SINGLE_LOCATOR),
+         new ServiceInfo("ChangePetSkinService",IChangePetSkinService,"mmo.revival.standin.ChangePetSkinService2014","",SINGLE_LOCATOR),
+         new ServiceInfo("PetTitleService",IPetTitleService,"mmo.revival.standin.PetTitleService2014","",SINGLE_LOCATOR),
+         new ServiceInfo("PetDragonService",IPetDragonService,"mmo.revival.standin.PetDragonService2014","",SINGLE_LOCATOR),
+         new ServiceInfo("LeagueService",ILeagueService,"mmo.revival.standin.LeagueService2014","",SINGLE_LOCATOR),
+         new ServiceInfo("AntiAddictionService",IAntiAddiction,"mmo.revival.standin.AntiAddictionService2014","",SINGLE_LOCATOR)
       ];
 
       public function ServiceConfig()

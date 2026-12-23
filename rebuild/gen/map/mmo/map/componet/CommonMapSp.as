@@ -1,8 +1,9 @@
 // LATER: decompiled from the live map/map_service.swf (the 2014 copy is lost), written by tools/gen_module.py.
-// REVIVAL: patched (tools/data/module-patches.json): the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw).
+// REVIVAL: patched (tools/data/module-patches.json): the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw); its bar of common places (later) gives way to the bar of the world map of January 2013, the nearest surviving picture of it (mmo.revival.MapPlaces2014).
 package mmo.map.componet
 {
    import flash.display.InteractiveObject;
+   import mmo.revival.MapPlaces2014;
    import flash.display.MovieClip;
    import flash.display.Sprite;
    import flash.events.MouseEvent;
@@ -51,8 +52,9 @@ package mmo.map.componet
          super();
          this._res = MapServiceUtil.getInstance(MapServiceConfig.COMMON_ICONS_CLS);
          this.init();
-         this.showTouXiang();
          this.addChild(this._res);
+         MapPlaces2014.bar2013(this,this._res,MapServiceUtil.jumpScene);
+         this.showTouXiang();
       }
       
       public function onAdd2Stage() : void
@@ -216,6 +218,7 @@ package mmo.map.componet
                _loc3_.addChild(this._tx);
             }
          }
+         MapPlaces2014.markHere(this._tx,_loc2_ || _loc1_);
       }
    }
 }

@@ -53,7 +53,7 @@ them, and each becomes an SWC the later modules compile against
 | Module | Document class | Now |
 | --- | --- | --- |
 | `library/util` | `mmo.common.Util` | stand-in |
-| `library/interfaces` | `mmo.interfaces.ServiceContainer` | the service container and builder of 百田's framework (the 2013 奥拉星 `library/interfaces`, whose container the 2014 loader calls the same way: `ServiceContainer.instance.tryGetService`; REVIVAL: a service the table lacks is left out with a note in the console instead of thrown, by `tryGetService`); the 2014 service table (`ServiceConfig`, 237 services); and every class of the lost libraries the 2014 modules name, with what those need (`rebuild/gen/core`, 4,469 classes, see below) |
+| `library/interfaces` | `mmo.interfaces.ServiceContainer` | the service container and builder of 百田's framework (the 2013 奥拉星 `library/interfaces`, whose container the 2014 loader calls the same way: `ServiceContainer.instance.tryGetService`; REVIVAL: a service the table lacks is left out with a note in the console instead of thrown, by `tryGetService`); the 2014 service table (`ServiceConfig`, 243 services, stand-ins of 6 later ones among them); REVIVAL: `tryGetService` takes the later fifth argument, and the later names `tryGetServiceToDomain`, `getService4BL`, `initService`; and every class of the lost libraries the 2014 modules name, with what those need (`rebuild/gen/core`, 4,469 classes, see below) |
 | `library/common` | `mmo.common.DocClass` | stand-in |
 | `library/socketserver` | `mmo.ServerClient` | 百田's socket library (the 2013 奥拉星 one: SmartFoxServer-style binary protocol); the salt comes from the 2014 loader (`[88]`) |
 | `library/socketclient`, `material/avatarservice`, `materialservice` | as the live copies name them | stand-ins (their classes are in `library/interfaces`) |
@@ -77,10 +77,51 @@ storage, clock, recorder). `server/src/game/sfs2014/` is the 2014 game:
   is a new player, saved under `player/<name>`. Rooms (SmartFoxServer's joinRoom,
   leaveRoom, user variables and chat), one a scene.
 - `answers.ts`: the answers to the boot's requests (the server's time, the start
-  info, offline mail, the player's things `3_11`, the clothes worn `3_0_1`). Any other
+  info, offline mail, the player's things `3_11`, the clothes worn `3_0_1`, the VIP standing
+  `21_1`). `battle.ts`: the battles, the player's 精灵 (`2_1_10`) and the page's 工具箱 (see
+  Battles). Any other
   request gets its command back and nothing else, so a service waiting for it goes on; it is
   logged (`sfs2014: unhandled …`). The players of a room are drawn from their user variables:
   the server sets `nn` (the name) and `avatar` (the clothes worn: none yet).
+
+## Battles
+
+The battles of 奥奇传说 are fought by the server and played by the client: the client asks
+(`PJXExtension` `2_3_0` a wild 精灵 by scene and fight number, `2_3_99` a custom fight of two
+given teams) and gets the whole battle back (`br`): the teams (`or`: players and fighters on the
+3×3 formation grid) and the flow (`fr`: every round's attacker, skill and targets with their hp
+and vigour after it). The 2014 battle module (`battle/battle`) and the 2014 server are lost.
+
+- **Client.** The live battle module, rebuilt from its decompiled copy like the world map
+  (`rebuild/gen/battle`, `tools/data/module-patches.json`; compiled without the strict type
+  checks, its code names Spine, which no 2014 battle uses). The patches: the Flash battle player
+  only (the H5 one is later); the 2014 loader's battle loading screen; no Spine files; failed
+  files fall back on their defaults (`battleeffect/effect_default` …); the 2014 battle
+  backgrounds (`battlebg/`, the scene's own only when the 2014 manifest has it); the battle's
+  text box a text field (`mmo.revival.BattleTextArea`: `fl.controls.TextArea` is in no
+  library); the wild 精灵 is fought without the client's check of the formation (the server
+  keeps none). Its files: the 2014 battle figures, effects, buffs and backgrounds, and later
+  copies of what the live module adds (`battle/common_res`, `ui_res`, `digit/` …).
+- **Services it needs.** The pet dictionary's service (`pet/petdictionarydataservice`, loaded
+  before the battle service, with stand-ins of the two later classes it reads); services of later
+  years it asks about every fighter (双形态, skins, titles, 精灵 dragons, the league) are
+  stand-ins that answer "none" (`tools/gen_standins.py`, `tools/data/standin-services.txt`,
+  in `library/interfaces`, no module); so is the anti-addiction service (no limit). The VIP
+  service gets its answer (`VipExtension 21_1`: not a VIP) and the pet service its bag
+  (`2_1_10`) before the services start, as the live boot's `PreGetServerInfo` asks them. The
+  resource libraries of 2014 that the lost `library/common` held (`library_res/common_res_progress`
+  …: the waiting movie, the tips frame) are loaded with the `<play>` files.
+- **Server** (`server/src/game/sfs2014/battle.ts`, RECONSTRUCTED rules): a 精灵's numbers come
+  from its level, job and rarity; each round every 精灵 standing acts, fastest first: its normal
+  skill on the first enemy standing, its unique skill (twice as strong) when its vigour is full;
+  5% of attacks miss, 10% are critical; at most 30 rounds. The 精灵 are the pet dictionary's
+  whose battle figure is a 2014 file (`tools/gen_pets2014.py` → `data/pets2014.json`: 1,587);
+  the wild 精灵 of each scene are the 2014 configuration's (`wpconfig`, `tools/gen_wild2014.py`
+  → `data/wild2014.json`: 81 scenes). The player's team is the first three of the bag the
+  page's 工具箱 fills (the record's `pets`); a new player fights with 小爆.
+- **Page.** The 工具箱 (领取精灵, the bag) and the 沙盒 (a fight against 精灵 of one's choice,
+  the wild 精灵 of the scene) under the game (`web/tools.js`) call the server's toolbox
+  (`window.aoqi.toolbox`) and the client's `aoqiRevivalCustomFight` / `aoqiRevivalWildFight`.
 
 ## The lost libraries' classes (rebuild/gen/core)
 
@@ -97,6 +138,10 @@ not be. Classes of later engines that no decompiled library holds (FairyGUI's `c
 written as empty dynamic shells with the static members the taken code names, so that the code
 that only names them (a test whether a panel is a FairyGUI one, which in 2014 it never is) stays
 whole; a stub's singleton accessor (`getInstance()`, `instance`) returns an object, not null.
+A stub whose parent is such a shell (the FairyGUI panels' base `AQGPanel` …) overrides nothing:
+the compile loop takes its `override`s away before it would empty it, so that its methods stay
+and the live modules' classes that extend it and override them still load (`PetDataService`).
+The live `play.swf`'s global functions the taken code names (`optValue` …) are kept too.
 A few live classes are replaced by REVIVAL ones in `rebuild/src/shared`
 (`mmo.region.Translator`: the text as it is; `mmo.common.ProgressFullSprite` and `Loading`: the
 2014 loader shows its own pictures; `mmo.revival.ConfigCompat`: what the live engine asks the
@@ -109,8 +154,8 @@ module is in the 2014 manifest or whose service the 2014 configuration starts, a
 services the live code standing in for lost 2014 code asks for (`tools/data/later-services.txt`:
 the scene service, which gives each scene's class, and the services the scenes ask for on
 entering); with `--game`, rows whose module is neither in `game/` nor rebuilt are left out (a
-module that cannot be downloaded stops the loader's queue; none is now): 237 services and the
-rebuilt login. Three services the 2014 configuration starts are in no live row
+module that cannot be downloaded stops the loader's queue; none is now), and the stand-ins of
+`tools/data/standin-services.txt` (see Battles): 243 services and the rebuilt login. Three services the 2014 configuration starts are in no live row
 (`FamilyTaskService`, `TreasurePetFollowService`, `VipInviteService`).
 
 ## Scenes and the world map
@@ -146,10 +191,23 @@ shift-map inpainting), it replaces the backdrop bitmap of the later file (FFDec)
 later scene draws over its backdrop are made transparent. Done for 奥奇广场 (from the January
 2014 screenshot that also gave the control bar).
 
+Walking: the live client moves its own player and sends its position as the user variable `pt`;
+the server sends that variable to the others in the room but not back to the sender (the live code
+took its own echo for another player's move and started it again, for ever). A scene file's exits
+(`SceneBase.addEntrances`) to places the 2014 configuration does not know are left shut (a REVIVAL
+patch); for a scene whose 2014 picture was put back, the walk grid comes from areas traced on that
+picture (`mmo.revival.WalkAreas2014`, a REVIVAL patch of `AbstractScene`) instead of the later
+file's walk mask. The control bar's picture is shown in its opaque pieces only, so that a click
+under it reaches the scene. Music: the later scene-init service (`baseservice/sceneinit`, with its
+companion `sceneinit_ext`) plays each scene's `mu` (`music/ms_*.swf`, MP3 data) through
+`SoundManager`; `ConfigCompat.fixSceneMusic` gives the rows without a piece the town's; the
+page's 音乐 button calls `aoqiRevivalMusic` (`SoundManager.switchMusic`).
+
 The world map (`map/map_service`, rebuilt from the live copy, see the table above) loads
 `map/map_resource` and its parts (`common_icon`, `area_module`, `search_group`, `hot_icon`,
 `weelyscene_icon`, the area maps and the scenes' icons), all later copies: the 2014 world map is
-lost. Its places of later years are hidden.
+lost. Its places of later years are hidden; its bar of common places is the one of January 2013
+(`mmo.revival.MapPlaces2014`, see FEATURES.md).
 
 ## What the surviving 2014 modules need
 
@@ -186,7 +244,8 @@ of later engines (FairyGUI panels), so several of its buttons open nothing yet.
    `userstate`, `msg/notifyinit`, `sounds/*`, `clotheseffect`, `campfight` …);
    the others are rebuilt. The scene engine and the scenes (the 2024 exports
    are later copies of the 2014 scenes).
-3. **精灵 and battles.** The 2014 `fairy/` modules survive whole; the battle
-   effects, actions and buffs survive; `battle/battle` is rebuilt.
+3. **精灵 and battles.** Battles work (see Battles); next, catching, experience and
+   evolution after a battle, the 精灵 bag's panel (the live one needs ten later services), and
+   the 2014 `fairy/` modules, which survive whole.
 4. **Activities of 2014**, from the surviving `newactivityext/`,
    `commonhud/hudres/` and `interactext/` files.

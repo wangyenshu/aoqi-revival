@@ -56,10 +56,21 @@ taken from a 百田 module).
 - The 2014 control bar's pictures (`rebuild/src/controlbar/`): cut at build
   time from that same January 2014 screenshot; this project wrote only the
   code and the mask of the parts (`tools/gen_hud_mask.py`).
+- The world map's 2013 bar of common places (`mmo.revival.MapPlaces2014`): cut at
+  build time from a screenshot of 百田's official site of January 2013 (a capture in
+  `game/`); this project wrote the code, the shape of the cut
+  (`rebuild/src/shared/art/map2013-bar-mask.png`, `tools/make_map_bar2013.py`)
+  and the walk areas of the restored 奥奇广场 (`mmo.revival.WalkAreas2014`).
 - The tar files `tools/pack_game.py` makes: they hold `game/`.
-- `rebuild/gen/map/`: the world map module decompiled from the live
-  `map/map_service.swf` by `tools/gen_module.py`, with this project's patches
-  (`tools/data/module-patches.json`).
+- `rebuild/gen/map/` and `rebuild/gen/battle/`: the world map and the battle module
+  decompiled from the live `map/map_service.swf` and `battle/battle.swf` by
+  `tools/gen_module.py`, with this project's patches (`tools/data/module-patches.json`).
+- `server/src/game/sfs2014/data/`: the 精灵 of 2014 and the scenes' wild 精灵, taken from
+  百田's pet dictionary (`pet/petdictionarydata.swf`) and 2014 configuration by
+  `tools/gen_pets2014.py` and `tools/gen_wild2014.py`. The battle rules of
+  `server/src/game/sfs2014/battle.ts` are this project's (the 2014 server is lost).
+- The stand-ins of later services (`rebuild/src/interfaces/mmo/revival/standin/`, written
+  by `tools/gen_standins.py`) implement 百田's live interfaces; their code is this project's.
 - Everything in `build/` and `dist/` that comes from `game/`, and
   `dist/scenes.json` (the scene names of the 2014 configuration).
 

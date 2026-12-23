@@ -44,6 +44,12 @@ cp "$WORK/loaderimg/134.png" "$ART/loaderbg.png" || { echo "could not take the 2
 HUDSHOT="$GAME/aoqi.100bt.com/play/interactext/spshieldfrog/frogcollectchipgame_res.swf"
 java -jar "$FFDEC" -selectid 98 -format image:png -export image "$WORK/hudimg" "$HUDSHOT" > /dev/null 2>&1
 cp "$WORK/hudimg/98.png" "$ART/hud2014.png" || { echo "could not take the 2014 picture of the game screen" >&2; exit 1; }
+# … and a screenshot of the world map of January 2013 (a Wayback capture of the official site, in
+# game/), whose bar of common places the rebuilt map shows (mmo.revival.MapPlaces2014); cut out by
+# tools/make_map_bar2013.py (Python with OpenCV: pip install opencv-contrib-python-headless).
+MAPSHOT="$GAME/aoqi.100bt.com/xinde/1358233228967_.jpg"
+[ -f "$MAPSHOT" ] || { echo "missing $MAPSHOT (python3 tools/fetch_game.py)" >&2; exit 1; }
+python3 "$ROOT/tools/make_map_bar2013.py" --shot "$MAPSHOT" --out "$ART" > /dev/null || { echo "could not cut the 2013 bar of the world map (OpenCV?)" >&2; exit 1; }
 export GEN="$ART"
 export SHARED="$SRC/shared"
 
@@ -91,9 +97,14 @@ build play          mmo.play.DocPlay                play
 build controlbar    mmo.controlbar.DocClass         controlbar/controlbar
 build commonhud     mmo.commonhudv2.DocClass        commonhud/commonhud
 # Later modules rebuilt from their decompiled live copies with patches (tools/gen_module.py,
-# tools/data/module-patches.json): the world map (its 2014 copy is lost).
+# tools/data/module-patches.json): the world map and the battle module (their 2014 copies are
+# lost). The battle module's decompiled code names later engines it does not use in 2014 (Spine):
+# compiled without the strict type checks.
 SRC="$ROOT/rebuild/gen"
 build map           mmo.map.DocClass                map/map_service
+export AS3C_FLAGS="-strict=false"
+build battle        mmo.battle.DocClass             battle/battle
+unset AS3C_FLAGS
 SRC="$ROOT/rebuild/src"
 # Files the rebuilt client reads that the 2014 servers gave (static/: start.xml …).
 cp -R "$ROOT/rebuild/static/." "$OUT/"

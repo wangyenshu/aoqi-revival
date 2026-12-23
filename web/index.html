@@ -14,6 +14,21 @@
   #travel { margin-top: 8px; }
   #travel select, #travel button { font: inherit; background: #17375e; color: #e8f1ff; border: 1px solid #3d6ea5; border-radius: 3px; padding: 2px 8px; }
   #travel select { max-width: 420px; }
+  .panel { margin-top: 8px; padding: 8px 12px; background: #13355c; border: 1px solid #3d6ea5; border-radius: 4px; }
+  .panel h2 { margin: 0 0 4px; font-size: 14px; color: #ffd76a; }
+  .panel h3 { margin: 8px 0 2px; font-size: 13px; color: #cfe3ff; }
+  .panel p.hint { margin: 2px 0 6px; color: #9fc3ec; font-size: 12px; }
+  .panel input, .panel button { font: inherit; background: #17375e; color: #e8f1ff; border: 1px solid #3d6ea5; border-radius: 3px; padding: 1px 6px; }
+  .panel input.who { width: 150px; }
+  .panel input.lv { width: 52px; }
+  .panel ul { margin: 2px 0; padding-left: 18px; }
+  .panel li.fights .pet { color: #ffd76a; }
+  .panel .tag { margin-left: 6px; color: #8fe08f; font-size: 12px; }
+  .panel .row { margin: 2px 0; }
+  .panel .cols { display: flex; gap: 24px; }
+  .panel .cols > div { flex: 1; }
+  .note { margin-left: 8px; color: #8fe08f; }
+  .note.bad { color: #ff9a8a; }
 </style>
 </head>
 <body>
@@ -24,6 +39,42 @@
     <button id="map" type="button">世界地图</button>
     <label>去别的场景：<select id="scene"></select></label>
     <button id="go" type="button">前往</button>
+    <button id="music" type="button">音乐：开</button>
+    <button id="open-toolbox" type="button">工具箱</button>
+    <button id="open-sandbox" type="button">沙盒</button>
+  </div>
+  <datalist id="pet-names"></datalist>
+  <div id="toolbox" class="panel" hidden>
+    <h2>工具箱</h2>
+    <p class="hint">2014 年的游戏里没有工具箱：它是为了测试，或者不想收集的玩家。能领取的是 2014 年就有的精灵（战斗形象是 2014 年的文件的那些）。</p>
+    <h3>领取精灵</h3>
+    <input id="give-pet" class="who" list="pet-names" placeholder="编号或名字">
+    等级 <input id="give-lv" class="lv" type="number" min="1" max="100" value="10">
+    <button id="give" type="button">领取</button><span id="give-note" class="note"></span>
+    <h3>我的精灵</h3>
+    <p class="hint">前三只出战（野生精灵、沙盒对战）。</p>
+    <ul id="bag-list"></ul>
+  </div>
+  <div id="sandbox" class="panel" hidden>
+    <h2>沙盒</h2>
+    <p class="hint">2014 年的游戏里也没有沙盒：在这里和自选的精灵对战。沙盒对战没有奖励（不得经验，不能捕捉）。</p>
+    <div class="cols">
+      <div>
+        <h3>我方</h3>
+        <p class="hint">不填：工具箱里背包的前三只。</p>
+        <div id="side-a"></div>
+        <button id="add-a" type="button">添加精灵</button> <button id="clear-a" type="button">清空</button>
+      </div>
+      <div>
+        <h3>对手</h3>
+        <p class="hint">最多六只。</p>
+        <div id="side-b"></div>
+        <button id="add-b" type="button">添加对手</button> <button id="clear-b" type="button">清空</button>
+      </div>
+    </div>
+    <p><button id="fight" type="button">开始对战</button><span id="fight-note" class="note"></span></p>
+    <h3>本场景的野生精灵（<span id="wild-scene"></span>）</h3>
+    <ul id="wild-list"></ul>
   </div>
   <footer>
     aoqi-revival：2014 年秋天的奥奇传说，在浏览器里运行（单机模式，进度保存在本浏览器）。游戏美术与原代码属于广州百田信息科技有限公司。
@@ -32,5 +83,6 @@
 <script src="config.js"></script>
 <script src="emulator.js"></script>
 <script src="boot.js"></script>
+<script src="tools.js"></script>
 </body>
 </html>

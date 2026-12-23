@@ -10,6 +10,12 @@
 // below the stage and lacks one column at each side); the parts are placed by PICTURE_TO_STAGE.
 package mmo.controlbar
 {
+   import flash.text.TextFieldType;
+   import flash.text.TextField;
+   import flash.display.Shape;
+   import flash.display.Sprite;
+   import flash.display.DisplayObjectContainer;
+   import flash.display.DisplayObject;
    import flash.display.Bitmap;
    import flash.display.BitmapData;
    import flash.display.BitmapDataChannel;
@@ -76,6 +82,32 @@ package mmo.controlbar
       {
          build();
          return whole.getPixel(x, y);
+      }
+
+      /** Moves a container's pictures (bitmaps, shapes, text that is not typed into) into one child
+       *  that takes no clicks at all (mouseEnabled and mouseChildren false): a click on a
+       *  transparent part of the bar's picture then reaches the scene under it (walking, exits);
+       *  otherwise the nearest mouse-enabled parent (the control layer) would take it. */
+      public static function clickThrough(c:DisplayObjectContainer) : void
+      {
+         var art:Sprite = new Sprite();
+         art.mouseEnabled = false;
+         art.mouseChildren = false;
+         var moving:Array = [];
+         for(var i:int = 0; i < c.numChildren; i++)
+         {
+            var o:DisplayObject = c.getChildAt(i);
+            var tf:TextField = o as TextField;
+            if(o is Bitmap || o is Shape || (tf != null && tf.type != TextFieldType.INPUT))
+            {
+               moving.push(o);
+            }
+         }
+         for each(var m:DisplayObject in moving)
+         {
+            art.addChild(m);
+         }
+         c.addChildAt(art, 0);
       }
    }
 }

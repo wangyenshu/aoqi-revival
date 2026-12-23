@@ -4,6 +4,7 @@
 import { GameClock } from "../core/clock.ts";
 import { Emulator } from "../core/emulator.ts";
 import { ConsoleRecorder, MemoryRecorder, TeeRecorder } from "../core/recorder.ts";
+import { makeToolbox } from "../game/sfs2014/battle.ts";
 import { SFS2014_FRAMING, installSfs2014, sfs2014Codec } from "../game/sfs2014/server.ts";
 import { IdbStore } from "./idbStore.ts";
 import { installInPageSockets } from "./shim.ts";
@@ -32,7 +33,8 @@ export function startInPage(cfg: InPageConfig) {
   installInPageSockets(emulator, {
     match: (url) => (url.startsWith(cfg.proxyPrefix) ? Number(url.slice(cfg.proxyPrefix.length)) || 0 : undefined),
   });
-  return { emulator, world, frames: memory.records };
+  // The page's toolbox and battle sandbox (boot.js) reach the server here.
+  return { emulator, world, frames: memory.records, toolbox: makeToolbox(world) };
 }
 
 (globalThis as unknown as { AoqiEmulator: unknown }).AoqiEmulator = { startInPage };

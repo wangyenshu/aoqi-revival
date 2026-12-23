@@ -26,7 +26,9 @@ package mmo.interfaces.servicebuilder
       
       override protected function executing() : void
       {
-         if(this.serviceInfo.state >= ServiceInitState.download)
+         // REVIVAL: a stand-in of a later service (tools/gen_standins.py) has no module: its
+         // class is in library/interfaces.
+         if(this.serviceInfo.state >= ServiceInitState.download || !this.serviceInfo.swf)
          {
             this.executed();
             return;

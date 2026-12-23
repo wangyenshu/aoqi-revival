@@ -44,8 +44,11 @@ paths:
 Then every other name the code writes was asked for: the paths that the 2014-dated modules'
 code and the live modules' code put together (`"faceview/view" + id`, the activity, task, battle,
 item and clothes folders …), 19,085 more names. 10,481 of them are files uploaded before 2015
-(about 600 MB more). With them the archive holds **14,180 files of 2012–2014, 1,087 MB**: battle
-actions, buffs and effects (3,725), items, clothes and pets' pictures (6,305), quests (575), NPC
+(about 600 MB more). Then the skill effects of every 精灵 of 2014 (`battleeffect/effect<skill>`
+for the normal and unique skills of the 1,587 精灵 whose battle figure is a 2014 file,
+`tools/gen_pets2014.py`): 2,592 names, 2,577 of them uploaded in 2014 (226 MB; the numbered
+patterns had found the others). With them the archive holds **16,757 files of 2012–2014,
+1,313 MB**: battle actions, buffs and effects (6,302), items, clothes and pets' pictures (6,305), quests (575), NPC
 pictures (414), the 交互 scripts (1,018), the activities (306), the shops (203), the 精灵 system
 (202), the faces (`faceview/`, 24), message boxes, titles, bags and mounts (952) …
 

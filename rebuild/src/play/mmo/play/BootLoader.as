@@ -18,6 +18,7 @@ package mmo.play
    import mmo.framework.comm.SocketClientEvent;
    import mmo.common.DateUtil;
    import mmo.common.GlobalVariable;
+   import mmo.common.sound.SoundManager;
    import mmo.loader.LoaderContainer;
    import mmo.interfaces.IInitService;
    import mmo.interfaces.InitServiceEvent;
@@ -30,6 +31,8 @@ package mmo.play
    import mmo.play.scene.SceneManager;
    import mmo.play.scene.SceneManagerEvent;
    import mmo.revival.ConfigCompat;
+   import mmo.pet.petdictionarydata.PetDictionaryDataContentsUpdate;
+   import mmo.pet.petdictionarydata.PetRecommendRedStarConfig;
 
    public class BootLoader
    {
@@ -50,6 +53,31 @@ package mmo.play
          super();
       }
 
+      // The battle service, for the page's sandbox: "ok" once it is asked, or why not.
+      private static function revivalBattle(run:Function) : String
+      {
+         try
+         {
+            ServiceContainer.instance.tryGetService("BattleService", function(svc:*, p:Object):void
+            {
+               try
+               {
+                  run(svc);
+               }
+               catch(e:Error)
+               {
+                  log("battle: " + e.message);
+               }
+            });
+            return "ok";
+         }
+         catch(e2:Error)
+         {
+            return e2.message;
+         }
+         return "";
+      }
+      
       public static function log(msg:String) : void
       {
          trace("[boot] " + msg);
@@ -140,10 +168,24 @@ package mmo.play
             SocketClient.instance.removeEventListener("3_11", arguments.callee);
             GlobalVariable.instance.setVar("3_11", e);
          });
+         // … the player's VIP standing (VipExtension 21_1: the battle screen asks the VIP service
+         // whether the player is a VIP) and 精灵 (PJXExtension 2_1_10, the pet service's bag): the
+         // live services wait for them there.
+         for each(var pre:String in ["21_1", "2_1_10"])
+         {
+            SocketClient.instance.addEventListener(pre, function(e:SocketClientEvent):void
+            {
+               var c:String = String(e.params["_cmd"]);
+               SocketClient.instance.removeEventListener(c, arguments.callee);
+               GlobalVariable.instance.setVar(c, e);
+            });
+         }
          setTimeout(go, 10000);
          try
          {
             SocketClient.instance.sendXtMessage("MaterialExtension", "3_11", {});
+            SocketClient.instance.sendXtMessage("VipExtension", "21_1", {});
+            SocketClient.instance.sendXtMessage("PJXExtension", "2_1_10", {});
             SocketClient.instance.getTime();
             SocketClient.instance.getStartInfo("revival");
          }
@@ -154,9 +196,17 @@ package mmo.play
          }
       }
 
+      // REVIVAL: pictures the lost 2014 library/common held (the waiting and loading movies, the
+      // chat bubbles, the tips frame, the member icon), in resource libraries of 2014 that the 2014
+      // configuration does not load (later client code asks for these classes by name).
+      private static const COMMON_RES:Array = [
+         "library_res/common_res_progress", "library_res/common_res_tips",
+         "library_res/common_res_bubble", "library_res/common_res_membericon"
+      ];
+
       private function loadFiles() : void
       {
-         var list:Array = [].concat(ConfigReader.instance.playFiles);
+         var list:Array = [].concat(ConfigReader.instance.playFiles).concat(COMMON_RES);
          log("loading " + list.length + " play files");
          this.files = new CustomLoader(ResPriority.NORMAL, true, null, true);
          this.files.addEventListener(CustomLoaderEvent.onLoadCompleted, this.onFiles);
@@ -301,7 +351,20 @@ package mmo.play
          next();
       }
 
-      private static const NEEDS:Object = {"TaskService": ["CommonHud"]};
+      // The battle screen, the 精灵 park and the arena ask the pet dictionary's service (a later
+      // one: the 2014 dictionary was the <play> file pet/petdictionarydata.swf) with getService,
+      // which does not download a module: it is loaded before them.
+      // Stand-ins of later classes the later modules look up by name (getDefinitionByName): kept in
+      // play.swf by naming them here.
+      private static const STAND_INS:Array = [PetDictionaryDataContentsUpdate, PetRecommendRedStarConfig];
+
+      private static const NEEDS:Object = {
+         "TaskService": ["CommonHud"],
+         "PetDataService": ["PetDictionaryDataService"],
+         "BattleService": ["PetDictionaryDataService"],
+         "ArenaService": ["PetDictionaryDataService"],
+         "PetParkService": ["PetDictionaryDataService"]
+      };
 
       private function preload(ids:Array, then:Function) : void
       {
@@ -371,6 +434,17 @@ package mmo.play
       private function firstScene() : void
       {
          log("scenes the 2014 configuration had switched off, opened again: " + ConfigCompat.addSwitchedOffScenes());
+         log("scenes given the town's music (none, misspelt or lost in the 2014 configuration): " + ConfigCompat.fixSceneMusic());
+         try
+         {
+            if(ExternalInterface.available && ExternalInterface.call("aoqiRevivalMusicOn") === false)
+            {
+               SoundManager.instance.switchMusic(true);
+            }
+         }
+         catch(e8:Error)
+         {
+         }
          this.hookPage();
          try
          {
@@ -473,6 +547,19 @@ package mmo.play
                }
                return out;
             });
+            // The page's 音乐 button: the scenes' music on or off (SoundManager keeps it per player).
+            ExternalInterface.addCallback("aoqiRevivalMusic", function(on:Boolean):Boolean
+            {
+               try
+               {
+                  SoundManager.instance.switchMusic(!on);
+               }
+               catch(e7:Error)
+               {
+                  log("music: " + e7.message);
+               }
+               return on;
+            });
             ExternalInterface.addCallback("aoqiRevivalOpenMap", function():String
             {
                try
@@ -495,6 +582,37 @@ package mmo.play
                   return e4.message;
                }
                return "";
+            });
+            // The page's battle sandbox (boot.js): a fight of two teams of 精灵, each an Array of
+            // {id, lvl} (null: the player's own team), asked of the server as a custom fight
+            // (BattleService.customFight, PJXExtension 2_3_99) and played by the battle module.
+            ExternalInterface.addCallback("aoqiRevivalCustomFight", function(ta:*, tb:*):String
+            {
+               return revivalBattle(function(svc:*):void
+               {
+                  if(svc.isFighting())
+                  {
+                     log("battle: already fighting");
+                     return;
+                  }
+                  svc.customFight(ta, tb);
+               });
+            });
+            // … and a wild 精灵 of the 2014 configuration (scene number, fight number: wpconfig).
+            ExternalInterface.addCallback("aoqiRevivalWildFight", function(sid:int, cmid:int):String
+            {
+               return revivalBattle(function(svc:*):void
+               {
+                  svc.addEventListener("on_fight_with_wildpet", function(ev:*):void
+                  {
+                     svc.removeEventListener("on_fight_with_wildpet", arguments.callee);
+                     if(ev.params && ev.params.res)
+                     {
+                        svc.playBattleResult(ev.params.br);
+                     }
+                  });
+                  svc.fightWithWildPet(cmid, sid);
+               });
             });
          }
          catch(e6:Error)

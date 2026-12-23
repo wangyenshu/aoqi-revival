@@ -32,7 +32,7 @@ def main() -> int:
         cfg = next(x for x in (m.decode("utf-8", "replace") for m in re.findall(rb"<config>.*?</config>", b, re.S)) if "<init>" in x)
     init = re.search(r"<init>(.*?)</init>", cfg, re.S).group(1)
     sc = open(os.path.join(ROOT, "rebuild", "src", "interfaces", "mmo", "interfaces", "ServiceConfig.as"), encoding="utf-8").read()
-    rows = {m.group(1): m.group(2) for m in re.finditer(r'new ServiceInfo\("([^"]+)",[^,]+,"[^"]+","([^"]+)"', sc)}
+    rows = {m.group(1): m.group(2) for m in re.finditer(r'new ServiceInfo\("([^"]+)",[^,]+,"[^"]+","([^"]*)"', sc)}
     files = {}
     for l in open(os.path.join(ROOT, "game", "FILES.jsonl"), encoding="utf-8"):
         r = json.loads(l)
@@ -51,8 +51,10 @@ def main() -> int:
         ids = re.findall(r'<i s="([^"]+)"', re.search(rf"<{tag}>(.*?)</{tag}>", init, re.S).group(1))
         out.append(f"\n### {NAMES[tag]}\n\n| Service | Module | Its file | Boot now |\n| --- | --- | --- | --- |")
         for sid in ids:
-            swf = rows.get(sid, "")
-            if not swf:
+            swf = rows.get(sid)
+            if swf == "":
+                src = "stand-in (no module, `tools/data/standin-services.txt`)"
+            elif not swf:
                 src = "not in the live table"
             elif swf.startswith(REBUILT):
                 src = "rebuilt (live classes)"

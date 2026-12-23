@@ -3,6 +3,7 @@
 // picture after each (work/e2e-hud/<n>-<button>.png) and what the page logged (console.txt,
 // results.json: per button the console lines it caused).
 //   node server/test/e2e/hud2014.mjs [--out work/e2e-hud] [--port 8093] [--wait 5] [--only map,pet] [--at x,y;x,y]
+//        [--clicks name:x,y;name:x,y]  (more stage points to click after the buttons, e.g. a scene's exit)
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -18,6 +19,7 @@ const { values: a } = parseArgs({
     wait: { type: "string", default: "5" },
     only: { type: "string", default: "" },
     at: { type: "string", default: "" },
+    clicks: { type: "string", default: "" },
   },
 });
 mkdirSync(a.out, { recursive: true });
@@ -36,6 +38,11 @@ const results = [];
 let barUp = false;
 try {
   const page = await browser.newPage({ viewport: { width: 1000, height: 700 } });
+  // Every file asked for, with its second and status (requests.txt).
+  const tr = Date.now();
+  const reqs = [];
+  page.on("response", (r) => reqs.push(`${((Date.now() - tr) / 1000).toFixed(1)}\t${r.status()}\t${r.url()}`));
+  process.on("exit", () => { try { writeFileSync(path.join(a.out, "requests.txt"), reqs.join("\n") + "\n"); } catch (e) { /* */ } });
   page.on("console", (m) => {
     const t = m.text().replace(/%c/g, "");
     log.push(t);
@@ -76,8 +83,10 @@ try {
   await page.waitForTimeout(2500);
   await page.screenshot({ path: path.join(a.out, "01-chat.png") });
   let n = 2;
-  for (const [name, x, y] of BUTTONS) {
-    if (a.only && !a.only.split(",").includes(name)) continue;
+  // --clicks name:x,y;name:x,y — more stage points to click (an exit of the scene …), after the buttons.
+  const extra = a.clicks ? a.clicks.split(";").map((c) => { const [nm, xy] = c.split(":"); const [x, y] = xy.split(",").map(Number); return [nm, x, y]; }) : [];
+  for (const [name, x, y] of [...BUTTONS, ...extra]) {
+    if (a.only && !a.only.split(",").includes(name) && !extra.some((e) => e[0] === name)) continue;
     const from = log.length;
     await click(x, y);
     await page.waitForTimeout(Number(a.wait) * 1000);

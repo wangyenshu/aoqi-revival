@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""The world map's bar of common places as it was in 2013, cut from a screenshot of that map.
+
+  python3 tools/make_map_bar2013.py --shot game/aoqi.100bt.com/xinde/1358233228967_.jpg --out <dir>
+  python3 tools/make_map_bar2013.py --shot … --make-mask      (once: rebuild/src/shared/art/map2013-bar-mask.png)
+
+The live world map (map/common_icon.swf, a later copy) has a bar of seven common places of later
+years (召唤圣地, 精灵医院, 商业街, 奥奇广场, 战神圣殿, 星光大道, 星神馆). The 2014 map is lost; the nearest
+surviving picture of its bar is a screenshot of the world map of January 2013 on the official
+site (aoqi.100bt.com/xinde/1358233228967_.jpg, Wayback Machine 2013-03-07; a capture in game/):
+two rows of bubbles on the platform: 星辉圣殿, VIP殿堂, 奥奇广场, 商业街, 奥奇学院, 妙妙集市, 星神馆,
+中心大道, 家族大联盟. mmo.revival.MapPlaces2014 shows that bar instead of the live one.
+
+This writes <dir>/map2013-bar.png (RGBA): the bar cut with the shape of
+rebuild/src/shared/art/map2013-bar-mask.png (made with --make-mask by GrabCut: this project's
+work, 百田's pixels stay in game/). In the picture the player stood in VIP殿堂, so the game's
+"you are here" head covers that bubble: it is painted out (OpenCV inpainting) and the name plate
+under it is cleared to its gold, for MapPlaces2014 to write VIP殿堂 on it (RECONSTRUCTED).
+Needs opencv-python (opencv-contrib-python-headless for the shift-map inpainting).
+"""
+from __future__ import annotations
+
+import argparse
+import os
+
+import cv2
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MASK = os.path.join(os.path.dirname(HERE), "rebuild", "src", "shared", "art", "map2013-bar-mask.png")
+BOX = (150, 418, 800, 558)                     # the bar in the 964×558 picture (x0, y0, x1, y1)
+BUBBLES = [(302, 462), (417, 453), (530, 453), (642, 457), (240, 497), (355, 497), (470, 503), (584, 505), (697, 500)]
+HEAD = ((319, 458), (19, 20))                  # the "you are here" head over VIP殿堂 (centre, radii)
+VIP_PLATE = (285, 467, 343, 484)               # VIP殿堂's gold name plate (x0, y0, x1, y1)
+
+
+def make_mask(shot: np.ndarray) -> np.ndarray:
+    x0, y0, x1, y1 = BOX
+    roi = shot[y0:y1, x0:x1].copy()
+    m = np.full(roi.shape[:2], cv2.GC_PR_BGD, np.uint8)
+    cv2.ellipse(m, (475 - x0, 560 - y0), (300, 95), 0, 180, 360, cv2.GC_PR_FGD, -1)
+    for cx, cy in BUBBLES:
+        cv2.circle(m, (cx - x0, cy - y0), 22, cv2.GC_FGD, -1)
+    m[:, :12] = cv2.GC_BGD
+    m[:6, :] = cv2.GC_BGD
+    bgd, fgd = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)
+    cv2.grabCut(roi, m, None, bgd, fgd, 6, cv2.GC_INIT_WITH_MASK)
+    fg = np.where((m == 1) | (m == 3), 255, 0).astype(np.uint8)
+    fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(fg)
+    fg = np.where(lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA]), 255, 0).astype(np.uint8)
+    fg = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    for cx, cy in BUBBLES:          # the glass domes whole (the head over VIP殿堂 fooled GrabCut)
+        cv2.circle(fg, (cx - x0, cy - y0), 34, 255, -1, cv2.LINE_AA)
+    fg[548 - y0 + 1:, :] = 0        # below the platform: the game's bar behind the map
+    fg[:, 782 - x0 + 1:] = 0        # right of the platform: the map's frame
+    return cv2.GaussianBlur(fg, (3, 3), 0.8)
+
+
+def inpaint(img: np.ndarray, hole: np.ndarray) -> np.ndarray:
+    if hasattr(cv2, "xphoto"):
+        lab = cv2.cvtColor(img, cv2.COLOR_BGR2Lab)
+        out = lab.copy()
+        cv2.xphoto.inpaint(lab, 255 - hole, out, cv2.xphoto.INPAINT_SHIFTMAP)
+        return cv2.cvtColor(out, cv2.COLOR_Lab2BGR)
+    return cv2.inpaint(img, hole, 5, cv2.INPAINT_TELEA)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shot", required=True)
+    ap.add_argument("--out", help="folder for map2013-bar.png")
+    ap.add_argument("--make-mask", action="store_true")
+    a = ap.parse_args()
+    shot = cv2.imread(a.shot, cv2.IMREAD_COLOR)
+    if shot is None or shot.shape[:2] != (558, 964):
+        raise SystemExit(f"{a.shot}: not the 964×558 screenshot of the world map of January 2013")
+    if a.make_mask:
+        cv2.imwrite(MASK, make_mask(shot))
+        print("wrote", MASK)
+        return
+    x0, y0, x1, y1 = BOX
+    img = shot[y0:y1, x0:x1].copy()
+    # the head over VIP殿堂 (and its white rim)
+    hole = np.zeros(img.shape[:2], np.uint8)
+    (cx, cy), (rx, ry) = HEAD
+    cv2.ellipse(hole, (cx - x0, cy - y0), (rx, ry), 0, 0, 360, 255, -1)
+    px0, py0, px1, py1 = VIP_PLATE
+    hole[py0 - y0:py1 - y0, px0 - x0:px1 - x0] = 0     # the plate is done below
+    img = inpaint(img, hole)
+    # VIP殿堂's plate: its gold, row by row, from the end of the plate before the text
+    for y in range(py0 + 2, py1 - 2):
+        row = shot[y, px0 + 2:px0 + 6].astype(np.float32).mean(axis=0)
+        img[y - y0, px0 + 4 - x0:px1 - 4 - x0] = row.astype(np.uint8)
+    mask = cv2.imread(MASK, cv2.IMREAD_GRAYSCALE)
+    if mask is None or mask.shape != img.shape[:2]:
+        raise SystemExit(f"{MASK} missing or of another size")
+    rgba = np.dstack([img, mask])
+    os.makedirs(a.out, exist_ok=True)
+    cv2.imwrite(os.path.join(a.out, "map2013-bar.png"), rgba)
+    print("wrote", os.path.join(a.out, "map2013-bar.png"), rgba.shape)
+
+
+if __name__ == "__main__":
+    main()

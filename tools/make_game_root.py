@@ -126,6 +126,17 @@ def main() -> int:
     with open(os.path.join(HERE, "data", "game-sources.jsonl"), "w", encoding="utf-8") as f:
         for _, r in sorted(rows.items()):
             f.write(json.dumps({k: r[k] for k in keys + ("urls",) if k in r}, ensure_ascii=False) + "\n")
+    # Files of an earlier run that no list names any more (a later copy taken out of
+    # tools/data/later.jsonl): removed, so that game/ holds what FILES.jsonl says.
+    gone = 0
+    for d, _, fs in os.walk(game):
+        for f in fs:
+            rel = os.path.relpath(os.path.join(d, f), game).replace(os.sep, "/")
+            if rel != "FILES.jsonl" and "/" in rel and rel not in rows:
+                os.remove(os.path.join(d, f))
+                gone += 1
+    if gone:
+        print(f"{gone} files no list names any more, removed")
     by = {}
     for r in rows.values():
         by.setdefault(r["origin"], [0, 0])

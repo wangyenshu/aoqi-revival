@@ -48,7 +48,14 @@ package mmo.controlbar
       public function ControlBar2014()
       {
          super();
-         addChild(Hud2014.part(Hud2014.BAR));
+         this.mouseEnabled = false; // the pictures do not take clicks (a Sprite would over their whole box): only the buttons do, the rest goes to the scene
+         // The bar's picture in its opaque pieces (its strip, the energy tube, the two tabs): a
+         // picture takes the clicks over its whole box, and the box of the whole bar would cover
+         // the scene's bottom (where players walk and the exits are).
+         for each(var piece:Rectangle in [new Rectangle(0, 517, 958, 49), new Rectangle(899, 433, 56, 84), new Rectangle(192, 501, 60, 16), new Rectangle(411, 506, 78, 11)])
+         {
+            addChild(Hud2014.part(piece));
+         }
          this.vipGrey = new Bitmap(Hud2014.piece(new Rectangle(0, 512, 86, 54)));
          this.vipGrey.x = 0 + Hud2014.PICTURE_TO_STAGE.x;
          this.vipGrey.y = 512 + Hud2014.PICTURE_TO_STAGE.y;
@@ -126,6 +133,7 @@ package mmo.controlbar
          this.timer.addEventListener(TimerEvent.TIMER, this.refresh);
          this.timer.start();
          this.refresh();
+         Hud2014.clickThrough(this);
       }
 
       public function get qiqiContainer() : Sprite

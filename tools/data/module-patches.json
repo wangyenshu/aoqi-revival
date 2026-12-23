@@ -2,12 +2,23 @@
  {
   "module": "map",
   "class": "mmo.map.componet.CommonMapSp",
-  "why": "the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw)",
+  "why": "the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw); its bar of common places (later) gives way to the bar of the world map of January 2013, the nearest surviving picture of it (mmo.revival.MapPlaces2014)",
   "replace": [
    [
     "            if(_loc5_ == null)\n            {\n               throw new Error(\"Can not find desc of scene name: \\\"\" + _loc4_ + \"\\\"\");\n            }",
     "            if(_loc5_ == null)\n            {\n               _loc2_.visible = false;\n               continue;\n            }"
+   ],
+   [
+    "         this.showTouXiang();\n         this.addChild(this._res);\n",
+    "         this.addChild(this._res);\n         MapPlaces2014.bar2013(this,this._res,MapServiceUtil.jumpScene);\n         this.showTouXiang();\n"
+   ],
+   [
+    "            if(_loc2_ == _loc4_)\n            {\n               _loc3_.addChild(this._tx);\n            }\n         }\n",
+    "            if(_loc2_ == _loc4_)\n            {\n               _loc3_.addChild(this._tx);\n            }\n         }\n         MapPlaces2014.markHere(this._tx,_loc2_ || _loc1_);\n"
    ]
+  ],
+  "import": [
+   "mmo.revival.MapPlaces2014"
   ]
  },
  {
@@ -125,6 +136,155 @@
     "private const START_TIPS_TEXT:String;",
     "private var START_TIPS_TEXT:String;"
    ]
+  ]
+ },
+ {
+  "module": "battle",
+  "class": "mmo.battle.service.BattleService",
+  "why": "the H5 battle player of later years is not there; the 2014 ConfigReader has no isBattleH5Movie (sealed: the write threw and the service stopped); a wild 精灵 is fought without the client's checks of the formation, which the revival's server does not keep (it fights with the player's first 精灵)",
+  "replace": [
+   [
+    "         ConfigReader.instance.isBattleH5Movie = param1;\n",
+    "         // REVIVAL: no H5 battle player in 2014 (ConfigReader.isBattleH5Movie is later).\n"
+   ],
+   [
+    "      public function fightWithWildPet(param1:int, param2:int) : void\n      {\n         if(!this.checkCanFight())\n         {",
+    "      public function fightWithWildPet(param1:int, param2:int) : void\n      {\n         // REVIVAL: the server fights with the player's first 精灵 (the revival's server keeps no\n         // 2014 formation): the client's checks of the formation (战术) and of the anti-addiction\n         // time are left out; only a battle already running stops another.\n         if(this._isFighting)\n         {"
+   ]
+  ]
+ },
+ {
+  "module": "battle",
+  "class": "mmo.battle.entity.BattleBase",
+  "why": "the battle is played by the Flash battle player only (the H5 one and ConfigReader.isBattleH5Movie, isTesting are later)",
+  "replace": [
+   [
+    "(ConfigReader.instance.isBattleH5Movie ? PlayBattleH5Command : PlayBattleCommand)",
+    "PlayBattleCommand"
+   ],
+   [
+    "(ConfigReader.instance.isBattleH5Movie ? PlayBattleH5Command : PlayBattleFlowCommand)",
+    "PlayBattleFlowCommand"
+   ],
+   [
+    "return Boolean(ConfigReader.isTesting) && Boolean(_loc1_);",
+    "return false;"
+   ]
+  ]
+ },
+ {
+  "module": "battle",
+  "class": "mmo.battle.command.playbattle.StartBattleFlowCommand",
+  "why": "the twice-as-fast battle uses twice the 2014 battle frame rate (ConfigReader.vipBattleFrameRate is later)",
+  "replace": [
+   [
+    "ConfigReader.instance.vipBattleFrameRate",
+    "ConfigReader.instance.battleFrameRate * 2"
+   ]
+  ]
+ },
+ {
+  "module": "battle",
+  "class": "mmo.battle.ui.BattleUI",
+  "why": "the twice-as-fast battle uses twice the 2014 battle frame rate (ConfigReader.vipBattleFrameRate is later)",
+  "replace": [
+   [
+    "ConfigReader.instance.vipBattleFrameRate",
+    "ConfigReader.instance.battleFrameRate * 2"
+   ]
+  ]
+ },
+ {
+  "module": "battle",
+  "class": "mmo.battle.command.playbattle.DownloadLoadingStyleCommand",
+  "why": "the loading screen of the battle is the 2014 loader's (LoadingSpriteType.BATTLE); the chosen loading styles of later years and LoadingSpriteType.getBattleLoadingStyleSprite are later",
+  "replace": [
+   [
+    "         this._loadingStyleSvc.loadStyleRes(styleIds,function(param1:Sprite):void\n         {\n            var _loc2_:ILoadingSprite = LoadingSpriteType.getBattleLoadingStyleSprite(param1,!BattleUserInfoCarrier.isDefault());\n            var _loc3_:BattleLoadingStyleSpriteBySpecCtrl = _loc2_ as BattleLoadingStyleSpriteBySpecCtrl;\n            if(_loc3_ != null && BattleBridge.isLoadingProgressHandled())\n            {\n               _loc3_.setLoadingProgressHandler(BattleBridge.setLoadingProgress);\n            }\n            BattleContentUtil.setContentProperty(self._content,BattleContentUtil.PN_LOADING_STYLE,_loc2_);\n            self.tryFinishCommand();\n         },BattleContentUtil.getContentProperty(this._content,BattleContentUtil.PN_DOMAIN));",
+    "         var _loc2_:ILoadingSprite = LoadingSpriteType.getLoadingSprite(LoadingSpriteType.BATTLE,null);\n         BattleContentUtil.setContentProperty(self._content,BattleContentUtil.PN_LOADING_STYLE,_loc2_);\n         self.tryFinishCommand();"
+   ]
+  ]
+ },
+ {
+  "module": "battle",
+  "class": "mmo.battle.command.playbattle.RealDownloadCommand",
+  "why": "the 2014 loading screen has no places for the players' figures (ILoadingSprite.mainRes is later), and no battle figure of 2014 is a Spine file (.aqz: SpineLoader, Promise); a file that fails falls back on its default (the live module skipped that when the loader has version data, as the 2014 loader always has)",
+  "replace": [
+   [
+    "         this._loader.LoadC(this._downloadList,_loc3_,false,LOADING_MSG);\n         this.addPlayerAvatar();\n",
+    "         this._loader.LoadC(this._downloadList,_loc3_,false,LOADING_MSG);\n"
+   ],
+   [
+    "         var e:CustomLoaderEvent = param1;\n         var ps:Array = this._downloadList.filter(function(param1:*, param2:int, param3:Array):Boolean\n         {\n            return \"type\" in param1 && param1.type == FileType.AQZ;\n         }).map(function(param1:*, param2:int, param3:Array):Promise\n         {\n            return SpineLoader.load(String(param1.url).replace(\".\" + FileType.AQZ,\"\"));\n         });\n         Promise.all(ps).then(function(param1:Array):void\n         {\n            _downloadCompleteFlag = true;\n            preparePetIcons();\n         });",
+    "         this._downloadCompleteFlag = true;\n         this.preparePetIcons();"
+   ],
+   [
+    "         if(VersManager.version.length > 0)\n         {\n            this.onLoadDefaultComplete(null);\n            return;\n         }\n",
+    "         // REVIVAL: the 2014 loader always has version data (VersManager.version): a file that\n         // fails still falls back on its default, as in the live client.\n"
+   ]
+  ]
+ },
+ {
+  "module": "battle",
+  "class": "mmo.battle.ui.BattleMessageUI",
+  "why": "the battle's lines are shown in a text field (mmo.revival.BattleTextArea): fl.controls.TextArea is in no library of the client",
+  "replace": [
+   [
+    "   import fl.controls.TextArea;\n",
+    "   import mmo.revival.BattleTextArea;\n"
+   ],
+   [
+    "private var _txtArea:TextArea;",
+    "private var _txtArea:BattleTextArea;"
+   ],
+   [
+    "this._txtArea = new TextArea();",
+    "this._txtArea = new BattleTextArea();"
+   ]
+  ]
+ },
+ {
+  "module": "battle",
+  "class": "mmo.battle.avatar.BattleAvatar",
+  "why": "Cubic of com.greensock is not in the 2014 libraries: the slide back eases with Quad",
+  "replace": [
+   [
+    "\"ease\":Cubic.easeOut,",
+    "\"ease\":Quad.easeOut,"
+   ],
+   [
+    "   import com.greensock.easing.Cubic;\n",
+    "   import com.greensock.easing.Quad;\n"
+   ]
+  ]
+ },
+ {
+  "module": "battle",
+  "class": "mmo.battle.util.BattleActionCacheSupport",
+  "why": "the key of a fighter's cached figure is made without JSON (not in the 2014 player's API)",
+  "replace": [
+   [
+    "return JSON.stringify([param1,param2,param3]);",
+    "return [param1,param2,param3].join(\"|\");"
+   ]
+  ]
+ },
+ {
+  "module": "battle",
+  "class": "mmo.battle.command.playbattle.DownloadBackgroundCommand",
+  "why": "the battles have the 2014 backgrounds (battlebg/), not the chosen backgrounds of later years; a scene's own background only when the 2014 manifest has it (the live list names scenes that got one later)",
+  "replace": [
+   [
+    "         var _loc6_:int = this.selectBackground(_loc4_,_loc5_);\n         _loc3_.push(NEW_BACKGROUND_FILE_PREFIX + \"_\" + _loc6_);\n         BattleContentUtil.setContentProperty(param1,BattleContentUtil.BACKGROUND,_loc6_);\n",
+    "         // REVIVAL: the battle backgrounds a player chooses (battlebackground/bg_<n>) are later;\n         // the 2014 battles have the 2014 background of the scene (battlebg/), or the default one.\n         BattleContentUtil.setContentProperty(param1,BattleContentUtil.BACKGROUND,0);\n"
+   ],
+   [
+    "         if(_loc2_.backgroundScenes.indexOf(_loc7_) != -1)",
+    "         if(_loc2_.backgroundScenes.indexOf(_loc7_) != -1 && VersManager.versionMap[BACKGROUND_FILE_PREFIX + _loc7_] != null)"
+   ]
+  ],
+  "import": [
+   "mmo.loader.scheduler.VersManager"
   ]
  }
 ]

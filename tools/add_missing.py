@@ -12,7 +12,7 @@ With --services, the modules of the rebuilt service table (rebuild/src/interface
 ServiceConfig.as) that game/ lacks are added the same way (but those rebuild/ makes): a 2014 module
 the archive has no copy of is then there as its later copy, for when the game asks for it.
 """
-import argparse, json, os, re, sys, urllib.request
+import argparse, json, os, re, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,12 +55,20 @@ def main() -> int:
     todo = [p for p in asked if p and p not in have]
 
     def on_cdn(p: str) -> bool:
-        try:
-            req = urllib.request.Request(CDN + p, method="HEAD", headers={"User-Agent": "Mozilla/5.0 aoqi-revival archive"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                return r.status == 200
-        except Exception:  # noqa: BLE001
-            return False
+        # The CDN answers 503 (and drops connections) now and then: asked again before a file
+        # counts as not there; only a 404 or 403 is believed at once.
+        for attempt in range(5):
+            try:
+                req = urllib.request.Request(CDN + p, method="HEAD", headers={"User-Agent": "Mozilla/5.0 aoqi-revival archive"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    return r.status == 200
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 404):
+                    return False
+            except Exception:  # noqa: BLE001
+                pass
+            time.sleep(1 + 2 * attempt)
+        return False
 
     with ThreadPoolExecutor(12) as ex:
         found = list(ex.map(on_cdn, todo))

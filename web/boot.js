@@ -83,6 +83,7 @@
       const sel = document.getElementById("scene");
       if (sel && [...sel.options].some((o) => o.value === name)) sel.value = name;
       console.log("[aoqi] scene open: " + name);
+      window.dispatchEvent(new CustomEvent("aoqi-scene", { detail: { name, desc: (sc && sc.desc) || name } }));
     };
     window.aoqiRevivalSceneFail = () => say("这个场景打不开。");
     let scenes = [];
@@ -105,6 +106,18 @@
         if (r && r !== "ok") say("前往失败：" + r);
         else say("正在前往：" + sel.options[sel.selectedIndex].textContent);
       };
+      // The scenes' music (the 2014 setting was in the game's options): on or off, kept.
+      const mbtn = document.getElementById("music");
+      let musicOn = localStorage.getItem("aoqi-music") !== "off";
+      const showMusic = () => { mbtn.textContent = "音乐：" + (musicOn ? "开" : "关"); };
+      showMusic();
+      mbtn.onclick = () => {
+        musicOn = !musicOn;
+        try { localStorage.setItem("aoqi-music", musicOn ? "on" : "off"); } catch (e) { /* private mode */ }
+        showMusic();
+        try { window.aoqiPlayer && window.aoqiPlayer.aoqiRevivalMusic && window.aoqiPlayer.aoqiRevivalMusic(musicOn); } catch (e) { /* not booted yet */ }
+      };
+      window.aoqiRevivalMusicOn = () => musicOn;
       document.getElementById("map").onclick = () => {
         const r = window.aoqiPlayer && window.aoqiPlayer.aoqiRevivalOpenMap && window.aoqiPlayer.aoqiRevivalOpenMap();
         if (r && r !== "ok") say("地图打不开：" + r);

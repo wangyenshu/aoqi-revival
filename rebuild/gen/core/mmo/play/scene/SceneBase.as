@@ -1,7 +1,9 @@
 // LATER: decompiled from the live play.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+// REVIVAL: patched (tools/data/core-patches.json): an exit of a scene to a place of later years (a door of the 2024 scene file to a scene the 2014 configuration does not know: the 超级 islands of 梦之岛 …) is left shut instead of leading to a scene that cannot load.
 package mmo.play.scene
 {
    import flash.display.DisplayObject;
+   import mmo.revival.Trace;
    import flash.display.InteractiveObject;
    import flash.display.Sprite;
    import flash.geom.Point;
@@ -98,9 +100,14 @@ package mmo.play.scene
       
       protected function addEntrances(param1:DisplayObject, param2:String, param3:String = "default", param4:DisplayObject = null, param5:Function = null) : void
       {
+         var _loc7_:String = ConfigReader.instance.getSceneDescription(param2);
+         if(_loc7_ == null && param5 == null)
+         {
+            Trace.log("scene: an exit to " + param2 + ", a place the 2014 configuration does not know, is left shut");
+            return;
+         }
          var _loc6_:IBumpHandler = new SceneEntranceHandler(param2,param3,param5);
          this._addEntranceHandler(_loc6_,param1,param4);
-         var _loc7_:String = ConfigReader.instance.getSceneDescription(param2);
          if(_loc7_ != null)
          {
             if(param4 != null)

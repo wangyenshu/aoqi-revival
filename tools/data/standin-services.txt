@@ -1,0 +1,9 @@
+# Services the live modules ask for whose live module does not fit the 2014 client, stood in for by
+# classes that answer "none" (tools/gen_standins.py); a row replaces the live one of the same id.
+#   id, live interface [, method=value,… answered instead of the empty value] | why
+MultipleFormPetService mmo.interfaces.multipleformpet.IMultipleFormPetService | 双形态精灵 (a 精灵 of two forms) came after 2014: none switch form
+ChangePetSkinService mmo.interfaces.changepetskin.IChangePetSkinService | the 精灵 skins of changepetskinv3 came after 2014: no skins
+PetTitleService mmo.interfaces.pettitle.IPetTitleService | 精灵称号 (精灵 titles) came after 2014: no titles
+PetDragonService mmo.interfaces.petdragon.IPetDragonService | the 精灵 dragons of the battle screen came after 2014: none
+LeagueService mmo.interfaces.league.ILeagueService | 联盟 (the league) came after 2014: no league
+AntiAddictionService mmo.interfaces.antiaddiction.IAntiAddiction getAvailableTime=1440,maxAvailableTime=1440 | the anti-addiction time of 2014 (the live module reads later ConfigReader settings and threw every second): no limit in the single-player revival, a whole day of battles left

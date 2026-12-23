@@ -1,8 +1,9 @@
 // LATER: decompiled from the live play.swf (the 2014 copy is lost), taken by tools/gen_core.py.
-// REVIVAL: patched (tools/data/core-patches.json): a scene's own setup and leaving (onJoinRoom, onInitedRoom, onLeaveRoom) that throws, because a later service it calls is not ready, is told to the page and the scene opens or closes without that part.
+// REVIVAL: patched (tools/data/core-patches.json): a scene's own setup and leaving (onJoinRoom, onInitedRoom, onLeaveRoom) that throws, because a later service it calls is not ready, is told to the page and the scene opens or closes without that part; a scene whose 2014 picture was put back walks on that picture's areas (mmo.revival.WalkAreas2014), not on the later file's walk mask.
 package mmo.play.scene
 {
    import flash.display.BitmapData;
+   import mmo.revival.WalkAreas2014;
    import flash.utils.getQualifiedClassName;
    import mmo.revival.Trace;
    import flash.display.DisplayObject;
@@ -230,6 +231,7 @@ package mmo.play.scene
          var _loc8_:int = int(this._walkAreas.length);
          var _loc9_:BitmapData = new BitmapData(this._configHelper.getSceneWidth(),this._configHelper.getSceneHeight(),true,0);
          _loc9_.draw(this.obStruction,null,null,null,new Rectangle(0,0,this._configHelper.getSceneWidth(),this._configHelper.getSceneHeight()));
+         WalkAreas2014.apply(this,_loc9_);
          this._mapArray = new Vector.<Vector.<int>>(_loc3_,true);
          var _loc10_:int = 0;
          while(_loc10_ < _loc3_)

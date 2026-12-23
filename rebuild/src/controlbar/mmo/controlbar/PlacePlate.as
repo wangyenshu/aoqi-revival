@@ -18,6 +18,7 @@ package mmo.controlbar
       public function PlacePlate()
       {
          super();
+         this.mouseEnabled = false; // the pictures do not take clicks (a Sprite would over their whole box): only the buttons do, the rest goes to the scene
          addChild(Hud2014.part(Hud2014.PLATE));
          var ox:Number = Hud2014.PICTURE_TO_STAGE.x;
          var oy:Number = Hud2014.PICTURE_TO_STAGE.y;
@@ -42,6 +43,7 @@ package mmo.controlbar
                s.show();
             }, "地图");
          }, "世界地图", "ellipse"));
+         Hud2014.clickThrough(this);
       }
 
       public function set place(s:String) : void

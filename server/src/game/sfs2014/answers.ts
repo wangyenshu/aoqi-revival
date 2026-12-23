@@ -29,6 +29,11 @@ export function installAnswers(w: World): void {
   w.on("MaterialExtension.3_11", reply("3_11", () => Object.fromEntries(MATERIAL_TYPES.map((t) => [String(t), []]))));
   // The clothes worn (ClothesService.initMyCloths: c = "<model>@<ids;…>&<ids;…>" or the ids of the
   // classic model; csi = the suit in use + 1; s = the saved suits): none yet.
+  // The player's VIP standing (VipService: VipInfo.parseServerResponse of params.info: l level,
+  // s score, t type (0 not a VIP), n name, d detail, e the end date "y-m-d" or ""): not a VIP.
+  w.on("VipExtension.21_1", (s, p) => {
+    s.sendBytes(ok("21_1", { info: { l: 0, s: 0, t: 0, n: p.name, d: 0, e: "" } }), "21_1");
+  });
   w.on("MaterialExtension.3_0_1", (s) => {
     const p = w.player(s);
     const c = p && typeof p.record.avatar === "string" ? p.record.avatar : "";

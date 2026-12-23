@@ -2813,6 +2813,10 @@ package mmo.revival
    import mmo.play.flipscene.FlipSceneBase;
    import mmo.play.flipscene.helper.flip.FlipHelper;
    import mmo.play.flipscene.helper.player.FlipPlayerGenerator;
+   import mmo.play.globalfunctions.V2A;
+   import mmo.play.globalfunctions.forSvc;
+   import mmo.play.globalfunctions.isTypeOf;
+   import mmo.play.globalfunctions.optValue;
    import mmo.play.hittest.HitHandleMode;
    import mmo.play.hittest.HitManager;
    import mmo.play.hittest.bumper.BumpBumper;
@@ -5836,6 +5840,10 @@ package mmo.revival
          mmo.play.flipscene.FlipSceneBase,
          mmo.play.flipscene.helper.flip.FlipHelper,
          mmo.play.flipscene.helper.player.FlipPlayerGenerator,
+         mmo.play.globalfunctions.V2A,
+         mmo.play.globalfunctions.forSvc,
+         mmo.play.globalfunctions.isTypeOf,
+         mmo.play.globalfunctions.optValue,
          mmo.play.hittest.HitHandleMode,
          mmo.play.hittest.HitManager,
          mmo.play.hittest.bumper.BumpBumper,

@@ -7,21 +7,22 @@
 | `game/` | 百田's files at the URLs the 2014 client asks for (`<host>/<path>`, a version query as `%3F<version>`), with `FILES.jsonl`. Not in the repository by default: `python3 tools/fetch_game.py` downloads it |
 | `rebuild/src/` | ActionScript of the rebuilt modules, one folder a module |
 | `rebuild/gen/core/` | the lost libraries' classes, written by `tools/gen_core.py` from the decompiled live libraries (in the repository: rebuilding them needs the live files and the decompiler) |
-| `rebuild/gen/map/` | the world map module, written by `tools/gen_module.py` from the decompiled live `map/map_service.swf` with the patches of `tools/data/module-patches.json` |
+| `rebuild/gen/map/`, `rebuild/gen/battle/` | the world map and the battle module, written by `tools/gen_module.py` from the decompiled live `map/map_service.swf` and `battle/battle.swf` with the patches of `tools/data/module-patches.json` |
 | `rebuild/static/` | files the 2014 servers gave that are reconstructed (`login.9aoqi.com/start.xml`) |
 | `rebuild/build/` | `setup-toolchain.sh` (Apache Royale 0.9.12, playerglobal 10.1, JPEXS FFDec), `build-swf.sh`, `as3c.sh` |
 | `server/src/core/` | the emulator core (from aola-revival) |
 | `server/src/game/sfs2014/` | the 2014 game server |
 | `server/src/browser/` | the in-page bundle (`entry.ts`), the service worker (`sw.ts`), the socket shim, IndexedDB |
-| `server/test/` | tests; `e2e/boot2014.mjs` boots the site in headless Chrome (screenshots, console, every request with its time); `e2e/scenes2014.mjs` visits every scene of the 2014 configuration (the switched-off ones too) and opens the world map; `e2e/hud2014.mjs` tries the rebuilt 2014 control bar (each button, with a picture; `--at x,y` names what is drawn at a point) |
-| `web/` | the page (`index.html`, `boot.js`, `config.js`) |
+| `server/test/` | tests; `e2e/boot2014.mjs` boots the site in headless Chrome (screenshots, console, every request with its time); `e2e/scenes2014.mjs` visits every scene of the 2014 configuration (the switched-off ones too) and opens the world map; `e2e/hud2014.mjs` tries the rebuilt 2014 control bar (each button, with a picture; `--at x,y` names what is drawn at a point); `e2e/battle2014.mjs` gives 精灵 with the 工具箱, fights with the 沙盒 and, with `--wild --wildclick`, clicks a wild 精灵 of 风铃路口 (pictures of the battle, `--every`, `--lead`; `--bag` opens the page again and presses the game's 精灵 button) |
+| `web/` | the page (`index.html`, `boot.js`, `config.js`, `tools.js`: the 工具箱 and the 沙盒) |
 | `scripts/` | `build-static.mjs` (dist/), `serve.mjs` |
-| `tools/` | `live_archive.py` (dates and downloads the CDN's files), `make_game_root.py` (assembles `game/`), `restore_scene_art.py` (puts 2014 backdrops back into redrawn scenes, list in `data/scene-art-2014.json`), `pack_game.py` (tar files of `game/` for a release), `gen_hud_mask.py` (the shapes of the 2014 control bar in the January 2014 screenshot), `fetch_game.py`, `swfinfo.py`, `add_missing.py` (adds the later copies a boot asked for, or the service table needs), `boot_report.py` and `scene_report.py` (the tables of FEATURES.md); `data/`: the Wayback captures, the later copies used (`later.jsonl`), the later services kept (`later-services.txt`), the patches (`core-patches.json`, `module-patches.json`), the source list |
+| `tools/` | `live_archive.py` (dates and downloads the CDN's files), `make_game_root.py` (assembles `game/`), `restore_scene_art.py` (puts 2014 backdrops back into redrawn scenes, list in `data/scene-art-2014.json`), `pack_game.py` (tar files of `game/` for a release), `gen_hud_mask.py` (the shapes of the 2014 control bar in the January 2014 screenshot), `make_map_bar2013.py` (the world map's 2013 bar of common places, cut at build time; `--make-mask` once), `fetch_game.py`, `swfinfo.py`, `add_missing.py` (adds the later copies a boot asked for, or the service table needs), `boot_report.py` and `scene_report.py` (the tables of FEATURES.md), `gen_pets2014.py` and `gen_wild2014.py` (the server's 精灵 of 2014 and the scenes' wild 精灵, `server/src/game/sfs2014/data/`), `gen_standins.py` (the stand-ins of later services, `rebuild/src/interfaces/mmo/revival/standin/`); `data/`: the Wayback captures, the later copies used (`later.jsonl`), the later services kept (`later-services.txt`) and stood in for (`standin-services.txt`), the patches (`core-patches.json`, `module-patches.json`), the source list |
 
 ## Building
 
 ```bash
 npm ci
+pip install opencv-contrib-python-headless   # once: build:swf and restore_scene_art.py cut 2013–2014 pictures
 npm run build:swf   # rebuild/out/ (logs, SWCs) and build/rebuilt/
 python3 tools/restore_scene_art.py   # the 2014 backdrops of redrawn scenes, into game/ (Java, FFDec, OpenCV)
 npm run build       # dist/: the page, emulator.js, sw.js, Ruffle, files/ (build/rebuilt above game/)
@@ -29,6 +30,7 @@ npm run serve       # http://127.0.0.1:8080/
 npm run e2e -- --login
 node server/test/e2e/scenes2014.mjs --map     # every scene (work/e2e-scenes/results.json), then the world map
 node server/test/e2e/hud2014.mjs              # the 2014 control bar, button by button (work/e2e-hud/)
+node server/test/e2e/battle2014.mjs --wild --wildclick   # the 工具箱, a 沙盒 battle, a wild 精灵 (work/e2e-battle/)
 ```
 
 `build:swf` compiles each module with `as3c.sh` against `playerglobal.swc`
@@ -71,11 +73,24 @@ python3 tools/gen_core.py --api work/api-surface.json --extra … --src <each de
 `--compile` builds `library/interfaces.swf` with `rebuild/build/build-core.sh` after each round
 (`rebuild/out/libswc/loader.swc` must be there: run `npm run build:swf` once first).
 
-The world map is regenerated from the decompiled live `map/map_service.swf`:
+The world map and the battle module are regenerated from the decompiled live `map/map_service.swf`
+and `battle/battle.swf` (`build-swf.sh` compiles the battle module with `AS3C_FLAGS=-strict=false`):
 
 ```bash
 python3 tools/gen_module.py --name map --src <decompiled map_service>/scripts --lib map/map_service.swf
+python3 tools/gen_module.py --name battle --src <decompiled battle>/scripts --lib battle/battle.swf
 ```
+
+The stand-ins of later services and the server's 精灵 tables:
+
+```bash
+python3 tools/gen_standins.py            # from tools/data/standin-services.txt; then gen_service_config.py (above)
+python3 tools/gen_wild2014.py --cfg <decompiled 2014 config.swf>/binaryData
+python3 tools/gen_pets2014.py --contents <decompiled pet/petdictionarydata.swf>/scripts/mmo/pet/petdictionarydata/PetDictionaryDataContents.as
+```
+
+`gen_pets2014.py` keeps the 精灵 whose battle figure (`battleaction/action<race>`) is a 2014 file of
+`game/`: run it after `make_game_root.py`.
 
 ## Later copies the game asks for
 
@@ -89,7 +104,9 @@ python3 tools/add_missing.py --services     # the service table's modules game/ 
 python3 tools/make_game_root.py --archive archive --wayback wayback
 ```
 
-Each found on the CDN is appended to `tools/data/later.jsonl` with its reason.
+Each found on the CDN is appended to `tools/data/later.jsonl` with its reason (a 503 of the CDN is
+asked again; only a 404 counts as not there). `make_game_root.py` removes the files of `game/` that
+no list names any more.
 
 ## Keeping the game files in a release
 

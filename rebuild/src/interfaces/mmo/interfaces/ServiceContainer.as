@@ -3,6 +3,7 @@ package mmo.interfaces
    import flash.display.Sprite;
    import flash.system.ApplicationDomain;
    import mmo.revival.Trace;
+   import mmo.revival.standin.StandIns;
    import flash.utils.getQualifiedClassName;
    import mmo.config.ConfigReader;
    import mmo.interfaces.material.IMaterialFactory;
@@ -12,6 +13,9 @@ package mmo.interfaces
    
    public class ServiceContainer extends Sprite
    {
+      // The stand-ins of later services (tools/gen_standins.py), kept in this library.
+      private static const STAND_INS:Array = StandIns.ALL;
+
       
       private static var _instance:ServiceContainer;
       
@@ -52,9 +56,10 @@ package mmo.interfaces
          return _loc2_.getService(param1);
       }
       
-      public static function tryGetService(param1:*, param2:Function = null, param3:* = null, param4:Object = null) : *
+      // REVIVAL: param5 (a temporary resource) as the later modules pass it (the battle module).
+      public static function tryGetService(param1:*, param2:Function = null, param3:* = null, param4:Object = null, param5:Boolean = false) : *
       {
-         return instance.tryGetService(param1,param2,param3,param4);
+         return instance.tryGetService(param1,param2,param3,param4,param5);
       }
       
       public static function tryGetService2D(param1:*, param2:ApplicationDomain, param3:Function = null, param4:* = null, param5:Object = null) : *
@@ -180,7 +185,7 @@ package mmo.interfaces
          return _loc2_;
       }
       
-      public function tryGetService(param1:*, param2:Function = null, param3:* = null, param4:Object = null) : *
+      public function tryGetService(param1:*, param2:Function = null, param3:* = null, param4:Object = null, param5:Boolean = false) : *
       {
          var _loc5_:ServiceInfo = this.getServiceInfo(param1);
          if(_loc5_ == null)
@@ -191,7 +196,7 @@ package mmo.interfaces
             Trace.log("no service " + param1 + " in the 2014 table; left out");
             return null;
          }
-         var _loc6_:Boolean = false;
+         var _loc6_:Boolean = param5;
          if(_loc5_.locatorType == "mmo.interfaces.DefaultLocator" && ConfigReader.instance.xmlDocument.domain == "true")
          {
             _loc6_ = true;
@@ -204,6 +209,25 @@ package mmo.interfaces
          return this._tryGetService(_loc5_,param2,param3,param4,_loc6_,null);
       }
       
+      // REVIVAL: the later names of these, as the later modules call them.
+      public function tryGetServiceToDomain(param1:*, param2:ApplicationDomain, param3:Function = null, param4:* = null, param5:Object = null) : *
+      {
+         return this.tryGetService2D(param1,param2,param3,param4,param5);
+      }
+
+      public function getService4BL(param1:*) : *
+      {
+         return this.getService(param1);
+      }
+
+      public function initService(param1:*) : void
+      {
+         if(param1 != null)
+         {
+            param1.init();
+         }
+      }
+
       public function tryGetService2D(param1:*, param2:ApplicationDomain, param3:Function = null, param4:* = null, param5:Object = null) : *
       {
          var _loc6_:ServiceInfo = this.getServiceInfo(param1);

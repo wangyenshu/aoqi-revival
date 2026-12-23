@@ -16,6 +16,7 @@ package mmo.controlbar
       public function SideIcons()
       {
          super();
+         this.mouseEnabled = false; // the pictures do not take clicks (a Sprite would over their whole box): only the buttons do, the rest goes to the scene
          addChild(Hud2014.part(Hud2014.BOOK));
          addChild(new HudButton(new Rectangle(892, 15, 58, 53), function():void
          {
@@ -32,6 +33,7 @@ package mmo.controlbar
                s.showMainPanel();
             }, "奥奇指引");
          }, "奥奇指引"));
+         Hud2014.clickThrough(this);
       }
    }
 }

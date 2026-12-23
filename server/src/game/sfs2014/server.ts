@@ -7,6 +7,7 @@ import type { Codec, Message } from "../../core/codec.ts";
 import type { Emulator, Session } from "../../core/emulator.ts";
 import type { FramingSpec } from "../../core/framing.ts";
 import { installAnswers } from "./answers.ts";
+import { installBattles } from "./battle.ts";
 import { type ClientMsg, type SfsVar, type WireUser, S, decodeClientFrame, encodeVar } from "./protocol.ts";
 
 /** int32 length counting the bytes after it. */
@@ -68,6 +69,7 @@ export class World {
   readonly handlers = new Map<string, XtHandler>();
   readonly rooms = new Map<string, Room>();
   private nextRoomId = 1;
+  private readonly online = new Set<PlayerState>();
   private readonly emu: Emulator;
 
   constructor(emu: Emulator) {
@@ -77,7 +79,11 @@ export class World {
       s.sendBytes(S.policy(), "sfs2014: policy (client discards it)");
     });
     emu.onUnhandled((s, m) => this.handle(s, m.body as ClientMsg));
-    emu.onClose((s) => this.leave(s));
+    emu.onClose((s) => {
+      this.leave(s);
+      const p = this.player(s);
+      if (p) this.online.delete(p);
+    });
   }
 
   private wire(s: Session): WireUser | null {
@@ -117,6 +123,16 @@ export class World {
     return s.data[PLAYER] as PlayerState | undefined;
   }
 
+  /** The players logged in (单机模式: one). */
+  onlinePlayers(): PlayerState[] {
+    return [...this.online];
+  }
+
+  /** Writes the player's record (the store: IndexedDB in the page). */
+  async save(p: PlayerState): Promise<void> {
+    await this.emu.store.set(`player/${encodeURIComponent(p.name)}`, p.record);
+  }
+
   /** An extension command: "<ExtensionName>.<cmd>". */
   on(cmd: string, h: XtHandler): this {
     this.handlers.set(cmd, h);
@@ -129,15 +145,28 @@ export class World {
         return this.login(s, msg.zone, msg.user);
       case "hit":
         return;
-      case "logout":
+      case "logout": {
+        const p = this.player(s);
+        if (p) this.online.delete(p);
         s.data[PLAYER] = undefined;
         s.sendBytes(S.logout(), "logout");
         return;
+      }
       case "setUvars": {
         const p = this.player(s);
         if (!p) return;
         for (const v of msg.vars) p.vars.set(v.name, v);
-        if (p.room) for (const m of p.room.members) m.sendBytes(S.userVarsUpdate(p.room.id, p.id, msg.vars), "uVarsUpdate");
+        if (p.room) {
+          // The live client (2026 code) moves its own player itself and takes an echo of its own
+          // position ("pt") for a move of another player: it would start the same move again and
+          // send it again, for ever (and jump back). The sender gets its other variables only.
+          const own = msg.vars.filter((v) => v.name !== "pt");
+          for (const m of p.room.members) {
+            if (m === s) {
+              if (own.length) m.sendBytes(S.userVarsUpdate(p.room.id, p.id, own), "uVarsUpdate");
+            } else m.sendBytes(S.userVarsUpdate(p.room.id, p.id, msg.vars), "uVarsUpdate");
+          }
+        }
         return;
       }
       case "joinRoom":
@@ -188,7 +217,10 @@ export class World {
     // clothes worn (ids separated by ";"; none yet: the 2014 starting clothes are not known).
     p.vars.set("nn", encodeVar("nn", name));
     p.vars.set("avatar", encodeVar("avatar", typeof record.avatar === "string" ? record.avatar : ""));
+    const old = this.player(s);
+    if (old) this.online.delete(old);
     s.data[PLAYER] = p;
+    this.online.add(p);
     s.note(`sfs2014: ${name} (#${record.id}) logged in`);
     s.sendBytes(S.ext({ _cmd: "logOK", id: record.id, n: name, lastLoginTime: this.emu.clock.now().getTime() }), "logOK");
   }
@@ -197,5 +229,6 @@ export class World {
 export function installSfs2014(emu: Emulator): World {
   const w = new World(emu);
   installAnswers(w);
+  installBattles(w);
   return w;
 }

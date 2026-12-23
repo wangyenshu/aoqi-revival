@@ -29,6 +29,15 @@ LATER_NEEDED = {l.strip() for l in open(os.path.join(os.path.dirname(os.path.abs
                 if l.strip() and not l.startswith("#")}
 
 
+# Services of later years the live modules ask for that 2014 did not have, stood in for by
+# classes of library/interfaces that answer "none" (tools/gen_standins.py; no module: "").
+STANDINS = []
+for _l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "standin-services.txt"), encoding="utf-8"):
+    _l = _l.split("|")[0].strip()
+    if _l and not _l.startswith("#"):
+        STANDINS.append(tuple(_l.split()[:2]))
+
+
 def entries(text: str) -> list[tuple[str, str]]:
     """(helper, the call's text) of every row: new ServiceInfo(…), and the live table's helpers
     SL(id, desc, iface, class, swf, …) (single locator), NL(…) (default locator) and the
@@ -109,7 +118,7 @@ def main() -> int:
         if len(p) < 4:
             continue
         sid, itype, swf = p[0].strip('"'), p[1], p[3].strip('"')
-        if sid == "LoginService" or sid in seen:
+        if sid == "LoginService" or sid in seen or sid in {s for s, _ in STANDINS}:
             continue
         if swf not in manifest and sid not in started and sid not in LATER_NEEDED:
             continue
@@ -120,12 +129,18 @@ def main() -> int:
         if not itype.startswith('"'):
             ifaces.add(imports.get(itype, itype))
         kept.append("         new ServiceInfo(" + ",".join(p) + ")")
+    for sid, iface in STANDINS:
+        if sid in seen:
+            continue
+        seen.add(sid)
+        ifaces.add(iface)
+        kept.append(f'         new ServiceInfo("{sid}",{iface.rsplit(".", 1)[1]},"mmo.revival.standin.{sid}2014","",SINGLE_LOCATOR)')
     missing = sorted(started - seen)
     with open(a.out, "w", encoding="utf-8") as f:
         f.write("// REBUILT: the 2014 service table (lost with library/interfaces.swf?140929), written by\n"
                 "// tools/gen_service_config.py: the rows of the live table whose module is in the 2014 manifest or\n"
                 "// whose service the 2014 configuration starts, the later services of tools/data/later-services.txt,\n"
-                "// and the rebuilt login.\n"
+                "// the stand-ins of tools/data/standin-services.txt (no module) and the rebuilt login.\n"
                 + ("// Left out, their modules lost (no 2014 copy, none on the CDN): " + ", ".join(absent) + ".\n" if absent else "")
                 + "package mmo.interfaces\n{\n   import flash.events.EventDispatcher;\n   import mmo.interfaces.login.ILoginService;\n")
         for n in sorted(ifaces):

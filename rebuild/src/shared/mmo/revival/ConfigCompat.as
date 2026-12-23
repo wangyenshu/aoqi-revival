@@ -83,6 +83,41 @@ package mmo.revival
       }
 
       /** The 2014 configuration has no scene that is switched off. */
+      // REVIVAL: every scene plays music. The 2014 configuration gives each row its piece (mu;
+      // most rows the town's music/ms_home); four rows have none, one spells the folder "mussic",
+      // and music/ms_zuma is lost: those get music/ms_home, as most scenes of 2014. Answers how
+      // many rows it changed.
+      public static function fixSceneMusic() : int
+      {
+         var n:int = 0;
+         try
+         {
+            var maps:Object = ConfigReader.instance.getsceneMaps();
+            for(var name:String in maps)
+            {
+               var m:Object = maps[name];
+               var mu:String = m["mu"] == null ? "" : String(m["mu"]);
+               if(mu.indexOf("mussic/") == 0)
+               {
+                  mu = "music/" + mu.substr(7);
+               }
+               if(mu == "" || mu == "music/ms_zuma")
+               {
+                  mu = "music/ms_home";
+               }
+               if(mu != m["mu"])
+               {
+                  m["mu"] = mu;
+                  n++;
+               }
+            }
+         }
+         catch(e:Error)
+         {
+         }
+         return n;
+      }
+
       public static function getSceneOffline(name:String) : Boolean
       {
          return false;
