@@ -1,0 +1,644 @@
+{"path": "library_res/common_res_dialog.swf", "why": "the pictures of the dialogs of library/common (mmo.common.dialog.*); the 2014 copy (?140724) is lost"}
+{"path": "library_res/common_res_tips.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "baseservice/sceneinit.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "baseservice/face.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "baseservice/iconservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "baseservice/notify.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "antiaddiction/antiaddiction.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "userdata/userdataservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "pet/wildpetservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "pet/petdataservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "pet/peticon.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "pet/petdictionarydata.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "battle/battle.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "user/usernamemanager.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "init/badwordsdat.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "energy/energyservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "userbuff/userbuffservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "controlbar/controlbar.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "npc/npcservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "task/taskextmanager.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "formation/formationservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "task/taskservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "interact/interactservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "buymaterial/buymaterialservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "pethatch/pethatch_service.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "robot/robotassistservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "vip/vipservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "vipgift/vipgift.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "robot/roboticonservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "shoot/shoot.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "shoot/shooteffectservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "robot/robotdataservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "buddy/buddy.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "invite/inviteservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "talk/talk.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "materialuse/materialuse_service.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "survey/survey.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "dailytask/dailytaskservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "title/titleservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "npcbuddy/npcbuddy.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "anticheat/anticheatservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "gather/gather.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "sceneres/treasurepetfollow.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "uservariablemonitor/uservariablemonitor.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "family/familyservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "questionbank/questionbank.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "ride/ride.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "familytalk/familytalk.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "house/housecommon.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "interact/interacthelper.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "riddlingpet/riddlingpetservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "fly/fly.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "master/masterservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "transfiguration/transfiguration.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "superstar/superstar_service.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "team/teamservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "chat/chatservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "shoppingpoint/shoppingpointservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "nicknamecard/nicknamecardservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "newactivity/newactivityservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "prettyimpress/prettyimpressservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "arena/arenaservice.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "newactivityext/newact20140919/xiunuocombine/xiunuocombine.swf", "why": "a boot service of config.swf?140929 <play>; the 2014 copy is lost"}
+{"path": "arenav3/arenav3service.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "auction/auctionservice.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "baseservice/marquee.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "chatv2/chatservicev2.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "commonhud/commonhud.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "dragonsoul/dragonsoulservice.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "dreamteam/dreamteam.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "familyhegemony/familyhegemony.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "familymonster/service/familymonster.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "golddiamondclub/golddiamondclubservice.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "interactext/activity20140613/doubleexchange/doubleexchange.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "messagebox/messagebox.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "moneycat/moneycat.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "newmaster/newmasterservice.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "onepiece/onepiece.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "petcollectionv4/petcollection.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "petfb/petfbservice.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "petpark/petparkservice.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "preload/preloadservice.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "ridev2/ridev2.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "stargodv3/stargodservice.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "wargodtest/wargodtest_service.swf", "why": "the module of a service the 2014 configuration starts; the 2014 copy is lost"}
+{"path": "game/eb2.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "game/fightinggame.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "game/flyjielun.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "game/gamellk.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "game/hitbrick.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "game/hurdle.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "game/matchthree.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "game/pickstar.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "game/skateboard.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "game/skyflyer.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "game/zuma.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/academy.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/alchemyisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/angelisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/anneallimit.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/anneallimitfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/annealplatform.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/anyingzhizi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/aoqipracticeroom.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/aoyidarkisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/aoyixinggefb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/aquariuspalace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/archeology.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/arena.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/auroraarea.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/axiutower.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/baihutang.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/baijinhangong.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bainianzhijing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bank.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bazaar.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/beatshall.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bluedragonadytum.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bluedragonbay.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bluedragonhieron.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_anying.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_hugestoneisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_huimiezhe.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_longwang.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_luosa.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_octopus.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_pumpkin.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_stoneking.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_terminator.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_weizheng.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_weizhengbatleship.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_xingge.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_xingshenjiejindi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/bossroom_xinhuishengzhan.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/business.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/campfight.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/cancertemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/center.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/childday.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/childhood.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/chiyanrongdong.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/christmaspark.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/clothesshop.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/clothesshopolddayscopy.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/cloudtop.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/coolbattlespace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/cryingcliff.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/crystaltower.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/darkisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/dawnarea.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/deepseaarea.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/dishitianjinhua.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/disorderholycity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/divingdragonbay.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/doomsdaymountain.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/doorfivefb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/doorsevenfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/doublefishpalace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/dragoncitydoor.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/dragoncitypark.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/dragoncitytower.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/dragonsquare.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/dreamfly.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/dreamisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/dreampark.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/duanwupark.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/duanwuparkfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/duelfieldfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/earthzone.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/endlessland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/evohotbloodedisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/exphit.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fairydao.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/faithisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fallingstargrass.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/familybossroom_oukasi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/familycity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/familyqilin.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/familyqinglong.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/familyxuanwu.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/familyzhuque.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fansclub.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fbaoyuntraing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fbbluedragonbay.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fbchildhood.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fbfirecloudmountain.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fbgrassmaze.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fbshengshoumijing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fellowshipholycity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/firecloudmountain.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/firecloudmountainfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/firecloudmountainfb2.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/firespace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/firespacefb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fishingsea.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fiveholypet.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/flamemijing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/flamespace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/forest.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/formationcenter.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/formationcentercopy.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/friendshipforest.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fuhaosquare.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/fulidiantang.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/furnituremountain.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/furnitureshop.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/furnitureshopsecond.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/furnitureshopthird.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/furnitureshopunder.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/furturespace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/ghostdao.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/ghostfightarea.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/goddreamteam.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/golddiamondclub.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/golddragon.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/goldenbeach.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/grange.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/grassmaze.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/greenspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/guangmingzhijing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/guangmingzhijingfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/guohuidasha.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/guoqing2014.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/halfheavenandearth.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/harbor.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/heartholycity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/heroaruisi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/herodishitian.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/heronuoya.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/heropalace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/heroroad.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/heroxiuer.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/hetispace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/hetispacefb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/highhitmonsterisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/hitmonsterisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/holyheaven.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/holytemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/hopeholycity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/hospital.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/hospitalcopy.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/hotbloodarena.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/hotbloodedisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/houseofhonor.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/huanduguoqing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/huanguangleyuan.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/huanguangleyuanfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/hubspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/hugestoneisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/hugestonelineup.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/huminglongwangfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/icearea.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/iceark.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/impmeleescene.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/inventionisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/itemshop.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/itemshopcopy.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/jianfengzhidi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/jinghuashuiyue.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/jingshuilake.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/jingzhiyin.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/jinniutemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/julingshen.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/julingshenfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/julingshenfb2.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/kaixuecarnival.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/kaya.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/kingswordscene.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/knowledgeholycity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/konghuang.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/kungfudao.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/kylinscene.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/lanternpark.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/library.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/libratemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/lightpillar.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/lightspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/limitarena.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/limitarenafb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/liontemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/liulingfengyinzhen.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/londontower.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/lostland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/loveisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/lovepark.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/luandou.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/luoshadefy.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/luoshatemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/magictowerinner.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/magictowerunder.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/marsfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/materialhouse.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/meishi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/metuarea.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/midautumn2014.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/midautumnact.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/midautumnactfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/middlehitmonsterisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/mijing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/milinhuanjing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/minghuangshengdi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/minghuangshengdifb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/mirrortower.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/mojietemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/moonalley.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/moonpianqu.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/moxiuer.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/moyinghuanjing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/musicsquare.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/newarchaeology.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/newyearpark.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/newyearpark2014.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/nightspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/npchouse/npchouse174.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/npchouse/npchouse2.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/npchouse/npchouse3.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/npchouse/npchouse52.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/olympicsquare.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/pastspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/peaktower.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/petcenter.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/petcentercopy.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/petmarket.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/petparkscene.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/powerfloatisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/practiceroom.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/pureholycity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/purplebambooforest.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/purplegoldenhole.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/qiangguaiscene.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/qiannianzhijing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/qiaoqiaocun.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/qingquanlangqiao.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/qingtengmishi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/reception.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/redcityarea.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/renzhedao.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/renzhedao2.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/sandcity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/sandroad.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/sanguocamp.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/scene1.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/scorpiotemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/sealtower.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/secretforest.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/secretrelic.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/sevenarea.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/seventemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shadowcliff.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shandianyiji.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shenanactivity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shengmingspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shengqimoyanscene.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shengshouforest.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shengshoumijing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shenguangactivity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shengyuanmijing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shenhuohuodong.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shenpopiece.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shenshe.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shenshefb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shenshouzhanchang.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shenshouzhigu.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shenshuxing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/sheshouzuo.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shikongdiantang.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shinianzhijing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shinvsquare.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shouhuzhilu.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shuangzitemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/shujialeyuan.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/skycity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/skydao.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/skyspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/skytemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/smalldragonvalley.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/springfestivalpark.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/square.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/squarefb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/stargodscope.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/stargodspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/starsgarden.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/stonehill.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/strengthseal.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/summerscene.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/superaruisi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/superdao.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/superlingfeng.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/superlongyan.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/superpowerisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/tacticalzone.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/tairiver.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/taluota.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/taluotadingceng.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/taoyuanyabi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/taoyuanyabifb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/teamathletic.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/templeoflife.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/templeoflifefb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/themepark.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/themeparkfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/thunderarea.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/thunderbossroom.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/thunderbossroomfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/thundergodroom.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/thunderroad.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/thundertemp.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/thundertower.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/tiankongzhandao.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/tiankongzhandaoboss.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/tianzhiyinchangjing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/timetemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/trainingcamp.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/trainspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/truthvillage.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/undergroundcity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/undergroundcityfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/undergroundtemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/upgradetower.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/vampriecastle.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/vipsquare.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/vipyearcelebrate.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/wangpaisaichang.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/wangpaisaichangfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/wangzhebattle.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/wangzhezhiludian.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/wargodarena.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/warriortower.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/watchdragonplatform.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/waterspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/weizhengbatleship.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/whitesheeppalace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/windarea.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/windbellcrossing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/wisdomisland.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/wisdomracescene.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/wisdomspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/wondericeberg.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/wuwangsquare.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xianglongvalley.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xiaonuoforest.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xinchunleyuan.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xingguangdadao.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xinghuitemple.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xinghuitemplein.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xingjiezhimen.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xingkong.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xinglanlong_jinhua.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xingshen.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xingshendian.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xingshenjiejindi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xingshenyue.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/xiunuoscene.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/yanluoforest.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/yanspace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/yimospace.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/yingxiongdaoone.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/yingxiongdaotwo.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/yingxionglongyandian.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/yingxiongwuwangpingtai.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/youkongcity.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/youkongfour.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/youkongzhidian.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/yuanhuanghuodong.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/yuanhuanghuodongfb.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/yuanxiaohuodong.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/zhaohuanshengdi.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/zuihuamigu.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "scene/zuihuazhijing.swf", "why": "a scene of the 2014 configuration (config.swf?140929); every scene on the CDN is the export of 28 March 2024"}
+{"path": "map/area/area_resource_arena.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/area/area_resource_callmaster.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/area/area_resource_cliff.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/area/area_resource_desert.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/area/area_resource_dragoncity.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/area/area_resource_grassland.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/area/area_resource_heartarea.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/area/area_resource_islands.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/area/area_resource_milinhupan.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/area/area_resource_park.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/area/area_resource_sacredheaven.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/dream_island_map_res.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/map_resource.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/map_service.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/tip_resource.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "map/tip_resource_area.swf", "why": "the world map of the 2014 manifest; the 2014 copy is lost"}
+{"path": "library/uiskin.swf", "why": "the UI skins library; the 2014 copy (?140929) is lost; the live copy needs nothing of the live loader"}
+{"path": "library/materialdata.swf", "why": "the material tables (items, clothes, pets …) the material services read; the 2014 copy is lost; the live copy needs nothing of the live loader"}
+{"path": "controlbar/controlbar_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "interact/newskillicon_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "npcbuddy/npcbuddy_ext.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "pet/wildpetservice_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "ridev2/ridev2_mini.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "robot/roboticonservice_ext.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "shoot/shoot_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "talk/talk_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "aoqiguide/aoqiguideservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "baseservice/effectservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "battleconfig/battleconfig.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "boss/bossservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "buyback/buybackservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "buyothercloth/buyotherclothservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "campwar/campwar_service.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "catalog/catalogservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "chargeactivity/chargeactivity.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "club/clubservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "cook/cookservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "disable/disableservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "dressroom/dressroomservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "duelfield/duelfield.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "exercisestrengthentower/exercisestrengthentower.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "exptoskytower/exptoskytower.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "familytreasure/familytreasure_service.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "farm/farminterface.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "farm/farmservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "formationpanel/formationpanelservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "geniusreform/geniusreformservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "golddiamondclub/golddiamondclubshop.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "golddiamondclubsenddiamond/senddiamond.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "golddiamondwish/golddiamondwishservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "goldenfans/goldenfansservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "goldenfightteam/goldenfightteamservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "goldfanslottery/goldfanslotteryservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "goldperfectpet/goldperfectpetservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "guardsystem/guardsystemservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "house/houseinterfaceservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "house/houseservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "house/pettrainingservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "learnreform/learnreform_service.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "login/activateservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "login/registerservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "magicevolve/magicevolveservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "magictower/magictower.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "multipetmelee/multipetmeleeservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "navigate/navigateservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "pet/godattributes/godattributes.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "petfollow/petfollowpanel.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "petmarket/petmarket.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "petpackage/petpackage.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "powertower/powertowerservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "rmbshoppingmall/rmbshoppingmall.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "scene/sceneservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "sealtower/sealtower.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "sharediamond/sharediamondservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "shikongshengshi/shikongshengshi.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "summon/summonservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "thundertower/thundertowerservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "undergroundcity/undergroundcity_service.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "usercard/usercardservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "viphandbook/viphandbook.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "wealthmanager/wealthmanager.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "weekly/weekly.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "zodiacchalleng/zodiacchalleng.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "map/area_module.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/common_icon.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/hot_icon.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_anyingzhizi.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_archeology.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_arena.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_bluedragonbay.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_coolbattlespace.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_cryingcliff.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_dishitianjinhua.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_doomsdaymountain.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_dragoncitydoor.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_dreamfly.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_dreampark.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_fallingstargrass.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_familycity.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_fishingsea.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_fiveholypet.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_friendshipforest.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_golddiamondclub.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_golddragon.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_goldenbeach.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_grange.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_halfheavenandearth.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_harbor.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_heartholycity.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_hitmonsterisland.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_holyheaven.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_iceark.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_kaixuecarnival.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_kingswordscene.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_konghuang.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_lostland.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_lovepark.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_moonalley.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_moxiuer.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_moyinghuanjing.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_olympicsquare.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_petmarket.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_petparkscene.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_powerfloatisland.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_qiaoqiaocun.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_sandcity.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_sevenarea.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_shadowcliff.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_shengshouforest.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_shenpopiece.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_shenshouzhigu.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_stargodscope.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_stargodspace.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_superlingfeng.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_superlongyan.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_tairiver.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_teamathletic.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_templeoflife.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_wangzhebattle.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_weizhengbatleship.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_xingguangdadao.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_xingshenyue.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_xiunuoscene.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_yanspace.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_yingxiongdaoone.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_yingxiongwuwangpingtai.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_youkongcity.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_yuanhuanghuodong.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/sceneicons/icon_zhaohuanshengdi.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/search_group.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "map/weelyscene_icon.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it); no 2014 copy"}
+{"path": "allstar/allstar.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "buddylist/buddylist.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "ciyuanshengshi/ciyuanshengshi.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "dreamteamonekeygain/dreamteamonekeygain.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "fairybattle/fairybattleservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "familybless/familybless.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "familymultifb/familymultifb_service.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "farm/farmplant.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "gameking/gameking.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "geniusupbylight/geniusupbylight.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "house/housefurnitureservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "jewel/service/jewelservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "kingroadnew/kingroadnewservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "materialhandbook/materialhandbook.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "newstarwarship/newstarwarshipservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "perfect/perfectservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "petwarehousev2/petwarehouse.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "presentmojibyvip/presentmojibyvip.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "secretstore/secretstore.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "xiaotianguess/xiaotianguess.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "extraactivity/extraactivityservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "kingteam/kingteamservice.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "shoppingpanel/shoppingpanel_service.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}
+{"path": "stoptime/stoptime_service.swf", "why": "a module of the 2014 service table (the 2014 manifest names it, or the 2014 configuration starts it, or the live scene manager needs it); the 2014 copy is lost"}

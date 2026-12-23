@@ -1,0 +1,118 @@
+# Build the rebuilt SWF modules and the static site and publish it with GitHub
+# Pages. Repository settings → Pages → Source: "GitHub Actions". Run by hand
+# only: Actions → this workflow → "Run workflow".
+#
+# The game files come from game/ when the repository has it (nothing is then
+# downloaded). When it does not, the tar files of a release are unpacked (see
+# "Unpack the game files kept in a release"; 百田's CDN is not steady), then
+# tools/fetch_game.py downloads what is still missing (百田's CDN and the
+# Wayback Machine) and game/ is kept in the Actions cache for the next runs;
+# a file that cannot be had as listed gives a warning, not a failure.
+name: Build and publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is game/ in the repository?
+        id: game
+        run: |
+          if [ -d game ]; then
+            echo "game/ is in the repository: nothing is downloaded"
+            echo "fetch=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "no game/: the game files are downloaded"
+            echo "fetch=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Restore the downloaded game files
+        id: game-cache
+        if: steps.game.outputs.fetch == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: game
+          key: game-${{ hashFiles('tools/data/game-sources.jsonl') }}
+          restore-keys: game-
+      # The game files can be kept as tar files in a release of this repository (tag: the
+      # repository variable GAME_RELEASE, else "game-files"; tools/pack_game.py makes them):
+      # they are unpacked first and only what they lack is downloaded.
+      - name: Unpack the game files kept in a release
+        if: steps.game.outputs.fetch == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GAME_RELEASE: ${{ vars.GAME_RELEASE || 'game-files' }}
+        run: |
+          mkdir -p work/game-tars
+          if gh release download "$GAME_RELEASE" --pattern 'aoqi-game-*.tar' --dir work/game-tars --clobber; then
+            for t in $(ls work/game-tars/aoqi-game-*.tar | sort); do tar -xf "$t" && rm "$t"; done
+            echo "game files unpacked from the release $GAME_RELEASE"
+          else
+            echo "no release $GAME_RELEASE with aoqi-game-*.tar files: everything is downloaded"
+          fi
+      - name: Download the game files
+        id: fetch
+        if: steps.game.outputs.fetch == 'true'
+        timeout-minutes: 300
+        run: |
+          python3 tools/fetch_game.py || echo "::warning::Some game files could not be downloaded as listed: see the summary above (work/fetch-game-report.json)."
+      - name: Keep the downloaded game files for the next runs
+        if: steps.fetch.outcome == 'success' && steps.game-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: game
+          key: game-${{ hashFiles('tools/data/game-sources.jsonl') }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Cache build tools
+        uses: actions/cache@v4
+        with:
+          path: .toolchain
+          key: toolchain-${{ hashFiles('rebuild/build/setup-toolchain.sh') }}
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - run: npm test
+      - name: Build the rebuilt SWF modules
+        run: npm run build:swf
+      - name: Put back the 2014 art of redrawn scenes
+        run: |
+          pip install --quiet --break-system-packages opencv-contrib-python-headless numpy || pip install --quiet opencv-contrib-python-headless numpy
+          python3 tools/restore_scene_art.py
+      # The game files are hard-linked into dist/ (no second copy on the disk): the archive of the
+      # site (upload-pages-artifact, tar --hard-dereference) and git take their contents.
+      - name: Build the static site
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

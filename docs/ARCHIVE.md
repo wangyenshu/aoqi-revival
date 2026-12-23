@@ -1,0 +1,92 @@
+# What survives of the 2014 client
+
+The target is the release of 30 September 2014, the last one whose whole boot
+chain the Wayback Machine saved (captures of 6 October 2014). Files of 2012 to
+the end of 2014 are taken wherever they survive.
+
+## Sources
+
+### The Wayback Machine: the boot chain
+
+| File (as the client asks for it) | Capture | Notes |
+| --- | --- | --- |
+| `aoqi.100bt.com/play/start.swf?140324` | 2014-03-30 | the entry SWF; every play page captured from March to 29 September 2014 embeds it |
+| `aoqi.100bt.com/play/loader.swf?20140930` | 2014-10-06 | the loader (220 KB) |
+| `aoqi.100bt.com/play/versiondata.swf?20140930` | 2014-10-06 | the manifest: 4,517 files with their versions (131010–140929) |
+| `aoqi.100bt.com/play/config.xml?20140930` | 2014-10-06 | the hosts and socket settings |
+| `aoqi.100bt.com/play/config/config.swf?140929` | 2014-10-06 | the client configuration: the libraries, the services loaded after the login, NPCs, titles, the battle configuration |
+| `aoqi.100bt.com/play/qs.js?20120709`, `js/aoqi.js?20121207` | 2014-01-22 | the page functions the client calls |
+| `aoqi.100bt.com/play/play.html` | 2015-01-01 | the play page (its scripts as above but `aoqi.js?20141230`) |
+
+`tools/data/wayback-2014.jsonl` lists them. Nothing else of the client was
+captured: the Wayback Machine has no capture at all under `play/library/`,
+`play/login/`, `play/controlbar/` or `play/commonhud/`, in any year.
+
+`start.xml`, which `start.swf` asked `login.9aoqi.com` for with the time in its
+URL, was never captured. It is RECONSTRUCTED (`rebuild/static/login.9aoqi.com/start.xml`):
+`<t>open</t>`, and the version `20140930` of the captured loader and manifest.
+
+### 百田's live CDN: the files nobody changed since
+
+`http://aoqi.100bt.com/play/` still serves the game in December 2026 (the
+2026 client). It keeps each file's upload date in `Last-Modified`, and a file
+not changed since 2014 is still the 2014 file. Every path of the 2014 manifest
+and the 2014 configuration was asked for (`tools/live_archive.py head`), 5,240
+paths:
+
+| | Files | Size |
+| --- | --: | --: |
+| exist | 5,084 | |
+| uploaded before 2015 (`era`) | 3,707 | 485 MB |
+| uploaded in 2015 or later | 1,377 | |
+| not on the CDN | 156 | |
+
+Then every other name the code writes was asked for: the paths that the 2014-dated modules'
+code and the live modules' code put together (`"faceview/view" + id`, the activity, task, battle,
+item and clothes folders …), 19,085 more names. 10,481 of them are files uploaded before 2015
+(about 600 MB more). With them the archive holds **14,180 files of 2012–2014, 1,087 MB**: battle
+actions, buffs and effects (3,725), items, clothes and pets' pictures (6,305), quests (575), NPC
+pictures (414), the 交互 scripts (1,018), the activities (306), the shops (203), the 精灵 system
+(202), the faces (`faceview/`, 24), message boxes, titles, bags and mounts (952) …
+
+1,964 of the first 3,707 era files carry the date of January 2014 (most of them 9 January
+2014, when 百田 uploaded files again unchanged; their own embedded dates go back
+to 2010–2013). The rest are 2014 updates, month by month.
+
+What survives as of 2014, by folder: the 交互 scripts (`interactext/`, 1,009),
+battle effects, actions and buffs (`battleeffect/`, `battleaction/`,
+`battlebuffer/`: 1,137), the activities of 2014 (`newactivityext/`, 205),
+items (176), the 精灵 system (`fairy/` 39 modules and `fairyicon/` 100, all of
+January–June 2014), clothes (`skin/`, `skinicon/`, `skinview/`, `suitview/`),
+the activity panels of the HUD (`commonhud/hudres/`, 75), the shop, catalogues
+and music.
+
+### Lost
+
+The core of the client was replaced after 2014 and survives in no 2014 copy:
+
+- the libraries: `library/util`, `interfaces`, `common`, `socketserver`,
+  `socketclient`, `materialdata`, `uiskin`; `material/avatarservice`,
+  `materialservice` (the CDN has copies of 2024–2026, built for the 2026
+  loader with FairyGUI, Spine and an encrypted message layer);
+- the login (`login/loginservice`, `login_res`, `serverlist_res`) and the HUD
+  (`controlbar`, `commonhud/commonhud`, `chat/chatservice`);
+- most services the configuration loads after the login (`battle/battle`,
+  `pet/*`, `task/*`, `npc/npcservice`, `interact/interacthelper`, `map/*` …);
+- every scene: all 237 `scene/*.swf` were exported again on 28 March 2024
+  (SWF 18, no embedded date).
+
+Later copies are used only where nothing older survives and they fit the 2014
+code (`tools/data/later.jsonl`): the dialog pictures
+`library_res/common_res_dialog.swf` (2024). The loader's own picture survives
+in `loader.swf?20140930` (the dragon and 小奥奇 of the 2014 loading screen); the
+picture in its frame (`loader_res.swf?140929`, the news of the week) is lost,
+and the live copy (2026) shows a 2026 精灵, so the frame stays empty.
+
+## game/FILES.jsonl
+
+One line per file of `game/`: `path`, `size`, `sha1`, `origin` (`capture`,
+`era`, `later`), `lm` (the CDN's upload date), `ts` (the capture's time),
+`src` (where it was downloaded from), `added` (why a later copy is used).
+`tools/data/game-sources.jsonl` holds the same with the URLs
+`tools/fetch_game.py` downloads from.

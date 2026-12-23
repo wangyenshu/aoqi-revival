@@ -1,0 +1,104 @@
+[
+ {
+  "class": "mmo.play.scene.SceneManager",
+  "why": "the 2014 ConfigReader has no getSceneOffline, getSceneResClass, setHistoryScene, loginDefault; the steps of a scene load are told to the page (mmo.revival.Trace); a load that stopped half way can be ended (the page's travel bar); the live check whether an activity of later years (dreamislanddestroying) forbids a scene is skipped (it shut the 2014 islands)",
+  "replace": [
+   [
+    "ConfigReader.instance.loginDefault.sceneName",
+    "ConfigCompat.loginDefaultScene()"
+   ],
+   [
+    "ConfigReader.instance.getSceneOffline(",
+    "ConfigCompat.getSceneOffline("
+   ],
+   [
+    "ConfigReader.instance.getSceneResClass(",
+    "ConfigCompat.getSceneResClass("
+   ],
+   [
+    "ConfigReader.instance.setHistoryScene(",
+    "ConfigCompat.setHistoryScene("
+   ],
+   [
+    "executeCommand(LoadSceneCommand,params,null,loadFail);",
+    "Trace.log(\"load \" + sceneName + \" in room \" + roomName);\n            executeCommand(LoadSceneCommand,params,null,loadFail);"
+   ],
+   [
+    "         if(this._loadingCommand != null)\n         {\n            return;",
+    "         if(this._loadingCommand != null)\n         {\n            Trace.step(this._loadingCommand, \"busy with\");\n            return;"
+   ],
+   [
+    "      public function get isLoading() : Boolean\n      {\n         return this._loadingCommand != null ? true : false;\n      }",
+    "      public function get isLoading() : Boolean\n      {\n         return this._loadingCommand != null ? true : false;\n      }\n\n      /** REVIVAL: a scene load that stopped half way (a step that threw) keeps the manager busy, and no\n       *  scene opens after it; the page's travel bar ends it as failed before going elsewhere. */\n      public function revivalEndStuckLoad() : Boolean\n      {\n         if(this._loadingCommand == null)\n         {\n            return false;\n         }\n         Trace.step(this._loadingCommand, \"ended the stuck\");\n         var stuck:ISceneCommand = this._loadingCommand;\n         try\n         {\n            stuck.cancel();\n         }\n         catch(e:Error)\n         {\n         }\n         if(this._loadingCommand == stuck)\n         {\n            stuck.dispatchEvent(new SceneCommandEvent(SceneCommandEvent.FAILED,stuck));\n         }\n         this._loadingCommand = null;\n         return true;\n      }"
+   ],
+   [
+    "if(param1.hasActivityConfig(\"dreamislanddestroying\"))",
+    "if(false && param1.hasActivityConfig(\"dreamislanddestroying\"))"
+   ],
+   [
+    "         var isEt:Boolean = param4;\n",
+    "         var isEt:Boolean = param4;\n         Trace.log(\"asked for \" + sceneName);\n"
+   ],
+   [
+    "               NewDialogWithCallback.showFailMessage(\"没有该场景哦!\" + suffix,",
+    "               Trace.log(\"not in the configuration: \" + sceneName);\n               NewDialogWithCallback.showFailMessage(\"没有该场景哦!\" + suffix,"
+   ],
+   [
+    "SceneManager.getInstance().dispatchEvent(new SceneManagerEvent(SceneManagerEvent.ALREADY_IN_SCENE));",
+    "Trace.log(\"already in \" + sceneName);\n               SceneManager.getInstance().dispatchEvent(new SceneManagerEvent(SceneManagerEvent.ALREADY_IN_SCENE));"
+   ]
+  ],
+  "import": [
+   "mmo.revival.ConfigCompat",
+   "mmo.revival.Trace"
+  ]
+ },
+ {
+  "class": "mmo.util.command.SceneMacroCommand",
+  "why": "the steps of a scene load are told to the page (mmo.revival.Trace)",
+  "replace": [
+   [
+    "               _loc6_.execute(param1);",
+    "               Trace.step(_loc6_);\n               _loc6_.execute(param1);"
+   ]
+  ],
+  "import": [
+   "mmo.revival.Trace"
+  ]
+ },
+ {
+  "class": "mmo.play.scene.command.loadscene.InitDataCommand",
+  "why": "the furniture service of the later houses is asked for only in a house or farm (its module is not on the CDN); a scene whose class throws when it is made (it asks for a later service whose module does not load) fails the load, which the page shows, instead of leaving it half way",
+  "replace": [
+   [
+    "var _loc4_:IHouseFurnitureService = ServiceContainer.getService(IHouseFurnitureService);",
+    "var _loc4_:IHouseFurnitureService = _loc2_.inFarm || _loc2_.inHouse ? ServiceContainer.getService(IHouseFurnitureService) : null;"
+   ],
+   [
+    "var _loc6_:SceneBase = new _loc5_() as SceneBase;",
+    "var _loc6_:SceneBase = null;\n         try\n         {\n            _loc6_ = new _loc5_() as SceneBase;\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"the scene \" + _loc2_.sceneName + \" could not be made: \" + e.message);\n            fail(param1);\n            return;\n         }"
+   ]
+  ],
+  "import": [
+   "mmo.revival.Trace"
+  ]
+ },
+ {
+  "class": "mmo.play.scene.AbstractScene",
+  "why": "a scene's own setup and leaving (onJoinRoom, onInitedRoom, onLeaveRoom) that throws, because a later service it calls is not ready, is told to the page and the scene opens or closes without that part",
+  "replace": [
+   [
+    "      final public function handleJoinRoom() : void\n      {\n         this.initRoom();\n         this.onJoinRoom();\n      }\n      \n      final public function handleInited() : void\n      {\n         this.onInitedRoom();\n      }",
+    "      final public function handleJoinRoom() : void\n      {\n         this.initRoom();\n         try\n         {\n            this.onJoinRoom();\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"onJoinRoom of \" + getQualifiedClassName(this) + \" threw: \" + e.message);\n         }\n      }\n      \n      final public function handleInited() : void\n      {\n         try\n         {\n            this.onInitedRoom();\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"onInitedRoom of \" + getQualifiedClassName(this) + \" threw: \" + e.message);\n         }\n      }"
+   ],
+   [
+    "      final public function handleDispose() : void\n      {\n         this.onLeaveRoom();\n         this.disposeRoom();\n      }",
+    "      final public function handleDispose() : void\n      {\n         try\n         {\n            this.onLeaveRoom();\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"onLeaveRoom of \" + getQualifiedClassName(this) + \" threw: \" + e.message);\n         }\n         this.disposeRoom();\n      }"
+   ]
+  ],
+  "import": [
+   "mmo.revival.Trace",
+   "flash.utils.getQualifiedClassName"
+  ]
+ }
+]

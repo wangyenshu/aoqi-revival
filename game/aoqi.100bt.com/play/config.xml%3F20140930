@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+  <debug>false</debug>
+  <socket>
+    <debug>false</debug>
+    <protocol>binary</protocol>
+    <exProtocol>binary</exProtocol>
+  </socket>
+  <server>
+    <urls>
+      <loginSite>http://login.9aoqi.com/</loginSite>
+      <serviceSite>http://service.9aoqi.com/</serviceSite>
+      <homePage>http://www.9aoqi.com/</homePage>      
+      <loginUrl>newLogin.jsp</loginUrl>
+      <registerUrl>newRegister.jsp</registerUrl>
+      <captchaUrl>captcha.jsp</captchaUrl>
+      <parents>http://www.100bt.com/about/static/xuzhi.html</parents>
+      <agreement>help/xieyi.html</agreement>
+      <noaddict>help/chengnuo.html</noaddict>
+      <accountSite>http://account.9aoduo.com/</accountSite>
+      <activateSite>http://www.9aoqi.com/jihuoma/index.html</activateSite>
+      <!--navigate-->
+      <chargeSite>http://pay.100bt.com/</chargeSite>
+      <vipUrl>service/baitian/mycard.jsp</vipUrl>
+      <aoCoin>balance/mycard.jsp</aoCoin>
+      <duoduoCard>card/cardsold.html</duoduoCard>
+      <!--navigate end-->
+      <aoqiCache>http://www.9aoqi.com/user/shareobject_viewer.swf</aoqiCache>
+    </urls>
+    <idleTime>7200</idleTime>
+    <logZones>nolog</logZones>
+  </server>
+</config>

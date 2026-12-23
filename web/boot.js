@@ -1,0 +1,152 @@
+// Boot sequence: service worker (the archive under the original URLs) -> the in-page game
+// server -> Ruffle with a socket proxy -> the original start.swf?140324 of 2014.
+(async () => {
+  const cfg = Object.assign({}, window.AOQI_CONFIG, window.AOQI_CONFIG_OVERRIDE || {});
+  // On an https page (GitHub Pages) the browser blocks http:// requests before the service
+  // worker sees them: ask for the original hosts over https instead; the worker answers either.
+  const secure = location.protocol === "https:";
+  const upgrade = (u) => (secure && typeof u === "string" ? u.replace(/^http:\/\//, "https://") : u);
+  cfg.bootUrl = upgrade(cfg.bootUrl);
+  cfg.base = upgrade(cfg.base);
+  cfg.pageScripts = (cfg.pageScripts || []).map(upgrade);
+  const status = document.getElementById("status");
+  const say = (t) => {
+    status.textContent = t;
+    console.log("[aoqi] " + t);
+  };
+  try {
+    if (!("serviceWorker" in navigator)) {
+      throw new Error("Service workers are unavailable. Open this page from http://localhost or http://127.0.0.1, not file://.");
+    }
+    say("正在准备游戏文件……");
+    const swUrl =
+      `sw.js?hosts=${encodeURIComponent(cfg.hosts.join(","))}&mirror=${encodeURIComponent(cfg.mirror)}` +
+      (cfg.index ? `&index=${encodeURIComponent(cfg.index)}` : "") +
+      (cfg.build ? `&build=${encodeURIComponent(cfg.build)}` : "");
+    await navigator.serviceWorker.register(swUrl);
+    if (!navigator.serviceWorker.controller) {
+      const taken = new Promise((r) => navigator.serviceWorker.addEventListener("controllerchange", () => r(true), { once: true }));
+      const reg = await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) {
+        if (reg.active) reg.active.postMessage("aoqi-claim");
+        const ok = await Promise.race([taken, new Promise((r) => setTimeout(() => r(false), 4000))]);
+        if (!ok && !navigator.serviceWorker.controller) {
+          let again = false;
+          try { again = sessionStorage.getItem("aoqi-sw-reload") === "1"; sessionStorage.setItem("aoqi-sw-reload", "1"); } catch (e) {}
+          if (!again) return location.reload();
+          await taken;
+        }
+      }
+    }
+    try { sessionStorage.removeItem("aoqi-sw-reload"); } catch (e) {}
+
+    // 单机模式: the 2014 game server runs in this page. Ruffle's sockets to 127.0.0.1:9339 go to it.
+    const PREFIX = "ws://in-page.aoqi/";
+    const socketProxy = cfg.sockets.map((s) => ({ host: s.host, port: s.port, proxyUrl: PREFIX + s.port }));
+    window.aoqi = window.AoqiEmulator.startInPage({ proxyPrefix: PREFIX, date: cfg.date, verbose: !!cfg.verbose });
+
+    for (const src of cfg.pageScripts) {
+      await new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => {
+          console.warn("[aoqi] page script missing: " + src);
+          resolve();
+        };
+        document.head.appendChild(s);
+      });
+    }
+    // REVIVAL: the page functions play.html defined itself. startSite: where start.swf asks for
+    // start.xml (the 2014 page gave "http://login.9aoqi.com/"; without the slash here, as start.swf
+    // adds one). The leave-page prompt of aoqi.js is not wanted.
+    window.startSite = () => upgrade("http://login.9aoqi.com");
+    window.onbeforeunload = null;
+    window.onunload = null;
+    window.aoqiRevivalLoggedIn = (name) => say("登录成功：" + name);
+    // The rebuilt boot after the login tells each step (play/BootLoader.as).
+    // ?bootwait=<ms>: how long the boot waits for each service (the automated tests: less).
+    window.aoqiRevivalBootWait = () => {
+      const m = /[?&]bootwait=(\d+)(&|$)/.exec(location.search);
+      return m ? Number(m[1]) : 0;
+    };
+    window.aoqiRevivalLog = (msg) => {
+      console.log("[aoqi boot] " + msg);
+      if (/boot done|first scene|play files loaded/.test(msg)) say(msg);
+    };
+    // The page's travel bar (index.html #travel): the world map and every scene of the 2014
+    // configuration (scenes.json, written by scripts/build-static.mjs). It shows once a scene is open.
+    window.aoqiRevivalSceneOpen = (name) => {
+      const sc = scenes.find((x) => x.nm === name);
+      say("当前场景：" + (sc && sc.desc ? sc.desc + "（" + name + "）" : name));
+      document.getElementById("travel").hidden = false;
+      const sel = document.getElementById("scene");
+      if (sel && [...sel.options].some((o) => o.value === name)) sel.value = name;
+      console.log("[aoqi] scene open: " + name);
+    };
+    window.aoqiRevivalSceneFail = () => say("这个场景打不开。");
+    let scenes = [];
+    try {
+      scenes = await (await fetch("scenes.json")).json();
+    } catch (e) {
+      console.warn("[aoqi] scenes.json missing");
+    }
+    {
+      const sel = document.getElementById("scene");
+      for (const sc of scenes) {
+        const o = document.createElement("option");
+        o.value = sc.nm;
+        o.textContent = (sc.desc || sc.nm) + (sc.off ? "（2014年已关闭）" : "") + (sc.have ? "" : "（文件已失传）");
+        o.disabled = !sc.have;
+        sel.appendChild(o);
+      }
+      document.getElementById("go").onclick = () => {
+        const r = window.aoqiPlayer && window.aoqiPlayer.aoqiRevivalGoto && window.aoqiPlayer.aoqiRevivalGoto(sel.value);
+        if (r && r !== "ok") say("前往失败：" + r);
+        else say("正在前往：" + sel.options[sel.selectedIndex].textContent);
+      };
+      document.getElementById("map").onclick = () => {
+        const r = window.aoqiPlayer && window.aoqiPlayer.aoqiRevivalOpenMap && window.aoqiPlayer.aoqiRevivalOpenMap();
+        if (r && r !== "ok") say("地图打不开：" + r);
+      };
+    }
+
+    say("正在载入 Ruffle……");
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      autoplay: "on",
+      unmuteOverlay: "hidden",
+      splashScreen: false,
+      letterbox: "on",
+      upgradeToHttps: secure,
+      allowScriptAccess: true,
+      socketProxy,
+      deviceFontRenderer: "canvas",
+      playerVersion: 32,
+      logLevel: cfg.verbose ? "info" : "warn",
+      publicPath: "ruffle/",
+      // The game's links to 百田's pages open nothing.
+      openUrlMode: "deny",
+    };
+    await new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "ruffle/ruffle.js";
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("ruffle/ruffle.js missing: build the site with `npm run build`"));
+      document.head.appendChild(s);
+    });
+    const player = window.RufflePlayer.newest().createPlayer();
+    player.id = cfg.playerId;
+    document[cfg.playerId] = player;
+    player.style.width = cfg.width + "px";
+    player.style.height = cfg.height + "px";
+    document.getElementById("stage").appendChild(player);
+    window.aoqiPlayer = player;
+    say("正在进入奥奇传说……");
+    const opts = { url: cfg.bootUrl, parameters: cfg.flashvars, base: cfg.base };
+    await (typeof player.ruffle === "function" ? player.ruffle().load(opts) : player.load(opts));
+  } catch (e) {
+    say("出错了：" + e.message);
+    console.error(e);
+  }
+})();

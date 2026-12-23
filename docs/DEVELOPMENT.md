@@ -1,0 +1,122 @@
+# Development
+
+## Folders
+
+| Path | What |
+| --- | --- |
+| `game/` | 百田's files at the URLs the 2014 client asks for (`<host>/<path>`, a version query as `%3F<version>`), with `FILES.jsonl`. Not in the repository by default: `python3 tools/fetch_game.py` downloads it |
+| `rebuild/src/` | ActionScript of the rebuilt modules, one folder a module |
+| `rebuild/gen/core/` | the lost libraries' classes, written by `tools/gen_core.py` from the decompiled live libraries (in the repository: rebuilding them needs the live files and the decompiler) |
+| `rebuild/gen/map/` | the world map module, written by `tools/gen_module.py` from the decompiled live `map/map_service.swf` with the patches of `tools/data/module-patches.json` |
+| `rebuild/static/` | files the 2014 servers gave that are reconstructed (`login.9aoqi.com/start.xml`) |
+| `rebuild/build/` | `setup-toolchain.sh` (Apache Royale 0.9.12, playerglobal 10.1, JPEXS FFDec), `build-swf.sh`, `as3c.sh` |
+| `server/src/core/` | the emulator core (from aola-revival) |
+| `server/src/game/sfs2014/` | the 2014 game server |
+| `server/src/browser/` | the in-page bundle (`entry.ts`), the service worker (`sw.ts`), the socket shim, IndexedDB |
+| `server/test/` | tests; `e2e/boot2014.mjs` boots the site in headless Chrome (screenshots, console, every request with its time); `e2e/scenes2014.mjs` visits every scene of the 2014 configuration (the switched-off ones too) and opens the world map; `e2e/hud2014.mjs` tries the rebuilt 2014 control bar (each button, with a picture; `--at x,y` names what is drawn at a point) |
+| `web/` | the page (`index.html`, `boot.js`, `config.js`) |
+| `scripts/` | `build-static.mjs` (dist/), `serve.mjs` |
+| `tools/` | `live_archive.py` (dates and downloads the CDN's files), `make_game_root.py` (assembles `game/`), `restore_scene_art.py` (puts 2014 backdrops back into redrawn scenes, list in `data/scene-art-2014.json`), `pack_game.py` (tar files of `game/` for a release), `gen_hud_mask.py` (the shapes of the 2014 control bar in the January 2014 screenshot), `fetch_game.py`, `swfinfo.py`, `add_missing.py` (adds the later copies a boot asked for, or the service table needs), `boot_report.py` and `scene_report.py` (the tables of FEATURES.md); `data/`: the Wayback captures, the later copies used (`later.jsonl`), the later services kept (`later-services.txt`), the patches (`core-patches.json`, `module-patches.json`), the source list |
+
+## Building
+
+```bash
+npm ci
+npm run build:swf   # rebuild/out/ (logs, SWCs) and build/rebuilt/
+python3 tools/restore_scene_art.py   # the 2014 backdrops of redrawn scenes, into game/ (Java, FFDec, OpenCV)
+npm run build       # dist/: the page, emulator.js, sw.js, Ruffle, files/ (build/rebuilt above game/)
+npm run serve       # http://127.0.0.1:8080/
+npm run e2e -- --login
+node server/test/e2e/scenes2014.mjs --map     # every scene (work/e2e-scenes/results.json), then the world map
+node server/test/e2e/hud2014.mjs              # the 2014 control bar, button by button (work/e2e-hud/)
+```
+
+`build:swf` compiles each module with `as3c.sh` against `playerglobal.swc`
+and the SWCs of the modules before it (`rebuild/out/libswc/`): first the 2014
+loader, then the libraries in the order the loader loads them. A module that
+fails stops the build with its compiler log.
+
+## Remaking the archive
+
+```bash
+python3 tools/live_archive.py head --candidates work/live/candidates.txt --log work/live/head.jsonl
+python3 tools/live_archive.py fetch --log work/live/head.jsonl --out archive --before 2015-01-01
+python3 tools/make_game_root.py --archive archive --wayback wayback
+python3 tools/restore_scene_art.py           # after every make_game_root: it puts the later copies back
+```
+
+The candidates were the paths of `versiondata.swf?20140930` and of the XML in
+`config/config.swf?140929`, then every name the 2014-dated modules' code and the live modules'
+code write (19,085 more names; 10,481 of them answer with a file uploaded before 2015). The Wayback captures (`tools/data/wayback-2014.jsonl`)
+go in `wayback/<timestamp>/<host>/<path>`.
+
+## Regenerating the lost libraries' classes
+
+`rebuild/gen/core/` and the service table are generated and kept in the repository. To make
+them again: download the live libraries (`library/interfaces`, `common`, `util`,
+`socketclient`, `materialdata`, `uiskin`, `material/avatarservice`, `materialservice`,
+`play.swf`) from `http://aoqi.100bt.com/play/`, decompile each of them, the live `loader.swf` and the 2014 loader with FFDec 26.4
+(`-export script`, one file at a time: the older 24.x leaves methods undecompiled), then
+
+```bash
+python3 tools/api_surface.py --game game --include-later --known <class names of the decompiled libraries> --out work/api-surface.json
+python3 tools/gen_service_config.py --live <live interfaces>/mmo/interfaces/ServiceConfig.as --manifest <versiondata XML> \
+    --config <config XML> --out rebuild/src/interfaces/mmo/interfaces/ServiceConfig.as --interfaces work/service-interfaces.txt --game game
+python3 tools/gen_core.py --api work/api-surface.json --extra … --src <each decompiled live library>/scripts … \
+    --loader-src <decompiled 2014 loader>/scripts --later-loader-src <decompiled live loader>/scripts --own rebuild/src/interfaces --own rebuild/src/socketserver \
+    --own rebuild/src/login --own rebuild/src/shared --own rebuild/src/play --own rebuild/src/controlbar \
+    --own rebuild/src/commonhud --out rebuild/gen/core --compile
+```
+
+`--compile` builds `library/interfaces.swf` with `rebuild/build/build-core.sh` after each round
+(`rebuild/out/libswc/loader.swc` must be there: run `npm run build:swf` once first).
+
+The world map is regenerated from the decompiled live `map/map_service.swf`:
+
+```bash
+python3 tools/gen_module.py --name map --src <decompiled map_service>/scripts --lib map/map_service.swf
+```
+
+## Later copies the game asks for
+
+The later modules ask for companion files the 2014 manifest does not name, and the service table
+names modules the archive has no copy of. After a boot (`npm run e2e -- --login`), or a change of
+the service table:
+
+```bash
+python3 tools/add_missing.py                # the files the boot could not load (console, requests.txt)
+python3 tools/add_missing.py --services     # the service table's modules game/ lacks
+python3 tools/make_game_root.py --archive archive --wayback wayback
+```
+
+Each found on the CDN is appended to `tools/data/later.jsonl` with its reason.
+
+## Keeping the game files in a release
+
+百田's CDN is not steady. `game/` can be kept as tar files in a release of the repository (the
+workflow unpacks them before it downloads anything, then `fetch_game.py` gets only what they lack):
+
+```bash
+python3 tools/pack_game.py --out work/game-tars                  # aoqi-game-01.tar … (≤ 400 MB each) + aoqi-game-parts.txt
+python3 tools/pack_game.py --out work/game-tars --changed-only   # aoqi-game-changed.tar: the Wayback captures and restored scenes only
+gh release create game-files work/game-tars/aoqi-game-*.tar --title "Game files" --notes "百田's files of 2014 (see NOTICE.md)"
+```
+
+The tag is `game-files` unless the repository variable `GAME_RELEASE` names another. Anyone can
+download the releases of a public repository, and these are 百田's files (`NOTICE.md`).
+
+## The 2014 look of a scene
+
+`tools/restore_scene_art.py` builds a 960×560 backdrop from a 2012–2014 picture of a scene and puts
+it into the scene file in place of the later backdrop. An entry of `tools/data/scene-art-2014.json`:
+
+| Key | What |
+| --- | --- |
+| `scene`, `swf`, `bitmap` | the scene, its file under `play/`, the character id of its backdrop bitmap (`tools/swfinfo.py`, or FFDec) |
+| `source` | `{"swf", "image"}` (an image inside a 2012–2014 file of `game/`) or `{"file"}` (a picture under `wayback/`), with `uploaded` and `what` |
+| `to_stage` | `[dx, dy]` or `[dx, dy, scale]` from the picture to the 960×560 stage |
+| `fill`, `fill_frames` | stage rectangles to paint out (players, dialogs), rectangle outlines to paint out |
+| `blank` | shapes or bitmaps of the later file drawn over the backdrop that the 2014 scene did not have (lights) |
+
+To find what the later file draws over the backdrop: `node server/test/e2e/hud2014.mjs --only star --at x,y`
+writes `work/e2e-hud/at.json` (the display objects at that stage point, top first).

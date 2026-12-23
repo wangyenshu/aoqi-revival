@@ -1,0 +1,187 @@
+// LATER: decompiled from the live library_interfaces.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+package mmo.interfaces.material
+{
+   import mmo.interfaces.material.antique.Antique;
+   import mmo.interfaces.material.antique.IAntiqueService;
+   import mmo.interfaces.material.battlebackground.BattleBackground;
+   import mmo.interfaces.material.battlebackground.IBattleBackgroundService;
+   import mmo.interfaces.material.battlebarrage.BattleBarrageIconType;
+   import mmo.interfaces.material.battlebarrage.IBattleBarrageService;
+   import mmo.interfaces.material.battlecardface.BattleCardFace;
+   import mmo.interfaces.material.battlecardface.IBattleCardFaceService;
+   import mmo.interfaces.material.battleloadingstyle.BattleLoadingStyle;
+   import mmo.interfaces.material.battleloadingstyle.IBattleLoadingStyleService;
+   import mmo.interfaces.material.buddomainitem.BudDomainItem;
+   import mmo.interfaces.material.buddomainitem.BudDomainItemEffectTypes;
+   import mmo.interfaces.material.buddomainitem.BudDomainItemUseTypes;
+   import mmo.interfaces.material.buddomainitem.UserBudDomainItem;
+   import mmo.interfaces.material.chat.ChatMaterialEvent;
+   import mmo.interfaces.material.chat.ChatUserMaterial;
+   import mmo.interfaces.material.chatbubble.ChatBubble;
+   import mmo.interfaces.material.chatbubble.ChatBubbleTypes;
+   import mmo.interfaces.material.chatbubble.IChatBubbleService;
+   import mmo.interfaces.material.chatemoji.ChatEmoji;
+   import mmo.interfaces.material.chatemoji.ChatEmojiTypes;
+   import mmo.interfaces.material.chatemoji.IChatEmojiService;
+   import mmo.interfaces.material.clothes.ClothAvatarTypes;
+   import mmo.interfaces.material.clothes.ClothesPositionMap;
+   import mmo.interfaces.material.clothes.IClothesService;
+   import mmo.interfaces.material.discountcard.DiscountCard;
+   import mmo.interfaces.material.discountcard.UserDiscountCard;
+   import mmo.interfaces.material.equipment4pet.IEquipment4PetItemService;
+   import mmo.interfaces.material.fairy.CompileFairy;
+   import mmo.interfaces.material.flower.Flower;
+   import mmo.interfaces.material.flower.IFlowerService;
+   import mmo.interfaces.material.fossil.Fossil;
+   import mmo.interfaces.material.fossil.IFossilService;
+   import mmo.interfaces.material.furniture.IFurnitureService;
+   import mmo.interfaces.material.furniture.UserFurniture;
+   import mmo.interfaces.material.homelanditems.IHomelandItemService;
+   import mmo.interfaces.material.item.IItemService;
+   import mmo.interfaces.material.item.ItemForBadge;
+   import mmo.interfaces.material.item.ItemForEssence;
+   import mmo.interfaces.material.item.ItemTypes;
+   import mmo.interfaces.material.legend.ILegendItemService;
+   import mmo.interfaces.material.materialcount.MaterialCount;
+   import mmo.interfaces.material.materialcount.MaterialCountEvent;
+   import mmo.interfaces.material.materialcount.UserMaterialCount;
+   import mmo.interfaces.material.money.Money;
+   import mmo.interfaces.material.money.MoneyType;
+   import mmo.interfaces.material.money.UserMoney;
+   import mmo.interfaces.material.mood.CompileMood;
+   import mmo.interfaces.material.nnamecard.INNameCardService;
+   import mmo.interfaces.material.nnamecard.NNameCard;
+   import mmo.interfaces.material.noblescore.INobleScoreService;
+   import mmo.interfaces.material.noblescore.NobleScore;
+   import mmo.interfaces.material.openablepackage.IOpenablePackageService;
+   import mmo.interfaces.material.openablepackage.OpenablePackage;
+   import mmo.interfaces.material.openablepackage.OpenablePackageItem;
+   import mmo.interfaces.material.openablepackage.OpenablePackageTypes;
+   import mmo.interfaces.material.openablepackage.UserOpenablePackage;
+   import mmo.interfaces.material.pack.IPackService;
+   import mmo.interfaces.material.petegg.PetEgg;
+   import mmo.interfaces.material.petegg.UserPetEgg;
+   import mmo.interfaces.material.petexppool.IPetExpPoolService;
+   import mmo.interfaces.material.petexppool.PetExpPoolEvent;
+   import mmo.interfaces.material.petexppool.PetExpPoolItem;
+   import mmo.interfaces.material.petexppool.UserPetExpItem;
+   import mmo.interfaces.material.plant.CompilePlant;
+   import mmo.interfaces.material.ridecard.RideCard;
+   import mmo.interfaces.material.ridecard.RideCardTypes;
+   import mmo.interfaces.material.ridecard.UserRideCard;
+   import mmo.interfaces.material.rideitemcard.RideItemCard;
+   import mmo.interfaces.material.rideitemcard.RideItemCardType;
+   import mmo.interfaces.material.ridepetcard.RidePetCard;
+   import mmo.interfaces.material.ridesealcard.RideSealCard;
+   import mmo.interfaces.material.shootcard.ShootCard;
+   import mmo.interfaces.material.shootcard.ShootCardType;
+   import mmo.interfaces.material.shootcard.UserShootCard;
+   import mmo.interfaces.material.stargod.IStarGodItemService;
+   import mmo.interfaces.material.stargod.StarGodItem;
+   import mmo.interfaces.material.stargod.StarGodType;
+   import mmo.interfaces.material.usercardskin.IUserCardSkinService;
+   
+   public class CompileMaterial
+   {
+      
+      public function CompileMaterial()
+      {
+         super();
+      }
+      
+      public static function compileMe() : void
+      {
+         var _loc1_:IMaterialService = null;
+         var _loc2_:AbstractMaterialService = null;
+         var _loc3_:MaterialTypes = null;
+         var _loc4_:MaterialServiceEvent = null;
+         var _loc5_:AmountUpdateEvent = null;
+         var _loc6_:MaterialCountEvent = null;
+         var _loc7_:MaterialUseEvent = null;
+         var _loc8_:IClothesService = null;
+         var _loc9_:ClothAvatarTypes = null;
+         var _loc10_:ClothesPositionMap = null;
+         var _loc11_:IItemService = null;
+         var _loc12_:ICustomUpdate = null;
+         var _loc13_:ItemTypes = null;
+         var _loc14_:ItemForBadge = null;
+         var _loc15_:ItemForEssence = null;
+         var _loc16_:UserMoney = null;
+         var _loc17_:MoneyType = null;
+         var _loc18_:Money = null;
+         var _loc19_:MaterialCommonData = null;
+         var _loc20_:ResultConst = null;
+         var _loc21_:AddMaterialFailData = null;
+         var _loc22_:PetEgg = null;
+         var _loc23_:UserPetEgg = null;
+         var _loc24_:ShootCard = null;
+         var _loc25_:ShootCardType = null;
+         var _loc26_:UserShootCard = null;
+         var _loc27_:MaterialTypeIdData = null;
+         var _loc28_:MaterialCount = null;
+         var _loc29_:UserMaterialCount = null;
+         var _loc30_:IPackService = null;
+         var _loc31_:IOpenablePackageService = null;
+         var _loc32_:OpenablePackage = null;
+         var _loc33_:UserOpenablePackage = null;
+         var _loc34_:OpenablePackageItem = null;
+         var _loc35_:OpenablePackageTypes = null;
+         var _loc36_:RideCard = null;
+         var _loc37_:RideCardTypes = null;
+         var _loc38_:UserRideCard = null;
+         var _loc39_:DiscountCard = null;
+         var _loc40_:UserDiscountCard = null;
+         var _loc41_:UserFurniture = null;
+         var _loc42_:IFurnitureService = null;
+         var _loc43_:StarGodType = null;
+         var _loc44_:StarGodItem = null;
+         var _loc45_:IStarGodItemService = null;
+         var _loc46_:Flower = null;
+         var _loc47_:IFlowerService = null;
+         var _loc48_:Fossil = null;
+         var _loc49_:IFossilService = null;
+         var _loc50_:NNameCard = null;
+         var _loc51_:INNameCardService = null;
+         var _loc52_:Antique = null;
+         var _loc53_:IAntiqueService = null;
+         var _loc54_:BudDomainItem = null;
+         var _loc55_:UserBudDomainItem = null;
+         var _loc56_:BudDomainItemUseTypes = null;
+         var _loc57_:BudDomainItemEffectTypes = null;
+         var _loc58_:NobleScore = null;
+         var _loc59_:INobleScoreService = null;
+         var _loc60_:IHomelandItemService = null;
+         var _loc61_:IEquipment4PetItemService = null;
+         var _loc62_:ILegendItemService = null;
+         var _loc63_:RideItemCard = null;
+         var _loc64_:RideItemCardType = null;
+         var _loc65_:RideSealCard = null;
+         var _loc66_:RidePetCard = null;
+         var _loc67_:IBattleBarrageService = null;
+         var _loc68_:BattleBarrageIconType = null;
+         var _loc69_:IBattleLoadingStyleService = null;
+         var _loc70_:BattleLoadingStyle = null;
+         var _loc71_:IBattleBackgroundService = null;
+         var _loc72_:BattleBackground = null;
+         var _loc73_:IUserCardSkinService = null;
+         var _loc74_:IBattleCardFaceService = null;
+         var _loc75_:BattleCardFace = null;
+         var _loc76_:ChatBubble = null;
+         var _loc77_:ChatBubbleTypes = null;
+         var _loc78_:IChatBubbleService = null;
+         var _loc79_:ChatMaterialEvent = null;
+         var _loc80_:ChatUserMaterial = null;
+         var _loc81_:ChatEmoji = null;
+         var _loc82_:ChatEmojiTypes = null;
+         var _loc83_:IChatEmojiService = null;
+         var _loc84_:IPetExpPoolService = null;
+         var _loc85_:PetExpPoolEvent = null;
+         var _loc86_:PetExpPoolItem = null;
+         var _loc87_:UserPetExpItem = null;
+         CompilePlant.compileMe();
+         CompileFairy.compileMe();
+         CompileMood.compile();
+      }
+   }
+}
+

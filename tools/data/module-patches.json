@@ -1,0 +1,130 @@
+[
+ {
+  "module": "map",
+  "class": "mmo.map.componet.CommonMapSp",
+  "why": "the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw)",
+  "replace": [
+   [
+    "            if(_loc5_ == null)\n            {\n               throw new Error(\"Can not find desc of scene name: \\\"\" + _loc4_ + \"\\\"\");\n            }",
+    "            if(_loc5_ == null)\n            {\n               _loc2_.visible = false;\n               continue;\n            }"
+   ]
+  ]
+ },
+ {
+  "module": "map",
+  "class": "mmo.map.areamap.AreaMapBase",
+  "why": "the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw)",
+  "replace": [
+   [
+    "            if(_loc3_ != null)\n            {\n               TipsManager.getInstance().addTips(param1,_loc3_);\n            }",
+    "            if(_loc3_ != null)\n            {\n               TipsManager.getInstance().addTips(param1,_loc3_);\n            }\n            else\n            {\n               param1.visible = false;\n            }"
+   ]
+  ]
+ },
+ {
+  "module": "map",
+  "class": "mmo.map.search.SceneSearchPanel",
+  "why": "a weekly scene the 2014 configuration does not know shows by its name (the live map threw)",
+  "replace": [
+   [
+    "               if(_loc10_ == null)\n               {\n                  throw new Error(\"Can not find config at config.xml, the scene name is \" + _loc9_);\n               }\n               _loc8_ = _loc10_.desc;",
+    "               _loc8_ = _loc10_ != null ? _loc10_.desc : _loc9_;"
+   ],
+   [
+    "_loc8_ = SceneMatchData.instance.findSceneObjConfig(_loc9_).desc;",
+    "_loc8_ = SceneMatchData.instance.findSceneObjConfig(_loc9_) != null ? SceneMatchData.instance.findSceneObjConfig(_loc9_).desc : _loc9_;"
+   ]
+  ]
+ },
+ {
+  "module": "map",
+  "class": "mmo.map.componet.AreaModuleSp",
+  "why": "a type the decompiler lost (the icons are SimpleButtons)",
+  "replace": [
+   [
+    "if(this._icons.indexOf(_loc3_) < 0)",
+    "if(this._icons.indexOf(_loc3_ as SimpleButton) < 0)"
+   ],
+   [
+    "this._icons.push(_loc3_);",
+    "this._icons.push(_loc3_ as SimpleButton);"
+   ]
+  ]
+ },
+ {
+  "module": "map",
+  "class": "mmo.map.componet.RecentScenesPanel",
+  "why": "the recent places the live loader's ConfigReader keeps are kept by mmo.revival.ConfigCompat (the 2014 ConfigReader has none)",
+  "replace": [
+   [
+    "ConfigReader.SHOW_RECENT_PLACES_NUM",
+    "ConfigCompat.SHOW_RECENT_PLACES_NUM"
+   ],
+   [
+    "ConfigReader.instance.historyScenes",
+    "ConfigCompat.historyScenes"
+   ]
+  ],
+  "import": [
+   "mmo.revival.ConfigCompat"
+  ]
+ },
+ {
+  "module": "map",
+  "class": "mmo.map.gamma.GammaManager",
+  "why": "the 2014 ConfigReader has no isTesting (not a test server)",
+  "replace": [
+   [
+    "if(ConfigReader.isTesting)",
+    "if(false)"
+   ]
+  ]
+ },
+ {
+  "module": "map",
+  "class": "mmo.map.gamma.view.GammaMainPanel",
+  "why": "the 2014 ConfigReader has no getSceneResClass (mmo.revival.ConfigCompat)",
+  "replace": [
+   [
+    "ConfigReader.instance.getSceneResClass(",
+    "ConfigCompat.getSceneResClass("
+   ]
+  ],
+  "import": [
+   "mmo.revival.ConfigCompat"
+  ]
+ },
+ {
+  "module": "map",
+  "class": "mmo.map.search.SceneMatchData",
+  "why": "the namespace the decompiler lost; the pet dictionary (a later service whose data library the 2014 client lacks) is left out, so the map's pet search lists none",
+  "replace": [
+   [
+    "Translator.simplized(",
+    "Translator.translator_internal::simplized("
+   ],
+   [
+    "this._dicticonartService = ServiceContainer.getService(IPetDictionaryDataService) as IPetDictionaryDataService;",
+    "try\n         {\n            this._dicticonartService = ServiceContainer.getService(IPetDictionaryDataService) as IPetDictionaryDataService;\n         }\n         catch(e:Error)\n         {\n            this._dicticonartService = null;\n         }"
+   ],
+   [
+    "var _loc2_:Object = this._dicticonartService.getAllDatas();",
+    "var _loc2_:Object = this._dicticonartService != null ? this._dicticonartService.getAllDatas() : {};"
+   ]
+  ],
+  "import": [
+   "mmo.region.translator_internal"
+  ]
+ },
+ {
+  "module": "map",
+  "class": "mmo.map.search.SearchPanelBase",
+  "why": "a constant set in the constructor, which the compiler refuses as decompiled",
+  "replace": [
+   [
+    "private const START_TIPS_TEXT:String;",
+    "private var START_TIPS_TEXT:String;"
+   ]
+  ]
+ }
+]

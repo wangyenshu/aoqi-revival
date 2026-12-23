@@ -1,0 +1,8 @@
+// LATER: decompiled from the live loader (the 2014 copy is lost), taken by tools/gen_core.py, as a stub (its code needs what the 2014 client lacks).
+// REBUILT: named by the 2014 modules, gone from the live libraries; empty until rebuilt.
+package mmo.loader.encryptBytes_hrStubs_2E_o_3A_820DCD84_2D_5AE7_2D_4133_2D_B4FF_2D_4C2B15E12999
+{
+   public class addWeakSymbols_0
+   {
+   }
+}

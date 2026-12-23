@@ -1,0 +1,17 @@
+// LATER: decompiled from the live library_util.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+package mmo.util.quadtree
+{
+   public class QuadTreeConstants
+   {
+      
+      public static const MAX_PROXIES:int = 1 << 9;
+      
+      public static const MAX_PAIRS:int = MAX_PROXIES << 3;
+      
+      public function QuadTreeConstants()
+      {
+         super();
+      }
+   }
+}
+

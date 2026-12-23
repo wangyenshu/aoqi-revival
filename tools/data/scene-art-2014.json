@@ -1,0 +1,103 @@
+[
+  {
+    "scene": "square",
+    "name": "奥奇广场",
+    "swf": "play/scene/square.swf",
+    "bitmap": 5,
+    "source": {
+      "swf": "play/interactext/spshieldfrog/frogcollectchipgame_res.swf",
+      "image": 98,
+      "uploaded": "2014-01-09",
+      "what": "a game screenshot of January 2014 (image 98 of play/interactext/spshieldfrog/frogcollectchipgame_res.swf, uploaded 2014-01-09): 奥奇广场 with the 2014 control bar"
+    },
+    "to_stage": [
+      1,
+      -6
+    ],
+    "fill": [
+      [
+        302,
+        222,
+        70,
+        112,
+        "a player standing by the statue"
+      ],
+      [
+        489,
+        322,
+        74,
+        112,
+        "a player standing at the water"
+      ],
+      [
+        335,
+        0,
+        483,
+        8,
+        "a white band the frog game drew over the top of the picture"
+      ]
+    ],
+    "fill_frames": [
+      [
+        4,
+        5,
+        60,
+        60,
+        "frames the frog game drew around the top-left icons"
+      ],
+      [
+        70,
+        5,
+        126,
+        60
+      ],
+      [
+        135,
+        5,
+        191,
+        60
+      ],
+      [
+        201,
+        5,
+        257,
+        60
+      ],
+      [
+        694,
+        5,
+        750,
+        60,
+        "frames around the top-right icons"
+      ],
+      [
+        760,
+        5,
+        816,
+        60
+      ],
+      [
+        825,
+        5,
+        881,
+        60
+      ],
+      [
+        891,
+        5,
+        947,
+        60
+      ]
+    ],
+    "blank": [
+      [
+        25,
+        "light beams the later scene adds over its terrace (in sprite 54, blended additively)"
+      ],
+      [
+        58,
+        "a light sweep of the later scene (a gradient in sprite 59)"
+      ]
+    ]
+  }
+]

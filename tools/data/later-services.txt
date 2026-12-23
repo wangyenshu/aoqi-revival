@@ -1,0 +1,24 @@
+# Services of later years kept in the rebuilt service table (tools/gen_service_config.py) though the
+# 2014 manifest does not name their modules: the live code that stands in for lost 2014 code asks
+# for them, so their modules are later copies (tools/data/later.jsonl).
+#   SceneService, HouseFurnitureService: the live scene manager asks them for each scene's class.
+#   The others: the scenes of scene/sceneservice.swf (the live scene code) ask for them on entering
+#   (ServiceContainer.tryGetService / getService in dec of sceneservice.swf, see docs/DEVELOPMENT.md).
+SceneService
+HouseFurnitureService
+GameKingService
+PetWarehouseService
+ShoppingPanelService
+JewelService
+FamilyMultiFb
+XiaoTianGuessService
+StopTimeService
+PresentMojiByVip
+MaterialHandbook
+KingTeamService
+KingRoadService
+GeniusUpByLight
+FamilyBlessService
+ExtraActivityService
+CiYuanShengshi
+AllStar

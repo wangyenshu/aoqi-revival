@@ -1,0 +1,101 @@
+// LATER: decompiled from the live library_interfaces.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+package mmo.interfaces.dianfengperfect
+{
+   public class DianFengPerfectInfo
+   {
+      
+      private var _name:String;
+      
+      private var _raceIdArray:Array;
+      
+      private var _perfectPrizeInfo:DianFengPerfectPrizeInfo;
+      
+      private var _perfectOtherInfo:DianFengPerfectOtherInfo;
+      
+      private var _showRaceId:int;
+      
+      private var _giftStr:String;
+      
+      private var _groupId:int;
+      
+      private var _showType:int;
+      
+      private var _strBitmap:String;
+      
+      private var _strDiscount:String;
+      
+      public function DianFengPerfectInfo(param1:int, param2:String, param3:Array, param4:String, param5:String, param6:int, param7:int, param8:DianFengPerfectOtherInfo, param9:DianFengPerfectPrizeInfo, param10:String)
+      {
+         super();
+         this._strBitmap = param4;
+         this._strDiscount = param5;
+         this._showRaceId = param1;
+         this._name = param2;
+         this._raceIdArray = param3;
+         this._groupId = param6;
+         this._perfectPrizeInfo = param9;
+         this._perfectOtherInfo = param8;
+         this._giftStr = param10;
+         this._showType = param7;
+      }
+      
+      public function get giftStr() : String
+      {
+         return this._giftStr;
+      }
+      
+      public function get raceIdArray() : Array
+      {
+         return this._raceIdArray;
+      }
+      
+      public function get perfectPrizeInfo() : DianFengPerfectPrizeInfo
+      {
+         return this._perfectPrizeInfo;
+      }
+      
+      public function get perfectOtherInfo() : DianFengPerfectOtherInfo
+      {
+         return this._perfectOtherInfo;
+      }
+      
+      public function get groupId() : int
+      {
+         return this._groupId;
+      }
+      
+      public function get showRaceId() : int
+      {
+         return this._showRaceId;
+      }
+      
+      public function copy() : DianFengPerfectInfo
+      {
+         var _loc1_:DianFengPerfectPrizeInfo = this._perfectPrizeInfo.copy();
+         var _loc2_:DianFengPerfectOtherInfo = this._perfectOtherInfo.copy();
+         var _loc3_:Array = this._raceIdArray.concat();
+         return new DianFengPerfectInfo(this._showRaceId,this._name,this._raceIdArray,this._strBitmap,this._strDiscount,this._groupId,this._showType,_loc2_,_loc1_,this._giftStr);
+      }
+      
+      public function get isBitmapIcon() : Boolean
+      {
+         return this._strBitmap.indexOf("1") != -1;
+      }
+      
+      public function get isDiscount() : Boolean
+      {
+         return this._strDiscount.indexOf("1") != -1;
+      }
+      
+      public function get discountID() : int
+      {
+         return this._strDiscount == "" ? -1 : int(this._strDiscount);
+      }
+      
+      public function get isOnlyShowInTest() : Boolean
+      {
+         return this._showType == 1;
+      }
+   }
+}
+

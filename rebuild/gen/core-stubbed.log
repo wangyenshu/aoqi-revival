@@ -1,0 +1,96 @@
+round 0: com.greensock.TimelineLite: line 278: 'goto' is not allowed here
+round 0: com.hurlant.math.BarrettReduction: line 4: Unknown namespace bi_internal.
+round 0: com.hurlant.math.BigInteger: line 9: Unknown namespace bi_internal.
+round 0: com.hurlant.math.ClassicReduction: line 4: Unknown namespace bi_internal.
+round 0: com.hurlant.math.MontgomeryReduction: line 4: Unknown namespace bi_internal.
+round 0: com.hurlant.math.NullReduction: line 4: Unknown namespace bi_internal.
+round 0: com.hurlant.util.Hex: line 18: Implicit coercion of a value of type Boolean to an unrelated type Number.
+round 0: mmo.common.UIEffectUtils: line 274: Implicit coercion of a value of type com.fairygui.GComponent to an unrelated type com.fairygui.GObject.
+round 0: mmo.common.aoqi.component.tab.AQGTabFrameContainer: line 126: Access of possibly undefined property scaleX through a reference with static type AQGTabFrameContainer.
+round 0: mmo.common.aoqi.component.tab.NewTabHost: line 132: '(' is not allowed here
+round 0: mmo.common.aoqi.core.AQGComponent: line 263: Method marked override must override another method.
+round 0: mmo.common.aoqi.core.AQGPanel: line 190: Access of possibly undefined property isDisposed through a reference with static type AQGPanel.
+round 0: mmo.common.aoqi.core.AQGPanelSafe: line 52: Call to a possibly undefined method setScale.
+round 0: mmo.common.aoqi.core.AQGSubPanel: line 87: Access of possibly undefined property isDisposed.
+round 0: mmo.common.aoqi.icon.MaterialIcon: line 158: Call to a possibly undefined method addChild.
+round 0: mmo.common.aoqi.packer.SetResPacker: line 601: Access of possibly undefined property isTesting through a reference with static type ConfigReader.
+round 0: mmo.common.badwordsfilter.WordFilter_sensiveDict: line 7: Could not find Embed source '/_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin'. Searched '/_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin', '/home/claude/aoqi/aoqi-revival/rebuild/gen/core/mmo/common/badwordsfilter/_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin', '_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin' on the source path
+round 0: mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict: line 7: Could not find Embed source '/_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin'. Searched '/_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin', '/home/claude/aoqi/aoqi-revival/rebuild/gen/core/mmo/common/badwordsfilter/spliter/_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin', '_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin' on the source path
+round 0: mmo.common.component.ComplexMovie: line 44: Access of possibly undefined property displayObject through a reference with static type ComplexMovie.
+round 0: mmo.common.dialog.RealNameDialog: line 36: Access of possibly undefined property BootLoader.
+round 0: mmo.common.helper.ActMovieHelper: line 479: Access of possibly undefined property visible through a reference with static type mmo.common.aoqi.core.AQGPanel.
+round 0: mmo.common.helper.InnerActPartMovie: line 204: Call to a possibly undefined method setXY through a reference with static type ComplexMovie.
+round 0: mmo.common.helper.InnerActPartOther: line 306: Access of possibly undefined property designHeight through a reference with static type LoaderContainer.
+round 0: mmo.common.utils.share.ShareUtil: line 37: Access of possibly undefined property officialPage through a reference with static type ConfigReader.
+round 0: mmo.interfaces.battle.data.BattleFlashToH5Info: line 81: Access of possibly undefined property JSON.
+round 0: mmo.interfaces.material.fairy.Fairy: line 98: Attempted access of inaccessible method simplized through a reference with static type Translator.
+round 0: mmo.interfaces.material.plantseed.PlantSeed: line 92: Access of possibly undefined property farm_double_produce_seeds through a reference with static type ConfigReader.
+round 0: mmo.interfaces.pet.peticon.PetIconContainer: line 603: Call to a possibly undefined method getBMCInstance through a reference with static type Loading.
+round 0: mmo.interfaces.wealthmanager.DirectBuyInfo: line 131: Access of possibly undefined property JSON.
+round 0: mmo.material.openablepackage.UseOpenablePackagePanel: line 97: Implicit coercion of a value with static type Object to a possibly unrelated type mmo.util.component.numcount.NumCountX.
+round 0: mmo.play.xpanel.XPanel: line 221: Access of possibly undefined property JSON.
+round 0: mmo.util.emulator.PageEmulator: line 282: Implicit coercion of a value of type com.fairygui.GButton to an unrelated type com.fairygui.GObject.
+round 2: com.hurlant.crypto.rsa.RSAKey: line 49: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.common.aoqi.component.tab.AQGInnerTabPanel: line 15: Method marked override must override another method.
+round 2: mmo.common.aoqi.core.AQGDialog: line 125: Call to a possibly undefined method close through a reference with static type AQGDialog.
+round 2: mmo.common.aoqi.core.framewindows.AQGTabFrameBase: line 19: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.common.aoqi.core.framewindows.AQGTabFrameWin1: line 34: Call to a possibly undefined method setText.
+round 2: mmo.common.dialog.NewDialogWithContent: line 17: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.common.dialog.RuleDialog: line 24: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.common.dialog.common.strategy.DialogStrategy: line 95: Call to a possibly undefined method close through a reference with static type AQGPanel.
+round 2: mmo.common.helper.ActTipsGPanel: line 31: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.common.utils.dt.mvc.Controller: line 86: Call to a possibly undefined method then through a reference with static type AQGPanel.
+round 2: mmo.interfaces.material.plant.Plant: line 45: Access of possibly undefined property growSeason through a reference with static type PlantSeed.
+round 2: mmo.interfaces.material.plant.UserPlant: line 109: Call to a possibly undefined method min2DHM through a reference with static type PlantSeed.
+round 2: mmo.material.openablepackage.OpenablePackagePreview: line 28: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.material.openablepackage.OpenablePackageService: line 116: Call to a possibly undefined method show through a reference with static type OpenablePackagePreview.
+round 2: mmo.material.plantseed.PlantSeedService: line 103: Access of possibly undefined property id through a reference with static type PlantSeed.
+round 4: mmo.common.helper.ActTipsGPanelSafe: line 9: Incorrect number of arguments.  Expected no more than 0
+round 0: com.greensock.TimelineLite: line 278: 'goto' is not allowed here
+round 0: com.hurlant.math.BarrettReduction: line 4: Unknown namespace bi_internal.
+round 0: com.hurlant.math.BigInteger: line 9: Unknown namespace bi_internal.
+round 0: com.hurlant.math.ClassicReduction: line 4: Unknown namespace bi_internal.
+round 0: com.hurlant.math.MontgomeryReduction: line 4: Unknown namespace bi_internal.
+round 0: com.hurlant.math.NullReduction: line 4: Unknown namespace bi_internal.
+round 0: com.hurlant.util.Hex: line 18: Implicit coercion of a value of type Boolean to an unrelated type Number.
+round 0: mmo.common.UIEffectUtils: line 274: Implicit coercion of a value of type com.fairygui.GComponent to an unrelated type com.fairygui.GObject.
+round 0: mmo.common.aoqi.component.tab.AQGTabFrameContainer: line 126: Access of possibly undefined property scaleX through a reference with static type AQGTabFrameContainer.
+round 0: mmo.common.aoqi.component.tab.NewTabHost: line 132: '(' is not allowed here
+round 0: mmo.common.aoqi.core.AQGComponent: line 263: Method marked override must override another method.
+round 0: mmo.common.aoqi.core.AQGPanel: line 190: Access of possibly undefined property isDisposed through a reference with static type AQGPanel.
+round 0: mmo.common.aoqi.core.AQGPanelSafe: line 52: Call to a possibly undefined method setScale.
+round 0: mmo.common.aoqi.core.AQGSubPanel: line 87: Access of possibly undefined property isDisposed.
+round 0: mmo.common.aoqi.icon.MaterialIcon: line 158: Call to a possibly undefined method addChild.
+round 0: mmo.common.aoqi.packer.SetResPacker: line 601: Access of possibly undefined property isTesting through a reference with static type ConfigReader.
+round 0: mmo.common.badwordsfilter.WordFilter_sensiveDict: line 7: Could not find Embed source '/_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin'. Searched '/_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin', '/home/claude/aoqi/aoqi-revival/rebuild/gen/core/mmo/common/badwordsfilter/_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin', '_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin' on the source path
+round 0: mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict: line 7: Could not find Embed source '/_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin'. Searched '/_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin', '/home/claude/aoqi/aoqi-revival/rebuild/gen/core/mmo/common/badwordsfilter/spliter/_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin', '_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin' on the source path
+round 0: mmo.common.component.ComplexMovie: line 44: Access of possibly undefined property displayObject through a reference with static type ComplexMovie.
+round 0: mmo.common.dialog.RealNameDialog: line 36: Access of possibly undefined property BootLoader.
+round 0: mmo.common.helper.ActMovieHelper: line 479: Access of possibly undefined property visible through a reference with static type mmo.common.aoqi.core.AQGPanel.
+round 0: mmo.common.helper.InnerActPartMovie: line 204: Call to a possibly undefined method setXY through a reference with static type ComplexMovie.
+round 0: mmo.common.helper.InnerActPartOther: line 306: Access of possibly undefined property designHeight through a reference with static type LoaderContainer.
+round 0: mmo.common.utils.share.ShareUtil: line 37: Access of possibly undefined property officialPage through a reference with static type ConfigReader.
+round 0: mmo.interfaces.battle.data.BattleFlashToH5Info: line 81: Access of possibly undefined property JSON.
+round 0: mmo.interfaces.material.fairy.Fairy: line 98: Attempted access of inaccessible method simplized through a reference with static type Translator.
+round 0: mmo.interfaces.material.plantseed.PlantSeed: line 92: Access of possibly undefined property farm_double_produce_seeds through a reference with static type ConfigReader.
+round 0: mmo.interfaces.pet.peticon.PetIconContainer: line 603: Call to a possibly undefined method getBMCInstance through a reference with static type Loading.
+round 0: mmo.interfaces.wealthmanager.DirectBuyInfo: line 131: Access of possibly undefined property JSON.
+round 0: mmo.material.openablepackage.UseOpenablePackagePanel: line 97: Implicit coercion of a value with static type Object to a possibly unrelated type mmo.util.component.numcount.NumCountX.
+round 0: mmo.play.xpanel.XPanel: line 221: Access of possibly undefined property JSON.
+round 0: mmo.util.emulator.PageEmulator: line 282: Implicit coercion of a value of type com.fairygui.GButton to an unrelated type com.fairygui.GObject.
+round 2: com.hurlant.crypto.rsa.RSAKey: line 49: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.common.aoqi.component.tab.AQGInnerTabPanel: line 15: Method marked override must override another method.
+round 2: mmo.common.aoqi.core.AQGDialog: line 125: Call to a possibly undefined method close through a reference with static type AQGDialog.
+round 2: mmo.common.aoqi.core.framewindows.AQGTabFrameBase: line 19: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.common.aoqi.core.framewindows.AQGTabFrameWin1: line 34: Call to a possibly undefined method setText.
+round 2: mmo.common.dialog.NewDialogWithContent: line 17: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.common.dialog.RuleDialog: line 24: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.common.dialog.common.strategy.DialogStrategy: line 95: Call to a possibly undefined method close through a reference with static type AQGPanel.
+round 2: mmo.common.helper.ActTipsGPanel: line 31: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.common.utils.dt.mvc.Controller: line 86: Call to a possibly undefined method then through a reference with static type AQGPanel.
+round 2: mmo.interfaces.material.plant.Plant: line 45: Access of possibly undefined property growSeason through a reference with static type PlantSeed.
+round 2: mmo.interfaces.material.plant.UserPlant: line 109: Call to a possibly undefined method min2DHM through a reference with static type PlantSeed.
+round 2: mmo.material.openablepackage.OpenablePackagePreview: line 28: Incorrect number of arguments.  Expected no more than 0
+round 2: mmo.material.openablepackage.OpenablePackageService: line 116: Call to a possibly undefined method show through a reference with static type OpenablePackagePreview.
+round 2: mmo.material.plantseed.PlantSeedService: line 103: Access of possibly undefined property id through a reference with static type PlantSeed.
+round 4: mmo.common.helper.ActTipsGPanelSafe: line 9: Incorrect number of arguments.  Expected no more than 0
