@@ -22,7 +22,7 @@
 
 ```bash
 npm ci
-pip install opencv-contrib-python-headless   # once: build:swf and restore_scene_art.py cut 2013–2014 pictures
+pip install opencv-contrib-python-headless numpy pillow   # once: build:swf and restore_scene_art.py cut 2013–2014 pictures
 npm run build:swf   # rebuild/out/ (logs, SWCs) and build/rebuilt/
 python3 tools/restore_scene_art.py   # the 2014 backdrops of redrawn scenes, into game/ (Java, FFDec, OpenCV)
 npm run build       # dist/: the page, emulator.js, sw.js, Ruffle, files/ (build/rebuilt above game/)

@@ -110,7 +110,7 @@ Requirements: Node.js 22.18 or newer, Java 11 or newer, Python 3, `curl` and
 ```bash
 python3 tools/fetch_game.py   # download the game files into game/ (百田's CDN and the Wayback Machine)
 npm ci
-pip install opencv-contrib-python-headless   # once (the 2013–2014 pictures are cut with OpenCV)
+pip install opencv-contrib-python-headless numpy pillow   # once (the 2013–2014 pictures are cut with OpenCV and Pillow)
 npm run build:swf             # compile the rebuilt modules into build/rebuilt/
 python3 tools/restore_scene_art.py            # put the 2014 backdrops back into redrawn scenes
 npm run build                 # assemble the site in dist/
