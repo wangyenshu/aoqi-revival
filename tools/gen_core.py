@@ -36,15 +36,18 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-FORBIDDEN = ("com.fairygui", "spine", "laya", "Box2D", "tiled", "web.", "com.greensock.plugins.Physics",
+FORBIDDEN = ("spine", "laya", "Box2D", "tiled", "web.", "com.greensock.plugins.Physics",
              "mmo.msgseq", "flash.display3D", "avm2.intrinsics", "com.adobe.flascc", "C_Run", "sample")
 # Later engines whose classes are taken as empty shells (when a class only names them), not followed.
-SHELL_PREFIXES = ("com.fairygui", "spine", "laya", "Box2D", "tiled", "mmo.msgseq")
+# (FairyGUI, com.fairygui, is taken whole from the live library/fairygui: the live panels are built on it.)
+SHELL_PREFIXES = ("spine", "laya", "Box2D", "tiled", "mmo.msgseq")
 # Packages this tool never takes from the live libraries: the 2014 loader has them, or rebuild/src does.
 OWN_PACKAGES = ("mmo.loader", "mmo.config", "mmo.socketserver")
 OWN_CLASSES = {"mmo.ServerClient", "mmo.ServerInfo", "mmo.SSLEvent"}
-TAKE_PREFIXES = ("mmo.", "com.greensock", "com.adobe", "org.", "fl.")
+TAKE_PREFIXES = ("mmo.", "com.greensock", "com.adobe", "com.fairygui", "org.", "fl.")
 HEADER = "// LATER: decompiled from the live {lib} (the 2014 copy is lost), taken by tools/gen_core.py{stub}.\n"
+# Classes of the --era-src roots: Adobe's Flash components as a file of 2014 kept a copy of them.
+HEADER_ERA = "// 2014: decompiled from {lib}, a file of 2014 that keeps a copy of Adobe's Flash components (the 2014 library/uiskin, which held them, is lost), taken by tools/gen_core.py{stub}.\n"
 
 
 def scan(src_roots: list[str]) -> dict[str, tuple[str, str]]:
@@ -299,6 +302,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--api", required=True)
     ap.add_argument("--src", action="append", required=True, help="decompiled live library scripts/ dir (in order of preference)")
+    ap.add_argument("--era-src", action="append", default=[], help="decompiled scripts/ dir of a 2014 file whose classes are taken too (before --src)")
     ap.add_argument("--loader-src", required=True, help="decompiled 2014 loader scripts/ dir")
     ap.add_argument("--later-loader-src", help="decompiled live loader scripts/ dir: its classes the 2014 loader lacks are written "
                     "as stubs (mmo.region.* whole), so the classes that name them need not be stubs")
@@ -309,7 +313,8 @@ def main() -> int:
     ap.add_argument("--max-rounds", type=int, default=25)
     a = ap.parse_args()
 
-    avail = scan(a.src)
+    avail = scan(a.era_src + a.src)
+    era_roots = {os.path.basename(os.path.dirname(os.path.normpath(r))) for r in a.era_src}
     loader = set(scan([a.loader_src]))
     later_loader: set[str] = set()
     if a.later_loader_src:
@@ -402,7 +407,7 @@ def main() -> int:
                 body = empty_class(n)
             # Imports of names that are gone become comments.
             body = re.sub(r"^(\s*)import\s+([\w.$]+)\s*;", lambda m: m.group(0) if ok(m.group(2)) else f"{m.group(1)}// import {m.group(2)}; (not in the 2014 client)", body, flags=re.M)
-            text = HEADER.format(lib=lib, stub=", as a stub (its code needs what the 2014 client lacks)") + body
+            text = (HEADER_ERA if lib in era_roots else HEADER).format(lib=lib, stub=", as a stub (its code needs what the 2014 client lacks)") + body
         else:
             pt = patches.get(n)
             if pt:
@@ -413,7 +418,11 @@ def main() -> int:
                 for imp in ([pt["import"]] if isinstance(pt.get("import"), str) else pt.get("import") or []):
                     text = re.sub(r"(\n\s*import [^;]+;)", lambda m, imp=imp: m.group(1) + f"\n   import {imp};", text, count=1)
                 text = f"// REVIVAL: patched (tools/data/core-patches.json): {pt['why']}.\n" + text
-            text = HEADER.format(lib=lib, stub="") + text
+            if n.startswith("fl."):
+                # A component class is linked to its avatar symbol in the file that holds it (the
+                # component's look in the Flash editor); the class needs none.
+                text = re.sub(r'^\s*\[Embed\(source="/_assets/[^"]+", symbol="[^"]+"\)\]\s*\n', "", text, flags=re.M)
+            text = (HEADER_ERA if lib in era_roots else HEADER).format(lib=lib, stub="") + text
         open(dest, "w", encoding="utf-8").write(text)
 
     for n in sorted(take):
@@ -448,6 +457,9 @@ def main() -> int:
     print(f"{len(take)} classes taken ({len(stub)} as stubs), {len(empty)} empty, into {a.out}")
     json.dump({"take": sorted(take), "stub": sorted(stub), "empty": sorted(empty)}, open(os.path.join(a.out, "..", "core.json"), "w"), indent=0)
     dropped: set[str] = set()
+    log = os.path.join(a.out, "..", "core-stubbed.log")
+    if a.compile and os.path.exists(log):
+        os.remove(log)  # this run's reasons only
     return compile_loop(a, take, stub, empty, write, dropped) if a.compile else 0
 
 

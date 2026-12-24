@@ -1,0 +1,902 @@
+{
+"1": {
+"plant": 1,
+"name": "草莓种子",
+"level": 7,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 43,
+"out": 63
+},
+"2": {
+"plant": 2,
+"name": "橘子种子",
+"level": 8,
+"seasons": 1,
+"minutes": 45,
+"exp": 1,
+"qty": 50,
+"out": 64
+},
+"3": {
+"plant": 3,
+"name": "小麦种子",
+"level": 9,
+"seasons": 1,
+"minutes": 1440,
+"exp": 2,
+"qty": 40,
+"out": 65
+},
+"4": {
+"plant": 4,
+"name": "玉米种子",
+"level": 10,
+"seasons": 1,
+"minutes": 72,
+"exp": 1,
+"qty": 30,
+"out": 66
+},
+"5": {
+"plant": 5,
+"name": "西瓜种子",
+"level": 12,
+"seasons": 1,
+"minutes": 2880,
+"exp": 3,
+"qty": 63,
+"out": 60
+},
+"6": {
+"plant": 6,
+"name": "豌豆种子",
+"level": 13,
+"seasons": 1,
+"minutes": 4320,
+"exp": 4,
+"qty": 60,
+"out": 67
+},
+"7": {
+"plant": 7,
+"name": "梨种子",
+"level": 14,
+"seasons": 2,
+"minutes": 5760,
+"exp": 9,
+"qty": 110,
+"out": 68
+},
+"8": {
+"plant": 8,
+"name": "西红柿种子",
+"level": 15,
+"seasons": 2,
+"minutes": 7200,
+"exp": 11,
+"qty": 103,
+"out": 69
+},
+"9": {
+"plant": 9,
+"name": "苹果种子",
+"level": 16,
+"seasons": 3,
+"minutes": 8640,
+"exp": 15,
+"qty": 175,
+"out": 70
+},
+"10": {
+"plant": 10,
+"name": "大白菜种子",
+"level": 17,
+"seasons": 3,
+"minutes": 10080,
+"exp": 13,
+"qty": 183,
+"out": 71
+},
+"11": {
+"plant": 11,
+"name": "水稻种子",
+"level": 18,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 65,
+"out": 72
+},
+"12": {
+"plant": 12,
+"name": "杨桃种子",
+"level": 19,
+"seasons": 1,
+"minutes": 45,
+"exp": 1,
+"qty": 68,
+"out": 73
+},
+"13": {
+"plant": 13,
+"name": "胡萝卜种子",
+"level": 20,
+"seasons": 1,
+"minutes": 72,
+"exp": 1,
+"qty": 75,
+"out": 74
+},
+"14": {
+"plant": 14,
+"name": "桃种子",
+"level": 22,
+"seasons": 1,
+"minutes": 1440,
+"exp": 3,
+"qty": 60,
+"out": 75
+},
+"15": {
+"plant": 15,
+"name": "哈密瓜种子",
+"level": 23,
+"seasons": 1,
+"minutes": 2880,
+"exp": 4,
+"qty": 40,
+"out": 76
+},
+"16": {
+"plant": 16,
+"name": "香蕉种子",
+"level": 24,
+"seasons": 1,
+"minutes": 4320,
+"exp": 5,
+"qty": 43,
+"out": 77
+},
+"17": {
+"plant": 17,
+"name": "芦荟种子",
+"level": 25,
+"seasons": 2,
+"minutes": 5760,
+"exp": 11,
+"qty": 108,
+"out": 78
+},
+"18": {
+"plant": 18,
+"name": "西兰花种子",
+"level": 26,
+"seasons": 2,
+"minutes": 7200,
+"exp": 12,
+"qty": 100,
+"out": 79
+},
+"19": {
+"plant": 19,
+"name": "火龙果种子",
+"level": 27,
+"seasons": 3,
+"minutes": 8640,
+"exp": 17,
+"qty": 175,
+"out": 80
+},
+"20": {
+"plant": 20,
+"name": "柠檬种子",
+"level": 28,
+"seasons": 3,
+"minutes": 10080,
+"exp": 15,
+"qty": 188,
+"out": 81
+},
+"21": {
+"plant": 21,
+"name": "椰子种子",
+"level": 29,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 85,
+"out": 82
+},
+"22": {
+"plant": 22,
+"name": "南瓜种子",
+"level": 32,
+"seasons": 1,
+"minutes": 45,
+"exp": 1,
+"qty": 50,
+"out": 83
+},
+"23": {
+"plant": 23,
+"name": "红枣种子",
+"level": 31,
+"seasons": 1,
+"minutes": 72,
+"exp": 1,
+"qty": 75,
+"out": 84
+},
+"24": {
+"plant": 24,
+"name": "柚子树种子",
+"level": 33,
+"seasons": 1,
+"minutes": 1440,
+"exp": 4,
+"qty": 55,
+"out": 85
+},
+"25": {
+"plant": 25,
+"name": "葡萄种子",
+"level": 34,
+"seasons": 1,
+"minutes": 2880,
+"exp": 5,
+"qty": 55,
+"out": 86
+},
+"26": {
+"plant": 26,
+"name": "灯笼果种子",
+"level": 35,
+"seasons": 1,
+"minutes": 4320,
+"exp": 6,
+"qty": 55,
+"out": 87
+},
+"27": {
+"plant": 27,
+"name": "石榴种子",
+"level": 36,
+"seasons": 2,
+"minutes": 5760,
+"exp": 12,
+"qty": 100,
+"out": 88
+},
+"28": {
+"plant": 28,
+"name": "橄榄树种子",
+"level": 37,
+"seasons": 2,
+"minutes": 7200,
+"exp": 14,
+"qty": 100,
+"out": 89
+},
+"29": {
+"plant": 29,
+"name": "杨梅种子",
+"level": 38,
+"seasons": 3,
+"minutes": 8640,
+"exp": 16,
+"qty": 150,
+"out": 90
+},
+"30": {
+"plant": 30,
+"name": "无花果种子",
+"level": 39,
+"seasons": 3,
+"minutes": 10080,
+"exp": 17,
+"qty": 183,
+"out": 91
+},
+"31": {
+"plant": 31,
+"name": "芒果种子",
+"level": 40,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 100,
+"out": 92
+},
+"32": {
+"plant": 32,
+"name": "奇异果种子",
+"level": 41,
+"seasons": 1,
+"minutes": 45,
+"exp": 1,
+"qty": 60,
+"out": 93
+},
+"33": {
+"plant": 33,
+"name": "荔枝种子",
+"level": 42,
+"seasons": 1,
+"minutes": 72,
+"exp": 1,
+"qty": 93,
+"out": 94
+},
+"34": {
+"plant": 34,
+"name": "番薯种子",
+"level": 44,
+"seasons": 1,
+"minutes": 1440,
+"exp": 5,
+"qty": 40,
+"out": 95
+},
+"35": {
+"plant": 35,
+"name": "山竹种子",
+"level": 45,
+"seasons": 1,
+"minutes": 2880,
+"exp": 6,
+"qty": 70,
+"out": 96
+},
+"36": {
+"plant": 36,
+"name": "龙眼种子",
+"level": 46,
+"seasons": 1,
+"minutes": 4320,
+"exp": 7,
+"qty": 53,
+"out": 97
+},
+"37": {
+"plant": 37,
+"name": "番石榴种子",
+"level": 47,
+"seasons": 2,
+"minutes": 5760,
+"exp": 14,
+"qty": 103,
+"out": 98
+},
+"38": {
+"plant": 38,
+"name": "莲雾种子",
+"level": 48,
+"seasons": 2,
+"minutes": 7200,
+"exp": 16,
+"qty": 103,
+"out": 99
+},
+"39": {
+"plant": 39,
+"name": "菠萝种子",
+"level": 49,
+"seasons": 3,
+"minutes": 8640,
+"exp": 21,
+"qty": 178,
+"out": 100
+},
+"40": {
+"plant": 40,
+"name": "樱桃种子",
+"level": 50,
+"seasons": 3,
+"minutes": 10080,
+"exp": 20,
+"qty": 178,
+"out": 101
+},
+"41": {
+"plant": 41,
+"name": "雪糕种子",
+"level": 0,
+"seasons": 1,
+"minutes": 12,
+"exp": 2,
+"qty": 25,
+"out": 102
+},
+"42": {
+"plant": 42,
+"name": "羽毛种子 ",
+"level": 0,
+"seasons": 1,
+"minutes": 3,
+"exp": 3,
+"qty": 25,
+"out": 103
+},
+"43": {
+"plant": 43,
+"name": "满天星光树种子",
+"level": 0,
+"seasons": 1,
+"minutes": 2880,
+"exp": 5,
+"qty": 50,
+"out": 104
+},
+"44": {
+"plant": 44,
+"name": "测试豆种子",
+"level": 0,
+"seasons": 1,
+"minutes": 1,
+"exp": 0,
+"qty": 10,
+"out": 105
+},
+"45": {
+"plant": 45,
+"name": "两季测试豆种子",
+"level": 0,
+"seasons": 2,
+"minutes": 2,
+"exp": 0,
+"qty": 30,
+"out": 106
+},
+"46": {
+"plant": 46,
+"name": "串串烧种子",
+"level": 0,
+"seasons": 1,
+"minutes": 20,
+"exp": 2,
+"qty": 20,
+"out": 114
+},
+"47": {
+"plant": 47,
+"name": "小阳光果种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 2,
+"qty": 15,
+"out": 115
+},
+"48": {
+"plant": 48,
+"name": "满天音符种子",
+"level": 0,
+"seasons": 1,
+"minutes": 20,
+"exp": 2,
+"qty": 20,
+"out": 118
+},
+"49": {
+"plant": 49,
+"name": "红环花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 20,
+"exp": 1,
+"qty": 20,
+"out": 122
+},
+"50": {
+"plant": 50,
+"name": "黄环花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 20,
+"exp": 1,
+"qty": 20,
+"out": 123
+},
+"51": {
+"plant": 51,
+"name": "绿环花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 20,
+"exp": 1,
+"qty": 20,
+"out": 124
+},
+"52": {
+"plant": 52,
+"name": "黑环花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 20,
+"exp": 1,
+"qty": 20,
+"out": 125
+},
+"53": {
+"plant": 53,
+"name": "蓝环花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 20,
+"exp": 1,
+"qty": 20,
+"out": 126
+},
+"54": {
+"plant": 54,
+"name": "百天纪念种子",
+"level": 0,
+"seasons": 1,
+"minutes": 10,
+"exp": 2,
+"qty": 10,
+"out": 131
+},
+"55": {
+"plant": 55,
+"name": "大阳光果种子",
+"level": 0,
+"seasons": 2,
+"minutes": 25,
+"exp": 1,
+"qty": 10,
+"out": 151
+},
+"56": {
+"plant": 56,
+"name": "月亮花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 40,
+"out": 161
+},
+"57": {
+"plant": 57,
+"name": "太阳花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 45,
+"exp": 1,
+"qty": 24,
+"out": 162
+},
+"58": {
+"plant": 58,
+"name": "榴莲种子",
+"level": 11,
+"seasons": 1,
+"minutes": 240,
+"exp": 1,
+"qty": 48,
+"out": 173
+},
+"59": {
+"plant": 59,
+"name": "土豆种子",
+"level": 21,
+"seasons": 1,
+"minutes": 240,
+"exp": 1,
+"qty": 60,
+"out": 174
+},
+"60": {
+"plant": 60,
+"name": "辣椒种子",
+"level": 32,
+"seasons": 1,
+"minutes": 240,
+"exp": 1,
+"qty": 98,
+"out": 175
+},
+"61": {
+"plant": 61,
+"name": "李子种子",
+"level": 43,
+"seasons": 1,
+"minutes": 240,
+"exp": 1,
+"qty": 73,
+"out": 176
+},
+"62": {
+"plant": 62,
+"name": "幻光阳光果种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 15,
+"out": 225
+},
+"63": {
+"plant": 63,
+"name": "幻光椰子种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 34,
+"out": 226
+},
+"64": {
+"plant": 64,
+"name": "圣诞铃铛种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 15,
+"out": 238
+},
+"65": {
+"plant": 65,
+"name": "圣诞彩球种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 15,
+"out": 239
+},
+"66": {
+"plant": 66,
+"name": "圣诞彩带种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 15,
+"out": 240
+},
+"67": {
+"plant": 67,
+"name": "圣诞星星种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 15,
+"out": 241
+},
+"68": {
+"plant": 68,
+"name": "圣诞盒子种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 15,
+"out": 242
+},
+"69": {
+"plant": 69,
+"name": "星光草种子",
+"level": 0,
+"seasons": 1,
+"minutes": 20,
+"exp": 1,
+"qty": 24,
+"out": 300
+},
+"70": {
+"plant": 70,
+"name": "星光花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 16,
+"out": 301
+},
+"71": {
+"plant": 71,
+"name": "中国结种子",
+"level": 1,
+"seasons": 1,
+"minutes": 30,
+"exp": 2,
+"qty": 20,
+"out": 314
+},
+"72": {
+"plant": 72,
+"name": "爆竹种子",
+"level": 1,
+"seasons": 1,
+"minutes": 45,
+"exp": 3,
+"qty": 20,
+"out": 315
+},
+"73": {
+"plant": 73,
+"name": "喷喷豌豆种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 12,
+"out": 332
+},
+"74": {
+"plant": 74,
+"name": "剑魂种子",
+"level": 0,
+"seasons": 1,
+"minutes": 45,
+"exp": 1,
+"qty": 4,
+"out": 363
+},
+"75": {
+"plant": 75,
+"name": "金币花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 10,
+"out": 381
+},
+"76": {
+"plant": 76,
+"name": "星元花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 10,
+"out": 382
+},
+"77": {
+"plant": 77,
+"name": "红色蒲公英种子",
+"level": 0,
+"seasons": 1,
+"minutes": 10,
+"exp": 1,
+"qty": 25,
+"out": 391
+},
+"78": {
+"plant": 78,
+"name": "纯白铃兰花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 20,
+"exp": 1,
+"qty": 30,
+"out": 392
+},
+"79": {
+"plant": 79,
+"name": "寿司种子",
+"level": 0,
+"seasons": 1,
+"minutes": 10,
+"exp": 1,
+"qty": 15,
+"out": 435
+},
+"80": {
+"plant": 80,
+"name": "糯米种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 26,
+"out": 444
+},
+"81": {
+"plant": 81,
+"name": "友爱圣心种子",
+"level": 0,
+"seasons": 1,
+"minutes": 25,
+"exp": 1,
+"qty": 10,
+"out": 623
+},
+"82": {
+"plant": 82,
+"name": "热情圣心种子",
+"level": 0,
+"seasons": 1,
+"minutes": 55,
+"exp": 1,
+"qty": 10,
+"out": 624
+},
+"83": {
+"plant": 83,
+"name": "圣诞树种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 30,
+"out": 643
+},
+"84": {
+"plant": 84,
+"name": "缤纷果种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 30,
+"out": 727
+},
+"85": {
+"plant": 85,
+"name": "好事成双种子",
+"level": 0,
+"seasons": 2,
+"minutes": 30,
+"exp": 1,
+"qty": 10,
+"out": 741
+},
+"86": {
+"plant": 86,
+"name": "粽叶种子",
+"level": 0,
+"seasons": 1,
+"minutes": 15,
+"exp": 1,
+"qty": 25,
+"out": 801
+},
+"87": {
+"plant": 87,
+"name": "小小的梦种子",
+"level": 0,
+"seasons": 1,
+"minutes": 15,
+"exp": 1,
+"qty": 10,
+"out": 815
+},
+"88": {
+"plant": 88,
+"name": "周年荷花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 20,
+"out": 1015
+},
+"89": {
+"plant": 89,
+"name": "彩虹花种子",
+"level": 0,
+"seasons": 1,
+"minutes": 30,
+"exp": 1,
+"qty": 1,
+"out": 1149
+},
+"90": {
+"plant": 90,
+"name": "为了测试",
+"level": 43,
+"seasons": 1,
+"minutes": 480,
+"exp": 1,
+"qty": 35,
+"out": 1204
+}
+}

@@ -29,6 +29,16 @@ package mmo.revival.standin
 
       public function showSkinEvolvePanel(param1:Function = null) : void
       {
+         if(param1 != null)
+         {
+            try
+            {
+               param1();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function showSkinEvolvePosterPanel(param1:int) : void
@@ -37,6 +47,16 @@ package mmo.revival.standin
 
       public function viewEffectByRaceId(param1:int, param2:Function = null) : void
       {
+         if(param2 != null)
+         {
+            try
+            {
+               param2();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function showUseDetailPanel() : void
@@ -50,10 +70,40 @@ package mmo.revival.standin
 
       public function showSwithcPetSkinPanel(param1:int, param2:Function = null) : void
       {
+         if(param2 != null)
+         {
+            try
+            {
+               param2();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function showSkinSharePanel(param1:int, param2:Function = null, param3:Function = null) : void
       {
+         if(param2 != null)
+         {
+            try
+            {
+               param2();
+            }
+            catch(e:Error)
+            {
+            }
+         }
+         if(param3 != null)
+         {
+            try
+            {
+               param3();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function checkHadGotSkinByRaceId(param1:int) : Boolean
@@ -83,6 +133,16 @@ package mmo.revival.standin
 
       public function showPutPet2GetSkinPanel(param1:int, param2:Function = null, param3:MovieClip = null, param4:Object = null) : void
       {
+         if(param2 != null)
+         {
+            try
+            {
+               param2();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function checkHadBuyedSkinByRaceId(param1:int) : Boolean
@@ -100,6 +160,16 @@ package mmo.revival.standin
 
       public function showSkinDetailPanelNew(param1:int, param2:Function = null) : void
       {
+         if(param2 != null)
+         {
+            try
+            {
+               param2();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function hasSkinDetailPanelNew(param1:int) : Boolean
@@ -164,6 +234,16 @@ package mmo.revival.standin
 
       public function composeCustomPosterScheme(param1:int, param2:int, param3:int, param4:int, param5:Function) : void
       {
+         if(param5 != null)
+         {
+            try
+            {
+               param5();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function startCustomPosterSession() : void

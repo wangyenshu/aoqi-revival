@@ -68,11 +68,11 @@
  },
  {
   "class": "mmo.play.scene.command.loadscene.InitDataCommand",
-  "why": "the furniture service of the later houses is asked for only in a house or farm (its module is not on the CDN); a scene whose class throws when it is made (it asks for a later service whose module does not load) fails the load, which the page shows, instead of leaving it half way",
+  "why": "the furniture service of the later houses is asked for only in a house or farm (its module is not on the CDN); a scene whose class throws when it is made (it asks for a later service whose module does not load) fails the load, which the page shows, instead of leaving it half way; in a house or farm the furniture service is fetched first (tryGetService) when it is not yet loaded (going to the farm straight from a scene left it unloaded and stopped the load)",
   "replace": [
    [
     "var _loc4_:IHouseFurnitureService = ServiceContainer.getService(IHouseFurnitureService);",
-    "var _loc4_:IHouseFurnitureService = _loc2_.inFarm || _loc2_.inHouse ? ServiceContainer.getService(IHouseFurnitureService) : null;"
+    "if((_loc2_.inFarm || _loc2_.inHouse) && param1[\"revivalFurniture\"] == null)\n         {\n            var self:InitDataCommand = this;\n            ServiceContainer.tryGetService(IHouseFurnitureService,function(s:*, ... rest):void\n            {\n               param1[\"revivalFurniture\"] = s;\n               self.execute(param1);\n            });\n            return;\n         }\n         var _loc4_:IHouseFurnitureService = _loc2_.inFarm || _loc2_.inHouse ? param1[\"revivalFurniture\"] as IHouseFurnitureService : null;"
    ],
    [
     "var _loc6_:SceneBase = new _loc5_() as SceneBase;",
@@ -117,6 +117,136 @@
   ],
   "import": [
    "mmo.revival.Trace"
+  ]
+ },
+ {
+  "class": "mmo.common.aoqi.core.AQGPanel",
+  "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560)",
+  "replace": [
+   [
+    "LoaderContainer.designHeight",
+    "LoaderContainer.stageHeight"
+   ],
+   [
+    "LoaderContainer.designWidth",
+    "LoaderContainer.stageWidth"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.common.aoqi.core.AQGComponent",
+  "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560)",
+  "replace": [
+   [
+    "LoaderContainer.designHeight",
+    "LoaderContainer.stageHeight"
+   ],
+   [
+    "LoaderContainer.designWidth",
+    "LoaderContainer.stageWidth"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.common.helper.ActMovieHelper",
+  "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560)",
+  "replace": [
+   [
+    "LoaderContainer.designHeight",
+    "LoaderContainer.stageHeight"
+   ],
+   [
+    "LoaderContainer.designWidth",
+    "LoaderContainer.stageWidth"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.common.helper.InnerActPartOther",
+  "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560)",
+  "replace": [
+   [
+    "LoaderContainer.designHeight",
+    "LoaderContainer.stageHeight"
+   ],
+   [
+    "LoaderContainer.designWidth",
+    "LoaderContainer.stageWidth"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.common.aoqi.packer.SetResPacker",
+  "why": "ConfigReader.isTesting is later (the live test switch): off",
+  "replace": [
+   [
+    "Boolean(ConfigReader.isTesting)",
+    "false"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.common.aoqi.component.tab.NewTabHost",
+  "why": "the decompiler wrote a computed key of an object literal as ActionScript does not allow",
+  "replace": [
+   [
+    "this._setRes.setByObj({(\"tab\" + _loc3_ + \"?\"):(_loc3_ == param1 ? 2 : 1)});",
+    "var _revivalTab:Object = {};\n            _revivalTab[\"tab\" + _loc3_ + \"?\"] = _loc3_ == param1 ? 2 : 1;\n            this._setRes.setByObj(_revivalTab);"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.interfaces.formation.FormationBase",
+  "why": "its closures inside static methods call the class's own static getPetFromArray through the class name, which Ruffle finds no function at (\"value is not a function\" when the 战术 panel fixes a formation): they call it directly",
+  "replace": [
+   [
+    "FormationBase.getPetFromArray(",
+    "getPetFromArray("
+   ]
+  ]
+ },
+ {
+  "class": "mmo.interfaces.newactivity.NewActivityBase",
+  "why": "the scene scripts of 2014 that extend it (interactext/kingsword, wuyuetian, twopetback …, listed in the 2014 iconfig) are loaded by the scene script service as IInteract: the 2014 base was one (init starts the activity and tells that it has, dispose ends it); the live base no longer is. A script of the login's list (<f>) is not opened at once (revivalFirstExt): their later copies open their panels when started (the purchase promotions of 2016 would all pop up at every login)",
+  "replace": [
+   [
+    "   public class NewActivityBase extends EventDispatcher implements INewActivity\n   {",
+    "   public class NewActivityBase extends EventDispatcher implements INewActivity, IInteract\n   {\n      /** Set by the scene script service for a script of the login's list: it is not opened at once. */\n      public var revivalFirstExt:Boolean = false;\n\n      public function init() : void\n      {\n         if(!this.revivalFirstExt)\n         {\n            this.initActivity();\n         }\n         this.dispatchEvent(new InteractEvent(InteractEvent.INITED,null));\n      }\n\n      public function dispose() : void\n      {\n         this.disposeActivity();\n      }\n"
+   ]
+  ],
+  "import": [
+   "mmo.interfaces.interact.IInteract",
+   "mmo.interfaces.interact.InteractEvent"
+  ]
+ },
+ {
+  "class": "mmo.interfaces.material.plantseed.PlantSeed",
+  "why": "the 2014 ConfigReader has no farm_double_produce_seeds (a later list of seeds that gave twice): none do; without this the class, and the farm's Plant, UserPlant and PlantSeedService that use it, were stubbed",
+  "replace": [
+   [
+    "StringUtil.split2IntegerArray(ConfigReader.instance.farm_double_produce_seeds,\"#\")",
+    "StringUtil.split2IntegerArray(\"farm_double_produce_seeds\" in ConfigReader.instance ? ConfigReader.instance[\"farm_double_produce_seeds\"] : \"\",\"#\")"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.material.plant.PlantService",
+  "why": "the 2014 PlantService made the player's farm info only from a 42_1 it no longer asks for at start; the farm module (a later copy) reads getMyFarmInfo() and fills it in, so it is made empty when first asked for",
+  "replace": [
+   [
+    "public function getMyFarmInfo() : UserFarmInfo\n      {\n         return this.userFarmInfo;",
+    "public function getMyFarmInfo() : UserFarmInfo\n      {\n         if(this.userFarmInfo == null)\n         {\n            this.userFarmInfo = new UserFarmInfo(UserInfo.userName);\n         }\n         return this.userFarmInfo;"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.interfaces.pet.peticon.PetIconContainer",
+  "why": "the later container shows a waiting movie of a later mmo.common.Loading (a Sprite there, a Bitmap in the 2014 library) while a 精灵's picture loads; without it the class compiles, and the pictures of 精灵 (bag, choosers, cards) show instead of a stub that showed nothing",
+  "replace": [
+   [
+    "this.waitMovie = Loading.getBMCInstance();",
+    "return;"
+   ]
   ]
  }
 ]

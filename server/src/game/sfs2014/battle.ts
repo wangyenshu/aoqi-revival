@@ -15,10 +15,12 @@
 // The 精灵 are those of server/src/game/sfs2014/data/pets2014.json (tools/gen_pets2014.py: the
 // pet dictionary's 精灵 whose battle figure is a 2014 file).
 
+import type { Session } from "../../core/emulator.ts";
 import pets2014 from "./data/pets2014.json" with { type: "json" };
 import wild2014 from "./data/wild2014.json" with { type: "json" };
 import { S } from "./protocol.ts";
 import type { PlayerState, World } from "./server.ts";
+import { questEvent } from "./tasks.ts";
 
 export interface PetDef {
   id: number;
@@ -30,6 +32,8 @@ export interface PetDef {
   nskill: number;
   uskill: number;
   maxLvl: number;
+  /** The evolution line, "level-精灵#…" (小爆: "0-1#20-2#50-3"). */
+  evo?: string;
 }
 
 const PETS = new Map<number, PetDef>((pets2014 as PetDef[]).map((p) => [p.id, p]));
@@ -256,6 +260,23 @@ export interface OwnedPet {
   uid: number;
   id: number;
   lvl: number;
+  /** Experience into the current level. */
+  exp?: number;
+  /** In the warehouse (仓库) rather than the bag. */
+  wh?: boolean;
+}
+
+/** The bag: the first six 精灵 not in the warehouse; the rest are the warehouse. */
+export function bagAndWarehouse(p: PlayerState): { bag: OwnedPet[]; rest: OwnedPet[] } {
+  const all = bagOf(p).filter((x) => PETS.has(x.id));
+  const bag = all.filter((x) => !x.wh).slice(0, 6);
+  return { bag, rest: all.filter((x) => !bag.includes(x)) };
+}
+
+/** Where a 精灵 the player gets goes: the bag while it has room, else the warehouse. */
+function placeNew(p: PlayerState, pet: OwnedPet): void {
+  if (bagAndWarehouse(p).bag.length >= 6) pet.wh = true;
+  bagOf(p).push(pet);
 }
 
 const WILD = wild2014 as unknown as Record<string, { scene: string; fights: Record<string, [number, number]> }>;
@@ -264,13 +285,55 @@ export const TEAM_SIZE = 3;
 /** A new player's 精灵 (the starting 精灵 of 2014: 小爆, the fire dragon, in the client's story). */
 const STARTER: PetSpec = { id: 1, lvl: 5 };
 
+/** A formation learned (the 2014 战术): its number, level and the 3×3 grid's 精灵 ("uid#0#…"). */
+interface FormationRec {
+  id: number;
+  lv: number;
+  ps: string;
+}
+interface Formations {
+  cfid: number;
+  list: FormationRec[];
+}
+/** The open cells of the 2014 formations (FormationImageConfig, cells 0–8 row by row). */
+const FORMATION_CELLS: Record<number, number[]> = {
+  1: [1, 3, 4, 5, 7], 2: [0, 3, 4, 7, 8], 3: [0, 2, 3, 5, 7], 4: [0, 1, 2, 4, 7], 5: [1, 2, 3, 5, 6], 6: [1, 3, 5, 6, 8],
+  7: [0, 2, 4, 6, 8], 8: [0, 3, 4, 5, 8], 9: [0, 1, 2, 3, 4, 5, 6, 7, 8], 10: [2, 3, 4, 6, 8], 11: [2, 3, 5, 6, 7],
+};
+/** The 精灵 (their uids) on a formation's open cells, the middle ones first; at most five. */
+function placeOn(id: number, uids: number[]): string {
+  const cells = [...(FORMATION_CELLS[id] ?? FORMATION_CELLS[1])].sort((a, b) => Math.abs(a - 4) - Math.abs(b - 4) || a - b);
+  const grid = Array(9).fill(0);
+  uids.slice(0, 5).forEach((u, i) => {
+    if (i < cells.length) grid[cells[i]] = u;
+  });
+  return grid.join("#");
+}
+function normalPs(ps: string): string {
+  const v = String(ps).split("#").map((x) => Math.max(0, Number(x) || 0));
+  while (v.length < 9) v.push(0);
+  return v.slice(0, 9).join("#");
+}
+function formationRow(x: FormationRec) {
+  return { id: x.id, lv: x.lv, ps: x.ps, ct: 0, hs: 0, hr: false, pcs: 0, tsd: "", p: 0, n: "" };
+}
+export function formationsOf(p: PlayerState): Formations {
+  const f = p.record.formations as Formations | undefined;
+  if (f && Array.isArray(f.list) && f.list.length) return f;
+  const made = { cfid: 1, list: [{ id: 1, lv: 1, ps: placeOn(1, bagOf(p).map((x) => x.uid)) }] };
+  p.record.formations = made;
+  return made;
+}
+
+/** The player's 精灵; a new player starts with the starting 精灵 in the bag. */
 export function bagOf(p: PlayerState): OwnedPet[] {
-  if (!Array.isArray(p.record.pets)) p.record.pets = [];
+  if (!Array.isArray(p.record.pets)) p.record.pets = p.record.starterGiven ? [] : [{ uid: 1, id: STARTER.id, lvl: STARTER.lvl }];
+  p.record.starterGiven = true;
   return p.record.pets as OwnedPet[];
 }
 
 function sideOfPlayer(p: PlayerState): SideSpec {
-  const bag = bagOf(p).filter((x) => PETS.has(x.id));
+  const { bag } = bagAndWarehouse(p);
   const pets = bag.length ? bag.slice(0, TEAM_SIZE).map((x) => ({ id: x.id, lvl: x.lvl, uid: x.uid })) : [STARTER];
   return { name: p.name, nick: p.name, npc: false, pets };
 }
@@ -293,7 +356,7 @@ function sceneOf(p: PlayerState): string {
 export function installBattles(w: World): void {
   // A wild 精灵 of the scene (BattleService.fightWithWildPet: sid the scene's number in the 2014
   // configuration, cmid the wild 精灵's fight number, wpconfig): mi/mn an item won (none).
-  w.on("PJXExtension.2_3_0", (s, p, params) => {
+  w.on("PJXExtension.2_3_0", async (s, p, params) => {
     const q = (params ?? {}) as { sid?: number; cmid?: number };
     const wf = WILD[String(q.sid)]?.fights[String(q.cmid)];
     if (!wf || !PETS.has(wf[0])) {
@@ -302,9 +365,45 @@ export function installBattles(w: World): void {
       return;
     }
     const def = PETS.get(wf[0])!;
-    const { br, win } = fight(sideOfPlayer(p), { name: def.name, nick: def.name, npc: true, pets: [{ id: wf[0], lvl: wf[1] }] }, 100, sceneOf(p));
+    const me = sideOfPlayer(p);
+    const wild = { id: wf[0], lvl: wf[1] };
+    const { br, win } = fight(me, { name: def.name, nick: def.name, npc: true, pets: [wild] }, 100, sceneOf(p));
     s.note(`battle: ${p.name} against the wild ${def.name} (lv ${wf[1]}): ${win === 0 ? "won" : "lost"}`);
+    const fought = me.pets.map((x) => x.uid ?? 0).filter(Boolean);
+    let changed = false;
+    if (win === 0) {
+      br["1er"] = gainExp(p, fought, expFor([wild]));
+      const caught = tryCatch(p, String(br.bi), wild);
+      if (caught) br["1cr"] = caught;
+      questEvent(w, s, p, "beat", wild.id);
+      changed = true;
+    }
     s.sendBytes(S.ext({ _cmd: "2_3_0", mi: 0, br }), "2_3_0 battle");
+    if (changed) {
+      s.sendBytes(S.ext({ _cmd: "2_1_0", pl: bagOf(p).filter((x) => fought.includes(x.uid) && PETS.has(x.id)).map(petWire) }), "2_1_0 experience");
+      await w.save(p);
+    }
+  });
+  // A quest's opponent (BattleService.fightTaskMonster: tmid its number, fp the place). RECONSTRUCTED:
+  // the opponents' line-ups were the 2014 server's; here each number is a team of three 精灵 of
+  // 2014 chosen by the number, at the level of the player's strongest 精灵.
+  w.on("PJXExtension.2_3_2", async (s, p, params) => {
+    const q = (params ?? {}) as { tmid?: unknown };
+    const tmid = Number(q.tmid) || 0;
+    const me = sideOfPlayer(p);
+    const lvl = Math.max(...me.pets.map((x) => x.lvl), 5);
+    const pool = allPets().filter((x) => (x.rare || 1) <= 2);
+    const foe = [0, 1, 2].map((i) => ({ id: pool[(tmid * 7 + i * 131) % pool.length].id, lvl }));
+    const { br, win } = fight(me, { name: "任务对手", nick: "任务对手", npc: true, pets: foe }, 2, sceneOf(p));
+    s.note(`battle: ${p.name} against quest opponent ${tmid}: ${win === 0 ? "won" : "lost"}`);
+    if (win === 0) {
+      const fought = me.pets.map((x) => x.uid ?? 0).filter(Boolean);
+      br["1er"] = gainExp(p, fought, expFor(foe));
+      questEvent(w, s, p, "task", tmid);
+      s.sendBytes(S.ext({ _cmd: "2_3_2", br }), "2_3_2 battle");
+      s.sendBytes(S.ext({ _cmd: "2_1_0", pl: bagOf(p).filter((x) => fought.includes(x.uid) && PETS.has(x.id)).map(petWire) }), "2_1_0 experience");
+      await w.save(p);
+    } else s.sendBytes(S.ext({ _cmd: "2_3_2", br }), "2_3_2 battle");
   });
   // A custom fight (BattleService.customFight(ta, tb)): the sandbox's. Each side a list of
   // {id, lvl} (精灵 numbers of the 2014 pet dictionary), or none for the player's team.
@@ -330,16 +429,176 @@ export function installBattles(w: World): void {
   // lv, ce/ne experience, chp hp, us unique skill …), plo, fpid the 精灵 that follows: the bag the
   // 工具箱 gave (the first six).
   w.on("PJXExtension.2_1_10", (s, p) => {
-    const bag = bagOf(p).filter((x) => PETS.has(x.id)).slice(0, 6);
-    const pl = bag.map((x) => {
-      const def = PETS.get(x.id)!;
-      const f = makeFighter({ id: x.id, lvl: x.lvl }, 0, p.name, 0, x.uid, () => 0.5)!;
-      return { id: x.uid, n: def.name, r: def.id, fr: def.face, g: 1, lv: f.lvl, ce: 0, cte: 0, ne: 100 * f.lvl, chp: f.maxHp, us: def.uskill, cc: 0, pr: 1, p: 0 };
-    });
-    s.sendBytes(S.ext({ _cmd: "2_1_10", ppc: 6, pps: [bag.map((x) => x.uid).join("#"), "", ""], pl, plo: [], fpid: 0 }), "2_1_10");
+    s.sendBytes(S.ext({ _cmd: "2_1_10", ...bagMessage(p) }), "2_1_10");
   });
-  // The client's note of a 精灵 caught (BattleClient.notifyCatchRusult): nothing more.
-  w.on("PJXExtension.2_1_13", (s) => s.sendBytes(S.ext({ _cmd: "2_1_13" }), "2_1_13"));
+  // 战术 (FormationService, FormationData.setFormationInfos): fis.cfid the formation in use, fis.fl
+  // those learned (id, lv, ps the 3×3 grid's 精灵 ids "a#b#…", p the plan …), cbi the battle items,
+  // utp, tag (0: the later V3 panel), bl the team buffs. A new player has learned 格挡阵 (1).
+  w.on("PJXExtension.2_2_10", (s, p) => {
+    const f = formationsOf(p);
+    s.sendBytes(S.ext({ _cmd: "2_2_10", fis: { cfid: f.cfid, fl: f.list.map(formationRow) }, cbi: [], utp: "", tag: 1, bl: [] }), "2_2_10");
+  });
+  // The 精灵 placed on formations (FormationData.onChangeFormPositionSeq: ids, plans, pss).
+  w.on("PJXExtension.2_2_14", async (s, p, params) => {
+    const q = (params ?? {}) as { ids?: number[]; pss?: string[] };
+    const f = formationsOf(p);
+    const changed: FormationRec[] = [];
+    (q.ids ?? []).forEach((id, i) => {
+      const rec = f.list.find((x) => x.id === Number(id));
+      if (rec && typeof q.pss?.[i] === "string") {
+        rec.ps = normalPs(q.pss[i]);
+        changed.push(rec);
+      }
+    });
+    await w.save(p);
+    s.sendBytes(S.ext({ _cmd: "2_2_14", r: 1, fl: changed.map((x) => ({ ...formationRow(x), hf: false, addpi: 0 })) }), "2_2_14");
+  });
+  // The formation in use (FormationData.changeFormation: id, p).
+  w.on("PJXExtension.2_2_11", async (s, p, params) => {
+    const q = (params ?? {}) as { id?: number; p?: number };
+    const f = formationsOf(p);
+    const ok = f.list.some((x) => x.id === Number(q.id));
+    if (ok) f.cfid = Number(q.id);
+    await w.save(p);
+    s.sendBytes(S.ext({ _cmd: "2_2_11", r: ok ? 1 : 0, id: f.cfid, p: 0 }), "2_2_11");
+  });
+  // A formation learned (FormationData.onLearnNewFormation: r, id, lv, ps, hs, pcs): the 2014
+  // formations 1–11 (FormationImageConfig), at level 1, with the 精灵 of the one in use.
+  w.on("PJXExtension.2_2_12", async (s, p, params) => {
+    const id = Number((params as { id?: number })?.id);
+    const f = formationsOf(p);
+    if (!(id >= 1 && id <= 11) || f.list.some((x) => x.id === id)) return void s.sendBytes(S.ext({ _cmd: "2_2_12", r: 0 }), "2_2_12");
+    const cur = f.list.find((x) => x.id === f.cfid);
+    const rec = { id, lv: 1, ps: placeOn(id, cur ? cur.ps.split("#").map(Number).filter((x) => x > 0) : bagOf(p).map((x) => x.uid)) };
+    f.list.push(rec);
+    await w.save(p);
+    s.sendBytes(S.ext({ _cmd: "2_2_12", r: 1, id, lv: 1, ps: rec.ps, hs: 0, pcs: 0 }), "2_2_12");
+  });
+  // The 精灵 the player keeps of those caught (BattleClient.notifyCatchRusult {bid, c: "ids"}):
+  // they join the bag (the warehouse past six), and the client is sent the new bag (2_1_2).
+  w.on("PJXExtension.2_1_13", async (s, p, params) => {
+    const q = (params ?? {}) as { bid?: unknown; c?: unknown };
+    const pending = p.record.caught as { bid: string; pets: { id: number; r: number; lv: number }[] } | undefined;
+    const picked = String(q.c ?? "").split(",").filter(Boolean).map(Number);
+    let r = 1;
+    if (pending && String(pending.bid) === String(q.bid)) {
+      const bag = bagOf(p);
+      for (const c of pending.pets.filter((x) => picked.includes(x.id))) {
+        const uid = bag.reduce((m, x) => Math.max(m, x.uid), 0) + 1;
+        placeNew(p, { uid, id: c.r, lvl: c.lv, exp: 0 });
+        s.note(`catch: ${p.name} keeps ${PETS.get(c.r)?.name ?? c.r} (lv ${c.lv})`);
+      }
+      delete p.record.caught;
+      await w.save(p);
+      if (picked.length) s.sendBytes(S.ext({ _cmd: "2_1_2", ...bagMessage(p) }), "2_1_2 bag");
+    } else if (picked.length) r = 0;
+    s.sendBytes(S.ext({ _cmd: "2_1_13", r }), "2_1_13");
+  });
+}
+
+// ───────────────────────── growing: experience, levels, evolution, catching ─────────────────────────
+// RECONSTRUCTED: the 2014 server's numbers are lost. A won battle gives each of the player's 精灵
+// that fought experience by the beaten 精灵's levels; a level takes expToNext(level); a 精灵 whose
+// evolution line (the pet dictionary's, "level-精灵#…") reaches its new level becomes the next
+// 精灵 of the line. A beaten wild 精灵 is caught with a chance by its rarity (half for the commonest),
+// and the player picks which of those caught to keep (the battle's catch panel).
+
+/** Experience a 精灵 of level `lvl` needs for the next level. */
+export function expToNext(lvl: number): number {
+  return Math.round(20 + 10 * lvl + 2 * lvl * lvl);
+}
+
+/** The 精灵 a 精灵 of the line becomes at level `lvl` (itself when none). */
+export function evolvedAt(id: number, lvl: number): number {
+  const line = PETS.get(id)?.evo;
+  if (!line) return id;
+  const steps = line.split("#").map((x) => x.split("-").map(Number) as [number, number]).filter(([l, i]) => Number.isFinite(l) && PETS.has(i));
+  if (!steps.some(([, i]) => i === id)) return id;
+  let to = id;
+  const at = steps.findIndex(([, i]) => i === id);
+  for (const [l, i] of steps.slice(at + 1)) if (lvl >= l) to = i;
+  return to;
+}
+
+function propsOf(id: number, lvl: number): { s: string; zdl: number; hp: number } {
+  const f = makeFighter({ id, lvl }, 0, "", 0, 0, () => 0.5);
+  if (!f) return { s: "0#0#0#0#0#0#0#0#0#0#0#0", zdl: 0, hp: 0 };
+  const zdl = Math.round(f.maxHp / 4 + f.atk * 2 + f.dfn * 1.5 + f.spd);
+  return { s: [f.maxHp, f.atk, f.dfn, f.atk, f.dfn, f.atk, f.dfn, f.spd, 0, 0, 0, 0].join("#"), zdl, hp: f.maxHp };
+}
+
+/** One 精灵 of the bag as the client lists it (PetBriefInfo.parse). */
+export function petWire(x: OwnedPet) {
+  const def = PETS.get(x.id)!;
+  const pr = propsOf(x.id, x.lvl);
+  return { id: x.uid, n: def.name, r: def.id, fr: def.face, g: 1, lv: x.lvl, ce: x.exp ?? 0, cte: 0, ne: expToNext(x.lvl), chp: pr.hp, us: def.uskill, cc: 0, pr: 1, p: 0, zdl: pr.zdl };
+}
+
+/** The bag message (2_1_10, and 2_1_2 when it changes): the first six in the bag, the rest in the warehouse. */
+export function bagMessage(p: PlayerState) {
+  const { bag, rest } = bagAndWarehouse(p);
+  const all = [...bag, ...rest];
+  return { ppc: 6, pps: [bag.map((x) => x.uid).join("#"), rest.map((x) => x.uid).join("#"), ""], pl: all.map(petWire), plo: [], fpid: Number(p.record.followPet ?? 0) };
+}
+
+/** Puts a 精灵 into the player's bag (the warehouse past six) and tells the client (2_1_2). */
+export function givePet(s: Session, p: PlayerState, id: number, lvl: number): OwnedPet | undefined {
+  const def = PETS.get(id);
+  if (!def) return undefined;
+  const bag = bagOf(p);
+  const uid = bag.reduce((m, x) => Math.max(m, x.uid), 0) + 1;
+  const pet: OwnedPet = { uid, id, lvl: Math.max(1, Math.min(def.maxLvl || 100, lvl)), exp: 0 };
+  placeNew(p, pet);
+  s.sendBytes(S.ext({ _cmd: "2_1_2", ...bagMessage(p) }), "2_1_2 bag");
+  return pet;
+}
+
+/** Gives the fighting 精灵 `gain` experience each; returns the battle result's 1er list. */
+export function gainExp(p: PlayerState, uids: number[], gain: number) {
+  const out: Record<string, unknown>[] = [];
+  for (const x of bagOf(p).filter((y) => uids.includes(y.uid))) {
+    const def = PETS.get(x.id);
+    if (!def) continue;
+    const before = propsOf(x.id, x.lvl);
+    const oldFace = def.face;
+    let state = 0;
+    let exp = (x.exp ?? 0) + gain;
+    const max = def.maxLvl || 100;
+    while (x.lvl < max && exp >= expToNext(x.lvl)) {
+      exp -= expToNext(x.lvl);
+      x.lvl += 1;
+      state = Math.max(state, 1);
+    }
+    if (x.lvl >= max) exp = 0;
+    const to = evolvedAt(x.id, x.lvl);
+    if (to !== x.id) {
+      x.id = to;
+      state = 2;
+    }
+    x.exp = exp;
+    const now = PETS.get(x.id)!;
+    const after = propsOf(x.id, x.lvl);
+    out.push({
+      id: x.uid, n: now.name, fr: now.face, lv: x.lvl, zdl: after.zdl, ge: gain, le: state, ce: exp, ne: expToNext(x.lvl), de: false, cle: 0,
+      fro: oldFace, fpo: before.s, fpn: after.s, zdld: after.zdl - before.zdl,
+    });
+  }
+  return out;
+}
+
+/** Experience a win against these 精灵 gives each 精灵 that fought. */
+export function expFor(beaten: PetSpec[]): number {
+  return beaten.reduce((n, b) => n + 10 + 12 * b.lvl, 0);
+}
+
+/** The catch of a beaten wild 精灵 (the battle result's 1cr), kept until the player picks. */
+export function tryCatch(p: PlayerState, bid: string, wild: PetSpec, rnd = Math.random): Record<string, unknown> | undefined {
+  const def = PETS.get(wild.id);
+  if (!def) return undefined;
+  if (rnd() >= 0.5 / Math.max(1, def.rare || 1)) return undefined;
+  const c = { id: 1, r: def.id, lv: wild.lvl };
+  p.record.caught = { bid, pets: [c] };
+  return { bid: Number(bid), cl: [{ id: c.id, r: c.r, n: def.name, lv: c.lv, gt: 0, g: 1 + Math.floor(rnd() * 2), sgp: 0, sgs: "" }] };
 }
 
 /** The page's toolbox (index.html): the 精灵 of 2014 and the player's bag (单机模式: the one player). */
@@ -358,8 +617,8 @@ export function makeToolbox(w: World) {
       const p = me();
       const bag = bagOf(p);
       const uid = bag.reduce((m, x) => Math.max(m, x.uid), 0) + 1;
-      const pet = { uid, id: def.id, lvl: Math.max(1, Math.min(def.maxLvl || 100, Math.floor(Number(lvl) || 1))) };
-      bag.push(pet);
+      const pet: OwnedPet = { uid, id: def.id, lvl: Math.max(1, Math.min(def.maxLvl || 100, Math.floor(Number(lvl) || 1))) };
+      placeNew(p, pet);
       await w.save(p);
       return pet;
     },
@@ -380,7 +639,16 @@ export function makeToolbox(w: World) {
       const p = me();
       const bag = bagOf(p);
       const i = bag.findIndex((x) => x.uid === Number(uid));
-      if (i > 0) bag.unshift(...bag.splice(i, 1));
+      if (i >= 0) {
+        const [x] = bag.splice(i, 1);
+        if (x.wh) {
+          // it takes the place of the bag's last one when the bag is full
+          const full = bagAndWarehouse(p).bag;
+          if (full.length >= 6) full[full.length - 1].wh = true;
+          x.wh = false;
+        }
+        bag.unshift(x);
+      }
       await w.save(p);
     },
     /** The wild 精灵 of a scene (wpconfig): sid the scene's number, f the fight's. */

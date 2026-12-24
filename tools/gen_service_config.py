@@ -29,6 +29,16 @@ LATER_NEEDED = {l.strip() for l in open(os.path.join(os.path.dirname(os.path.abs
                 if l.strip() and not l.startswith("#")}
 
 
+# Services whose module the live table names is not the 2014 one: the 2014 module (in the 2014
+# manifest; a later copy when its 2014 file is lost) and its class. The quest panel moved to
+# taskpanelv2/taskpanel in 2018; taskpanel/taskpanel still shows the panel of before 2018 then.
+MODULE_2014 = {
+    "TaskPanelService": ("mmo.taskpanel.TaskPanelService", "taskpanel/taskpanel"),
+    # the 2014 精灵背包, rebuilt (rebuild/src/petpackage2014): the CDN's petpackage/petpackage is of 2026
+    "PetPackage": ("mmo.petpackage2014.PetPackageService", "petpackage/petpackage2014"),
+}
+
+
 # Services of later years the live modules ask for that 2014 did not have, stood in for by
 # classes of library/interfaces that answer "none" (tools/gen_standins.py; no module: "").
 STANDINS = []
@@ -118,6 +128,9 @@ def main() -> int:
         if len(p) < 4:
             continue
         sid, itype, swf = p[0].strip('"'), p[1], p[3].strip('"')
+        if sid in MODULE_2014:
+            cls, swf = MODULE_2014[sid]
+            p[2], p[3] = f'"{cls}"', f'"{swf}"'
         if sid == "LoginService" or sid in seen or sid in {s for s, _ in STANDINS}:
             continue
         if swf not in manifest and sid not in started and sid not in LATER_NEEDED:

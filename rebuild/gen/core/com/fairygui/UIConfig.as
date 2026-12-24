@@ -1,10 +1,69 @@
-// REVIVAL: an empty shell of a later engine's class (tools/gen_core.py); the 2014 client has no such engine.
+// LATER: decompiled from the live library_fairygui.swf (the 2014 copy is lost), taken by tools/gen_core.py.
 package com.fairygui
 {
-   public dynamic class UIConfig
+   public class UIConfig
    {
-      public function UIConfig(... rest)
+      
+      public static var windowModalWaiting:String;
+      
+      public static var globalModalWaiting:String;
+      
+      public static var buttonSound:String;
+      
+      public static var horizontalScrollBar:String;
+      
+      public static var verticalScrollBar:String;
+      
+      public static var popupMenu:String;
+      
+      public static var popupMenu_seperator:String;
+      
+      public static var loaderErrorSign:String;
+      
+      public static var tooltipsWin:String;
+      
+      public static var defaultFont:String = "";
+      
+      public static var defaultController:String = "vs";
+      
+      public static var modalLayerColor:uint = 3355443;
+      
+      public static var modalLayerAlpha:Number = 0.2;
+      
+      public static var buttonSoundVolumeScale:Number = 1;
+      
+      public static var buttonUseHandCursor:Boolean = false;
+      
+      public static var defaultScrollStep:int = 25;
+      
+      public static var defaultScrollDecelerationRate:Number = 0.967;
+      
+      public static var defaultScrollBarDisplay:int = ScrollBarDisplayType.Visible;
+      
+      public static var defaultScrollTouchEffect:Boolean = false;
+      
+      public static var defaultScrollBounceEffect:Boolean = false;
+      
+      public static var defaultComboBoxVisibleItemCount:int = 10;
+      
+      public static var touchScrollSensitivity:int = 20;
+      
+      public static var touchDragSensitivity:int = 10;
+      
+      public static var clickDragSensitivity:int = 2;
+      
+      public static var bringWindowToFrontOnClick:Boolean = true;
+      
+      public static var frameTimeForAsyncUIConstruction:int = 2;
+      
+      public static var packageFileExtension:String = "fui";
+      
+      public static var fontNameMap:Object = {};
+      
+      public function UIConfig()
       {
+         super();
       }
    }
 }
+

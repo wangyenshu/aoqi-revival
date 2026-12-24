@@ -7,7 +7,7 @@ The live battle module asks services of later years (双形态 精灵, skins, ti
 league) about every fighter: ServiceContainer.getService, which finds no row in the 2014 table and
 throws, stopping the battle. 2014 had none of these. Each stand-in implements the live interface
 (rebuild/gen/core) and answers as a service with nothing would: no forms, no skins (empty Arrays),
-0, false, "" or null, and does nothing; it is in library/interfaces (no module to download: its
+0, false, "" or null, and does nothing but call at once a callback it is given; it is in library/interfaces (no module to download: its
 row's module is ""). A row may name what some methods answer instead (name=value,…). Writes
 rebuild/src/interfaces/mmo/revival/standin/<id>2014.as and StandIns.as, which names them so that
 the compiler keeps them.
@@ -103,7 +103,11 @@ def main() -> int:
             seen_m.add(key)
             d = answers.get(mname, default(ret))
             ret_line = f"\n         return {d};" if d is not None else ""
-            body.append(f"      public function {acc or ''}{mname}({params}) : {ret}\n      {{{ret_line}\n      }}")
+            # A callback it is given is called at once (a service with nothing to show is done at
+            # once: the reward panel waits for the show-off service's onClose, for one).
+            calls = "".join(f"\n         if({n} != null)\n         {{\n            try\n            {{\n               {n}();\n            }}\n            catch(e:Error)\n            {{\n            }}\n         }}"
+                            for n in re.findall(r"(\w+)\s*:\s*Function", params)) if not acc else ""
+            body.append(f"      public function {acc or ''}{mname}({params}) : {ret}\n      {{{calls}{ret_line}\n      }}")
         used = {n for n in imports.values() if re.search(r"\b" + re.escape(n.rsplit(".", 1)[1]) + r"\b", "\n".join(body))}
         imp = "".join(f"   import {n};\n" for n in sorted(used | {iface, "flash.events.EventDispatcher", "mmo.interfaces.InitServiceEvent"}))
         text = (f"// REVIVAL: a stand-in written by tools/gen_standins.py: {why}\n"

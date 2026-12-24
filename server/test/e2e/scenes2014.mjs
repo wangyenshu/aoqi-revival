@@ -47,7 +47,7 @@ try {
     if (/^\[aoqi\] 这个场景打不开/.test(t)) opened = "\u0000fail";
     if (/ERROR/.test(t) && !/loader_res|ioError|onlineLimitMinute|HttpNotOk/.test(t) && errors.length < 5) errors.push(t.replace(/%c/g, "").split("\n").slice(0, 3).join(" | ").slice(0, 300));
   });
-  await page.goto(`http://127.0.0.1:${a.port}/?verbose=1&bootwait=400`);
+  await page.goto(`http://127.0.0.1:${a.port}/?verbose=1&bootwait=400&autologin=${encodeURIComponent("奥奇")}`);
   // 进入游戏 on the rebuilt start screen (login/LoginScreen.as: panel at 310,300; button at 95,142).
   await page.waitForTimeout(15000);
   const box = await page.locator("#stage").boundingBox();

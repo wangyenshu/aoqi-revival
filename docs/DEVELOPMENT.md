@@ -7,7 +7,7 @@
 | `game/` | 百田's files at the URLs the 2014 client asks for (`<host>/<path>`, a version query as `%3F<version>`), with `FILES.jsonl`. Not in the repository by default: `python3 tools/fetch_game.py` downloads it |
 | `rebuild/src/` | ActionScript of the rebuilt modules, one folder a module |
 | `rebuild/gen/core/` | the lost libraries' classes, written by `tools/gen_core.py` from the decompiled live libraries (in the repository: rebuilding them needs the live files and the decompiler) |
-| `rebuild/gen/map/`, `rebuild/gen/battle/` | the world map and the battle module, written by `tools/gen_module.py` from the decompiled live `map/map_service.swf` and `battle/battle.swf` with the patches of `tools/data/module-patches.json` |
+| `rebuild/gen/map/`, `weekly/`, `aoqiguide/`, `housefurniture/`, `battle/` | the world map, the 周刊, 奥奇指引, the house furniture service and the battle module, written by `tools/gen_module.py` from the decompiled live modules with the patches of `tools/data/module-patches.json` |
 | `rebuild/static/` | files the 2014 servers gave that are reconstructed (`login.9aoqi.com/start.xml`) |
 | `rebuild/build/` | `setup-toolchain.sh` (Apache Royale 0.9.12, playerglobal 10.1, JPEXS FFDec), `build-swf.sh`, `as3c.sh` |
 | `server/src/core/` | the emulator core (from aola-revival) |
@@ -16,7 +16,7 @@
 | `server/test/` | tests; `e2e/boot2014.mjs` boots the site in headless Chrome (screenshots, console, every request with its time); `e2e/scenes2014.mjs` visits every scene of the 2014 configuration (the switched-off ones too) and opens the world map; `e2e/hud2014.mjs` tries the rebuilt 2014 control bar (each button, with a picture; `--at x,y` names what is drawn at a point); `e2e/battle2014.mjs` gives 精灵 with the 工具箱, fights with the 沙盒 and, with `--wild --wildclick`, clicks a wild 精灵 of 风铃路口 (pictures of the battle, `--every`, `--lead`; `--bag` opens the page again and presses the game's 精灵 button) |
 | `web/` | the page (`index.html`, `boot.js`, `config.js`, `tools.js`: the 工具箱 and the 沙盒) |
 | `scripts/` | `build-static.mjs` (dist/), `serve.mjs` |
-| `tools/` | `live_archive.py` (dates and downloads the CDN's files), `make_game_root.py` (assembles `game/`), `restore_scene_art.py` (puts 2014 backdrops back into redrawn scenes, list in `data/scene-art-2014.json`), `pack_game.py` (tar files of `game/` for a release), `gen_hud_mask.py` (the shapes of the 2014 control bar in the January 2014 screenshot), `make_map_bar2013.py` (the world map's 2013 bar of common places, cut at build time; `--make-mask` once), `fetch_game.py`, `swfinfo.py`, `add_missing.py` (adds the later copies a boot asked for, or the service table needs), `boot_report.py` and `scene_report.py` (the tables of FEATURES.md), `gen_pets2014.py` and `gen_wild2014.py` (the server's 精灵 of 2014 and the scenes' wild 精灵, `server/src/game/sfs2014/data/`), `gen_standins.py` (the stand-ins of later services, `rebuild/src/interfaces/mmo/revival/standin/`); `data/`: the Wayback captures, the later copies used (`later.jsonl`), the later services kept (`later-services.txt`) and stood in for (`standin-services.txt`), the patches (`core-patches.json`, `module-patches.json`), the source list |
+| `tools/` | `live_archive.py` (dates and downloads the CDN's files), `make_game_root.py` (assembles `game/`), `restore_scene_art.py` (puts 2014 backdrops back into redrawn scenes, list in `data/scene-art-2014.json`), `pack_game.py` (tar files of `game/` for a release), `gen_hud_mask.py` (the shapes of the 2014 control bar in the January 2014 screenshot), `make_map_bar2013.py` (the world map's 2013 bar of common places, cut at build time; `--make-mask` once), `fetch_game.py`, `swfinfo.py`, `add_missing.py` (adds the later copies a boot asked for, or the service table needs), `boot_report.py` and `scene_report.py` (the tables of FEATURES.md), `gen_pets2014.py` and `gen_wild2014.py` (the server's 精灵 of 2014 and the scenes' wild 精灵, `server/src/game/sfs2014/data/`), `gen_standins.py` (the stand-ins of later services, `rebuild/src/interfaces/mmo/revival/standin/`), `cut_bag2014.py` (the 2014 精灵背包's buttons, cut at build time from the 2014 奥奇指引 book); `data/`: the Wayback captures, the later copies used (`later.jsonl`), the later services kept (`later-services.txt`) and stood in for (`standin-services.txt`), the patches (`core-patches.json`, `module-patches.json`), the source list |
 
 ## Building
 
@@ -73,13 +73,19 @@ python3 tools/gen_core.py --api work/api-surface.json --extra … --src <each de
 `--compile` builds `library/interfaces.swf` with `rebuild/build/build-core.sh` after each round
 (`rebuild/out/libswc/loader.swc` must be there: run `npm run build:swf` once first).
 
-The world map and the battle module are regenerated from the decompiled live `map/map_service.swf`
-and `battle/battle.swf` (`build-swf.sh` compiles the battle module with `AS3C_FLAGS=-strict=false`):
+The later modules rebuilt from their decompiled live copies are regenerated with `gen_module.py`
+(`build-swf.sh` compiles the battle module and 奥奇指引 with `AS3C_FLAGS=-strict=false`; the
+house furniture service's sources are its own with those of `house/housecommon.swf` added):
 
 ```bash
 python3 tools/gen_module.py --name map --src <decompiled map_service>/scripts --lib map/map_service.swf
+python3 tools/gen_module.py --name weekly --src <decompiled weekly/weekly>/scripts --lib weekly/weekly.swf
+python3 tools/gen_module.py --name aoqiguide --src <decompiled aoqiguide/aoqiguideservice>/scripts --lib aoqiguide/aoqiguideservice.swf
+python3 tools/gen_module.py --name housefurniture --src <decompiled house/housefurnitureservice + house/housecommon>/scripts --lib house/housefurnitureservice.swf
 python3 tools/gen_module.py --name battle --src <decompiled battle>/scripts --lib battle/battle.swf
 ```
+
+The drawn skins of the Flash components (`rebuild/src/uiskin`) come from `tools/gen_fl_skins.py`.
 
 The stand-ins of later services and the server's 精灵 tables:
 
@@ -87,10 +93,20 @@ The stand-ins of later services and the server's 精灵 tables:
 python3 tools/gen_standins.py            # from tools/data/standin-services.txt; then gen_service_config.py (above)
 python3 tools/gen_wild2014.py --cfg <decompiled 2014 config.swf>/binaryData
 python3 tools/gen_pets2014.py --contents <decompiled pet/petdictionarydata.swf>/scripts/mmo/pet/petdictionarydata/PetDictionaryDataContents.as
+python3 tools/gen_taskdefines2014.py --src <decompiled task/taskdefines.swf>   # the quest list module and data/tasks2014.json
+python3 tools/gen_seeds2014.py --src <decompiled library/materialdata.swf>/scripts/mmo/materialdata/PlantSeedData.as
 ```
 
+`gen_taskdefines2014.py` writes `rebuild/gen/taskdefines/` (the quest list of 2012–2014, built as
+`task/taskdefines`) and the server's quest table. The activity service (`rebuild/gen/newactivity`)
+is regenerated like the other later modules (`gen_module.py --name newactivity --src <decompiled
+newactivity/newactivityservice>/scripts --lib newactivity/newactivityservice.swf`; its patches leave
+out the libraries its own code does not use, with `"drop": true`).
+
 `gen_pets2014.py` keeps the 精灵 whose battle figure (`battleaction/action<race>`) is a 2014 file of
-`game/`: run it after `make_game_root.py`.
+`game/`, or a later copy when its 精灵 icon (`peticon/peticon<race>`) is a 2014 file: run it after
+`make_game_root.py`. The figures' dates come from `tools/live_archive.py head` over every 精灵 of the
+dictionary.
 
 ## Later copies the game asks for
 

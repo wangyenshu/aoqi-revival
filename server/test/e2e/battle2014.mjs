@@ -41,7 +41,7 @@ try {
   page.on("response", (r) => reqs.push(`${((Date.now() - tr) / 1000).toFixed(1)}\t${r.status()}\t${r.url()}`));
   process.on("exit", () => { try { writeFileSync(path.join(a.out, "requests.txt"), reqs.join("\n") + "\n"); } catch (e) { /* */ } });
   page.on("console", (m) => log.push(m.text().replace(/%c/g, "")));
-  await page.goto(`http://127.0.0.1:${a.port}/?verbose=1&bootwait=400`);
+  await page.goto(`http://127.0.0.1:${a.port}/?verbose=1&bootwait=400&autologin=${encodeURIComponent("奥奇")}`);
   await page.waitForTimeout(15000);
   // Stage points: the stage's box is read again each time (the panels scroll the page).
   const click = async (x, y) => {

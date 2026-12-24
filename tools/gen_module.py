@@ -4,7 +4,8 @@
 Some modules of the 2014 manifest are lost and only their live copies are left; when the live copy
 breaks on what the 2014 client gives it (a scene the 2014 configuration does not have …), it is
 rebuilt from its decompiled sources with small patches (tools/data/module-patches.json), each
-marked in the file it changes. rebuild/build/build-swf.sh compiles rebuild/gen/<name>.
+marked in the file it changes; a patch with "drop": true leaves a class out (one of the module's
+libraries that its own code does not use and that does not decompile to valid code). rebuild/build/build-swf.sh compiles rebuild/gen/<name>.
 
   python3 tools/gen_module.py --name map --src <decompiled map/map_service.swf>/scripts --lib map/map_service.swf
 """
@@ -34,6 +35,11 @@ def main() -> int:
             text = open(os.path.join(d, f), encoding="utf-8", errors="replace").read()
             head = f"// LATER: decompiled from the live {a.lib} (the 2014 copy is lost), written by tools/gen_module.py.\n"
             pt = patches.pop(cls, None)
+            if pt is None:
+                pt = next((q for k, q in patches.items() if k.endswith(".*") and cls.startswith(k[:-1]) and q.get("drop")), None)
+            if pt and pt.get("drop"):
+                # A class the module's own code never uses that does not compile (decompiled jumps).
+                continue
             if pt:
                 for old, new in pt["replace"]:
                     if old not in text:
@@ -47,6 +53,7 @@ def main() -> int:
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             open(dest, "w", encoding="utf-8").write(head + text)
             n += 1
+    patches = {k: v for k, v in patches.items() if not k.endswith(".*")}
     if patches:
         print(f"patches for classes not found: {sorted(patches)}", file=sys.stderr)
         return 1

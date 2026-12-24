@@ -31,6 +31,8 @@ package mmo.play
    import mmo.play.scene.SceneManager;
    import mmo.play.scene.SceneManagerEvent;
    import mmo.revival.ConfigCompat;
+   import mmo.interfaces.task.ITaskService;
+   import mmo.common.utils.panel.modaldialog.ModalDialogManager;
    import mmo.pet.petdictionarydata.PetDictionaryDataContentsUpdate;
    import mmo.pet.petdictionarydata.PetRecommendRedStarConfig;
 
@@ -38,6 +40,9 @@ package mmo.play
    {
       /** How long a service may take to be ready; the page may set another (aoqiRevivalBootWait). */
       public static var WAIT_MS:int = 6000;
+
+      /** The page's ?verbose=1: each service's start is logged too. */
+      public static var VERBOSE:Boolean = false;
 
       private var files:CustomLoader;
       private var queue:Array;
@@ -78,6 +83,18 @@ package mmo.play
          return "";
       }
       
+      /** Whether a configuration row is on now (the live BootLoader's checks, which later services
+       * call by this class's name): see ConfigCompat.checkXmlIsShow. */
+      public static function checkXmlIsShow(x:XML) : Boolean
+      {
+         return ConfigCompat.checkXmlIsShow(x);
+      }
+
+      public static function checkObjIsShow(o:Object) : Boolean
+      {
+         return ConfigCompat.checkObjIsShow(o);
+      }
+
       public static function log(msg:String) : void
       {
          trace("[boot] " + msg);
@@ -99,6 +116,7 @@ package mmo.play
          {
             if(ExternalInterface.available)
             {
+               VERBOSE = ExternalInterface.call("aoqiRevivalVerbose") === true;
                var w:* = ExternalInterface.call("aoqiRevivalBootWait");
                if(w != null && int(w) > 0)
                {
@@ -169,9 +187,10 @@ package mmo.play
             GlobalVariable.instance.setVar("3_11", e);
          });
          // … the player's VIP standing (VipExtension 21_1: the battle screen asks the VIP service
-         // whether the player is a VIP) and 精灵 (PJXExtension 2_1_10, the pet service's bag): the
-         // live services wait for them there.
-         for each(var pre:String in ["21_1", "2_1_10"])
+         // whether the player is a VIP), 精灵 (PJXExtension 2_1_10, the pet service's bag) and
+         // formations (2_2_10, the 战术 service's), friends (BuddyExtension 25_3) and quests
+         // (TaskExtension 6_0, the quest service's): the live services wait for them there.
+         for each(var pre:String in ["21_1", "2_1_10", "2_2_10", "25_3", "6_0"])
          {
             SocketClient.instance.addEventListener(pre, function(e:SocketClientEvent):void
             {
@@ -186,6 +205,9 @@ package mmo.play
             SocketClient.instance.sendXtMessage("MaterialExtension", "3_11", {});
             SocketClient.instance.sendXtMessage("VipExtension", "21_1", {});
             SocketClient.instance.sendXtMessage("PJXExtension", "2_1_10", {});
+            SocketClient.instance.sendXtMessage("PJXExtension", "2_2_10", {});
+            SocketClient.instance.sendXtMessage("BuddyExtension", "25_3", {});
+            SocketClient.instance.sendXtMessage("TaskExtension", "6_0", {});
             SocketClient.instance.getTime();
             SocketClient.instance.getStartInfo("revival");
          }
@@ -291,6 +313,10 @@ package mmo.play
             var sid:String = id;
             var start:Function = function():void
             {
+            if(VERBOSE)
+            {
+               log(self.phase + " " + sid + " starting");
+            }
             self.timer = setTimeout(finish, WAIT_MS);
             try
             {
@@ -450,6 +476,15 @@ package mmo.play
          {
             // The 2014 first room (config.swf?140929 <defaultRoom>); the live loadDefaultScene's
             // newbie and battle-power checks are of later years.
+            // … and a player still on the newbie quests starts where they are (the 2014 scene
+            // manager's loadDefaultScene: quest 0 in the 宠物中心's copy, quest 1 by its step).
+            var newbie:String = ConfigCompat.newbieScene();
+            if(newbie != "")
+            {
+               SceneManager.getInstance().loadTempScene(newbie, newbie);
+               log("loading the newbie quest's scene: " + newbie);
+               return;
+            }
             SceneManager.getInstance().loadScene(ConfigCompat.loginDefaultScene());
             log("loading the first scene: " + ConfigCompat.loginDefaultScene());
          }
@@ -508,10 +543,63 @@ package mmo.play
                }
                return "";
             });
+            // The page's 跳过引导: the newbie quest's guide (taskext/task1, a copy of January 2016: the
+            // 2014 one is lost) points at buttons of the bars and panels of 2016; where this game's
+            // do not match it, the player can end the step: the guide's masks are taken away, the
+            // open panels closed and the step finished (the quest goes on to its next step).
+            ExternalInterface.addCallback("aoqiRevivalSkipGuide", function():String
+            {
+               var removed:int = 0;
+               try
+               {
+                  var st:* = LayerManager.stage;
+                  for(var i:int = st.numChildren - 1; i >= 0; i--)
+                  {
+                     var cn:String = getQualifiedClassName(st.getChildAt(i));
+                     if(cn.indexOf("mmo.task1::") == 0 || cn.indexOf("mmo.task0::") == 0)
+                     {
+                        var mc:* = st.getChildAt(i);
+                        try
+                        {
+                           mc.stop();
+                        }
+                        catch(e10:Error)
+                        {
+                        }
+                        st.removeChildAt(i);
+                        removed++;
+                     }
+                  }
+                  ModalDialogManager.getInstance().clearAll();
+                  var tasks:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+                  for each(var id:int in [0, 1])
+                  {
+                     if(tasks.isUserTaskDoing(id))
+                     {
+                        var key:String = id + "_" + tasks.getUserTask(id).curStepId;
+                        tasks.finishTask(key);
+                        return "finished " + key + ", " + removed + " guide pieces taken away";
+                     }
+                  }
+               }
+               catch(e9:Error)
+               {
+                  return e9.message;
+               }
+               return "no newbie quest is going on";
+            });
             // For the automated runs (server/test/e2e/hud2014.mjs): closes the panels open in the
-            // app layer, so that the next button can be tried.
+            // app layer and the modal dialogs, so that the next button can be tried.
             ExternalInterface.addCallback("aoqiRevivalClosePanels", function():int
             {
+               // The later panels (FairyGUI, AQGPanel) are modal dialogs of the top layer.
+               try
+               {
+                  ModalDialogManager.getInstance().clearAll();
+               }
+               catch(e8:Error)
+               {
+               }
                var app:* = LayerManager.getBaseApp();
                var n:int = app.numChildren;
                while(app.numChildren > 0)

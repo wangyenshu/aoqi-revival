@@ -47,8 +47,13 @@ item and clothes folders …), 19,085 more names. 10,481 of them are files uploa
 (about 600 MB more). Then the skill effects of every 精灵 of 2014 (`battleeffect/effect<skill>`
 for the normal and unique skills of the 1,587 精灵 whose battle figure is a 2014 file,
 `tools/gen_pets2014.py`): 2,592 names, 2,577 of them uploaded in 2014 (226 MB; the numbered
-patterns had found the others). With them the archive holds **16,757 files of 2012–2014,
-1,313 MB**: battle actions, buffs and effects (6,302), items, clothes and pets' pictures (6,305), quests (575), NPC
+patterns had found the others). Then every 精灵's battle figure: the dates of all 9,459 of the
+live pet dictionary were asked (`battleaction/action<id>.swf`): 262 more figures uploaded before
+2015 (133 MB, special and NPC forms of 精灵 of those years), with the skill effects of their
+skills and of the 35 精灵 whose figure is later but whose 精灵 icon is of 2014 (471 more of 2014,
+93 MB), the unique skills' movies that survive (`battlemovie/`, 9 of 2014) and the four pages of
+the 2014 周刊 (`weekly/weekly127/`). With them the archive holds **17,502 files of 2012–2014,
+1,544 MB**: battle actions, buffs, effects and movies (7,044), items, clothes and pets' pictures (6,305), quests (575), NPC
 pictures (414), the 交互 scripts (1,018), the activities (306), the shops (203), the 精灵 system
 (202), the faces (`faceview/`, 24), message boxes, titles, bags and mounts (952) …
 

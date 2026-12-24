@@ -25,10 +25,11 @@ const { values: a } = parseArgs({
 mkdirSync(a.out, { recursive: true });
 // Stage points (the picture's + (1, −6); rebuild/src/controlbar).
 const BUTTONS = [
-  ["faces", 113, 530], ["tab", 222, 505], ["action", 385, 537], ["map", 453, 529], ["person", 528, 536],
-  ["pet", 597, 536], ["tactic", 661, 536], ["friend", 722, 536], ["house", 787, 536],
+  ["vip", 41, 534], ["faces", 113, 530], ["tab", 222, 505], ["action", 385, 537], ["map", 453, 529], ["person", 528, 536],
+  ["pet", 597, 536], ["tactic", 661, 536], ["friend", 722, 536],
   ["energy", 927, 494], ["book", 922, 35], ["star", 931, 343], ["compass", 544, 18],
-  ["shop", 859, 536], // last: its failure dialog stays over the stage
+  ["shop", 859, 536],
+  ["house", 787, 536], // last: it leaves the scene for the house
 ];
 const server = spawn(process.execPath, [path.join(root, "scripts/serve.mjs"), "--port", a.port], { stdio: "ignore" });
 await new Promise((r) => setTimeout(r, 800));
@@ -48,7 +49,7 @@ try {
     log.push(t);
     if (t.includes("hud: the 2014 control bar is up")) barUp = true;
   });
-  await page.goto(`http://127.0.0.1:${a.port}/?verbose=1&bootwait=400`);
+  await page.goto(`http://127.0.0.1:${a.port}/?verbose=1&bootwait=400&autologin=${encodeURIComponent("奥奇")}`);
   await page.waitForTimeout(15000);
   const box = await page.locator("#stage").boundingBox();
   const click = async (x, y) => {
@@ -97,6 +98,7 @@ try {
     console.log(`${name}\t${said.length} lines\t${said[0] ?? ""}`);
     // Close what it opened: the faces by their button again, a dialog by its button, then Escape.
     if (name === "faces") await click(x, y);
+    if (name === "map" || name === "compass") await click(950, 14); // the world map's close button
     await page.keyboard.press("Escape");
     await page.evaluate(() => { try { return window.aoqiPlayer.aoqiRevivalClosePanels(); } catch (e) { return -1; } });
     await page.waitForTimeout(800);

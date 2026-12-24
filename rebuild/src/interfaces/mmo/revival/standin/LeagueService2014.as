@@ -23,6 +23,26 @@ package mmo.revival.standin
 
       public function getOtherLeagueInfo(param1:Function, param2:int, param3:Boolean = true, param4:Function = null) : void
       {
+         if(param1 != null)
+         {
+            try
+            {
+               param1();
+            }
+            catch(e:Error)
+            {
+            }
+         }
+         if(param4 != null)
+         {
+            try
+            {
+               param4();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function showOtherLeaguePanel(param1:int) : void
@@ -44,6 +64,16 @@ package mmo.revival.standin
 
       public function joinLeague(param1:int, param2:Function = null) : void
       {
+         if(param2 != null)
+         {
+            try
+            {
+               param2();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function enterLeagueScene(param1:String = "leaguehall", param2:int = -1) : void
@@ -76,26 +106,86 @@ package mmo.revival.standin
 
       public function getMyLeagueInfo(param1:Function, param2:Boolean = true) : void
       {
+         if(param1 != null)
+         {
+            try
+            {
+               param1();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function getMyLeagueMemberList(param1:Function) : void
       {
+         if(param1 != null)
+         {
+            try
+            {
+               param1();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function getMyBuildingList(param1:Function) : void
       {
+         if(param1 != null)
+         {
+            try
+            {
+               param1();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function getMyBuildingById(param1:int, param2:Function, param3:Boolean = true) : void
       {
+         if(param2 != null)
+         {
+            try
+            {
+               param2();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function showBuildingUpgradePanel(param1:int, param2:Function = null) : void
       {
+         if(param2 != null)
+         {
+            try
+            {
+               param2();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function invite(param1:String, param2:String, param3:Function, param4:int = -1) : void
       {
+         if(param3 != null)
+         {
+            try
+            {
+               param3();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function showApplyList() : void
@@ -127,6 +217,16 @@ package mmo.revival.standin
 
       public function getArsenalBuffIcon(param1:int, param2:int = 0, param3:int = 0, param4:Boolean = true, param5:Function = null) : Sprite
       {
+         if(param5 != null)
+         {
+            try
+            {
+               param5();
+            }
+            catch(e:Error)
+            {
+            }
+         }
          return null;
       }
 
@@ -154,6 +254,16 @@ package mmo.revival.standin
 
       public function chat(param1:String, param2:Boolean = false, param3:Function = null) : void
       {
+         if(param3 != null)
+         {
+            try
+            {
+               param3();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function showPublicityPanel() : void

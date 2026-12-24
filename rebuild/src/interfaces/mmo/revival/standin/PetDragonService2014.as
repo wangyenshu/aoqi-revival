@@ -31,6 +31,16 @@ package mmo.revival.standin
 
       public function showChooseDragonPanel(param1:Function = null, param2:String = null) : void
       {
+         if(param1 != null)
+         {
+            try
+            {
+               param1();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function handGainPetDragonCmd(param1:Boolean = false) : void
@@ -72,6 +82,16 @@ package mmo.revival.standin
 
       public function getDisplayPetDragonByUserName(param1:String, param2:Function = null) : void
       {
+         if(param2 != null)
+         {
+            try
+            {
+               param2();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
 
       public function getPetDragonDefine(param1:int) : PetDragonDefine

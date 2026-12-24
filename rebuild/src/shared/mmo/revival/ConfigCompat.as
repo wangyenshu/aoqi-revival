@@ -5,7 +5,10 @@ package mmo.revival
    import flash.utils.getDefinitionByName;
    import flash.utils.getQualifiedClassName;
    import mmo.config.ConfigReader;
+   import mmo.common.DateUtil;
+   import mmo.region.RegionInfo;
    import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.task.ITaskService;
 
    public class ConfigCompat
    {
@@ -118,6 +121,57 @@ package mmo.revival
          return n;
       }
 
+      /** The later ConfigReader.hasFilterActs (activities and scene scripts held back while a
+       * filter of activities loads): the 2014 configuration has no such filter, so false. */
+      public static function hasFilterActs() : Boolean
+      {
+         var c:Object = ConfigReader.instance;
+         return "hasFilterActs" in c ? Boolean(c["hasFilterActs"]) : false;
+      }
+
+      /**
+       * Whether a configuration row is on now (the live BootLoader's checkXmlIsShow, which the later
+       * scene script, activity and task services call; mmo.play.BootLoader names it too): its startTime and endTime against the
+       * server's clock, its region (the mainland's). REBUILT: the 2014 BootLoader is lost; the
+       * live one's checks of zones, Taiwan times and page parameters are left out (none of them
+       * applies to the single-player revival).
+       */
+      public static function checkXmlIsShow(x:XML) : Boolean
+      {
+         if(x == null)
+         {
+            return true;
+         }
+         return checkObjIsShow({
+            "startTime":String(x.@startTime),
+            "endTime":String(x.@endTime),
+            "region":(x.@region == undefined ? undefined : String(x.@region))
+         });
+      }
+
+      /** The same for a row read into an object. */
+      public static function checkObjIsShow(o:Object) : Boolean
+      {
+         if(o == null)
+         {
+            return true;
+         }
+         var now:Number = DateUtil.getServerTimeInMS();
+         if(o["startTime"] && String(o["startTime"]) != "" && now < DateUtil.parseDate(String(o["startTime"]), true).getTime())
+         {
+            return false;
+         }
+         if(o["endTime"] && String(o["endTime"]) != "" && now > DateUtil.parseDate(String(o["endTime"]), true).getTime())
+         {
+            return false;
+         }
+         if(o["region"] != undefined && String(o["region"]).split(",").indexOf(RegionInfo.region) == -1)
+         {
+            return false;
+         }
+         return true;
+      }
+
       public static function getSceneOffline(name:String) : Boolean
       {
          return false;
@@ -167,6 +221,35 @@ package mmo.revival
 
       /** The first room after the login: the 2014 configuration's <defaultRoom> for a player of
        *  level 1–30 (config.swf?140929: square, 31–60 heropalace, 61–100 guoqing2014). */
+      /** The scene a player on the newbie quests starts in, or "" (the 2014 SceneManager
+       *  .loadDefaultScene; the steps of quest 1 by the scenes of its scripts, taskext/task1). */
+      public static function newbieScene() : String
+      {
+         try
+         {
+            var tasks:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+            if(tasks == null)
+            {
+               return "";
+            }
+            if(tasks.isUserTaskDoing(0))
+            {
+               return "petcentercopy";
+            }
+            if(tasks.isUserTaskDoing(1))
+            {
+               var scenes:Array = ["petcentercopy", "petcentercopy", "petcentercopy", "formationcentercopy",
+                  "formationcentercopy", "formationcentercopy", "hospital", "hospital", "heropalace"];
+               var step:int = tasks.getUserTask(1).curStepId;
+               return step >= 1 && step < scenes.length ? String(scenes[step]) : "petcentercopy";
+            }
+         }
+         catch(e:Error)
+         {
+         }
+         return "";
+      }
+
       public static function loginDefaultScene() : String
       {
          return "square";

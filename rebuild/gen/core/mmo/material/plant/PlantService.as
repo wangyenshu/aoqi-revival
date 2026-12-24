@@ -1,4 +1,5 @@
 // LATER: decompiled from the live material_materialservice.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+// REVIVAL: patched (tools/data/core-patches.json): the 2014 PlantService made the player's farm info only from a 42_1 it no longer asks for at start; the farm module (a later copy) reads getMyFarmInfo() and fills it in, so it is made empty when first asked for.
 package mmo.material.plant
 {
    import flash.display.DisplayObject;
@@ -120,6 +121,10 @@ package mmo.material.plant
       
       public function getMyFarmInfo() : UserFarmInfo
       {
+         if(this.userFarmInfo == null)
+         {
+            this.userFarmInfo = new UserFarmInfo(UserInfo.userName);
+         }
          return this.userFarmInfo;
       }
       

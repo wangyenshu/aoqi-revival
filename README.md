@@ -29,11 +29,11 @@ Early. What works now:
   login screen has been found, so its start screen stands on the 2014 client's
   own picture: the full-screen picture of the 2014 loader (the dragon and
   小奥奇), with a login panel in the gold frame of that loading screen.
-- 进入游戏 connects to the game server in the page and logs in with the 2014
+- Entering a 角色 connects to the game server in the page and logs in with the 2014
   protocol (salt `0x58`): the server answers `logOK` and the client reads it.
-- The classes of the lost libraries that the 2014 modules use (4,469, from the
+- The classes of the lost libraries that the 2014 modules use (4,613, from the
   live libraries' decompiled code, `rebuild/gen/core`) and the 2014 service
-  table (243 services) are rebuilt; after the login the game loads `play.swf`
+  table (259 services) are rebuilt; after the login the game loads `play.swf`
   (rebuilt), the 2014 boot files and services behind the 2014 loading screen.
 - The first room, 奥奇广场 (`square`), opens with the player in it. Under the
   game, the page has a travel bar: 世界地图 opens the world map, and a list of
@@ -45,11 +45,14 @@ Early. What works now:
   their 2012–2014 pictures), and the world map only as its live copy (its
   places of later years are hidden).
 
-- The 2014 interface: the control bar along the bottom (表情, chat line, 动作,
+- The 2014 interface: the control bar along the bottom (VIP, 表情, chat line, 动作,
   地图, 人物, 精灵, 战术, 好友, 小屋, 商城, 能量), the place plate with the scene's
   name and the 周刊 and 指引 icons, rebuilt from a game screenshot of January
   2014 that survives inside a 2014 file (the 2014 modules are lost; the live
-  ones need FairyGUI). The chat line talks to the room.
+  ones need FairyGUI). The chat line talks to the room; the buttons open their
+  panels (the later designs where the 2014 ones are lost): the user card, the 精灵
+  bag, the friends, the mall, the energy panel, the 2014 周刊 of 29 September 2014
+  and the 2013 奥奇指引. A new player wears the red 新手 set of 2014 and has 小爆.
 - 奥奇广场 looks as it did in 2014 again: the live scene file has a picture
   redrawn after 2014, so its backdrop is rebuilt from that same January 2014
   screenshot (`tools/restore_scene_art.py`).
@@ -60,15 +63,33 @@ Early. What works now:
 - Battles: the wild 精灵 of the 2014 configuration stand in their scenes (风铃路口's 一叶兽 …);
   click one to fight it. The battle module is the live one rebuilt for the 2014 client, with the
   2014 loading screen, backgrounds, battle figures and skill effects; the server fights by simple
-  rules of this project (the 2014 server is lost). Under the game, the 工具箱 gives any 精灵 of
-  2014 at a level (the first three of the bag fight) and the 沙盒 sets up a fight against 精灵
-  of your choice (both are for testing, as in aola-revival).
+  rules of this project (the 2014 server is lost). Under the game, the 工具箱 gives any of the
+  1,884 精灵 of 2012–2014 at a level (the first three of the bag fight) and the 沙盒 sets up a
+  fight against 精灵 of your choice (both are for testing, as in aola-revival).
 
-Not yet: the player wears nothing (the starting clothes of 2014 are not known), battles bring
-nothing (no catching, experience or evolution) and the game's own 精灵 panel does not open,
-several buttons of the bar open nothing yet (their services wait for server
-answers or stop on an error), other scenes redrawn after 2014 (the town around
-奥奇广场) still show their later pictures, for want of a clean 2014 picture. [docs/FEATURES.md](docs/FEATURES.md) lists each service and scene
+- The login shows the 角色 kept in the browser, at most three, as the 2014 login showed the last
+  three accounts: pick one, delete one, or 创建角色 as a boy or a girl (the red or pink 新手
+  clothes) with a name. A new world's calendar starts on 1 October 2014.
+- A new player starts with the newbie quests: the comic, the opening fight, 乐飞 in the 精灵中心,
+  the reward and the guide (the newbie scripts that survive are the copies of 2016: where their
+  guide points at a later layout, the page's 跳过引导 ends the step). The 576 quests of 2012–2014
+  are listed in the quest panel and kept by the server; NPCs stand in the scenes with their talk
+  and quest marks; the activities of autumn 2014 put their things in the scenes.
+- Battles bring experience, levels and evolution, and may catch the wild 精灵; the server keeps
+  the player's things (金币 …), the 小屋 and the 农场.
+- 家园: the 小屋 with its furniture (家具摆设), the house bar of the four NPC houses (林林奇, 诗诗,
+  乐乐, 咚咚) to visit, and the 农场: its first-visit lesson, a present of seeds, planting, picking.
+- The 2014 精灵背包 is rebuilt: no copy and no screenshot of the whole bag survives, so it is put
+  together after the parts the 2014 奥奇指引 book shows (the row of 精灵 balls, the 精灵's card
+  with its buttons, the item grid, 全体恢复), with the book's own pictures of its buttons; the
+  loading screen shows the official site's promotion of the week of 29 September 2014.
+
+Not yet: 战术's panel stops on an error and 动作 has nothing to do (no 2014 actions survive); the
+小屋 and the 农场 are to be tried in the game; the activities' rewards and the mini-games are
+being worked on (the plan in [docs/FEATURES.md](docs/FEATURES.md) lists what the 2014 files hold
+of each); other scenes
+redrawn after 2014 (the town around 奥奇广场) still show their later pictures, for want of a
+clean 2014 picture. [docs/FEATURES.md](docs/FEATURES.md) lists each service and scene
 and the plan. The archive of the 2012–2014 files that 百田's CDN still serves is
 made (see [docs/ARCHIVE.md](docs/ARCHIVE.md)); how it works is in
 [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md).

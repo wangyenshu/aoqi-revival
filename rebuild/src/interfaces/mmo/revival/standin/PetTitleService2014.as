@@ -29,11 +29,31 @@ package mmo.revival.standin
 
       public function getTitleMovie(param1:int, param2:Number = 0, param3:Number = 0, param4:ApplicationDomain = null, param5:Function = null) : Sprite
       {
+         if(param5 != null)
+         {
+            try
+            {
+               param5();
+            }
+            catch(e:Error)
+            {
+            }
+         }
          return null;
       }
 
       public function playTitleBattleDemo(param1:int, param2:Function = null) : void
       {
+         if(param2 != null)
+         {
+            try
+            {
+               param2();
+            }
+            catch(e:Error)
+            {
+            }
+         }
       }
    }
 }

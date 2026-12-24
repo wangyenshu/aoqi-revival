@@ -9,6 +9,12 @@ import type { FramingSpec } from "../../core/framing.ts";
 import { installAnswers } from "./answers.ts";
 import { installBattles } from "./battle.ts";
 import { type ClientMsg, type SfsVar, type WireUser, S, decodeClientFrame, encodeVar } from "./protocol.ts";
+import { installActivities } from "./activities.ts";
+import { installFarm } from "./farm.ts";
+import { installPets } from "./pets.ts";
+import { installHouse } from "./house.ts";
+import { installMaterials } from "./materials.ts";
+import { installTasks } from "./tasks.ts";
 
 /** int32 length counting the bytes after it. */
 export const SFS2014_FRAMING: FramingSpec = {
@@ -34,6 +40,32 @@ export const sfs2014Codec: Codec = {
 
 /** The zone the rebuilt login names (login/LoginScreen.as ZONE). */
 export const ZONE = "aoqi";
+
+/**
+ * A new player's clothes: the shadow, vest and base head and body every figure is drawn on
+ * (clothes 2, 5, 6, 7 of the material data) and the red 新手 set: the hair-like 新手帽子 (worn where
+ * the hair is: clothes type 1), clothes and shoes (8, 10, 11, the first of the six colours a 2014
+ * player chose from).
+ */
+/** The first day of a new world's calendar: 1 October 2014, 10:00 China time (UTC+8). */
+export const ERA_START = Date.UTC(2014, 9, 1, 2, 0, 0);
+
+export const STARTER_AVATAR = "2;5;6;7;8;10;11";
+/** A girl's starting clothes: the base figure and the pink 新手 set (14 hood, 12 clothes, 13 shoes). */
+export const STARTER_AVATAR_GIRL = "2;5;6;7;14;12;13";
+export const MAX_PROFILES = 3;
+
+export function starterAvatar(gender: number): string {
+  return gender === 1 ? STARTER_AVATAR_GIRL : STARTER_AVATAR;
+}
+
+/** The room's players are told of a change of the player's variables (their own client too). */
+export function setVar(s: Session, p: PlayerState, name: string, value: string | number | boolean): void {
+  const v = encodeVar(name, value);
+  p.vars.set(name, v);
+  if (p.room) for (const m of p.room.members) m.sendBytes(S.userVarsUpdate(p.room.id, p.id, [v]), "uVarsUpdate");
+  else s.sendBytes(S.userVarsUpdate(-1, p.id, [v]), "uVarsUpdate");
+}
 
 export interface PlayerRecord {
   id: number;
@@ -71,9 +103,13 @@ export class World {
   private nextRoomId = 1;
   private readonly online = new Set<PlayerState>();
   private readonly emu: Emulator;
+  /** The game's calendar, as milliseconds to add to the real clock (see now()). */
+  private eraOffset = 0;
+  private readonly eraReady: Promise<void>;
 
   constructor(emu: Emulator) {
     this.emu = emu;
+    this.eraReady = this.loadEra();
     emu.onConnect((s) => {
       // The client discards everything up to the first "<…>\0" (the policy file of the era).
       s.sendBytes(S.policy(), "sfs2014: policy (client discards it)");
@@ -84,6 +120,28 @@ export class World {
       const p = this.player(s);
       if (p) this.online.delete(p);
     });
+  }
+
+  /**
+   * The game's time. The 2014 game and its later modules read the server's date (activities by
+   * their dates, the newbie quest's version, the rare wild 精灵's hours), so the game keeps the
+   * calendar of the 2014 configuration: a new world starts on 1 October 2014 (10:00, China time,
+   * the configuration being that of 30 September) and runs on with the real clock from then on
+   * (meta/eraOffset in the store). A clock given an anchor (the page's ?date=, the tests) is used
+   * as it is.
+   */
+  now(): Date {
+    if (!this.emu.clock.real) return this.emu.clock.now();
+    return new Date(Date.now() + this.eraOffset);
+  }
+
+  private async loadEra(): Promise<void> {
+    const kept = (await this.emu.store.get("meta/eraOffset")) as number | undefined;
+    if (typeof kept === "number") this.eraOffset = kept;
+    else {
+      this.eraOffset = ERA_START - Date.now();
+      await this.emu.store.set("meta/eraOffset", this.eraOffset);
+    }
   }
 
   private wire(s: Session): WireUser | null {
@@ -142,7 +200,7 @@ export class World {
   private async handle(s: Session, msg: ClientMsg): Promise<void> {
     switch (msg.kind) {
       case "login":
-        return this.login(s, msg.zone, msg.user);
+        return this.login(s, msg.zone, msg.user, msg.pass);
       case "hit":
         return;
       case "logout": {
@@ -198,37 +256,81 @@ export class World {
     }
   }
 
-  private async login(s: Session, zone: string, user: string): Promise<void> {
+  /**
+   * The players kept in this browser (the login screen's three 角色), the last to play first:
+   * name, number, gender (0 boy, 1 girl), clothes worn, when made and last played.
+   */
+  async profiles(): Promise<{ name: string; id: number; gender: number; avatar: string; created: number; last: number }[]> {
+    const out = [];
+    for (const k of await this.emu.store.keys("player/")) {
+      const r = (await this.emu.store.get(k)) as PlayerRecord | undefined;
+      if (!r) continue;
+      out.push({
+        name: r.name, id: r.id, gender: Number(r.gender) || 0, avatar: typeof r.avatar === "string" && r.avatar ? r.avatar : starterAvatar(Number(r.gender) || 0),
+        created: r.created, last: Number(r.lastLogin) || r.created,
+      });
+    }
+    return out.sort((a, b) => b.last - a.last);
+  }
+
+  /** Deletes a kept player (the login screen's 删除). */
+  async deleteProfile(name: string): Promise<boolean> {
+    const key = `player/${encodeURIComponent(name)}`;
+    if (!(await this.emu.store.get(key))) return false;
+    await this.emu.store.delete(key);
+    return true;
+  }
+
+  private async login(s: Session, zone: string, user: string, pass = ""): Promise<void> {
+    await this.eraReady;
     const name = user.trim();
     if (zone !== ZONE) return void s.sendBytes(S.logKO(`没有这个区：${zone}`), "logKO");
     if (!name || [...name].length > NAME_MAX) return void s.sendBytes(S.logKO("奥奇名字要有1到16个字。"), "logKO");
     const key = `player/${encodeURIComponent(name)}`;
     let record = (await this.emu.store.get(key)) as PlayerRecord | undefined;
     if (!record) {
+      // A new 角色: the login screen's 创建角色 sends the gender as "g=0" (boy) or "g=1" (girl) in the
+      // password, which the page does not use otherwise. At most three are kept, as the 2014 login
+      // showed the last three.
+      if ((await this.emu.store.keys("player/")).length >= MAX_PROFILES) {
+        return void s.sendBytes(S.logKO(`最多只能有${MAX_PROFILES}个角色，请先删除一个。`), "logKO");
+      }
+      const gender = /(^|&)g=1(&|$)/.test(pass) ? 1 : 0;
       const next = ((await this.emu.store.get("meta/nextId")) as number | undefined) ?? 10001;
-      record = { id: next, name, created: this.emu.clock.now().getTime() };
+      record = { id: next, name, created: this.now().getTime(), gender, avatar: starterAvatar(gender) };
       await this.emu.store.set("meta/nextId", next + 1);
       await this.emu.store.set(key, record);
-      s.note(`sfs2014: new player ${name} (#${record.id})`);
+      s.note(`sfs2014: new player ${name} (#${record.id}, ${gender ? "girl" : "boy"})`);
     }
+    record.lastLogin = this.now().getTime();
+    await this.emu.store.set(key, record);
     const p: PlayerState = { id: record.id, name, vars: new Map(), record };
     p.vars.set("n", encodeVar("n", name));
     // The room's players are drawn from these (DefaultPlayerGenerator): the nickname and the
-    // clothes worn (ids separated by ";"; none yet: the 2014 starting clothes are not known).
+    // clothes worn (ids separated by ";"; a new player wears the starting clothes).
+    if (typeof record.avatar !== "string" || record.avatar === "") record.avatar = starterAvatar(Number(record.gender) || 0);
     p.vars.set("nn", encodeVar("nn", name));
-    p.vars.set("avatar", encodeVar("avatar", typeof record.avatar === "string" ? record.avatar : ""));
+    p.vars.set("avatar", encodeVar("avatar", record.avatar as string));
+    // The 精灵 that follows the player (PetFollowManager: "<race>,<shiny>", or "" for none).
+    p.vars.set("fp", encodeVar("fp", typeof record.follow === "string" ? record.follow : ""));
     const old = this.player(s);
     if (old) this.online.delete(old);
     s.data[PLAYER] = p;
     this.online.add(p);
     s.note(`sfs2014: ${name} (#${record.id}) logged in`);
-    s.sendBytes(S.ext({ _cmd: "logOK", id: record.id, n: name, lastLoginTime: this.emu.clock.now().getTime() }), "logOK");
+    s.sendBytes(S.ext({ _cmd: "logOK", id: record.id, n: name, lastLoginTime: this.now().getTime() }), "logOK");
   }
 }
 
 export function installSfs2014(emu: Emulator): World {
   const w = new World(emu);
   installAnswers(w);
+  installMaterials(w);
   installBattles(w);
+  installTasks(w);
+  installHouse(w);
+  installFarm(w);
+  installPets(w);
+  installActivities(w);
   return w;
 }

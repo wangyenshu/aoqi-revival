@@ -12,21 +12,27 @@ Status words: **works**, **starts** (loads and runs, but waits for or lacks what
 | Part | Status | Notes |
 | --- | --- | --- |
 | Start page, loader, manifest, configuration | works | the 2014 originals from the Wayback Machine |
-| Loading screen | works | the 2014 loader's own picture; its framed picture (`loader_res.swf?140929`) is lost |
-| Libraries (`library/*`, `material/*`) | starts | rebuilt: 4,469 classes of the live libraries (2,168 of them stubs: mostly the live loader's), FairyGUI's classes as empty shells, the service container of 百田's framework, the 2014 service table (243 services, 6 of them stand-ins of later services that answer "none"); `uiskin` and `materialdata` are the live copies |
-| Login | works | rebuilt; the panel stands on the 2014 loader's picture (no picture of the 2014 login screen survives) |
+| Loading screen | works | the 2014 loader's own picture; its framed picture (`loader_res.swf?140929`) is lost: REBUILT with the promotion of the week of the 2014 client, the official site's banner 天空霸王圣光飞龙震撼登场 of 28 September 2014 (Wayback Machine), in place of the CDN copy's promotions of 2026 |
+| Libraries (`library/*`, `material/*`) | starts | rebuilt: 4,613 classes of the live libraries (2,182 of them stubs: mostly the live loader's; FairyGUI whole), the Flash components of 2014 (`fl.*`, from 2014 files) with drawn skins, the service container of 百田's framework, the 2014 service table (259 services, 21 of them stand-ins of later services that answer "none"); `uiskin` and `materialdata` are the live copies |
+| Login, 角色 | works | rebuilt; the panel stands on the 2014 loader's picture (no picture of the 2014 login screen survives). As the 2014 login showed the last three accounts and made a new one by choosing a boy or a girl (the 2014 activation): the 角色 kept in this browser (at most three) to pick, 删除 to remove one, 创建角色 with 男孩 / 女孩 (the red or the pink 新手 clothes) and a name (随机 gives one). The page's `?autologin=<name>` logs in at once (the automated tests) |
 | Game server in the page | starts | login, rooms (join, leave, user variables, chat), the server's time, the start info, the player's things and clothes (a new player's: none), the VIP standing (not a VIP), the player's 精灵, battles; any other request gets its command back with nothing else |
 | Boot after the login (`play.swf`) | starts | rebuilt: the 72 boot files load (10 of 2014, 62 later copies) and 4 resource libraries of 2014, the 113 services of the configuration start (table below) |
-| First room (`square`, the 2014 `<defaultRoom>` for levels 1–30) | works | opens with the player in it (no clothes yet); its picture is the 2014 one again (RECONSTRUCTED from a January 2014 screenshot: the live file's is redrawn), its code the live scene service |
+| First room (`square`, the 2014 `<defaultRoom>` for levels 1–30) | works | opens with the player in it (a new player wears the red 新手 set of 2014: hood, clothes, shoes); its picture is the 2014 one again (RECONSTRUCTED from a January 2014 screenshot: the live file's is redrawn), its code the live scene service |
 | Every other scene | works for most | the page's travel bar (under the game) goes to any of the 392 scenes of 2012–2014 the 2014 configuration names: its 347 active rows and the 45 it had switched off (opened again); 352 of the 388 whose files survive open in the automated visit (43 of the 45 switched-off ones), 11 do not, 25 were not open after their wait (mostly the mini-games); 4 files are lost (table below) |
 | Scene pictures | mostly 2014 | the scene files are exports of 2024 or later; 37 backdrops are confirmed as the 2012–2014 ones, 奥奇广场's is put back from 2014, the town around it looks redrawn (see "The 2014 look of the scenes") |
 | World map | works | the page's 世界地图 button and the bar's 地图; the live map (the 2014 one is lost), rebuilt so that the places of later years, which the 2014 configuration does not know, are hidden; its bar of common places is the 2013 one (RECONSTRUCTED from a January 2013 screenshot: 星辉圣殿, VIP殿堂, 奥奇广场, 商业街, 奥奇学院, 妙妙集市, 星神馆, 中心大道, 家族大联盟), with the "you are here" head; its search lists no 精灵 (the 精灵 dictionary needs a later data library) |
 | Walking, exits | works | click to walk; walking into an exit goes to the next scene (奥奇广场's boat → 商业街, its right end → 奥奇学院 …); an exit of a later scene file to a place of later years is left shut; on the restored 奥奇广场 the player walks on the 2014 plaza |
 | Music | works | each scene plays its 2014 piece (`mu` of the configuration, `music/ms_*`, 22 of the 23 pieces survive); the few rows without one, misspelt or with the lost `ms_zuma` play the town's `ms_home`; the page's 音乐 button switches it off and on |
-| Control bar, chat line, place plate, side icons | works | REBUILT from a January 2014 game screenshot (the 2014 modules are lost, the live ones are FairyGUI): the chat line talks to the room (the 2014 talk bubble), the place plate names the scene, 地图 opens the world map; several buttons' services do not open their panels yet (see "The 2014 interface") |
+| Control bar, chat line, place plate, side icons | works | REBUILT from a January 2014 game screenshot (the 2014 modules are lost, the live ones are FairyGUI): the chat line talks to the room (the 2014 talk bubble), the place plate names the scene; every button opens its panel but 战术 and 动作 (see "The 2014 interface") |
 | Activity HUD (`CommonHud`) | starts | REBUILT stand-in, so that the services that ask for it start; no activity icons (the 2014 list is lost) |
-| Battles | works | the live battle module, rebuilt from its decompiled copy for the 2014 client (its 2014 copy is lost): the 2014 loading screen, battle backgrounds, battle figures and skill effects; the battle fought by the server by simple rules of this project (RECONSTRUCTED: the 2014 server and its rules are lost); the result panel, then back to the scene. Wild 精灵 stand in the scenes of the 2014 configuration (`wpconfig`, 81 scenes); clicking one fights it. Not yet: catching, experience, evolution, items |
-| 工具箱, 沙盒 (under the game) | works | not of 2014, for testing (as in aola-revival): the 工具箱 gives any of the 1,587 精灵 of 2014 at a level into the player's bag (the first three fight; the game's own bag shows them from the next login); the 沙盒 fights 精灵 of one's choice, or the wild 精灵 of the scene, with no reward |
+| Battles | works | the live battle module, rebuilt from its decompiled copy for the 2014 client (its 2014 copy is lost): the 2014 loading screen, battle backgrounds, battle figures and skill effects; the battle fought by the server by simple rules of this project (RECONSTRUCTED: the 2014 server and its rules are lost); the result panel, then back to the scene. Wild 精灵 stand in the scenes of the 2014 configuration (`wpconfig`, 81 scenes); clicking one fights it. A win gives the fighting 精灵 experience (levels, and evolution along the pet dictionary's line: 小爆 → 爆爆 at 20 → 爆爆龙 at 50) and may catch the wild one (the battle's catch panel; it joins the bag, or the warehouse past six) (RECONSTRUCTED rules). Quest opponents fight too. Not yet: items |
+| Game calendar | works | a new world starts on 1 October 2014 (10:00, China time), the day after the 2014 configuration's, and runs on with the real clock (kept in the browser): the activities, the newbie quest's version, the rare wild 精灵 go by the 2014 dates; `?date=` sets another day |
+| 任务 (quests) | works for the newbie quests | the 576 quests of 2012–2014 (the live quest list cut to them, with the newbie quests of before 2016: `task/taskdefines` REBUILT), their 254 scripts (`taskext/`: 130 of 2014 from the CDN, 24 later copies), the quest panel of before 2018 (`taskpanel/taskpanel`). The server keeps each player's quests: opening (the ones that open by themselves too), steps, finishing with a reward (RECONSTRUCTED: 金币; the newbie quest's partner 小元), the steps the server checks (beating, catching 精灵, a quest's opponents). The newbie quests (the copies of 2016: the 2014 ones are lost) play: the comic, the opening fight, 乐飞's talk, the reward, the control bar with its locked buttons, the guide (its holes were placed for the bar of 2015: the 2014 bar follows them) |
+| NPCs | starts | the scene NPCs stand in their scenes with their pictures and quest marks; clicking one shows its talk (the NPC panel's pictures: a later copy); menus to test |
+| 家园: 小屋 | starts | the server's house (the house, the furniture placed in each room, saving changes, another house); a new player has the 奥奇小屋 with its fixed things, wallpaper and floor (RECONSTRUCTED); to test in the game |
+| 家园: 农场 | starts | the server's farm (lands, planting, growing by the game's clock, picking into the bag, weeding, opening land for 金币; RECONSTRUCTED rules, the seeds of the client's table); the farm classes no longer stubbed; to test in the game |
+| Activities | starts | the activity service rebuilt for the 2014 configuration's 72 activities (the later lists it looked for are absent: none); the login's activity scripts no longer open their panels at once (their later copies are purchase promotions) |
+| 工具箱, 沙盒 (under the game) | works | not of 2014, for testing (as in aola-revival): the 工具箱 gives any of the 1,884 精灵 of 2012–2014 (section below) at a level into the player's bag (the first three fight; the game's own bag shows them from the next login); the 沙盒 fights 精灵 of one's choice, or the wild 精灵 of the scene, with no reward |
 
 ## The scenes of 2014
 
@@ -97,19 +103,19 @@ survives as image 98 of `interactext/spshieldfrog/frogcollectchipgame_res.swf` (
 | Part | Now |
 | --- | --- |
 | Chat line, send button, 聊天记录 (◀ and the tab) | works: says to the room (the 2014 talk bubble over the player, `play_res.swf`), the log keeps the room's messages |
-| 表情 | starts: the panel opens and asks the 2014 face service for the 2014 faces (`faceview/`); they do not show yet |
-| 动作 | lost: says its 2014 file is lost |
+| 表情 | works: the 2014 faces (`faceview/`, January 2014) over the player |
+| 动作 | lost: says so. The 2014 action panel is lost, and the clothes of 2012–2014 (`skin/a0000xx` …) hold only standing and walking frames (40 a part: 8 directions × 5), so the sitting and dancing of later figures cannot be drawn with them |
 | 地图, compass of the plate | works: the world map (see below) |
-| 人物 | starts: the user card service opens, its tips picture (`TipsView_Res`) is missing |
-| 精灵 | starts: the pet bag service has the player's 精灵 (the 工具箱's); its panel, a later module, asks for ten more later services (星盘, 源兽, 元魂 …) and does not open |
-| 战术 | not tried again since `PetDataService` loads (it failed for want of it) |
-| 好友 | starts: `buddylist_res.swf` is lost |
-| 小屋 | fails: the later house module needs `fl.containers.ScrollPane` |
-| 商城 | fails: 进入商城失败 (the later mall needs `InstanceSelector`) |
-| 能量 | starts: the energy service; its panel's pictures (`energy/energyservice_res.swf`) are lost |
-| Place plate | works: the scene's name |
-| 周刊 (book), 指引 (star) | start: the weekly and the guide services; neither shows a panel yet (the weekly stops on an error). Which icon opened which panel in 2014 is a guess |
-| VIP badge | works: grey unless the player is a VIP |
+| 人物 | works: the user card (a later design, 个人信息) with the player's figure, name, number and battle power; its later tabs (勋章, 称号 …) are empty |
+| 精灵 | works: REBUILT, the 2014 精灵背包 (no copy and no screenshot of the whole bag survives; the 2014 奥奇指引 book shows its parts, and its buttons are the book's own pictures): the row of the bag's 精灵 as orange balls (head, level, 出阵, name, health), 全体恢复, the card of the chosen 精灵 (figure, gender, name, 系别 tag) with 锻炼 / 入库 / 跟随 / 坐骑 / 道具, its numbers (详细资料: the later info panel; 设为首发), and the grid of items for 精灵 (经验果 give experience) |
+| 战术 | fails: the 2014 manifest's panel files load and the server keeps the formations (a new player has learned 格挡阵, 小爆 in its middle); the later panel then stops while fixing a formation (`value is not a function` in `FormationBase.fixPos`) |
+| 好友 | works: the friend panel (empty: 单机模式 has no other players) |
+| 小屋 | works: the player's house (its 2014 furniture placed, 家具摆设, rooms), the house bar of the four NPC houses (林林奇, 诗诗, 乐乐, 咚咚), visiting them; the 农场 (farm) with its first-visit lesson, its present of seeds, planting, picking, weeding, the friends' ranking (the player alone) |
+| 商城 | works: the later mall shows the items the material data prices, with the player in its fitting room; buying is not answered yet; the item pictures are later copies |
+| 能量 | works: the energy panel (a later design) |
+| 周刊 (book) | works: the 2014 issue, 奥奇快报第127期 (its four pages of 29 September 2014) |
+| 奥奇指引 (star) | works: its 2013 panel (奥奇攻略: recommended 精灵, the player's battle power) |
+| VIP badge | works: grey unless the player is a VIP; a click says that VIP is not part of the single-player revival |
 | Activity icons (`CommonHud`) | REBUILT stand-in: none shown (the 2014 list is lost; their pictures survive in `commonhud/hudres/`) |
 
 ## The 2014 look of the scenes
@@ -150,10 +156,13 @@ here" head that covered VIP殿堂 in the picture is painted out and the plate's 
 "Its file": `2014` the original, `later` a later copy (the date it was uploaded), `rebuilt`
 classes compiled into `library/interfaces.swf`, `stand-in` a class of `library/interfaces` in
 place of the later module, `missing` not on the CDN. "Boot now" is what the automated boot
-(`npm run e2e -- --login --seconds 170 --query "verbose=1&bootwait=400"`) logged;
+(`npm run e2e -- --login --seconds 120 --query "verbose=1&bootwait=400"`) logged;
 `tools/boot_report.py` writes the table from its console. Of the 113: 12 ready, 90 started late
 (the boot waits 0.4 s for each in the automated run, 6 s in the page, and starts a service when
-its module comes), 7 waiting for answers the server does not give yet, 4 stopped on an error.
+its module comes), 8 waiting for answers the server does not give yet, 3 stopped on an error
+(the quest extensions want the quest list, `task/taskdefines`, and the scene scripts' service
+stops on a call: steps 3 and 7 of the world's plan; a family service of later years).
+
 
 ### `<service>` (one after another)
 
@@ -167,7 +176,7 @@ its module comes), 7 waiting for answers the server does not give yet, 4 stopped
 | PetDataService | `pet/petdataservice` | later 2026-12 | started late (its module came after the boot went on) |
 | TaskService | `task/taskservice` | later 2026-12 | started late (its module came after the boot went on) |
 | FormationService | `formation/formationservice` | later 2026-12 | started late (its module came after the boot went on) |
-| MoneyService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
+| MoneyService | `material/materialservice` | rebuilt (live classes) | ready |
 | PetHatch | `pethatch/pethatch_service` | later 2025-07 | started late (its module came after the boot went on) |
 | VipGiftService | `vipgift/vipgift` | later 2025-07 | started late (its module came after the boot went on) |
 | RobotAssistService | `robot/robotassistservice` | later 2026-11 | started late (its module came after the boot went on) |
@@ -175,13 +184,13 @@ its module comes), 7 waiting for answers the server does not give yet, 4 stopped
 | BuddyService | `buddy/buddy` | later 2026-11 | started late (its module came after the boot went on) |
 | TitleService | `title/titleservice` | later 2025-11 | started late (its module came after the boot went on) |
 | NpcBuddy | `npcbuddy/npcbuddy` | later 2024-08 | started late (its module came after the boot went on) |
-| GatherService | `gather/gather` | later 2024-04 | started late (its module came after the boot went on) |
+| GatherService | `gather/gather` | later 2024-04 | waits (no answer it reads yet) |
 | TreasurePetFollowService | `—` | not in the live table | waits (no answer it reads yet) |
 | PlayerMoveStateService | `playermovestate/playermovestate` | 2014 2014-01 | waits (no answer it reads yet) |
 | RideService | `ridev2/ridev2` | later 2026-12 | started late (its module came after the boot went on) |
 | MasterService | `newmaster/newmasterservice` | later 2024-04 | started late (its module came after the boot went on) |
 | Transfiguration | `transfiguration/transfiguration` | later 2016-08 | started late (its module came after the boot went on) |
-| ShoppingPointService | `shoppingpoint/shoppingpointservice` | later 2025-01 | started late (its module came after the boot went on) |
+| ShoppingPointService | `shoppingpoint/shoppingpointservice` | later 2025-01 | waits (no answer it reads yet) |
 | MoodService | `mood/moodservice` | 2014 2014-07 | started late (its module came after the boot went on) |
 
 ### `<concurrentservice>` (together)
@@ -207,10 +216,10 @@ its module comes), 7 waiting for answers the server does not give yet, 4 stopped
 | FamilyItemService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
 | MaterialCountService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
 | StarGodItemService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
-| ShootCardService | `material/materialservice` | rebuilt (live classes) | ready |
+| ShootCardService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
 | PlantService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
 | DiscountCardService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
-| PlantSeedService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
+| PlantSeedService | `material/materialservice` | rebuilt (live classes) | waits (no answer it reads yet) |
 | PlantItemService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
 | FishService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
 | GuardStoneService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
@@ -218,7 +227,7 @@ its module comes), 7 waiting for answers the server does not give yet, 4 stopped
 | MoodCardService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
 | FlowerService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
 | FossilService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
-| AntiqueService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
+| AntiqueService | `material/materialservice` | rebuilt (live classes) | ready |
 | NobleScoreService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
 | HouseFishService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
 | AmountUpdateService | `material/materialservice` | rebuilt (live classes) | ready |
@@ -236,19 +245,19 @@ its module comes), 7 waiting for answers the server does not give yet, 4 stopped
 | AntiCheatService | `anticheat/anticheatservice` | later 2024-01 | started late (its module came after the boot went on) |
 | UserVariableMonitor | `uservariablemonitor/uservariablemonitor` | later 2019-12 | started late (its module came after the boot went on) |
 | FamilyService | `family/familyservice` | later 2026-11 | started late (its module came after the boot went on) |
-| QuestionBankService | `questionbank/questionbank` | later 2025-12 | waits (no answer it reads yet) |
+| QuestionBankService | `questionbank/questionbank` | later 2025-12 | started late (its module came after the boot went on) |
 | FamilyTaskService | `—` | not in the live table | waits (no answer it reads yet) |
 | FamilyTalkService | `familytalk/familytalk` | later 2017-06 | started late (its module came after the boot went on) |
 | InteractHelper | `interact/interacthelper` | later 2026-05 | ready |
 | RiddlingPetService | `riddlingpet/riddlingpetservice` | later 2024-06 | started late (its module came after the boot went on) |
 | FlyService | `fly/fly` | later 2019-07 | waits (no answer it reads yet) |
-| MasterItemService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
+| MasterItemService | `material/materialservice` | rebuilt (live classes) | ready |
 | SuperStarService | `superstar/superstar_service` | later 2026-11 | started late (its module came after the boot went on) |
 | BudDomainItemService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
-| RandomGuardStoneService | `material/materialservice` | rebuilt (live classes) | ready |
+| RandomGuardStoneService | `material/materialservice` | rebuilt (live classes) | started late (its module came after the boot went on) |
 | TeamService | `team/teamservice` | later 2025-12 | started late (its module came after the boot went on) |
 | XiuNuoCombineService | `newactivityext/newact20140919/xiunuocombine/xiunuocombine` | later 2024-10 | started late (its module came after the boot went on) |
-| ChatService | `chatv2/chatservicev2` | later 2026-12 | waits (no answer it reads yet) |
+| ChatService | `chatv2/chatservicev2` | later 2026-12 | started late (its module came after the boot went on) |
 | FaceService | `baseservice/face` | later 2024-01 | started late (its module came after the boot went on) |
 | NickNameCard | `nicknamecard/nicknamecardservice` | later 2026-12 | started late (its module came after the boot went on) |
 | NewActivityService | `newactivity/newactivityservice` | later 2026-12 | started late (its module came after the boot went on) |
@@ -262,7 +271,7 @@ its module comes), 7 waiting for answers the server does not give yet, 4 stopped
 | MessageBox | `messagebox/messagebox` | later 2026-05 | started late (its module came after the boot went on) |
 | MoneyCatService | `moneycat/moneycat` | later 2024-06 | started late (its module came after the boot went on) |
 | DoubleExchange | `interactext/activity20140613/doubleexchange/doubleexchange` | later 2016-06 | started late (its module came after the boot went on) |
-| FamilyMonster | `familymonster/service/familymonster` | later 2016-06 | ready |
+| FamilyMonster | `familymonster/service/familymonster` | later 2016-06 | started late (its module came after the boot went on) |
 | CommonHud | `commonhud/commonhud` | later 2026-11 | ready |
 | MarqueeService | `baseservice/marquee` | later 2026-02 | started late (its module came after the boot went on) |
 | SecretStore | `secretstore/secretstore` | later 2023-06 | started late (its module came after the boot went on) |
@@ -272,7 +281,7 @@ its module comes), 7 waiting for answers the server does not give yet, 4 stopped
 | DragonSoulService | `dragonsoul/dragonsoulservice` | later 2024-08 | started late (its module came after the boot went on) |
 | PetFBService | `petfb/petfbservice` | later 2024-04 | started late (its module came after the boot went on) |
 | AuctionService | `auction/auctionservice` | later 2023-08 | started late (its module came after the boot went on) |
-| PreLoadService | `preload/preloadservice` | later 2017-12 | init threw: Error #1009: Cannot access a property or method of a null object reference. |
+| PreLoadService | `preload/preloadservice` | later 2017-12 | started late (its module came after the boot went on) |
 | NewStarWarshipService | `newstarwarship/newstarwarshipservice` | later 2015-03 | started late (its module came after the boot went on) |
 | GoldDiamondClubService | `golddiamondclub/golddiamondclubservice` | later 2017-09 | started late (its module came after the boot went on) |
 | PetCollection | `petcollectionv4/petcollection` | later 2026-12 | ready |
@@ -283,15 +292,38 @@ its module comes), 7 waiting for answers the server does not give yet, 4 stopped
 | WarGodTest | `wargodtest/wargodtest_service` | later 2023-08 | started late (its module came after the boot went on) |
 | DreamTeam | `dreamteam/dreamteam` | later 2025-04 | ready |
 
+## 精灵 of 2012–2014
+
+Every 精灵 that the 2014 game could show is in the battles and the 工具箱: 1,884 of the 9,459 of
+the live pet dictionary (`pet/petdictionarydata.swf`, which lists every 精灵 up to 2026). Which of
+them were in the game by the end of 2014 is read from the files (`tools/gen_pets2014.py`): the
+date of every one of the 9,459 battle figures was asked of the CDN (`battleaction/action<id>.swf`,
+`tools/live_archive.py head`), and a 精灵 counts when
+
+- its battle figure was uploaded before 2015 (1,849: the weekly new 精灵 up to 吉吉羊 of
+  30 December 2014, and their special forms), or
+- its figure was uploaded again later but its 精灵 icon (`peticon/peticon<id>.swf`) is a file of
+  before 2015 (35: 诺亚, 修尔, 帝释天, 英雄阿瑞斯, 神魔·修诺 …; their figures are later copies), or
+- it is a wild 精灵 of the 2014 configuration.
+
+The dictionary's own numbers (`dictionaryId`) follow the weekly releases, which confirms the
+cut: the last 精灵 numbered before 2015 is 吉吉羊 (1524). Left out: 精灵 whose figure the CDN no
+longer has (1,273 of all, 495 of them numbered like 2012–2014 ones: NPC-only and event forms such
+as 九仔, 南瓜幽灵, 小诺老爸), and those whose figure and icon are both of later years. Each one's
+skill effects (`battleeffect/effect<skill>.swf` of its normal and unique skill) are in `game/`
+(of 2014 where the CDN still has the 2014 file, else a later copy); a figure's buff pictures and
+its unique skill's movie (`battlemovie/`) are fetched where they survive, and a battle goes on
+without one that is lost.
+
 ## The 2014 content that survives
 
-Files uploaded before 2015 that the CDN still serves (16,757, 1,313 MB, `docs/ARCHIVE.md`), by
+Files uploaded before 2015 that the CDN still serves (17,502, 1,544 MB, `docs/ARCHIVE.md`), by
 what they are. They need the services above (and the server's answers) before they can be shown.
 
 | Content | 2014 files | Needs |
 | --- | --: | --- |
 | 交互 scripts of NPCs and activities (`interactext/`) | 1,018 | InteractService, InteractHelper, NpcService; the scenes |
-| Battle effects, actions, buffs and backgrounds (`battleeffect/`, `battleaction/`, `battlebuffer/`, `battlebg/`) | 6,302 | used by the battles (above): the battle figures and skill effects of the 1,587 精灵 of 2014 |
+| Battle effects, actions, buffs, movies and backgrounds (`battleeffect/`, `battleaction/`, `battlebuffer/`, `battlemovie/`, `battlebg/`) | 7,044 | used by the battles (above): the battle figures and skill effects of the 1,884 精灵 of 2012–2014 |
 | Activities of 2014 (`newactivityext/`, `commonhud/hudres/`, `chargeactivity/`, `zodiacchalleng/` …) | 306 | NewActivityService, CommonHud, each activity's server side |
 | 精灵 (`fairy/`, `fairyicon/`, `fairyfb/`) | 202 | the fairy service of 2014 survives whole (`fairy/fairyservice`) |
 | Items, clothes, pets' pictures (`item/`, `skin*/`, `suitview/`, `peticon/`, `petegg/`) | 6,305 | the material services (rebuilt), the user's bag on the server |
@@ -306,28 +338,103 @@ what they are. They need the services above (and the server's answers) before th
 ## Plan
 
 Each step is done when the automated runs show it (`npm run e2e -- --login`,
-`node server/test/e2e/scenes2014.mjs --map`); the tables above are regenerated from them
-(`tools/boot_report.py`, `tools/scene_report.py`).
+`node server/test/e2e/scenes2014.mjs --map`, `node server/test/e2e/hud2014.mjs`); the tables above
+are regenerated from them (`tools/boot_report.py`, `tools/scene_report.py`).
 
 1. **Every boot service ready.** For each of the 113: read what its init waits for (the later
-   module's code) and answer it in the server (`server/src/game/sfs2014/answers.ts`) with the
-   values of a new player; fix what stops on an error:
-   - later modules built on FairyGUI (`Illegal override of dispose`, `initComponents`: their
-     panels extend FairyGUI's classes, which the 2014 client lacks; the chat, the HUD, the arena,
-     the 精灵 collection): load the live FairyGUI library for them, or rebuild their 2014 panels;
-   - `fl.controls.*` (Flash components a few later modules use, `TextArea`, `CellRenderer`) —
-     take them from a library that has them;
-   - the three services in no live row (`FamilyTaskService`, `TreasurePetFollowService`,
-     `VipInviteService`) — rebuild, or leave out of the boot.
-2. **The player in the room.** The clothes of a new player of 2014 (the starting outfit), walking
-   and the other players (user variables `pt`, `ms`). The control bar and the chat are rebuilt;
-   next, the panels its buttons open (table "The 2014 interface").
+   module's code) and answer it in the server with the values of a new player; fix what stops on
+   an error (the boot table above lists those still late or failing).
+2. **The control bar's panels** (table "The 2014 interface"): done but for 战术's panel (the
+   later panel stops on a formation fix), 动作 (no 2014 actions survive) and the 小屋's contents
+   (step 4 of the world's plan).
 3. **The scenes that stop half way** (table above): each needs a later service whose module
-   does not load yet (FairyGUI) or an answer of the server.
-4. **精灵 and battles.** Battles and wild 精灵 work; next: catching, experience, evolution and
-   skills learnt with the levels (from the pet dictionary's tables), the 精灵 bag's panel, the
-   2014 精灵 system (`fairy/`).
-5. **Quests and activities of 2014**, from the surviving files, newest first (September 2014).
+   does not load yet or an answer of the server.
+4. **精灵 of 2012–2014** (section below): every 精灵 of those years in the battles and the
+   工具箱, with its figure, skills and effects.
+5. **The world's life**: NPCs, wild 精灵, 任务, 家园 and NPC houses, activities, mini-games (next
+   section, in its order).
 6. **Saves**: export and import, as in aola-revival.
 7. **More 2014 scene pictures**: a clean 2012–2014 screenshot of each scene of the town
    (中心大道, 商业街 …) would let `tools/restore_scene_art.py` put it back like 奥奇广场.
+
+## Plan: the world's life (NPCs, wild 精灵, 任务, 家园 and NPC houses, activities, mini-games)
+
+The scenes open, battles work and the control bar's buttons open their panels; what the 2014 world
+still lacks is what lived in it. This plan lists, from the 2014 files themselves, everything of
+that kind the game had in September 2014, and the steps to bring each back. It is worked through
+in the order below, one part at a time; each part ends with an automated run that shows it
+(a test under `server/test/`, an e2e run under `server/test/e2e/`) and its row in "Now" updated.
+
+### The sources
+
+| What | 2014 source (survives) | Size |
+| --- | --- | --- |
+| NPCs: who they are | `config/config.swf?140929` → `NpcConfig` `<npcmap>` | 454 NPCs (id, name) |
+| NPCs: where they stand | `NpcConfig` `<scenenpc>`: scene, NPC, x, y, `type` (`scene`: always there; `task`: there while a quest needs them), `v` | 781 places in 163 scenes (45 `scene`, 736 `task`) |
+| NPCs: what they say | `NpcConfig` `<defaulttalk>` (lines by NPC, with the face to show) and `<npcmenu>` (an NPC's menu: 阵型学习, 选购服装, 物品回收 …) | 86 talks (128 lines), 19 menus (48 choices) |
+| NPCs: their pictures | `npcview/npc<id>.swf` | 414 files of 2014 |
+| Wild 精灵 | `DocClass__wpconfigXml` `<locations>` (where they stand), `<wildinfos>` (scene, how many at once, each fight's 精灵, level, chance), `<rareinfos>` (rare ones at set dates and hours) | 73 scenes of places, 83 scenes of 精灵, 3 rare ones |
+| 任务 (quests) | the quest modules `taskext/` (122 of 2014), their panels `taskpanelres/` (152), backgrounds `taskpanelbg/`, tips `tasktips/`; the quest list `task/taskdefines.swf` survives only as the live copy (2026), which also lists the quests of later years | the quests whose `taskext` file is of 2014 |
+| 家园: the player's 小屋 (house) | the 2014 table's house services (`house/houseservice`, `furnituredecorator`, `houseinterfaceservice`, `cleanrubbishservice`, `pettrainingservice`: live copies), the houses `furniture/b<n>.swf` (live copies), furniture (`material` type 2) and the furniture shops (家具店 and its three floors, 家具山: scenes of 2014) | the `home` scene |
+| 家园: the 农场 (farm) | `farm/` modules of 2014 (`farmservice`, `farminterface`, `farmplant`, `farmvisit`, `farmshop_res`, `farmbulletin_res` …, files of 2014 in the manifest; live copies), seeds and crops in the 2014 `bconfig` (`farm_*_seeds`, `farmguard`) | the `farm` scene |
+| NPC houses | the four NPC houses of the 2014 configuration: `npchouse2` 林林奇的小屋, `npchouse3` 乐乐的小屋, `npchouse52` 诗诗的小屋, `npchouse174` 咚咚的小屋 (`scene/npchouse/`, files in `game/`) | 4 scenes |
+| Scene scripts (交互) | `DocClass__iconfigXml`: for each scene, the scripts it runs (`interactext/…`, `stock/stockservice` …) | 395 scripts (328 files) in 222 scenes; 193 of the files are in the archive |
+| Activities | `DocClass_newactivityconfig` (the activities of the season: `newactivityext/newact2014…/…`), `DocClass_newactivitysceneobjectconfig` (their things standing in the scenes, with the point, layer and tip) | 72 activities; 50 scene things in 31 scenes |
+| Mini-games | `bconfig` `<gameking>`: 10 games, each with the scene it stands in (光之修炼 zuma, 摘星高手, 飞天杰伦, 绝绝闯天关, 冲上云霄, 飞人跨栏, 极限滑板, 精灵密码, 精灵连连看, 果宝爱吃豆); the game files `game/*.swf` (9 in the 2014 manifest) | 10 games |
+
+### Order of work
+
+Each step names what the client asks (read from the later module that does it, decompiled into
+`dec/later-mods/`), what the server answers (`server/src/game/sfs2014/`), and what shows it works.
+
+1. **NPCs in the scenes.** `NpcService` (live module, in the boot) places NPCs from the
+   configuration's `<scenenpc>`. Make it start (it is passed over in the boot now: find what it
+   waits for), then: the `scene` NPCs stand in their scenes with their `npcview` pictures; a
+   click shows their `<defaulttalk>` lines; NPCs with a `<npcmenu>` show its choices, each
+   opening its service (阵型学习 → the 战术 study panel, 选购服装 → the clothes shop, 物品回收 …;
+   a choice whose service is missing says so). `task` NPCs appear when step 3 needs them.
+   Shown by: an e2e run visiting the 45 scenes with `scene` NPCs, a picture of each, clicking one
+   NPC in each.
+2. **Wild 精灵, completely.** Today the 81 scenes of `wildinfos` have their fights and clicking
+   a wild 精灵 fights it. Still to do: `num` at once and their `locations` points (the server
+   tells the client which stand where), the chance `p` of each, the rare ones (`rareinfos`, by
+   date and hour of the player's clock), catching (the battle's 捕捉 with 精灵球, the caught 精灵
+   into the bag, or the warehouse when the bag is full), the experience and the level gained by
+   the fighting 精灵 (the pet dictionary's experience table), evolution at its level, skills
+   learnt by level, and the 精灵 bag's numbers (hp after a fight, healing at 精灵中心 / the
+   魔法泉水). Shown by: server tests per rule, an e2e run catching a 精灵 and seeing it in 精灵.
+3. **任务.** `TaskService` and `TaskExtManager` (live modules, boot). The quest list: take from
+   the live `task/taskdefines` the quests that the 2014 files have (their `taskext` module or
+   panel of 2014), in their 2014 order; the newbie quest chain first (it introduces 小爆, the
+   formations, the map). Server: the player's quests (accepted, step, done), their rewards
+   (items, 奥币, experience, 精灵). Each quest's script is its `taskext` module of 2014 (or the
+   live copy when the 2014 one is lost). Shown by: tests of the quest state, an e2e run doing
+   the newbie chain.
+4. **家园: the 小屋.** The house loads now as far as its scene (`house/housefurnitureservice` is
+   rebuilt so that it finds its house classes); next: the server's house (`26_1` the furniture
+   placed, `26_1_2` the rooms, `26_4` entering), the furniture bag, placing and moving furniture,
+   the furniture shops (家具店 …) selling the 2014 furniture, visits. Shown by: an e2e run
+   entering the 小屋, buying a piece in 家具店 and placing it.
+5. **家园: the 农场.** The farm modules (`farm/`): the field, seeds from the farm shop, growing
+   by the player's clock, harvest into the bag, the farm guards of `bconfig`. Shown by: an e2e
+   run planting and, with the clock moved on, harvesting.
+6. **NPC houses.** The four scenes open already as scenes; their NPCs (step 1), their scene
+   scripts (step 7) and their furniture (they are houses built like the player's: the house
+   services of step 4 draw them). Shown by: a picture of each with its owner standing in it.
+7. **Scene scripts (交互).** Each scene's `iconfig` scripts: `InteractService` and
+   `InteractHelper` load them when the scene opens. Load the 193 surviving ones of 2014 (the 135
+   lost ones are listed, the live copy used where one survives); each script's server requests
+   get answers. Shown by: an e2e visit of the 222 scenes with no script error, the list of the
+   scripts that need a server answer, and those answers.
+8. **Activities.** `NewActivityService` (live, boot): the 72 activities of the 2014
+   configuration, newest first (those of September 2014: 昵称卡, 圣龙的考验, 兑钻送海神波塞冬 …),
+   their things in the scenes (`newactivitysceneobjectconfig`: 50 in 31 scenes), their panels
+   (`newactivityext/`, 205 files of 2014) and their server side (rewards by the player's clock;
+   anything paid with real money is shown but cannot be bought). Shown by: pictures of the scene
+   things, each activity's panel opening.
+9. **Mini-games.** `GameService` and the 10 games of `<gameking>`: each opens from its scene
+   (`etSceneName`), plays, and its score is kept (the game king's ranking, the player alone in
+   单机模式); rewards by score. Shown by: an e2e run opening each game.
+
+Parts the control bar still lacks (`战术`'s panel, `动作`) are in "The 2014 interface"; the 精灵
+of 2012–2014 that are not yet in the battles are counted in "精灵 of 2012–2014".

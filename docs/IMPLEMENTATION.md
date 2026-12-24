@@ -53,14 +53,18 @@ them, and each becomes an SWC the later modules compile against
 | Module | Document class | Now |
 | --- | --- | --- |
 | `library/util` | `mmo.common.Util` | stand-in |
-| `library/interfaces` | `mmo.interfaces.ServiceContainer` | the service container and builder of 百田's framework (the 2013 奥拉星 `library/interfaces`, whose container the 2014 loader calls the same way: `ServiceContainer.instance.tryGetService`; REVIVAL: a service the table lacks is left out with a note in the console instead of thrown, by `tryGetService`); the 2014 service table (`ServiceConfig`, 243 services, stand-ins of 6 later ones among them); REVIVAL: `tryGetService` takes the later fifth argument, and the later names `tryGetServiceToDomain`, `getService4BL`, `initService`; and every class of the lost libraries the 2014 modules name, with what those need (`rebuild/gen/core`, 4,469 classes, see below) |
+| `library/interfaces` | `mmo.interfaces.ServiceContainer` | the service container and builder of 百田's framework (the 2013 奥拉星 `library/interfaces`, whose container the 2014 loader calls the same way: `ServiceContainer.instance.tryGetService`; REVIVAL: a service the table lacks is left out with a note in the console instead of thrown, by `tryGetService`); the 2014 service table (`ServiceConfig`, 259 services, stand-ins of 21 later ones among them: services of later years that the later modules ask for and that answer "none", `tools/gen_standins.py`); a class of the later configuration that the later 商城 reads by name, with empty lists (`mmo.config.BuyMaterialConfig`); REVIVAL: `tryGetService` takes the later fifth argument, and the later names `tryGetServiceToDomain`, `getService4BL`, `initService`; and every class of the lost libraries the 2014 modules name, with what those need (`rebuild/gen/core`, 4,613 classes, see below) |
 | `library/common` | `mmo.common.DocClass` | stand-in |
 | `library/socketserver` | `mmo.ServerClient` | 百田's socket library (the 2013 奥拉星 one: SmartFoxServer-style binary protocol); the salt comes from the 2014 loader (`[88]`) |
 | `library/socketclient`, `material/avatarservice`, `materialservice` | as the live copies name them | stand-ins (their classes are in `library/interfaces`) |
 | `library/uiskin`, `library/materialdata` | | the live copies (later copies: the UI skins and the material tables; they need nothing of the live loader) |
 | `play` | `mmo.play.DocPlay` | the boot after the login (`BootLoader`): the socket client, the player's things (`3_11`, kept for the material services), the 72 files of `<play>`, the 113 services of `<service>`, `<concurrentservice>` and `<sceneInitService>` (each module downloaded first), the scene service, then the first scene. REVIVAL: a service not ready within 400 ms is passed over and started when its module comes; a service whose start asks for another one gets that one's module first (`NEEDS`: the task service needs the activity HUD); each step is logged in the page's console (`[aoqi boot]`); the page's travel bar can go to any scene and open the world map (`aoqiRevivalGoto`, `aoqiRevivalOpenMap`); for the automated runs `aoqiRevivalClosePanels` and `aoqiRevivalWhatIsAt(x, y)` (the display objects at a stage point) |
 | `map/map_service` | `mmo.map.DocClass` | the world map: the live copy (the 2014 one is lost) rebuilt from its decompiled code (`tools/gen_module.py`, `rebuild/gen/map`) with the patches of `tools/data/module-patches.json`: the places of later years, which the 2014 configuration does not know, are hidden instead of stopping the map; the recent places are kept by `ConfigCompat` |
-| `controlbar/controlbar` | `mmo.controlbar.DocClass` | REBUILT: the 2014 control bar (`ControlBarService`, `IControlBarService`; the 2014 module is lost, the live one is FairyGUI). Its pictures are cut at build time from a January 2014 game screenshot (image 98 of `interactext/spshieldfrog/frogcollectchipgame_res.swf`, uploaded 2014-01-09) with a mask of its parts (`rebuild/src/controlbar/art/hud2014-mask.png`, made by `tools/gen_hud_mask.py`: the bar, the place plate, the 周刊 book, the 指引 star), placed where they were (picture + (1, −6)). The bar's buttons call the services the 2014 buttons opened (表情, 聊天记录, 地图, 人物, 精灵, 战术, 好友, 小屋, 商城, 能量; 动作 says its 2014 file is lost); the chat line sends to the room (`say`) and the chat log keeps the room's messages; the plate shows the scene's name (`SceneManagerEvent.SCENE_RENDER`) and its compass opens the map |
+| `weekly/weekly` | `mmo.weekly.DocClass` | 周刊: the live copy rebuilt the same way, opening the newest 2014 issue that the 2014 configuration names (`<weekly>weekly127</weekly>`, 奥奇快报第127期: `weekly/weekly127/aoqiweekly127_1…4.swf`, files of 29 September 2014) instead of the later configuration's catalog `weekly` |
+| `aoqiguide/aoqiguideservice` | `mmo.aoqiguide.DocClass` | 奥奇指引: the live copy rebuilt, its `showMainPanel` (empty in the live game) opening the manager's main panel again (`aoqiguide/aoqiguidepanel_res`, November 2013); its drop list's scroll bar skins (`Tp_…`) are drawn ones (`rebuild/src/uiskin`); compiled without the strict type checks |
+| `house/housefurnitureservice` | `mmo.housefurniture.DocClass` | the house furniture service, rebuilt with the house base classes of `house/housecommon` its houses extend; its configuration is made when the house scene first asks for a house's class (the scene asks it with `getService`, before an init) |
+| `petpackage/petpackage2014` | `mmo.petpackage2014.DocClass` | REBUILT: the 2014 精灵背包 (`IPetPackage`; the 2014 `petpackage/petpackage` is lost, the CDN's is of 2026). No screenshot of the whole bag was found; the 2014 奥奇指引 book (`catalog/aoqiguide/aoqiguide2.swf`, the pages "如何使用经验果" and of healing) shows its parts: the row of 精灵 (image 320), the card of one 精灵 with its buttons (image 309), its item grid (image 316) and 全体恢复 (image 93). Its buttons are those pictures, cut at build time by `tools/cut_bag2014.py`; the rest is drawn in their colours: the balls of the row (head, `lv` badge, 出阵, name, health), the card (figure, gender, name plate, a metal tag of the 系别), the numbers of the chosen 精灵 and the item grid. Its actions go through the pet data service (`IPetDataService`: order, warehouse, follow, heal, the later info panel) and the item service (`useMaterial`). RECONSTRUCTED: the layout and the numbers field |
+| `controlbar/controlbar` | `mmo.controlbar.DocClass` | REBUILT: the 2014 control bar (`ControlBarService`, `IControlBarService`; the 2014 module is lost, the live one is FairyGUI). Its pictures are cut at build time from a January 2014 game screenshot (image 98 of `interactext/spshieldfrog/frogcollectchipgame_res.swf`, uploaded 2014-01-09) with a mask of its parts (`rebuild/src/controlbar/art/hud2014-mask.png`, made by `tools/gen_hud_mask.py`: the bar, the place plate, the 周刊 book, the 指引 star), placed where they were (picture + (1, −6)). The bar's buttons call the services the 2014 buttons opened (表情, 聊天记录, 地图, 人物, 精灵, 战术: the first formation panel, the one of the 2014 manifest's `formation/mainpanel_res`; 好友; 小屋: the house furniture service is loaded first; 商城, 能量; the VIP badge says VIP is not part of the single-player revival; 动作 says its 2014 panel is lost and the 2014 clothes have no frames for actions); the chat line sends to the room (`say`) and the chat log keeps the room's messages; the plate shows the scene's name (`SceneManagerEvent.SCENE_RENDER`) and its compass opens the map |
 | `commonhud/commonhud` | `mmo.commonhudv2.DocClass` | REBUILT stand-in for the activity HUD (`ICommonHud`; the 2014 module is lost, the live one is FairyGUI): the services that ask for it when they start (the task service) get it; it shows no activity icons (the 2014 list of them is lost) |
 | `login/loginservice` | `mmo.login.login.DocClass` | `LoginService.startPlay()` shows the start screen (`LoginScreen`: the 2014 loader's full-screen picture, image 134 of `loader.swf?20140930`, taken at build time, and a login panel) and logs in to `127.0.0.1:9339`, zone `aoqi` |
 
@@ -74,15 +78,39 @@ storage, clock, recorder). `server/src/game/sfs2014/` is the 2014 game:
   frames: `int32 length | u8 handler | …`, extension answers as AMF3 objects.
 - `server.ts`: the world. It sends the policy file the client discards, and
   answers the zone login with `logOK` (`id`, `n`, `lastLoginTime`): a new name
-  is a new player, saved under `player/<name>`. Rooms (SmartFoxServer's joinRoom,
-  leaveRoom, user variables and chat), one a scene.
-- `answers.ts`: the answers to the boot's requests (the server's time, the start
-  info, offline mail, the player's things `3_11`, the clothes worn `3_0_1`, the VIP standing
-  `21_1`). `battle.ts`: the battles, the player's 精灵 (`2_1_10`) and the page's 工具箱 (see
-  Battles). Any other
-  request gets its command back and nothing else, so a service waiting for it goes on; it is
-  logged (`sfs2014: unhandled …`). The players of a room are drawn from their user variables:
-  the server sets `nn` (the name) and `avatar` (the clothes worn: none yet).
+  is a new player, saved under `player/<name>` (at most three, `MAX_PROFILES`; the login
+  screen's 创建角色 sends the gender as `g=0` / `g=1` in the password, which sets the starting
+  clothes: the red or the pink 新手 set). `profiles()` and `deleteProfile()` serve the login
+  screen through the page (`aoqiRevivalProfiles`). Rooms (SmartFoxServer's joinRoom,
+  leaveRoom, user variables and chat), one a scene. The game's time is `now()`: the real clock
+  moved to a calendar that starts on 1 October 2014 for a new world (`meta/eraOffset`), or the
+  page's `?date=`.
+- `answers.ts`: the answers to the boot's and the panels' requests: the server's time, the
+  start info, offline mail, the player's things `3_11`, the clothes worn `3_0_1` and put on or
+  taken off `3_0_3` (the `avatar` user variable changes with them), the saved suits
+  (`3_0_8`–`3_0_10`), the VIP standing `21_1`, the user card `17_0`, the highest battle power
+  `17_9` (奥奇指引), QQ pictures `17_14` (none), the friend list `25_3` (empty), the house
+  (`26_1_1`, `26_4`), rooms made for the player (`creatJoinRoom`), nicknames. `battle.ts`: the
+  battles, the player's 精灵 (`2_1_10`), the formations (`2_2_10`–`2_2_14`) and the page's 工具箱
+  (see Battles); experience, levels, evolution and catching after a win (`gainExp`, `tryCatch`,
+  `2_1_13`, `2_1_0`/`2_1_2` pushes), quest opponents (`2_3_2`).
+- `materials.ts`: the player's things by material type (`3_11`; changes pushed as `3_0` under a
+  change set, which the reward panel shows). `tasks.ts`: the quests of 2012–2014
+  (`data/tasks2014.json`, written with the quest list module by `tools/gen_taskdefines2014.py`):
+  `6_0`–`6_8` and the `6_4` pushes; the steps the server checks are moved on by the battle
+  server's `questEvent`. `house.ts`: the 小屋 (`26_1_1`–`26_1_5`, `26_4`), as the 2014 furniture
+  decorator asks for it. `farm.ts`: the 农场 (`42_*`), as the farm module asks for it, with the
+  seeds of `data/seeds.json` (the client's PlantSeedData), and its bar (`42_11`–`42_14`: the
+  friends' ranking, visits, the first visit's present of seeds). `activities.ts`: the configurable
+  activities (`1007_1`), with the newbie quest's opening fight (activity 51). `pets.ts`: the 精灵
+  bag's actions (`2_1_11` order and warehouse, `2_1_12` the 精灵 that follows, `2_1_16`–`2_1_18`
+  healing, `3_1_0` an item used on a 精灵: the 经验果 give experience); a 精灵 is in the bag (the
+  first six not in the warehouse) or in the warehouse (`wh`).
+- Any other request gets its command back and nothing else, so a service waiting
+  for it goes on; it is logged (`sfs2014: unhandled …`). The players of a room are drawn from
+  their user variables: the server sets `nn` (the name) and `avatar` (the clothes worn: a new
+  player's are `STARTER_AVATAR`, the base figure and the red 新手 set of 2014: hood, clothes,
+  shoes — clothes 2, 5, 6, 7, 8, 10, 11 of the material data).
 
 ## Battles
 
@@ -96,7 +124,8 @@ and vigour after it). The 2014 battle module (`battle/battle`) and the 2014 serv
   (`rebuild/gen/battle`, `tools/data/module-patches.json`; compiled without the strict type
   checks, its code names Spine, which no 2014 battle uses). The patches: the Flash battle player
   only (the H5 one is later); the 2014 loader's battle loading screen; no Spine files; failed
-  files fall back on their defaults (`battleeffect/effect_default` …); the 2014 battle
+  files fall back on their defaults (`battleeffect/effect_default` …), and a lost buff picture or
+  unique skill movie (`battlebuffer/`, `battlemovie/`: most movies are lost) is left out; the 2014 battle
   backgrounds (`battlebg/`, the scene's own only when the 2014 manifest has it); the battle's
   text box a text field (`mmo.revival.BattleTextArea`: `fl.controls.TextArea` is in no
   library); the wild 精灵 is fought without the client's check of the formation (the server
@@ -107,18 +136,23 @@ and vigour after it). The 2014 battle module (`battle/battle`) and the 2014 serv
   years it asks about every fighter (双形态, skins, titles, 精灵 dragons, the league) are
   stand-ins that answer "none" (`tools/gen_standins.py`, `tools/data/standin-services.txt`,
   in `library/interfaces`, no module); so is the anti-addiction service (no limit). The VIP
-  service gets its answer (`VipExtension 21_1`: not a VIP) and the pet service its bag
-  (`2_1_10`) before the services start, as the live boot's `PreGetServerInfo` asks them. The
+  service gets its answer (`VipExtension 21_1`: not a VIP), the pet service its bag
+  (`2_1_10`), the formation service the formations (`2_2_10`) and the friend service its list
+  (`BuddyExtension 25_3`) before the services start, as the live boot's `PreGetServerInfo` asks
+  them. The
   resource libraries of 2014 that the lost `library/common` held (`library_res/common_res_progress`
   …: the waiting movie, the tips frame) are loaded with the `<play>` files.
 - **Server** (`server/src/game/sfs2014/battle.ts`, RECONSTRUCTED rules): a 精灵's numbers come
   from its level, job and rarity; each round every 精灵 standing acts, fastest first: its normal
   skill on the first enemy standing, its unique skill (twice as strong) when its vigour is full;
   5% of attacks miss, 10% are critical; at most 30 rounds. The 精灵 are the pet dictionary's
-  whose battle figure is a 2014 file (`tools/gen_pets2014.py` → `data/pets2014.json`: 1,587);
+  of 2012–2014: a battle figure uploaded before 2015, or a later figure with a 2014 精灵 icon
+  (`tools/gen_pets2014.py` → `data/pets2014.json`: 1,884, see FEATURES "精灵 of 2012–2014");
   the wild 精灵 of each scene are the 2014 configuration's (`wpconfig`, `tools/gen_wild2014.py`
-  → `data/wild2014.json`: 81 scenes). The player's team is the first three of the bag the
-  page's 工具箱 fills (the record's `pets`); a new player fights with 小爆.
+  → `data/wild2014.json`: 81 scenes). The player's team is the first three of the bag (the record's `pets`): a new player's bag
+  holds 小爆 (level 5), the 工具箱 adds to it. The formations (战术, RECONSTRUCTED): a new player
+  has learned 格挡阵 (formation 1 of `FormationImageConfig`) with the bag's 精灵 on its open
+  cells, the middle first; the others of 1–11 can be learned (`2_2_12`).
 - **Page.** The 工具箱 (领取精灵, the bag) and the 沙盒 (a fight against 精灵 of one's choice,
   the wild 精灵 of the scene) under the game (`web/tools.js`) call the server's toolbox
   (`window.aoqi.toolbox`) and the client's `aoqiRevivalCustomFight` / `aoqiRevivalWildFight`.
@@ -155,7 +189,7 @@ services the live code standing in for lost 2014 code asks for (`tools/data/late
 the scene service, which gives each scene's class, and the services the scenes ask for on
 entering); with `--game`, rows whose module is neither in `game/` nor rebuilt are left out (a
 module that cannot be downloaded stops the loader's queue; none is now), and the stand-ins of
-`tools/data/standin-services.txt` (see Battles): 243 services and the rebuilt login. Three services the 2014 configuration starts are in no live row
+`tools/data/standin-services.txt` (see Battles): 259 services and the rebuilt login. Three services the 2014 configuration starts are in no live row
 (`FamilyTaskService`, `TreasurePetFollowService`, `VipInviteService`).
 
 ## Scenes and the world map

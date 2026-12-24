@@ -1,11 +1,22 @@
-// REVIVAL: an empty shell of a later engine's class (tools/gen_core.py); the 2014 client has no such engine.
+// LATER: decompiled from the live library_fairygui.swf (the 2014 copy is lost), taken by tools/gen_core.py.
 package com.fairygui.event
 {
-   public dynamic class StateChangeEvent
+   import flash.events.Event;
+   
+   public class StateChangeEvent extends Event
    {
-      public function StateChangeEvent(... rest)
+      
+      public static const CHANGED:String = "stateChanged";
+      
+      public function StateChangeEvent(param1:String)
       {
+         super(param1,false,false);
       }
-      public static var CHANGED:* = null;
+      
+      override public function clone() : Event
+      {
+         return new StateChangeEvent(type);
+      }
    }
 }
+

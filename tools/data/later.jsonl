@@ -722,3 +722,295 @@
 {"path": "robot/roboticonresource_vip1.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
 {"path": "petpackage/petpackage_resv2.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
 {"path": "usercard/usercard_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "buddylist/buddylist_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "energy/energyservice_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "rmbshoppingmall/rmbshoppingmall_res.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "rmbshoppingmall/rmbshoppingrollingpanel0.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "rmbshoppingmall/rmbshoppingrollingpanel1.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "rmbshoppingmall/rmbshoppingrollingpanel2.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "usercard/skin/usercard_skin_1.swf", "why": "asked for by a later service module (a companion file of it); no 2014 copy"}
+{"path": "formation/formation_tip.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "formation/formationcommon_res.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "formation/mainpanel_res.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "formationpanel/formationpanel_res.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "furniture/b000001.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "skinicon/a001488.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "skinicon/a001507.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "skinicon/a001530.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "skinicon/a001714.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "skinicon/a001719.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "skinicon/a001722.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "skinicon/a001724.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "skinicon/a001743.swf", "why": "a file a later panel of the control bar asks for (战术, 小屋, 商城); no 2014 copy"}
+{"path": "battleeffect/effect110194.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect110994.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect111190.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect111363.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect111399.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect130384.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect210194.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect210874.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect210994.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect211190.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect211363.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect211399.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect211538.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect220076.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect221384.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battlebuffer/buffer10001.swf", "why": "a file the battle module asks for with the 精灵 of 2012–2014; no 2014 copy"}
+{"path": "battleaction/action1013.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1069.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1070.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1233.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1260.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1317.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1346.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1357.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1367.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1386.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1395.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1413.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1448.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1456.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1476.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1477.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1479.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1481.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1483.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1501.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1503.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1528.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1543.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1559.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1573.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1581.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1591.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1592.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action1597.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action496.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action512.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action714.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action755.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action828.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleaction/action829.swf", "why": "the battle figure of a 精灵 whose 精灵 icon is a 2014 file (peticon/peticon<id>.swf): the 精灵 was in the 2014 game, its 2014 figure is lost"}
+{"path": "battleeffect/effect100496.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect100512.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect100714.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101013.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101233.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101367.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101386.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101413.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101476.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101481.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101501.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101528.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101573.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101591.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101592.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect101597.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect200496.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect200512.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect200714.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect201013.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect201386.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect201413.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect201448.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect201476.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect201477.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect201479.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect201481.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect201501.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect201528.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battleeffect/effect201597.swf", "why": "the skill effect of a 精灵 of 2012–2014 (its normal or unique skill); no 2014 copy"}
+{"path": "battlemovie/battlemovie200714.swf", "why": "the unique skill's movie of a 精灵 of 2012–2014 (battlemovie/battlemovie<skill>); no 2014 copy"}
+{"path": "battlemovie/battlemovie200736.swf", "why": "the unique skill's movie of a 精灵 of 2012–2014 (battlemovie/battlemovie<skill>); no 2014 copy"}
+{"path": "battlemovie/battlemovie200795.swf", "why": "the unique skill's movie of a 精灵 of 2012–2014 (battlemovie/battlemovie<skill>); no 2014 copy"}
+{"path": "battlemovie/battlemovie201091.swf", "why": "the unique skill's movie of a 精灵 of 2012–2014 (battlemovie/battlemovie<skill>); no 2014 copy"}
+{"path": "interact/raceandjob_res.swf", "why": "a file of the 2014 manifest the 精灵 bag's panel asks for; the 2014 copy is lost"}
+{"path": "interactext/activity20140410/millionexpcrystal/millionexpcrystal.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140417/stargodking/stargodking_ext.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140417/votedouble/votedouble.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140509/auctioncenter/auctioncenter.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140509/buyfacedress/buyfacedress.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140509/secondaruisi/secondaruisi.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140516/shenpocall/shenpocall.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140523/exphighest/exphighest.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140523/newcomerbuyegg/newcomerbuyegg.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140523/sendpetpresent/sendpetpresent.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140523/tigerquickhero/tigerquickhero.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140530/aruisievolu/aruisievolu.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140530/buysecondxiuer/buysecondxiuer.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140613/aoqisafe/aoqisafe.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140627/fourkingsback/fourkingsback_ext.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140627/painteggshell/painteggshell.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140704/buysecondnuoya/buysecondnuoya.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140704/monthlysignin/monthlysignin_ext.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140711/kingcupguess/kingcupguess.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140711/lightking/lightking.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140711/twoholypets/twoholypets_ext.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/activity20140711/xiaomingfriend/xiaomingfriend.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/addsceneobject/addsceneobject.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/allvip/allvip.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/aola/aola.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/aolaaoqi/aolaaoqi.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/aoqilnk/aoqilnk.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/aoyialchemymm/aoyialchemymm.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/aoyiluosa/aoyiluosa.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/aoyisupermm/aoyisupermm.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/aoyixingge/aoyixingge.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/archeology/archeology.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/aruidoubleevolve/aruidoubleevolve.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/aruiprevolve/aruiprevolve.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/braveintopinkgoldcave/braveintopinkgoldcave.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/bullking/bullking_interact.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/buydishitian/buydishitian.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/buydragonfire/buydragonfire.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/buynuoya/buynuoya.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/buyxiuer/buyxiuer.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/catchfish/catchfish.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/charity.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/darkemperor/darkemperor.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/dragonsquare/dragonsquare.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/dreamteamdark.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/dreamteamheart.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/dreamteamhotblood.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/dreamteaminvent.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/dreamteamlianjin.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/duoduokafight/duoduokafight.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/enterfamily.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/fightonebosscommon/fightonebosscommon.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/fighttop/fighttop.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/fivegift/fivegift.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/flycar/flycar.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/formationstudy.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/getdishitian/getdishitian.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/getfuermosi.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/getxiaoyan/getxiaoyan.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/getxingchen/getxingchen.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/gifthaungguang/gifthaungguang.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/goldenstargodbox/goldenstargodbox_ext.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/grangebulletin.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/guanglunxiaonuo/guanglunxiaonuo.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/guangzhikongjianhud/guangzhikongjianhud.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/guardcoreofmegatron/guardcoreofmegatron.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/hidehud.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/holybeastevolve/holybeastevolve.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/holycitymap/holycitymap.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/holydragon/holydragon.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/holysword/holysword.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/hopeheart/hopeheart.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/iceshield/iceshield.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/jiehuangevolution/jiehuangevolution.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/jileiren/jileiren.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/kingroadguarder.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/kingsword/kingsword.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/kitchenmatch/kitchenmatch.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/konghuangjinhua/konghuangjinhua.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/landgift.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/legenddragon/legenddragon.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/lifeking/lifeking.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/limitlvup/limitlvup.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/lingfengchange/lingfengchange.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/littlesky/littlesky.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/loginaddicon.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/lvcapcapsule/lvcapcapsule.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/magicevolveobject/magicevolveobject.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/magicspring.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/mainpettraining/handler.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/mergeofmizongarui/mergeofmizongarui.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/millionexp/millionexp.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/millionexpbus/millionexpbus.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/miqilin/miqilin.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/mysteryyouth/mysteryyouth.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/mysticofninjacat/mysticofninjacat.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/newvipsysinfo/newvipsysinfo.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/nijiacat/nijiacat.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/npcinteract.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/nuoyasuper/nuoyasuper.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/phoenix/phoenix.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/playereffect/playereffect.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/powerupengine/powerupengine.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/savebluedragon/savebluedragon.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/seventemple/seventemple.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/shengqitianshan/shengqitianshan.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/shengqiyanluo/shengqiyanluo.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/shengqiyanshen/shengqiyanshen.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/simplepanel/simplepanel.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/sixlinghud/sixlinghud.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/stargodmaze/stargodmaze.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/superactivitycollect/superactivitycollect.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/superdishitian/superdishitian.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/supermaysky/supermaysky.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/supermengmeng/supermengmeng.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/superpetcollect/superpetcollect.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/supersuikong/supersuikong.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/superxiuer/superxiuer.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/swimmingpool.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/swordshowy/swordshowy.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/trainingofxingchen/trainingofxingchen.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/treasurepet.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/tripletower/tripletower.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/twopetback/twopetback.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/upgradebluedragon/upgradebluedragon.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/weizhentianxia/weizhentianxia.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/wuyuetian/wuyuetian.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/xiaonuocollectgold/xiaonuocollectgold.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/xiaoyanevolve/xiaoyanevolve.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/xinshengadmit/xinshengadmit.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/xiulianexchange/xiulianexchange.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/yama/yama.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "interactext/zaixianshouhu/zaixianshouhu.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "petpark/petparkstore/petparkstore.swf", "why": "a scene script of the 2014 configuration (iconfig); the 2014 copy is lost"}
+{"path": "task/taskdefines.swf", "why": "the quest list and the quest finished movie (task/), which the task service loads; the 2014 quest list is lost"}
+{"path": "taskext/task0.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task1.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task110.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task123.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task14.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task148.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task149.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task155/task155.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task189/task189.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task279/task279.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task281/task281.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task328/task328.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task331/task331.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task333/task333.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task338/task338.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task341/task341.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task350/task350.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task354/task354.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task397/task397.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task46.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task465/task465.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task53.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task54.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskext/task965/task965.swf", "why": "the quest's 2014 script is lost; the CDN's later copy"}
+{"path": "taskpanel/taskpanel.swf", "why": "the 2014 quest panel is lost; the CDN's later copy of the same module"}
+{"path": "npc/npcservice_res.swf", "why": "the 2014 NPC talk panel's pictures are lost; the CDN's later copy"}
+{"path": "furniture/b000002.swf", "why": "the 2014 house shell's file is lost; the CDN's later copy"}
+{"path": "interactext/activity20140417/buyfulllevelfiveking/buyfulllevelfiveking.swf", "why": "a file the 2014 client asks for whose 2014 copy is lost; the CDN's later copy"}
+{"path": "interactext/activity20140509/secondaruisi/secondaruisi_res.swf", "why": "a file the 2014 client asks for whose 2014 copy is lost; the CDN's later copy"}
+{"path": "interactext/activity20140530/buysecondxiuer/buysecondxiuer_res.swf", "why": "a file the 2014 client asks for whose 2014 copy is lost; the CDN's later copy"}
+{"path": "interactext/activity20140704/buysecondnuoya/buysecondnuoya_res.swf", "why": "a file the 2014 client asks for whose 2014 copy is lost; the CDN's later copy"}
+{"path": "interactext/buydragonfire/buydragonfire_res.swf", "why": "a file the 2014 client asks for whose 2014 copy is lost; the CDN's later copy"}
+{"path": "interactext/kitchenmatch/kitchenmatch_ext.swf", "why": "a file the 2014 client asks for whose 2014 copy is lost; the CDN's later copy"}
+{"path": "material/unifiedsummarygetpanel.swf", "why": "a file the 2014 client asks for whose 2014 copy is lost; the CDN's later copy"}
+{"path": "npcview/npc0.swf", "why": "a file the 2014 client asks for whose 2014 copy is lost; the CDN's later copy"}
+{"path": "npcview/npc188.swf", "why": "a file the 2014 client asks for whose 2014 copy is lost; the CDN's later copy"}
+{"path": "npcview/npc6.swf", "why": "a file the 2014 client asks for whose 2014 copy is lost; the CDN's later copy"}
+{"path": "house/houseinterface_res.swf", "why": "the 2014 house bar's pictures are lost; the CDN's later copy"}
+{"path": "farm/farminterface_res.swf", "why": "the farm's resources and missing activity panels: the 2014 copies are not on the CDN"}
+{"path": "farm/farmplant_res.swf", "why": "the farm's resources and missing activity panels: the 2014 copies are not on the CDN"}
+{"path": "farm/farmstudy_res.swf", "why": "the farm's resources and missing activity panels: the 2014 copies are not on the CDN"}
+{"path": "farm/farmvisit.swf", "why": "the farm's resources and missing activity panels: the 2014 copies are not on the CDN"}
+{"path": "interactext/simplepanel/squarepanel_hud.swf", "why": "the farm's resources and missing activity panels: the 2014 copies are not on the CDN"}
+{"path": "newactivityext/newact20140815/aoqinewking/aoqinewking.swf", "why": "the farm's resources and missing activity panels: the 2014 copies are not on the CDN"}
+{"path": "newactivityext/newact20140829/holyspiritpet/holyspiritpet.swf", "why": "the farm's resources and missing activity panels: the 2014 copies are not on the CDN"}
+{"path": "newactivityext/newact20140926/strengthenstar/strengthenstar.swf", "why": "the farm's resources and missing activity panels: the 2014 copies are not on the CDN"}
+{"path": "library_res/unifiedicon/unifiedicon_res.swf", "why": "the farm's seed and crop pictures: the 2014 copies are not on the CDN"}
+{"path": "plantseed/view89.swf", "why": "the farm's seed and crop pictures: the 2014 copies are not on the CDN"}
+{"path": "plantseed/view90.swf", "why": "the farm's seed and crop pictures: the 2014 copies are not on the CDN"}
+{"path": "plantview/view89.swf", "why": "the farm's seed and crop pictures: the 2014 copies are not on the CDN"}
+{"path": "plantview/view90.swf", "why": "the farm's seed and crop pictures: the 2014 copies are not on the CDN"}

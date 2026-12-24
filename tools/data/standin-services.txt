@@ -7,3 +7,20 @@ PetTitleService mmo.interfaces.pettitle.IPetTitleService | 精灵称号 (精灵 
 PetDragonService mmo.interfaces.petdragon.IPetDragonService | the 精灵 dragons of the battle screen came after 2014: none
 LeagueService mmo.interfaces.league.ILeagueService | 联盟 (the league) came after 2014: no league
 AntiAddictionService mmo.interfaces.antiaddiction.IAntiAddiction getAvailableTime=1440,maxAvailableTime=1440 | the anti-addiction time of 2014 (the live module reads later ConfigReader settings and threw every second): no limit in the single-player revival, a whole day of battles left
+PetBadgeService mmo.interfaces.petbadge.IPetBadgeService | 元魂 (精灵 badges) came after 2014: none; the 精灵 bag's panel asks for it
+Equipment4PetService mmo.interfaces.equipment4pet.IEquipment4PetService | 源兽 (精灵 equipment) came after 2014: none; the 精灵 bag's panel asks for it
+AstrolabeService mmo.interfaces.astrolabe.IAstrolabeService | 天迹星轮 came after 2014: none; the 精灵 bag's panel asks for it
+CoolPetService mmo.interfaces.coolpet.ICoolPetService | the live table's 酷宠 service (its state unknown, no module): none; the 精灵 bag's panel asks for it
+IdealPetService mmo.interfaces.ideal.pet.IIdealPetService | 精灵配置汇总 came after 2014: none; the 精灵 bag's panel asks for it
+LegendService mmo.interfaces.legend.ILegendService | 传说技 came after 2014: none; the 精灵 bag's panel asks for it
+ProficientService mmo.interfaces.proficient.IProficientService | 潜能 came after 2014: none; the 精灵 bag's panel asks for it
+RelationService mmo.interfaces.relation.IRelationService | 羁绊 came after 2014: none; the 精灵 bag's panel asks for it
+RideCardHandbookService mmo.interfaces.ridecardhandbook.IRidecardHandbookService | the 坐骑图鉴 of later years (v2): none; the 精灵 bag's panel asks for it
+SacredEquipmentService mmo.interfaces.sacredequipment.ISacredEquipmentService | 源兽神觉 came after 2014: none; the 精灵 bag's panel asks for it
+StrengthenComboService mmo.interfaces.strengthencombo.IStrengthenComboService | 精灵强化 came after 2014: none; the 精灵 bag's panel asks for it
+TiebaService mmo.interfaces.pet.tiebaservice.ITiebaService | 精灵贴吧 came after 2014: none; the 精灵 bag's panel asks for it
+RentPetService mmo.interfaces.rentpet.IRentPetService | 精灵租借 (renting 精灵) came after 2014: none; the 精灵 bag's data service waits for it before it reads the bag
+FriendshipService mmo.interfaces.friendship.IFriendshipService | 友谊 gifts of later years: none; the 好友 panel asks for it
+HonorMedalService mmo.interfaces.honormedal.IHonorMedalService | 荣誉勋章 (honour medals) came after 2014: none; the 人物 card's tabs ask for it
+PetflauntService mmo.interfaces.petflaunt.IPetflauntService | showing off a new 精灵 (炫耀) came after 2014: none; the reward panel asks for it when a reward holds a 精灵
+DoubleIncomeService mmo.interfaces.farm.IDoubleIncome | 双倍收益 (the farm's days of double crops) came after 2014: none; the farm's bar asks for it after its first movie and stopped there

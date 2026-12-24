@@ -4,7 +4,7 @@
 #   rebuild/build/setup-toolchain.sh [dir]
 #
 #   Apache Royale 0.9.12 (mxmlc for SWF)    npm @apache-royale/royale-js-swf
-#   playerglobal.swc 10.1 (Flash Player 10.1 API)   github.com/nexussays/playerglobal
+#   playerglobal.swc 10.1 and 11.1 (Flash Player APIs)   github.com/nexussays/playerglobal
 #   JPEXS FFDec 26.4.0 (SWF -> SWC, sprite export)  github.com/jindrapetrik/jpexs-decompiler
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -29,9 +29,12 @@ if [ ! -f "$ROYALE/lib/mxmlc.jar" ]; then
   npm install --prefix "$T/royale" --no-audit --no-fund --loglevel=error @apache-royale/royale-js-swf@0.9.12
 fi
 
-mkdir -p "$T/playerglobal/10.1"
+mkdir -p "$T/playerglobal/10.1" "$T/playerglobal/11.1"
 fetch https://raw.githubusercontent.com/nexussays/playerglobal/master/10.1/playerglobal.swc \
   a75587fa56dc0ce38a13a5b9ccca95c64f1373917a2ede87844278cac585e0a9 "$T/playerglobal/10.1/playerglobal.swc"
+# library/interfaces holds the live FairyGUI, which calls Flash Player 11 methods (removeChildren …).
+fetch https://raw.githubusercontent.com/nexussays/playerglobal/master/11.1/playerglobal.swc \
+  2bbd5ffff3bb20c117db7206080079479b04c4b55d68dd21ab31b6566c99fb6b "$T/playerglobal/11.1/playerglobal.swc"
 
 if [ ! -f "$T/ffdec/ffdec.jar" ]; then
   fetch https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version26.4.0/ffdec_26.4.0.zip \
@@ -44,6 +47,7 @@ fi
 cat > "$T/env.sh" <<ENV
 export ROYALE="$ROYALE"
 export PLAYERGLOBAL="$T/playerglobal/10.1/playerglobal.swc"
+export PLAYERGLOBAL11="$T/playerglobal/11.1/playerglobal.swc"
 export FFDEC="$T/ffdec/ffdec.jar"
 ENV
 java -version 2>&1 | head -1

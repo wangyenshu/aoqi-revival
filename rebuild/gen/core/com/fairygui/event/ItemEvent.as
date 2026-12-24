@@ -1,11 +1,38 @@
-// REVIVAL: an empty shell of a later engine's class (tools/gen_core.py); the 2014 client has no such engine.
+// LATER: decompiled from the live library_fairygui.swf (the 2014 copy is lost), taken by tools/gen_core.py.
 package com.fairygui.event
 {
-   public dynamic class ItemEvent
+   import com.fairygui.GObject;
+   import flash.events.Event;
+   
+   public class ItemEvent extends Event
    {
-      public function ItemEvent(... rest)
+      
+      public static const CLICK:String = "itemClick";
+      
+      public var itemObject:GObject;
+      
+      public var stageX:Number;
+      
+      public var stageY:Number;
+      
+      public var clickCount:int;
+      
+      public var rightButton:Boolean;
+      
+      public function ItemEvent(param1:String, param2:GObject = null, param3:Number = 0, param4:Number = 0, param5:int = 1, param6:Boolean = false)
       {
+         super(param1,false,false);
+         this.itemObject = param2;
+         this.stageX = param3;
+         this.stageY = param4;
+         this.clickCount = param5;
+         this.rightButton = param6;
       }
-      public static var CLICK:* = null;
+      
+      override public function clone() : Event
+      {
+         return new ItemEvent(type,this.itemObject,this.stageX,this.stageY,this.clickCount,this.rightButton);
+      }
    }
 }
+

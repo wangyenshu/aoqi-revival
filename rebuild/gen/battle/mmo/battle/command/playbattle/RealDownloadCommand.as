@@ -1,5 +1,5 @@
 // LATER: decompiled from the live battle/battle.swf (the 2014 copy is lost), written by tools/gen_module.py.
-// REVIVAL: patched (tools/data/module-patches.json): the 2014 loading screen has no places for the players' figures (ILoadingSprite.mainRes is later), and no battle figure of 2014 is a Spine file (.aqz: SpineLoader, Promise); a file that fails falls back on its default (the live module skipped that when the loader has version data, as the 2014 loader always has).
+// REVIVAL: patched (tools/data/module-patches.json): the 2014 loading screen has no places for the players' figures (ILoadingSprite.mainRes is later), and no battle figure of 2014 is a Spine file (.aqz: SpineLoader, Promise); a file that fails falls back on its default (the live module skipped that when the loader has version data, as the 2014 loader always has); a lost buff picture or unique skill movie is left out instead of stopping the battle.
 package mmo.battle.command.playbattle
 {
    import flash.display.BitmapData;
@@ -191,6 +191,11 @@ package mmo.battle.command.playbattle
                this.defaultDownLoadList.push(this.DEFAULT_EFFECT_FILE);
             }
             this._error2Need2Notify.push("缺少战斗特效资源【" + param1.file + "】");
+         }
+         else if(param1.file.indexOf("battlebuffer/") != -1 || param1.file.indexOf("battlemovie/") != -1)
+         {
+            // REVIVAL: a buff's picture or a unique skill's movie that is lost is left out; the battle goes on.
+            this._error2Need2Notify.push("缺少战斗资源【" + param1.file + "】");
          }
          else
          {

@@ -1,10 +1,26 @@
-// REVIVAL: an empty shell of a later engine's class (tools/gen_core.py); the 2014 client has no such engine.
+// LATER: decompiled from the live library_fairygui.swf (the 2014 copy is lost), taken by tools/gen_core.py.
 package com.fairygui.text
 {
-   public dynamic class LinkButton
+   import flash.display.Sprite;
+   
+   public class LinkButton extends Sprite
    {
-      public function LinkButton(... rest)
+      
+      public var owner:HtmlNode;
+      
+      public function LinkButton()
       {
+         super();
+         buttonMode = true;
+      }
+      
+      public function setSize(param1:Number, param2:Number) : void
+      {
+         graphics.clear();
+         graphics.beginFill(0,0);
+         graphics.drawRect(0,0,param1,param2);
+         graphics.endFill();
       }
    }
 }
+

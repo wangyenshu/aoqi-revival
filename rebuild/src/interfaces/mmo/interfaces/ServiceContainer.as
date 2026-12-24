@@ -4,8 +4,10 @@ package mmo.interfaces
    import flash.system.ApplicationDomain;
    import mmo.revival.Trace;
    import mmo.revival.standin.StandIns;
+   import mmo.revival.UiSkin2014;
    import flash.utils.getQualifiedClassName;
    import mmo.config.ConfigReader;
+   import mmo.config.BuyMaterialConfig;
    import mmo.interfaces.material.IMaterialFactory;
    import mmo.interfaces.material.IMaterialService;
    import mmo.interfaces.servicebuilder.ServiceBuildContext;
@@ -15,6 +17,10 @@ package mmo.interfaces
    {
       // The stand-ins of later services (tools/gen_standins.py), kept in this library.
       private static const STAND_INS:Array = StandIns.ALL;
+      // The Flash components and skins of the lost 2014 library/uiskin (rebuild/src/uiskin).
+      private static const UI_SKIN:Array = UiSkin2014.ALL;
+      // Configuration classes of later config.swf files that live modules read by name.
+      private static const CONFIGS:Array = [BuyMaterialConfig];
 
       
       private static var _instance:ServiceContainer;

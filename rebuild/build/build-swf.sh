@@ -16,11 +16,12 @@ OUT="${1:-$ROOT/build/rebuilt}"
 GAME="$ROOT/game"
 SRC="$ROOT/rebuild/src"
 WORK="$ROOT/rebuild/out"
-if [ -z "$ROYALE" ] || [ -z "$PLAYERGLOBAL" ] || [ -z "$FFDEC" ]; then
-  [ -f "$ROOT/.toolchain/env.sh" ] || sh "$HERE/setup-toolchain.sh" "$ROOT/.toolchain"
+if [ -z "$ROYALE" ] || [ -z "$PLAYERGLOBAL" ] || [ -z "$PLAYERGLOBAL11" ] || [ -z "$FFDEC" ]; then
+  # (an older toolchain without playerglobal 11.1 is completed by setup-toolchain.sh)
+  { [ -f "$ROOT/.toolchain/env.sh" ] && grep -q PLAYERGLOBAL11 "$ROOT/.toolchain/env.sh"; } || sh "$HERE/setup-toolchain.sh" "$ROOT/.toolchain"
   . "$ROOT/.toolchain/env.sh"
 fi
-export ROYALE PLAYERGLOBAL FFDEC
+export ROYALE PLAYERGLOBAL PLAYERGLOBAL11 FFDEC
 LOADER="$GAME/aoqi.100bt.com/play/loader.swf%3F20140930"
 [ -f "$LOADER" ] || { echo "missing $LOADER: the game files are not there (python3 tools/fetch_game.py)" >&2; exit 1; }
 
@@ -44,6 +45,12 @@ cp "$WORK/loaderimg/134.png" "$ART/loaderbg.png" || { echo "could not take the 2
 HUDSHOT="$GAME/aoqi.100bt.com/play/interactext/spshieldfrog/frogcollectchipgame_res.swf"
 java -jar "$FFDEC" -selectid 98 -format image:png -export image "$WORK/hudimg" "$HUDSHOT" > /dev/null 2>&1
 cp "$WORK/hudimg/98.png" "$ART/hud2014.png" || { echo "could not take the 2014 picture of the game screen" >&2; exit 1; }
+# … and the parts of the 2014 精灵背包 the 2014 奥奇指引 book shows (images 309 and 93 of
+# catalog/aoqiguide/aoqiguide2.swf, uploaded 2014-01-09): its buttons, cut by tools/cut_bag2014.py
+# for the rebuilt bag (rebuild/src/petpackage2014).
+GUIDE="$GAME/aoqi.100bt.com/play/catalog/aoqiguide/aoqiguide2.swf"
+java -jar "$FFDEC" -selectid 309,93 -format image:png -export image "$WORK/bagimg" "$GUIDE" > /dev/null 2>&1
+python3 "$ROOT/tools/cut_bag2014.py" --img "$WORK/bagimg" --out "$ART" > /dev/null || { echo "could not cut the 2014 bag's buttons" >&2; exit 1; }
 # … and a screenshot of the world map of January 2013 (a Wayback capture of the official site, in
 # game/), whose bar of common places the rebuilt map shows (mmo.revival.MapPlaces2014); cut out by
 # tools/make_map_bar2013.py (Python with OpenCV: pip install opencv-contrib-python-headless).
@@ -96,12 +103,32 @@ build play          mmo.play.DocPlay                play
 # The 2014 control bar, place plate and side icons, drawn from the 2014 picture of them.
 build controlbar    mmo.controlbar.DocClass         controlbar/controlbar
 build commonhud     mmo.commonhudv2.DocClass        commonhud/commonhud
+# The picture of the 2014 loading screen (loader_res.swf: the 2014 copy is lost), the official site's
+# promotion of the week of the 2014 client.
+build loaderres     mmo.loader.loadingsprite.DocClass loader_res
+# The 2014 精灵背包, put together after the parts of it the 2014 奥奇指引 book shows (its buttons are
+# the book's pictures, cut above).
+build petpackage2014 mmo.petpackage2014.DocClass    petpackage/petpackage2014
 # Later modules rebuilt from their decompiled live copies with patches (tools/gen_module.py,
-# tools/data/module-patches.json): the world map and the battle module (their 2014 copies are
-# lost). The battle module's decompiled code names later engines it does not use in 2014 (Spine):
+# tools/data/module-patches.json): the world map, the 周刊, 奥奇指引, the house furniture service
+# (with the house base classes of house/housecommon, which its houses extend) and the battle module
+# (their 2014 copies are lost). The battle module's decompiled code names later engines it does not use in 2014 (Spine):
 # compiled without the strict type checks.
 SRC="$ROOT/rebuild/gen"
 build map           mmo.map.DocClass                map/map_service
+build weekly        mmo.weekly.DocClass             weekly/weekly
+build npc           mmo.npcservice.DocClass         npc/npcservice
+build interact      mmo.interact.service.DocClass   interact/interactservice
+# The quest list of 2012–2014 (tools/gen_taskdefines2014.py: the live list cut to the quests of those
+# years, with the newbie quests of before 2016).
+build taskdefines   mmo.taskdefines.DocClass        task/taskdefines
+export AS3C_FLAGS="-strict=false"  # its drop list names skins of its own resource file (Tp_…)
+build aoqiguide     mmo.aoqiguide.DocClass          aoqiguide/aoqiguideservice
+unset AS3C_FLAGS
+build housefurniture mmo.housefurniture.DocClass    house/housefurnitureservice
+export AS3C_FLAGS="-strict=false"  # its libraries' decompiled code (as3xls, the Flex resource classes)
+build newactivity   mmo.newactivity.NewActivityDoc  newactivity/newactivityservice
+unset AS3C_FLAGS
 export AS3C_FLAGS="-strict=false"
 build battle        mmo.battle.DocClass             battle/battle
 unset AS3C_FLAGS

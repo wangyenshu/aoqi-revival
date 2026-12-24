@@ -43,7 +43,8 @@ try {
     const e = reqs.get(r);
     if (e) { e.end = sec(); e.status = "failed " + (r.failure()?.errorText ?? ""); }
   });
-  await page.goto(`http://127.0.0.1:${a.port}/?${a.query}`);
+  // --login: the login screen's autologin (a boy named 奥奇, made if new).
+  await page.goto(`http://127.0.0.1:${a.port}/?${a.query}${a.login ? "&autologin=" + encodeURIComponent("奥奇") : ""}`);
   const end = Date.now() + Number(a.seconds) * 1000;
   let shot = 0;
   let clicked = false;

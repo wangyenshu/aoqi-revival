@@ -64,8 +64,31 @@
     window.onbeforeunload = null;
     window.onunload = null;
     window.aoqiRevivalLoggedIn = (name) => say("登录成功：" + name);
+    // The login screen's 角色 (login/LoginScreen.as): the players kept in this browser, at most
+    // three, the last to play first (ExternalInterface is synchronous: the list is read ahead and
+    // read again after each change).
+    let profiles = [];
+    const readProfiles = async () => {
+      try {
+        profiles = await window.aoqi.world.profiles();
+      } catch (e) {
+        profiles = [];
+      }
+    };
+    await readProfiles();
+    window.aoqiRevivalProfiles = () => profiles.map((p) => ({ name: p.name, gender: p.gender, avatar: p.avatar }));
+    window.aoqiRevivalAutoLogin = () => {
+      const m = /[?&]autologin=([^&]*)/.exec(location.search);
+      return m ? decodeURIComponent(m[1]) : "";
+    };
+    window.aoqiRevivalDeleteProfile = (name) => {
+      profiles = profiles.filter((p) => p.name !== name);
+      window.aoqi.world.deleteProfile(String(name)).then(readProfiles);
+      return true;
+    };
     // The rebuilt boot after the login tells each step (play/BootLoader.as).
     // ?bootwait=<ms>: how long the boot waits for each service (the automated tests: less).
+    window.aoqiRevivalVerbose = () => /[?&]verbose=1(&|$)/.test(location.search);
     window.aoqiRevivalBootWait = () => {
       const m = /[?&]bootwait=(\d+)(&|$)/.exec(location.search);
       return m ? Number(m[1]) : 0;
@@ -101,6 +124,10 @@
         o.disabled = !sc.have;
         sel.appendChild(o);
       }
+      document.getElementById("skip-guide").onclick = () => {
+        const r = window.aoqiPlayer && window.aoqiPlayer.aoqiRevivalSkipGuide && window.aoqiPlayer.aoqiRevivalSkipGuide();
+        say(r ? "跳过引导：" + r : "游戏还没准备好。");
+      };
       document.getElementById("go").onclick = () => {
         const r = window.aoqiPlayer && window.aoqiPlayer.aoqiRevivalGoto && window.aoqiPlayer.aoqiRevivalGoto(sel.value);
         if (r && r !== "ok") say("前往失败：" + r);

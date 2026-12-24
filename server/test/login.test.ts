@@ -12,10 +12,10 @@ import { SFS2014_FRAMING, installSfs2014, sfs2014Codec } from "../src/game/sfs20
 
 function setup() {
   const emu = new Emulator({ framing: SFS2014_FRAMING, codec: sfs2014Codec, clock: new GameClock(), store: new MemoryStore(), recorder: new MemoryRecorder() });
-  installSfs2014(emu);
+  const world = installSfs2014(emu);
   const sent: Uint8Array[] = [];
   const s = emu.attach({ send: (b) => sent.push(b), close: () => {}, remote: "test" }, 9339);
-  return { s, sent };
+  return { s, sent, world };
 }
 
 /** The AMF3 object of an extension answer (handler byte 1). */
@@ -73,11 +73,35 @@ test("a new player's things and clothes (MaterialExtension 3_11, 3_0_1)", async 
   const things = ext(sent[sent.length - 1]);
   assert.equal(things._cmd, "3_11");
   assert.deepEqual(things["1"], []); // clothes
-  assert.deepEqual(things["8"], []); // money
+  assert.deepEqual(things["8"], [{ i: 1, n: 2000 }]); // money: the starting 金币 (materials.ts)
   s.receive(xt(2, "3_0_1"));
   await wait();
   const worn = ext(sent[sent.length - 1]);
   assert.equal(worn._cmd, "3_0_1");
-  assert.equal(worn.c, "");
-  assert.equal(worn.csi, 0);
+  // The starting clothes (server.ts STARTER_AVATAR: the base figure and the red 新手 set).
+  assert.equal(worn.c, "2;5;6;7;8;10;11");
+  // Three saved suits, all empty, the first in use (ClothesService: csi − 1 is the suit's index).
+  assert.equal(worn.csi, 1);
+  assert.deepEqual(worn.s, ["", "", ""]);
+});
+
+test("profiles: a girl's clothes, at most three, deleting one", async () => {
+  const { s, sent, world: w } = setup();
+  const login = async (name: string, pass: string) => {
+    s.receive(encodeClientFrame(0, clientPayload(0, Up.Login, -1).utf("aoqi").utf(name).utf(pass).body()));
+    await new Promise((r) => setTimeout(r, 20));
+  };
+  await login("小红", "g=1");
+  await login("小明", "g=0");
+  await login("小刚", "");
+  await login("小四", "g=1");
+  const last = sent[sent.length - 1];
+  assert.match(new TextDecoder().decode(last), /最多只能有3个角色/);
+  const list = await w.profiles();
+  assert.equal(list.length, 3);
+  const girl = list.find((p) => p.name === "小红")!;
+  assert.equal(girl.gender, 1);
+  assert.equal(girl.avatar, "2;5;6;7;14;12;13");
+  assert.equal(await w.deleteProfile("小刚"), true);
+  assert.equal((await w.profiles()).length, 2);
 });

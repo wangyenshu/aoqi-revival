@@ -2,6 +2,8 @@
 package mmo.common.aoqi.component.tab
 {
    import com.adobe.utils.StringUtil;
+   import fl.containers.ScrollPane;
+   import fl.controls.ScrollPolicy;
    import flash.display.MovieClip;
    import flash.display.Sprite;
    import flash.events.MouseEvent;

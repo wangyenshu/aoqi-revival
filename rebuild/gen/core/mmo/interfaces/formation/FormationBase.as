@@ -1,4 +1,5 @@
 // LATER: decompiled from the live library_interfaces.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+// REVIVAL: patched (tools/data/core-patches.json): its closures inside static methods call the class's own static getPetFromArray through the class name, which Ruffle finds no function at ("value is not a function" when the 战术 panel fixes a formation): they call it directly.
 package mmo.interfaces.formation
 {
    import com.adobe.utils.StringUtil;
@@ -329,7 +330,7 @@ package mmo.interfaces.formation
          var _loc6_:int = 0;
          while(_loc6_ < _loc4_.length)
          {
-            _loc7_ = FormationBase.getPetFromArray(_loc4_[_loc6_],param2) as FormationPetInfo;
+            _loc7_ = getPetFromArray(_loc4_[_loc6_],param2) as FormationPetInfo;
             if(!(_loc7_ == null || _loc7_.isSummonedPet() || param1.getExtraPet(_loc4_[_loc6_]) != null))
             {
                if(_loc5_ >= _loc3_.normalPetLimit)
@@ -360,7 +361,7 @@ package mmo.interfaces.formation
          var petDDS:IPetDictionaryDataService = ServiceContainer.getService(IPetDictionaryDataService);
          var petOnFormation:Array = formation.getPetOnFormation().map(function(param1:int, ... rest):FormationPetInfo
          {
-            return FormationBase.getPetFromArray(param1,petArr) as FormationPetInfo;
+            return getPetFromArray(param1,petArr) as FormationPetInfo;
          });
          var curSummonedPet:Array = petOnFormation.filter(function(param1:FormationPetInfo, ... rest):Boolean
          {
@@ -372,7 +373,7 @@ package mmo.interfaces.formation
          var j:int = 0;
          while(j < psArr.length)
          {
-            petT = FormationBase.getPetFromArray(psArr[j],petArr) as FormationPetInfo;
+            petT = getPetFromArray(psArr[j],petArr) as FormationPetInfo;
             if(petT == null)
             {
                psArr[j] = formationDefine.getPos(j).pos;
@@ -386,7 +387,7 @@ package mmo.interfaces.formation
                   {
                      psArr[j] = formationDefine.getPos(j).pos;
                   }
-                  else if(summonChecker != null && !summonChecker.apply(null,[FormationBase.getPetFromArray(petT.summonerId,petArr),petT]))
+                  else if(summonChecker != null && !summonChecker.apply(null,[getPetFromArray(petT.summonerId,petArr),petT]))
                   {
                      psArr[j] = formationDefine.getPos(j).pos;
                   }
@@ -470,7 +471,7 @@ package mmo.interfaces.formation
          {
             if(_loc6_[_loc12_] > 0)
             {
-               _loc13_ = FormationBase.getPetFromArray(_loc6_[_loc12_],param2) as FormationPetInfo;
+               _loc13_ = getPetFromArray(_loc6_[_loc12_],param2) as FormationPetInfo;
                if(_loc13_.isSummonedPet())
                {
                   _loc11_ = _loc13_.summonerId;
@@ -483,7 +484,7 @@ package mmo.interfaces.formation
                      else
                      {
                         _loc10_ = true;
-                        _loc14_ = FormationBase.getPetFromArray(_loc11_,param2) as FormationPetInfo;
+                        _loc14_ = getPetFromArray(_loc11_,param2) as FormationPetInfo;
                         _loc14_.summonedPetFormationPetInfo = _loc13_;
                         _loc14_.summonedPetId = _loc13_.id;
                      }
@@ -508,7 +509,7 @@ package mmo.interfaces.formation
             _loc11_ = _loc7_.shift();
             if(putSummoner(_loc5_,param1,_loc6_,_loc11_))
             {
-               _loc9_.push(FormationBase.getPetFromArray(_loc11_,param2));
+               _loc9_.push(getPetFromArray(_loc11_,param2));
             }
          }
          if(!_loc10_ && _loc9_.length > 0)
@@ -541,7 +542,7 @@ package mmo.interfaces.formation
          {
             if(_loc5_ > 0)
             {
-               _loc6_ = FormationBase.getPetFromArray(_loc5_,param3) as FormationPetInfo;
+               _loc6_ = getPetFromArray(_loc5_,param3) as FormationPetInfo;
                if(_loc6_ != null && _loc6_.hasDragonPower())
                {
                   _loc4_++;
