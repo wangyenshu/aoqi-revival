@@ -39,8 +39,12 @@ The scene visit (`scenes2014.mjs --out DIR --from N --only a,b`) keeps the conso
 (`DIR/console.txt`): `tools/script_report.py DIR/console.txt` lists the requests no rule answered
 and the scripts that stopped, and `tools/infer_answers.py --dec <decompiled modules> --out
 server/src/game/sfs2014/data/answers2014.json` works out the answers' shapes from the code of the
-modules that send them. A dungeon (fb…) or a mini-game entered by the travel bar can hold the page
-on its loading screen: visit them on their own.
+modules that send them; where a script still throws on the inferred shape, a shape worked out by
+hand goes into `server/src/game/sfs2014/data/answers2014-manual.json` (it wins). A script that stops
+on an error is logged as `scene script <file>: <message>` and its error is thrown again a moment
+later, so that the console shows where it stopped (`Error in AVM2 timer callback`, with the stack).
+A dungeon (fb…) or a mini-game entered by the travel bar can hold the page on its loading screen:
+visit them on their own.
 
 `build:swf` compiles each module with `as3c.sh` against `playerglobal.swc`
 and the SWCs of the modules before it (`rebuild/out/libswc/`): first the 2014
@@ -153,6 +157,17 @@ gh release create game-files work/game-tars/aoqi-game-*.tar --title "Game files"
 
 The tag is `game-files` unless the repository variable `GAME_RELEASE` names another. Anyone can
 download the releases of a public repository, and these are 百田's files (`NOTICE.md`).
+
+## Publishing
+
+`.github/workflows/pages.yml` (run by hand: Actions → "Build and publish" → Run workflow) tests,
+builds the modules and the site, and pushes `dist/` to the `gh-pages` branch as its one commit (each
+run replaces it; no history is kept). GitHub Pages publishes the branch: Settings → Pages → Build and
+deployment → Source: Deploy from a branch, `gh-pages`, `/ (root)` (`dist/.nojekyll` keeps Jekyll out).
+The workflow writes that commit from its own checkout of `main`, so the push sends only what `main`
+does not hold: the game files in `dist/` are the same blobs, and the same folders the same trees, as
+`game/`'s (they are written as they are, `* -text`), so a push is the built site, about 12 MB, though
+the site is about 1.8 GB.
 
 ## The 2014 look of a scene
 

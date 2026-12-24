@@ -1,0 +1,64 @@
+# The second GitHub Pages site of aoqi-revival: it serves the folders of the game files that the
+# main site leaves to it (GitHub Pages publishes sites of up to 1 GB, and the game files are more).
+#
+# Put this file in a second, empty repository of the same account as
+# .github/workflows/pages.yml (the repository named by the main site's GAME_PART variable, e.g.
+# aoqi-revival-battle for ../aoqi-revival-battle/files/=battleaction,battleeffect), set its
+# Settings → Pages → Source to "GitHub Actions", and run it by hand (Actions → this workflow →
+# "Run workflow") whenever those game files change. It reads the main repository (public)
+# without a token: only scripts/build-part.mjs and the folders it publishes are fetched.
+#
+# Repository variables (optional): SOURCE_REPO (owner/name of the main repository, default
+# wangyenshu/aoqi-revival), PART_DIRS (the folders of play/, default battleaction,battleeffect:
+# they must be the folders of the main site's GAME_PART).
+name: Publish the game files part
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SOURCE_REPO: ${{ vars.SOURCE_REPO || 'wangyenshu/aoqi-revival' }}
+      PART_DIRS: ${{ vars.PART_DIRS || 'battleaction,battleeffect' }}
+    steps:
+      - name: Fetch the folders from the main repository
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse "https://github.com/$SOURCE_REPO" src
+          paths="scripts/build-part.mjs"
+          for d in $(echo "$PART_DIRS" | tr ',' ' '); do paths="$paths game/aoqi.100bt.com/play/$d"; done
+          git -C src sparse-checkout set --no-cone $paths
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Build the site
+        run: |
+          owner="${SOURCE_REPO%%/*}"
+          node src/scripts/build-part.mjs --dirs "$PART_DIRS" --game src/game --out dist-part \
+            --main "https://$owner.github.io/${SOURCE_REPO#*/}/"
+          echo "the site is $(( $(du -sb dist-part | cut -f1) / 1000000 )) MB"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist-part
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -16,10 +16,19 @@ import { installMall } from "./mall.ts";
 import { installGames } from "./games.ts";
 import { installKingRoad } from "./kingroad.ts";
 import { installActs2014 } from "./acts2014.ts";
+import { installTempActs } from "./tempacts.ts";
 import { installHouse } from "./house.ts";
 import { installMaterials } from "./materials.ts";
 import { installTasks } from "./tasks.ts";
-import inferred from "./data/answers2014.json" with { type: "json" };
+import inferredShapes from "./data/answers2014.json" with { type: "json" };
+import manualShapes from "./data/answers2014-manual.json" with { type: "json" };
+
+// The inferred shapes (data/answers2014.json, tools/infer_answers.py), with the ones worked out by hand
+// in their place (data/answers2014-manual.json).
+const INFERRED: Record<string, { shape?: Record<string, unknown> }> = {
+  ...(inferredShapes as Record<string, { shape?: Record<string, unknown> }>),
+  ...(Object.fromEntries(Object.entries(manualShapes).filter(([k]) => !k.startsWith("_"))) as Record<string, { shape?: Record<string, unknown> }>),
+};
 
 /** int32 length counting the bytes after it. */
 export const SFS2014_FRAMING: FramingSpec = {
@@ -260,7 +269,7 @@ export class World {
           // infer_answers.py: RECONSTRUCTED), an empty answer of that shape with r = 1, so that the
           // script shows its first state rather than throwing on a missing field.
           if (msg.kind === "xt") {
-            const shape = (inferred as Record<string, { shape?: Record<string, unknown> }>)[msg.cmd]?.shape;
+            const shape = INFERRED[msg.cmd]?.shape;
             const body = shape ? { ...structuredClone(shape), r: 1 } : {};
             s.sendBytes(S.ext({ _cmd: msg.cmd, ...body }), `default answer ${msg.cmd}${shape ? " (inferred)" : ""}`);
           }
@@ -353,6 +362,7 @@ export function installSfs2014(emu: Emulator): World {
   installGames(w);
   installKingRoad(w);
   installActs2014(w);
+  installTempActs(w);
   installActivities(w);
   return w;
 }

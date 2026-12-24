@@ -1,4 +1,5 @@
 // LATER: decompiled from the live library_common.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+// REVIVAL: patched (tools/data/core-patches.json): the frame of a tip is the 2014 one (library_res/common_res_tips: mmo.common.utils.tips.TipsView, with its code): the live name (TipsView_Res, of the live boot's tips/common_res_tips) is not there, and every tip of the scene scripts threw on it.
 package mmo.common.utils.tips
 {
    import flash.display.DisplayObject;
@@ -96,7 +97,7 @@ package mmo.common.utils.tips
       
       public function get resClassName() : String
       {
-         return "mmo.common.utils.tips.TipsView_Res";
+         return "mmo.common.utils.tips.TipsView";
       }
       
       public function get titleColor() : uint

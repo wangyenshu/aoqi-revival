@@ -32,6 +32,14 @@ LATER_NEEDED = {l.strip() for l in open(os.path.join(os.path.dirname(os.path.abs
 # Services whose module the live table names is not the 2014 one: the 2014 module (in the 2014
 # manifest; a later copy when its 2014 file is lost) and its class. The quest panel moved to
 # taskpanelv2/taskpanel in 2018; taskpanel/taskpanel still shows the panel of before 2018 then.
+# Services the later copies of their modules expect to be single (the live table gives them no
+# locator, and the 2014 service container makes a new one each time it is asked): the farm's
+# FarmService keeps its parts (interacts) in the instance, and the steps of entering the farm ask
+# for it one after the other, so the parts given their data were not the parts shown (the fields of
+# the 农场 were never drawn).
+SINGLE_2014 = {"FarmService", "FarmInterfaceService", "FarmPlantService"}
+
+
 MODULE_2014 = {
     "TaskPanelService": ("mmo.taskpanel.TaskPanelService", "taskpanel/taskpanel"),
     # the 2014 精灵背包, rebuilt (rebuild/src/petpackage2014): the CDN's petpackage/petpackage is of 2026
@@ -144,6 +152,8 @@ def main() -> int:
         if sid in MODULE_2014:
             cls, swf = MODULE_2014[sid]
             p[2], p[3] = f'"{cls}"', f'"{swf}"'
+        if sid in SINGLE_2014 and len(p) >= 5:
+            p[4] = "SINGLE_LOCATOR"
         if sid == "LoginService" or sid in seen or sid in {s for s, _ in STANDINS}:
             continue
         if swf not in manifest and sid not in started and sid not in LATER_NEEDED:

@@ -2,6 +2,9 @@
 package mmo.interfaces
 {
    import mmo.interfaces.login.ILoginService;
+   import ash.signals.Signal0;
+   import ash.signals.Signal1;
+   import ash.signals.Signal2;
    import mmo.revival.ActivityInteract;
    import mmo.revival.CoreClasses;
 
@@ -12,8 +15,9 @@ package mmo.interfaces
       private static function keep() : void
       {
          var all:Array = CoreClasses.ALL;
-         // our own helpers the rebuilt modules name (the scene script service's activity stand-in)
-         var own:Array = [ActivityInteract];
+         // our own helpers the rebuilt modules name (the scene script service's activity stand-in) and
+         // the stand-in for the Ash framework's signals that later modules name (ash.signals)
+         var own:Array = [ActivityInteract, Signal0, Signal1, Signal2];
       }
 
       public static function compileMe() : void

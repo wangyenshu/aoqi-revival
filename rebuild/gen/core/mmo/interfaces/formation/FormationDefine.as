@@ -1,4 +1,5 @@
 // LATER: decompiled from the live library_interfaces.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+// REVIVAL: patched (tools/data/core-patches.json): the scene scripts of 2014 (aoyixingge's 超级阵 …) make formations with the 2014 arguments (id, name, level, positions, attribute, the power it needs): the live class takes (id, name, positions, attribute, pet limit, summonee) and threw ("cannot convert 10 to Array"); both are taken, the 2014 level kept.
 package mmo.interfaces.formation
 {
    import mmo.region.Translator;
@@ -18,15 +19,27 @@ package mmo.interfaces.formation
       
       private var _summoneeOccupied:Boolean;
       
-      public function FormationDefine(param1:int, param2:String, param3:Array, param4:String, param5:int = 0, param6:Boolean = false)
+      private var _level:int = 10;
+      
+      public function FormationDefine(param1:int, param2:String, param3:*, param4:* = null, param5:* = 0, param6:* = false)
       {
          super();
          this.id = param1;
          this.name = Translator.translate(param2);
+         if(!(param3 is Array))
+         {
+            // the 2014 arguments: (id, name, level, positions, attribute, power needed)
+            this._level = int(param3);
+            this.data = param4 as Array;
+            this._attribute = param5 is String ? String(param5) : "";
+            this._normalPetLimit = this.data == null ? 0 : int(this.data.length);
+            this._summoneeOccupied = false;
+            return;
+         }
          this.data = param3;
          this._attribute = param4;
-         this._normalPetLimit = param5 == 0 ? int(this.data.length) : param5;
-         this._summoneeOccupied = param6;
+         this._normalPetLimit = int(param5) == 0 ? int(this.data.length) : int(param5);
+         this._summoneeOccupied = Boolean(param6);
       }
       
       public function get attribute() : String
@@ -80,7 +93,7 @@ package mmo.interfaces.formation
       
       public function get level() : int
       {
-         return 10;
+         return this._level;
       }
       
       public function get levelUpMoney() : int

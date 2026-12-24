@@ -78,7 +78,8 @@ Early. What works now:
 - Battles bring experience, levels and evolution, and may catch the wild 精灵; the server keeps
   the player's things (金币 …), the 小屋 and the 农场.
 - 家园: the 小屋 with its furniture (家具摆设), the house bar of the four NPC houses (林林奇, 诗诗,
-  乐乐, 咚咚) to visit, and the 农场: its first-visit lesson, a present of seeds, planting, picking.
+  乐乐, 咚咚) to visit, and the 农场: its sixteen fields (six open), its first-visit lesson, a
+  present of seeds, planting, picking.
 - The 2014 精灵背包 is rebuilt: no copy and no screenshot of the whole bag survives, so it is put
   together after the parts the 2014 奥奇指引 book shows (the row of 精灵 balls, the 精灵's card
   with its buttons, the item grid, 全体恢复), with the book's own pictures of its buttons; the
@@ -90,9 +91,11 @@ Early. What works now:
 - 王者之路 on its 2014 pictures (from 乐天's 冒险大全 in 乐天庄园): its guards fight in turn.
 - The mini-games open from their machines in the scenes (精灵连连看 in 精灵中心 …), play, and pay
   金币 for the score.
+- 战术 opens (in the later panel: the 2014 one is lost) with the 2014 formations; the scene scripts
+  of 2014 all start (the seven that stopped on an error do too).
 
-Not yet: 战术's panel stops on an error and 动作 has nothing to do (no 2014 actions survive); most
-activities open on their first state but do not give their rewards yet (满级龙凤签到送 and 1钻经验步步高 do); other scenes
+Not yet: 动作 has nothing to do (no 2014 actions survive); most activities open on their first
+state but do not give their rewards yet (满级龙凤签到送, 1钻经验步步高 and 圣灵系列精灵's 卡之灵 do); other scenes
 redrawn after 2014 (the town around 奥奇广场) still show their later pictures, for want of a
 clean 2014 picture. [docs/FEATURES.md](docs/FEATURES.md) lists each service and scene
 and the plan. The archive of the 2012–2014 files that 百田's CDN still serves is
@@ -147,10 +150,11 @@ path, dates each by its `Last-Modified` header and downloads those before
 `dist/` can be served by any static web host. For GitHub Pages, the workflow
 `.github/workflows/pages.yml` unpacks the game files of the `game-files`
 release, downloads what is still missing (unless `game/` is in the repository),
-runs the tests, builds the modules and the site and deploys
-`dist/` when it is run by hand (Actions → "Build and publish" → Run workflow).
-Enable it under Settings → Pages → Build and deployment → Source: GitHub
-Actions.
+runs the tests, builds the modules and the site and pushes `dist/` to the
+`gh-pages` branch when it is run by hand (Actions → "Build and publish" → Run
+workflow). Publish that branch under Settings → Pages → Build and deployment →
+Source: Deploy from a branch, `gh-pages`, `/ (root)` (see "Publishing" in
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)).
 
 ## Documentation
 

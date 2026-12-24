@@ -373,8 +373,10 @@ def main() -> int:
     for r in shells:
         take.add(r)
         stub.add(r)
-    # The live loader's classes are stubs (their code is the 2026 loader's), but for mmo.region.
-    stub |= {n for n in take if n in later_loader and not n.startswith("mmo.region")}
+    # The live loader's classes are stubs (their code is the 2026 loader's), but for mmo.region and
+    # com.hurlant (the crypto library: the 2014 loader has none of it, so a stub was what ran, and
+    # ConfuseInteger, which keeps the scene scripts' numbers, threw on its null key).
+    stub |= {n for n in take if n in later_loader and not n.startswith(("mmo.region", "com.hurlant"))}
     known = take | empty | own | loader | bare_shells
 
     def ok(t: str) -> bool:

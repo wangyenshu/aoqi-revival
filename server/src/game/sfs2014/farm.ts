@@ -42,6 +42,10 @@ const PLANT_SEED = 10;
 const TOTAL_LANDS = 16;
 const START_LANDS = 6;
 const STARTING_SEEDS: [number, number][] = [[1, 5], [2, 5], [4, 5]];
+// The farm levels of the client's table (library/materialdata PlantData.levels, a later copy) start
+// with level 1 at 5 experience: a farm with less has no level, and the farm's bar (FarmMainInterface)
+// and its fields (FarmPlantService) stop on it. A farm starts at level 1.
+const LEVEL_1_EXP = 5;
 
 interface Crop {
   ci: number;
@@ -63,12 +67,13 @@ interface FarmRec {
 function farmOf(w: World, p: PlayerState): FarmRec {
   let f = p.record.farm as FarmRec | undefined;
   if (!f) {
-    f = { exp: 0, lands: Array.from({ length: START_LANDS }, (_, i) => i), next: 1, crops: [], planted: Array(TOTAL_LANDS).fill(0) };
+    f = { exp: LEVEL_1_EXP, lands: Array.from({ length: START_LANDS }, (_, i) => i), next: 1, crops: [], planted: Array(TOTAL_LANDS).fill(0) };
     const owned = ownedOf(p);
     owned[PLANT_SEED] ??= {};
     for (const [id, n] of STARTING_SEEDS) owned[PLANT_SEED][id] = (owned[PLANT_SEED][id] ?? 0) + n;
     p.record.farm = f;
   }
+  if (!(f.exp >= LEVEL_1_EXP)) f.exp = LEVEL_1_EXP;
   void w;
   return f;
 }

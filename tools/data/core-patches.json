@@ -258,5 +258,39 @@
     "            var own:UserMoney = getMyMaterialById(MoneyType.DIAMOND) as UserMoney;\n            return (own == null ? 0 : own.quantity) + this.getMoneyByMoneytpye(MoneyType.RECHARGE_DIAMOND) + this.getMoneyByMoneytpye(MoneyType.GIVEN_DIAMOND);"
    ]
   ]
+ },
+ {
+  "class": "mmo.common.shareobject.OnceKeyUtil",
+  "why": "the later farm interface (farm/farminterface, a later copy: the 2014 one is lost) opens two notices of later years on the first visit (农场更新公告 of the farm's change on a 5.22, 农场更新福利公告 of 2022-10-21); their once-only keys are taken as already seen",
+  "replace": [
+   [
+    "      public static function getKey(param1:String, param2:Boolean = true) : Boolean\n      {\n         var _loc3_:Boolean = false;",
+    "      public static function getKey(param1:String, param2:Boolean = true) : Boolean\n      {\n         var _loc3_:Boolean = false;\n         if(param1 == \"farminterface_updatenotice_0\" || param1 == \"farminterface_offlinenotice\")\n         {\n            return true;\n         }"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.interfaces.formation.FormationDefine",
+  "why": "the scene scripts of 2014 (aoyixingge's 超级阵 …) make formations with the 2014 arguments (id, name, level, positions, attribute, the power it needs): the live class takes (id, name, positions, attribute, pet limit, summonee) and threw (\"cannot convert 10 to Array\"); both are taken, the 2014 level kept",
+  "replace": [
+   [
+    "      private var _summoneeOccupied:Boolean;\n      \n      public function FormationDefine(param1:int, param2:String, param3:Array, param4:String, param5:int = 0, param6:Boolean = false)\n      {\n         super();\n         this.id = param1;\n         this.name = Translator.translate(param2);\n         this.data = param3;\n         this._attribute = param4;\n         this._normalPetLimit = param5 == 0 ? int(this.data.length) : param5;\n         this._summoneeOccupied = param6;\n      }",
+    "      private var _summoneeOccupied:Boolean;\n      \n      private var _level:int = 10;\n      \n      public function FormationDefine(param1:int, param2:String, param3:*, param4:* = null, param5:* = 0, param6:* = false)\n      {\n         super();\n         this.id = param1;\n         this.name = Translator.translate(param2);\n         if(!(param3 is Array))\n         {\n            // the 2014 arguments: (id, name, level, positions, attribute, power needed)\n            this._level = int(param3);\n            this.data = param4 as Array;\n            this._attribute = param5 is String ? String(param5) : \"\";\n            this._normalPetLimit = this.data == null ? 0 : int(this.data.length);\n            this._summoneeOccupied = false;\n            return;\n         }\n         this.data = param3;\n         this._attribute = param4;\n         this._normalPetLimit = int(param5) == 0 ? int(this.data.length) : int(param5);\n         this._summoneeOccupied = Boolean(param6);\n      }"
+   ],
+   [
+    "      public function get level() : int\n      {\n         return 10;\n      }",
+    "      public function get level() : int\n      {\n         return this._level;\n      }"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.common.utils.tips.TipsInfo",
+  "why": "the frame of a tip is the 2014 one (library_res/common_res_tips: mmo.common.utils.tips.TipsView, with its code): the live name (TipsView_Res, of the live boot's tips/common_res_tips) is not there, and every tip of the scene scripts threw on it",
+  "replace": [
+   [
+    "         return \"mmo.common.utils.tips.TipsView_Res\";",
+    "         return \"mmo.common.utils.tips.TipsView\";"
+   ]
+  ]
  }
 ]

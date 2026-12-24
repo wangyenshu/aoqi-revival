@@ -1,0 +1,142 @@
+{
+  "_about": "Answers of the shape their code reads, worked out by hand where tools/infer_answers.py found none or a wrong one (the code that read them threw on the empty answer). They take the place of the inferred shapes of data/answers2014.json; the server sends them with r = 1. RECONSTRUCTED: the 2014 server is lost; the values are a new player's.",
+  "90_142_1": {
+    "module": "newactivityext/newact20140829/holyspiritpet (圣灵系列精灵): HolySpiritPetManager → HolySpiritPetData.parseInfo(params.info)",
+    "shape": {
+      "info": {
+        "pui": {
+          "rlc": 0,
+          "rgc": 0
+        },
+        "gi": {
+          "rc": 0
+        },
+        "as": [
+          {
+            "hgp": 0,
+            "pgi": {
+              "d": 0,
+              "gps": [
+                0,
+                0,
+                0
+              ],
+              "cd": 0,
+              "cf": 0
+            }
+          },
+          {
+            "hgp": 0,
+            "pgi": {
+              "gps": [
+                0,
+                0,
+                0
+              ],
+              "fcd": 0,
+              "spfs": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  "90_146_1": {
+    "module": "newactivityext/newact20140829/holyspiritpet (圣灵系列精灵, 天煞): SpiritOfMirrorData.parseTianShaInfo",
+    "shape": {
+      "info": {
+        "gp": 0,
+        "s": 0,
+        "d": 0,
+        "w": 0
+      }
+    }
+  },
+  "37_361_0": {
+    "module": "newactivityext/newact20140829/holyspiritpet (圣灵系列精灵, 剑之灵): SpiritOfSwordData.parseInfo",
+    "shape": {
+      "gl": 0,
+      "gt": 0,
+      "hp": 0,
+      "bf": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ha": 2000000
+    }
+  },
+  "90_68_1": {
+    "module": "interactext/activity20140417/buyfulllevelfiveking (满级五王): BuyFullLevelFiveKingData.parseInfo(params.info)",
+    "shape": {
+      "info": {
+        "rg": "2014-09-30",
+        "sd": 0,
+        "si": 0,
+        "lu": 0,
+        "dc": 0,
+        "rd": 0,
+        "lt": [
+          0,
+          0,
+          0
+        ],
+        "p1": 0,
+        "p2": 0,
+        "p3": 0
+      }
+    }
+  },
+  "37_417_0": {
+    "module": "interactext/zaixianshouhu (在线守护, a later copy): ZaiXianShouHuData.parseData",
+    "shape": {
+      "scd": 0,
+      "ao": {
+        "tl": 0,
+        "ss": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "170224hd": 0,
+      "170421igt": 0
+    }
+  },
+  "37_269_1": {
+    "module": "interactext/fivegift (五天礼包, a later copy of the newbie gift: its states are of later years): FiveGiftHelper.sendGetInfoToServer",
+    "shape": {
+      "hg": 0,
+      "cgg": 0,
+      "pi": 0,
+      "eInfo": {
+        "is": 0
+      },
+      "vip": 0
+    }
+  },
+  "129_0": {
+    "module": "ridev2/ridev2 (a later service the boot starts): RideV2Model, its cards (uc, ic, rc) are arrays",
+    "shape": {
+      "uc": [],
+      "ic": [],
+      "rc": []
+    }
+  },
+  "90_23_1": {
+    "module": "interactext/littlesky (小空的英雄战气): LittleSkyModel.setInfo(params): i.hg got, i.cp phase, i.ce energy",
+    "shape": {
+      "i": {
+        "hg": 0,
+        "cp": 0,
+        "ce": 0
+      }
+    }
+  }
+}

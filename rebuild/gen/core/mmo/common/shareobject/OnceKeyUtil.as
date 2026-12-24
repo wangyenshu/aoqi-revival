@@ -1,4 +1,5 @@
 // LATER: decompiled from the live library_common.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+// REVIVAL: patched (tools/data/core-patches.json): the later farm interface (farm/farminterface, a later copy: the 2014 one is lost) opens two notices of later years on the first visit (农场更新公告 of the farm's change on a 5.22, 农场更新福利公告 of 2022-10-21); their once-only keys are taken as already seen.
 package mmo.common.shareobject
 {
    import com.adobe.utils.StringUtil;
@@ -121,6 +122,10 @@ package mmo.common.shareobject
       public static function getKey(param1:String, param2:Boolean = true) : Boolean
       {
          var _loc3_:Boolean = false;
+         if(param1 == "farminterface_updatenotice_0" || param1 == "farminterface_offlinenotice")
+         {
+            return true;
+         }
          var _loc4_:Object = LocalStore.getValue(param1,UserInfo.userName);
          if(_loc4_ == null || _loc4_ == false || _loc4_ == 0)
          {

@@ -61,6 +61,7 @@ them, and each becomes an SWC the later modules compile against
 | `play` | `mmo.play.DocPlay` | the boot after the login (`BootLoader`): the socket client, the player's things (`3_11`, kept for the material services), the 72 files of `<play>`, the 113 services of `<service>`, `<concurrentservice>` and `<sceneInitService>` (each module downloaded first), the scene service, then the first scene. REVIVAL: a service not ready within 400 ms is passed over and started when its module comes; a service whose start asks for another one gets that one's module first (`NEEDS`: the task service needs the activity HUD); each step is logged in the page's console (`[aoqi boot]`); the page's travel bar can go to any scene and open the world map (`aoqiRevivalGoto`, `aoqiRevivalOpenMap`); for the automated runs `aoqiRevivalClosePanels` and `aoqiRevivalWhatIsAt(x, y)` (the display objects at a stage point) |
 | `map/map_service` | `mmo.map.DocClass` | the world map: the live copy (the 2014 one is lost) rebuilt from its decompiled code (`tools/gen_module.py`, `rebuild/gen/map`) with the patches of `tools/data/module-patches.json`: the places of later years, which the 2014 configuration does not know, are hidden instead of stopping the map; the recent places are kept by `ConfigCompat` |
 | `weekly/weekly` | `mmo.weekly.DocClass` | 周刊: the live copy rebuilt the same way, opening the newest 2014 issue that the 2014 configuration names (`<weekly>weekly127</weekly>`, 奥奇快报第127期: `weekly/weekly127/aoqiweekly127_1…4.swf`, files of 29 September 2014) instead of the later configuration's catalog `weekly` |
+| `interact/interactservice` | `mmo.interact.service.DocClass` | the scene script service: the live copy rebuilt (`rebuild/gen/interact`) with the patches of `tools/data/module-patches.json`: the scripts load as in 2014; a script whose file is lost, that stops on an error or is not ready in 8 s is left out (its error thrown again on its own, so the log shows where it stopped); a script of the login's list that stops for want of a scene (later copies put their objects into the scene, and there is none at login) is started again with the first scene; activity scripts go through `mmo.revival.ActivityInteract` |
 | `aoqiguide/aoqiguideservice` | `mmo.aoqiguide.DocClass` | 奥奇指引: the live copy rebuilt, its `showMainPanel` (empty in the live game) opening the manager's main panel again (`aoqiguide/aoqiguidepanel_res`, November 2013); its drop list's scroll bar skins (`Tp_…`) are drawn ones (`rebuild/src/uiskin`); compiled without the strict type checks |
 | `house/housefurnitureservice` | `mmo.housefurniture.DocClass` | the house furniture service, rebuilt with the house base classes of `house/housecommon` its houses extend; its configuration is made when the house scene first asks for a house's class (the scene asks it with `getService`, before an init) |
 | `rmbshoppingmall/rmbshoppingmall2014` | `mmo.mall2014.DocClass` | REBUILT: the 2014 奥奇商城 (`IRmbShoppingMallPanel`; the 2014 `rmbshoppingmall.swf` and `rmbshoppingmall_res.swf` are lost, the CDN's are of 2025). What survives of it is shown in a frame drawn in the colours of its 2014 rolling ad: the rolling ad itself (`rmbshoppingrollingpanel6.swf`, 2014-02-20) and the 64 item panels of 2014 (`rmbshoppingpanel/materialpanel{type}_{id}.swf`), whose buttons buy (`buy_{type}_{id}`, `btnSetBuy_{suit}`); and shelves of the goods sold for 钻石 (`Goods2014`, written by `tools/gen_mall2014.py`). Buying goes through the buy service, which shows the 2014 buy panel (`buymaterial/buymaterialpanel.swf`). RECONSTRUCTED: the frame, the tabs and the shelves |
@@ -114,13 +115,18 @@ storage, clock, recorder). `server/src/game/sfs2014/` is the 2014 game:
   holds, a 精灵 egg its 精灵. `games.ts`: the mini-games (`18_*`): 金币 by the score, the best kept.
   `kingroad.ts`: 王者之路 (`2_29_0`, `2_29_1`, `2_29_5`): the 21 guards of 2012–2014 in order;
   功夫道's own fight (`2_9_*`, the eighth guard). `acts2014.ts`: activities of the 2014
-  configuration written out (满级龙凤签到送, `90_157_*`; 1钻经验步步高, `90_158_*`).
+  configuration written out (满级龙凤签到送, `90_157_*`; 1钻经验步步高, `90_158_*`; 圣灵系列精灵's 卡之灵,
+  `90_159_*`). `tempacts.ts`: `TempActivityExtension` (`1005_*`), the counters and marks the scene
+  scripts ask for through the core's `ActivityClient` (once-off keys, the day's, the week's and all
+  time's counters by key, user variables).
 - Any other request gets its command back, so a service waiting for it goes on; it is logged
   (`sfs2014: unhandled …`). Where the shape of the answer the asking code reads was worked out
   (`data/answers2014.json`: `tools/infer_answers.py` follows each command's handlers in the
   decompiled modules, the fields they read, a list where they loop over one or type it `Array`,
   its first elements where they index it), the answer is an empty one of that shape with `r: 1`,
-  so that the script shows its first state instead of throwing on a missing field (RECONSTRUCTED). The players of a room are drawn from
+  so that the script shows its first state instead of throwing on a missing field (RECONSTRUCTED);
+  `data/answers2014-manual.json` holds shapes worked out by hand, in place of inferred ones that a
+  script still threw on (the 圣灵系列精灵 answers wrapped in `info`, arrays the tool took for numbers). The players of a room are drawn from
   their user variables: the server sets `nn` (the name) and `avatar` (the clothes worn: a new
   player's are `STARTER_AVATAR`, the base figure and the red 新手 set of 2014: hood, clothes,
   shoes — clothes 2, 5, 6, 7, 8, 10, 11 of the material data).
@@ -194,7 +200,14 @@ A few live classes are replaced by REVIVAL ones in `rebuild/src/shared`
 2014 loader shows its own pictures; `mmo.revival.ConfigCompat`: what the live engine asks the
 live ConfigReader), and `tools/data/core-patches.json` points the live scene manager's calls
 there. Every stub the compile loop makes is listed in `rebuild/gen/core-stubbed.log` with the
-compiler's reason. The files say LATER and where they come from.
+compiler's reason. The files say LATER and where they come from. The crypto library
+(`com.hurlant.*`) is taken as code, not as a stub (the 2014 loader has none of it); its `Hex`, which
+the compiler rejects as decompiled, is our own in `rebuild/src/interfaces`. So are small stand-ins
+for the Ash framework's signals (`ash.signals.Signal0`–`2`), which the later 战术 panel names.
+`core-patches.json` also makes `FormationDefine` take the 2014 arguments (id, name, level, positions,
+attribute, power) as well as the later ones, the tips use the 2014 tip frame (`TipsView` of
+`library_res/common_res_tips`) and the later farm interface's two notices of later years count as
+seen (`OnceKeyUtil`).
 
 `tools/gen_service_config.py` writes the 2014 service table from the live one: the rows whose
 module is in the 2014 manifest or whose service the 2014 configuration starts, and the later
@@ -203,7 +216,10 @@ the scene service, which gives each scene's class, and the services the scenes a
 entering); with `--game`, rows whose module is neither in `game/` nor rebuilt are left out (a
 module that cannot be downloaded stops the loader's queue; none is now), and the stand-ins of
 `tools/data/standin-services.txt` (see Battles): 259 services and the rebuilt login. Three services the 2014 configuration starts are in no live row
-(`FamilyTaskService`, `TreasurePetFollowService`, `VipInviteService`).
+(`FamilyTaskService`, `TreasurePetFollowService`, `VipInviteService`). The three farm services (`FarmService`, `FarmInterfaceService`,
+`FarmPlantService`) are made single (`SINGLE_2014`): the live rows give them none, the 2014
+container makes a new one at each request, and the farm keeps its parts in its instance (the
+fields were given their data in one and shown from another, so they were never drawn).
 
 ## Scenes and the world map
 

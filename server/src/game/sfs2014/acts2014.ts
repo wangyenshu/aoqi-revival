@@ -23,8 +23,8 @@
 // The prices are the code's (MainPanel._doubleDiamond, StartPanel); r 32: too few 钻石.
 // Three chances a day (the panel: 每天3次机会). RECONSTRUCTED: the multiplier's odds (one in three each).
 import type { Session } from "../../core/emulator.ts";
-import { bagOf, gainExp, givePet, petWire } from "./battle.ts";
-import { MONEY, amountOf, change } from "./materials.ts";
+import { bagAndWarehouse, bagOf, fight, gainExp, givePet, petWire } from "./battle.ts";
+import { ITEM, MONEY, TYPE_PET, amountOf, announce, change } from "./materials.ts";
 import { S } from "./protocol.ts";
 import type { PlayerState, World } from "./server.ts";
 
@@ -179,8 +179,97 @@ function installDiamondExp(w: World): void {
   });
 }
 
+
+// 圣灵系列精灵 (newactivityext/newact20140829/holyspiritpet), 卡之灵 (spiritofcard: CardMainPanel,
+// HolySpiritPetClientV3, NewTempActivityExtension 90_159_*): a card picks the boss (大吉, 吉, 小吉:
+// HolySpiritPetConfig.BOSS_HP_ARR 5, 10, 20 万 HP), beating it (or 28 钻石, DIAMOND_GAIN_PET) gives the
+// 精灵 卡之灵 (1520, the panel's PetDetailPanel), then a card of the wish gives one of the three gifts of
+// GIFT_CARD_NAME_ARR (2000 金币, 16 超级经验果, 3 random 小学习力药水).
+//   90_159_0            → {ao: {sm: 精灵 got, bs: gift taken, bsi: the boss (1–3)}}
+//   90_159_3            the boss's card → {r: 1, bsi}
+//   90_159_4 {ci}       the fight → {r: 1, br, win}
+//   90_159_5 {ci}       28 钻石 instead of the fight → {r: 1} (r 32: too few 钻石)
+//   90_159_6 {ci, bsi}  the gift of card bsi (0–2) → {r: 1}
+// RECONSTRUCTED: the boss's odds (one in three each), its fighter (卡之灵 itself at level 40, 60 or 80
+// by the boss's HP), the potions picked at random.
+interface CardSpirit {
+  sm: number;
+  bs: number;
+  bsi: number;
+}
+export const CARD_SPIRIT_PET = 1520;
+const CARD_BOSS_LEVEL = [40, 60, 80];
+const SMALL_POTIONS = [10, 13, 16, 19, 22, 25, 28, 48];
+const SUPER_EXP_FRUIT = 7;
+
+function cardOf(p: PlayerState): CardSpirit {
+  const acts = ((p.record.acts as Record<string, unknown>) ??= {});
+  return ((acts.holyspiritcard as CardSpirit) ??= { sm: 0, bs: 0, bsi: 0 });
+}
+
+function installCardSpirit(w: World): void {
+  const send = (s: Session, cmd: string, body: Record<string, unknown>) => s.sendBytes(S.ext({ _cmd: cmd, ...body }), `${cmd} 卡之灵`);
+  const gotPet = (s: Session, p: PlayerState, set: number) => {
+    const r = cardOf(p);
+    r.sm = 1;
+    if (givePet(s, p, CARD_SPIRIT_PET, 1)) announce(s, [[TYPE_PET, CARD_SPIRIT_PET, 1]], set);
+  };
+  w.on("NewTempActivityExtension.90_159_0", (s, p) => {
+    const r = cardOf(p);
+    send(s, "90_159_0", { r: 1, ao: { sm: r.sm, bs: r.bs, bsi: r.bsi, gf: 0, sd: 0 } });
+  });
+  w.on("NewTempActivityExtension.90_159_3", async (s, p) => {
+    const r = cardOf(p);
+    if (r.sm) return send(s, "90_159_3", { r: 1, bsi: r.bsi || 1 });
+    r.bsi = 1 + Math.floor(Math.random() * 3);
+    await w.save(p);
+    send(s, "90_159_3", { r: 1, bsi: r.bsi });
+  });
+  w.on("NewTempActivityExtension.90_159_4", async (s, p, params) => {
+    const r = cardOf(p);
+    const set = Number((params as { ci?: unknown })?.ci) || 0;
+    const boss = Math.min(3, Math.max(1, r.bsi || 1));
+    const { bag } = bagAndWarehouse(p);
+    const me = { name: p.name, nick: p.name, npc: false, pets: (bag.length ? bag : bagOf(p)).slice(0, 3).map((x) => ({ id: x.id, lvl: x.lvl, uid: x.uid })) };
+    const foe = { name: "卡之灵", nick: "卡之灵", npc: true, pets: [{ id: CARD_SPIRIT_PET, lvl: CARD_BOSS_LEVEL[boss - 1] }] };
+    const { br, win } = fight(me, foe, 1, "holyheaven");
+    if (win === 0 && !r.sm) gotPet(s, p, set);
+    await w.save(p);
+    send(s, "90_159_4", { r: 1, br, win });
+  });
+  w.on("NewTempActivityExtension.90_159_5", async (s, p, params) => {
+    const r = cardOf(p);
+    if (r.sm) return send(s, "90_159_5", { r: 1 });
+    if (!pay(s, p, 28)) return send(s, "90_159_5", { r: 32 });
+    gotPet(s, p, Number((params as { ci?: unknown })?.ci) || 0);
+    await w.save(p);
+    send(s, "90_159_5", { r: 1 });
+  });
+  w.on("NewTempActivityExtension.90_159_6", async (s, p, params) => {
+    const r = cardOf(p);
+    const q = (params ?? {}) as { ci?: unknown; bsi?: unknown };
+    if (!r.sm || r.bs) return send(s, "90_159_6", { r: 0 });
+    const set = Number(q.ci) || 0;
+    const pick = Math.min(2, Math.max(0, Number(q.bsi) || 0));
+    if (pick === 0) change(s, p, [[MONEY, JIN_BI, 2000]], set);
+    else if (pick === 1) change(s, p, [[ITEM, SUPER_EXP_FRUIT, 16]], set);
+    else {
+      const got: Record<number, number> = {};
+      for (let i = 0; i < 3; i++) {
+        const id = SMALL_POTIONS[Math.floor(Math.random() * SMALL_POTIONS.length)];
+        got[id] = (got[id] ?? 0) + 1;
+      }
+      change(s, p, Object.entries(got).map(([id, n]) => [ITEM, Number(id), n] as [number, number, number]), set);
+    }
+    r.bs = 1;
+    await w.save(p);
+    send(s, "90_159_6", { r: 1 });
+  });
+}
+
 export function installActs2014(w: World): void {
   installDiamondExp(w);
+  installCardSpirit(w);
   w.on("NewTempActivityExtension.90_157_1", (s, p) => {
     s.sendBytes(S.ext({ _cmd: "90_157_1", r: 1, ao: longfengInfo(p, w.now()) }), "90_157_1 龙凤签到");
   });

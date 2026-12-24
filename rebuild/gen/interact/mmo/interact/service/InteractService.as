@@ -1,5 +1,5 @@
 // LATER: decompiled from the live interact/interactservice.swf (the 2014 copy is lost), written by tools/gen_module.py.
-// REVIVAL: patched (tools/data/module-patches.json): the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it).
+// REVIVAL: patched (tools/data/module-patches.json): the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it). A script of the login's list that stops for want of a scene (a later copy that puts its object into the scene, where there is none yet at login) is started again with the first scene.
 package mmo.interact.service
 {
    import com.adobe.utils.StringUtil;
@@ -370,46 +370,80 @@ package mmo.interact.service
          {
             Object(this._initingInteract)["revivalFirstExt"] = true;
          }
-         if(StringUtil.isNullOrEmpty(_loc3_))
+         // REVIVAL: a scene script that stops on an error (what it needs of the lost 2014 client or
+         // server) is left out; the others go on. One that said it was ready before it stopped is
+         // already in, and the service has gone on (INITED ran).
+         var failed:IInteract = this._initingInteract;
+         try
          {
-            if(_loc4_ == null)
+            if(StringUtil.isNullOrEmpty(_loc3_))
             {
-               this._initingInteract.addEventListener(InteractEvent.INITED,this.onInteractInited);
-               try
+               if(_loc4_ == null)
                {
-                  this._initingInteract.init();
-               }
-               catch(e:Error)
-               {
-                  // REVIVAL: a scene script that stops on an error (what it needs of the lost 2014
-                  // client or server) is left out; the others go on.
-                  trace("scene script " + _loc2_.file + ": " + e.message);
-                  this._initingInteract.removeEventListener(InteractEvent.INITED,this.onInteractInited);
-                  this._initingInteract = null;
-                  if(this._waitInitQuene.length > 0)
-                  {
-                     this.initNextInteract();
-                  }
-                  else
-                  {
-                     this.leaveOut(_loc2_.file);
-                  }
+                  failed.addEventListener(InteractEvent.INITED,this.onInteractInited);
+                  failed.init();
                   return;
                }
+               ICacheableInteract(failed).initFromAO(_loc4_);
             }
             else
             {
-               ICacheableInteract(this._initingInteract).initFromAO(_loc4_);
-               this.onInteractInited(null);
+               ICacheableInteract(failed).initFromAoWithParams(_loc4_,_loc3_);
             }
          }
-         else
+         catch(e:Error)
          {
-            ICacheableInteract(this._initingInteract).initFromAoWithParams(_loc4_,_loc3_);
-            this.onInteractInited(null);
+            failed.removeEventListener(InteractEvent.INITED,this.onInteractInited);
+            if(_loc5_ >= 0 && this._initingInteract === failed && SceneManager.getInstance().loadedSceneInfo.scene == null)
+            {
+               // A script of the login's list (a later copy where the 2014 one is lost) that puts
+               // its object into the scene: there is no scene yet at login, so it is started again
+               // with the first scene, and counted in now.
+               trace("scene script " + _loc2_.file + ": started again with the first scene (" + e.message + ")");
+               this.startWithScene(failed,_loc2_.file);
+               this.onInteractInited(null);
+               return;
+            }
+            trace("scene script " + _loc2_.file + ": " + e.message);
+            // thrown again on its own, for the player's log to show where it stopped
+            flash.utils.setTimeout(function():void { throw e; },1);
+            if(this._initingInteract !== failed)
+            {
+               return;
+            }
+            this._initingInteract = null;
+            if(this._waitInitQuene.length > 0)
+            {
+               this.initNextInteract();
+            }
+            else
+            {
+               this.leaveOut(_loc2_.file);
+            }
+            return;
          }
+         this.onInteractInited(null);
       }
       
+      // REVIVAL: a login script that stopped for want of a scene, started again with the first one.
+      private function startWithScene(script:IInteract, file:String) : void
+      {
+         var again:Function = function(ev:SceneManagerEvent):void
+         {
+            SceneManager.getInstance().removeEventListener(SceneManagerEvent.SCENE_INITED,again);
+            try
+            {
+               script.init();
+            }
+            catch(e2:Error)
+            {
+               trace("scene script " + file + ": " + e2.message);
+               flash.utils.setTimeout(function():void { throw e2; },1);
+            }
+         };
+         SceneManager.getInstance().addEventListener(SceneManagerEvent.SCENE_INITED,again);
+      }
+
       private function onInteractInited(param1:InteractEvent) : void
       {
          this._initingInteract.removeEventListener(InteractEvent.INITED,this.onInteractInited);

@@ -64,13 +64,22 @@ PLAY="$OUT/aoqi.100bt.com/play"
 rm -rf "$OUT/aoqi.100bt.com"
 mkdir -p "$PLAY"
 # <source dir> <document class> <module path> [lib: later modules compile against it]
+# The compiler (Apache Royale 0.9.12) now and then fails on a type it resolves in parallel threads
+# ("Implicit coercion of a value with static type __AS3__.vec.Vector$object …" in a file that
+# compiles on the next run): a failed compile is tried again, up to three times in all.
 build() {
   src="$SRC/$1"; main="$(echo "$2" | tr . /).as"; mod="$3"; swf="$WORK/swf/$(echo "$mod" | tr / _).swf"
-  if ! sh "$HERE/as3c.sh" "$src" "$main" "$swf" > "$WORK/$(echo "$mod" | tr / _).log" 2>&1 || [ ! -f "$swf" ]; then
-    cat "$WORK/$(echo "$mod" | tr / _).log" >&2
-    echo "FAILED $mod" >&2
-    exit 1
-  fi
+  log="$WORK/$(echo "$mod" | tr / _).log"
+  for try in 1 2 3; do
+    rm -f "$swf"
+    if sh "$HERE/as3c.sh" "$src" "$main" "$swf" > "$log" 2>&1 && [ -f "$swf" ]; then break; fi
+    if [ "$try" = 3 ]; then
+      cat "$log" >&2
+      echo "FAILED $mod" >&2
+      exit 1
+    fi
+    echo "compiling $mod again (try $((try + 1)))" >&2
+  done
   mkdir -p "$(dirname "$PLAY/$mod")"
   cp "$swf" "$PLAY/$mod.swf"
   if [ "$4" = lib ]; then
@@ -81,12 +90,17 @@ build() {
 build util          mmo.common.Util                 library/util lib
 # library/interfaces: the service container and the classes of the lost libraries taken from the
 # live ones (rebuild/gen/core, tools/gen_core.py), all in one SWF (build-core.sh).
-sh "$HERE/build-core.sh" "$WORK/swf/library_interfaces.swf" > "$WORK/library_interfaces.log" 2>&1 || true
-if [ ! -f "$WORK/swf/library_interfaces.swf" ] || grep -qE " (Error|Syntax error): " "$WORK/library_interfaces.log"; then
+for try in 1 2 3; do
+  rm -f "$WORK/swf/library_interfaces.swf"
+  sh "$HERE/build-core.sh" "$WORK/swf/library_interfaces.swf" > "$WORK/library_interfaces.log" 2>&1 || true
+  if [ -f "$WORK/swf/library_interfaces.swf" ] && ! grep -qE " (Error|Syntax error): " "$WORK/library_interfaces.log"; then break; fi
   grep -E " (Error|Syntax error): " "$WORK/library_interfaces.log" | head -20 >&2
-  echo "FAILED library/interfaces" >&2
-  exit 1
-fi
+  if [ "$try" = 3 ]; then
+    echo "FAILED library/interfaces" >&2
+    exit 1
+  fi
+  echo "compiling library/interfaces again (try $((try + 1)))" >&2
+done
 mkdir -p "$PLAY/library"
 cp "$WORK/swf/library_interfaces.swf" "$PLAY/library/interfaces.swf"
 java -jar "$FFDEC" -swf2swc "$LIBSWC/library_interfaces.swc" "$WORK/swf/library_interfaces.swf" > /dev/null 2>&1

@@ -111,3 +111,63 @@ test("an activity without rules gets the empty answer of its inferred shape", as
   assert.equal(m.r, 1);
   assert.equal(typeof m.info, "object");
 });
+
+test("TempActivityExtension (1005): the values of the scene scripts, actions counted, user variables", async () => {
+  const { s, sent } = setup("2014-10-01T10:00");
+  s.receive(encodeClientFrame(0, clientPayload(0, Up.Login, -1).utf("aoqi").utf("小诺").utf("").body()));
+  await wait();
+  const ask = async (cmd: string, params: Obj) => {
+    sent.length = 0;
+    s.receive(xt(1005, cmd, params));
+    await wait();
+    return exts(sent).find((m) => m._cmd === cmd)!;
+  };
+  // getbingqibu: a once-off key and six counters of the day
+  const info = await ask("1005_1", { ook: "156", tck: "527,526,525,524,522,523", ai: 11 });
+  assert.deepEqual({ ...info, _cmd: undefined }, { _cmd: undefined, ai: 11, oov: 0, tcv: "0,0,0,0,0,0" });
+  assert.equal((await ask("1005_2", { ai: 11, id: 523, ci: 3 })).r, 1);
+  const again = await ask("1005_1", { ook: "523", tck: "527,523", ltk: "523", nook: "523,9", ai: 11 });
+  assert.equal(again.oov, 1);
+  assert.equal(again.tcv, "0,1");
+  assert.equal(again.ltv, "1");
+  assert.deepEqual(again.noov, [1, 0]);
+  assert.equal((await ask("1005_3", { uvk: "a_11_6", uvv: "1-1" })).a_11_6, "1-1");
+});
+
+test("农场: a farm starts at level 1 of the client's table (5 experience)", async () => {
+  const { s, sent, world } = setup("2014-10-01T10:00");
+  s.receive(encodeClientFrame(0, clientPayload(0, Up.Login, -1).utf("aoqi").utf("小诺").utf("").body()));
+  await wait();
+  const p = world.onlinePlayers()[0];
+  p.record.farm = { exp: 0, lands: [0, 1, 2, 3, 4, 5], next: 1, crops: [], planted: Array(16).fill(0) };
+  sent.length = 0;
+  s.receive(xt(42, "42_1", { m: "aoqi" }));
+  await wait();
+  assert.equal(exts(sent).find((m) => m._cmd === "42_1")!.g.exp, 5);
+});
+
+test("圣灵系列精灵, 卡之灵: the 精灵 for 28 钻石, then one gift of the wish", async () => {
+  const { s, sent, world } = setup("2014-10-01T10:00");
+  s.receive(encodeClientFrame(0, clientPayload(0, Up.Login, -1).utf("aoqi").utf("小诺").utf("").body()));
+  await wait();
+  const p = world.onlinePlayers()[0];
+  const ask = async (cmd: string, params: Obj) => {
+    sent.length = 0;
+    s.receive(xt(90, cmd, params));
+    await wait();
+    return exts(sent).find((m) => m._cmd === cmd)!;
+  };
+  assert.equal((await ask("90_159_0", {})).ao.sm, 0);
+  const boss = (await ask("90_159_3", {})).bsi;
+  assert.ok(boss >= 1 && boss <= 3);
+  assert.equal((await ask("90_159_5", { ci: 3 })).r, 32);
+  makeToolbox(world).money(2, 30);
+  assert.equal((await ask("90_159_5", { ci: 3 })).r, 1);
+  assert.ok(bagOf(p).some((x) => x.id === 1520));
+  const coins = amountOf(p, MONEY, 1);
+  assert.equal((await ask("90_159_6", { ci: 4, bsi: 0 })).r, 1);
+  assert.equal(amountOf(p, MONEY, 1), coins + 2000);
+  // once
+  assert.equal((await ask("90_159_6", { ci: 5, bsi: 1 })).r, 0);
+  assert.deepEqual((await ask("90_159_0", {})).ao.bs, 1);
+});
