@@ -422,6 +422,7 @@ def main() -> int:
                 # A component class is linked to its avatar symbol in the file that holds it (the
                 # component's look in the Flash editor); the class needs none.
                 text = re.sub(r'^\s*\[Embed\(source="/_assets/[^"]+", symbol="[^"]+"\)\]\s*\n', "", text, flags=re.M)
+            text = unqualify_own_class_in_static_closures(text)
             text = (HEADER_ERA if lib in era_roots else HEADER).format(lib=lib, stub="") + text
         open(dest, "w", encoding="utf-8").write(text)
 
@@ -461,6 +462,81 @@ def main() -> int:
     if a.compile and os.path.exists(log):
         os.remove(log)  # this run's reasons only
     return compile_loop(a, take, stub, empty, write, dropped) if a.compile else 0
+
+
+
+def _match_brace(s: str, i: int) -> int:
+    """The index of the brace closing the one at s[i] (strings and comments skipped)."""
+    d, j, n, instr = 0, i, len(s), None
+    while j < n:
+        c = s[j]
+        if instr:
+            if c == "\\":
+                j += 2
+                continue
+            if c == instr:
+                instr = None
+        elif c in "\"'":
+            instr = c
+        elif s.startswith("//", j):
+            j = s.find("\n", j)
+            j = n if j < 0 else j
+            continue
+        elif s.startswith("/*", j):
+            j = s.find("*/", j) + 2
+            continue
+        elif c == "{":
+            d += 1
+        elif c == "}":
+            d -= 1
+            if d == 0:
+                return j
+        j += 1
+    return n
+
+
+def unqualify_own_class_in_static_closures(text: str) -> str:
+    """The compiler of this project (Apache Royale's mxmlc) compiles a class's own name inside a
+    static method to `this` (the class, in that method), also inside a function expression made
+    there, where `this` is no longer the class: InteractUtil.regArrowBtns' click handler calling
+    InteractUtil.addGuideArrowByKey called this.addGuideArrowByKey (Error #1006). The original
+    compiler named the class. Inside such closures, `Class.member` becomes `member` (found on the
+    class through the closure's scope), unless a local of the method or closure has that name."""
+    m = re.search(r"\bclass\s+(\w+)", text)
+    if not m:
+        return text
+    cls = m.group(1)
+    pm = re.search(r"\bpackage\s+([\w.]+)", text)
+    fq = (pm.group(1) + "." if pm else "") + cls
+    need_gdn = False
+    edits: list[tuple[int, int, str]] = []
+    for fm in re.finditer(r"\bstatic\s+(?:override\s+)?(?:(?:public|private|protected|internal|final)\s+)*function\s+(?:get\s+|set\s+)?\w+\s*\(", text):
+        b = text.find("{", fm.end())
+        semi = text.find(";", fm.end())
+        if b < 0 or 0 <= semi < b:
+            continue
+        e = _match_brace(text, b)
+        body = text[b:e]
+        method_locals = set(re.findall(r"\bvar\s+(\w+)", body)) | set(re.findall(r"(\w+)\s*:\s*[\w.*<>]+\s*(?:=[^,)]*)?[,)]", text[fm.end() - 1:b]))
+        for cm in re.finditer(r"\bfunction\b\s*\w*\s*\(", body):
+            cb = body.find("{", cm.end())
+            if cb < 0:
+                continue
+            ce = _match_brace(body, cb)
+            params = set(re.findall(r"(\w+)\s*:", body[cm.end():cb]))
+            for r in re.finditer(r"(?<![\w.])" + re.escape(cls) + r"\.(\w+)", body[cb:ce]):
+                start = b + cb + r.start()
+                if r.group(1) in method_locals or r.group(1) in params:
+                    # a local of that name: the class looked up by its name
+                    edits.append((start, start + len(cls), f'getDefinitionByName("{fq}")'))
+                    need_gdn = True
+                    continue
+                edits.append((start, start + len(cls) + 1, ""))
+    for start, end, new in sorted(set(edits), reverse=True):
+        text = text[:start] + new + text[end:]
+    if need_gdn and not re.search(r"import\s+flash\.utils\.(?:getDefinitionByName|\*)\s*;", text):
+        text = re.sub(r"(\n\s*import [^;]+;)", lambda m: m.group(1) + "\n   import flash.utils.getDefinitionByName;", text, count=1)
+    return text
 
 
 def write_core_list(out: str, classes: set[str], dropped: set[str] = frozenset()) -> None:

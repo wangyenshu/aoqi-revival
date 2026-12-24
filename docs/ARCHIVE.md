@@ -52,8 +52,8 @@ live pet dictionary were asked (`battleaction/action<id>.swf`): 262 more figures
 2015 (133 MB, special and NPC forms of 精灵 of those years), with the skill effects of their
 skills and of the 35 精灵 whose figure is later but whose 精灵 icon is of 2014 (471 more of 2014,
 93 MB), the unique skills' movies that survive (`battlemovie/`, 9 of 2014) and the four pages of
-the 2014 周刊 (`weekly/weekly127/`). With them the archive holds **17,502 files of 2012–2014,
-1,544 MB**: battle actions, buffs, effects and movies (7,044), items, clothes and pets' pictures (6,305), quests (575), NPC
+the 2014 周刊 (`weekly/weekly127/`). With them, and the files fetched as the work went on (the farm's seeds and plants, the HUD activities, the 游戏王 files, and the resources that the code of the 2014 activities and scene scripts names — each path found in their files' strings was asked for: 670 more of 2014), the archive holds **18,533 files of 2012–2014,
+1,665 MB**: battle actions, buffs, effects and movies (7,044), items, clothes and pets' pictures (6,305), quests (575), NPC
 pictures (414), the 交互 scripts (1,018), the activities (306), the shops (203), the 精灵 system
 (202), the faces (`faceview/`, 24), message boxes, titles, bags and mounts (952) …
 
@@ -61,13 +61,13 @@ pictures (414), the 交互 scripts (1,018), the activities (306), the shops (203
 2014, when 百田 uploaded files again unchanged; their own embedded dates go back
 to 2010–2013). The rest are 2014 updates, month by month.
 
-What survives as of 2014, by folder: the 交互 scripts (`interactext/`, 1,009),
+What survives as of 2014, by folder: the 交互 scripts and their resources (`interactext/`, 1,631),
 battle effects, actions and buffs (`battleeffect/`, `battleaction/`,
-`battlebuffer/`: 1,137), the activities of 2014 (`newactivityext/`, 205),
+`battlebuffer/`: 1,137), the activities of 2014 (`newactivityext/`, 264),
 items (176), the 精灵 system (`fairy/` 39 modules and `fairyicon/` 100, all of
 January–June 2014), clothes (`skin/`, `skinicon/`, `skinview/`, `suitview/`),
-the activity panels of the HUD (`commonhud/hudres/`, 75), the shop, catalogues
-and music.
+the activity panels of the HUD (`commonhud/hudres/`, 106), the 游戏王 files of the
+mini-games (`gameking/`, 21), the shop, catalogues and music.
 
 ### Lost
 

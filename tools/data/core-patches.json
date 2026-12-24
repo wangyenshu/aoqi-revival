@@ -206,20 +206,6 @@
   ]
  },
  {
-  "class": "mmo.interfaces.newactivity.NewActivityBase",
-  "why": "the scene scripts of 2014 that extend it (interactext/kingsword, wuyuetian, twopetback …, listed in the 2014 iconfig) are loaded by the scene script service as IInteract: the 2014 base was one (init starts the activity and tells that it has, dispose ends it); the live base no longer is. A script of the login's list (<f>) is not opened at once (revivalFirstExt): their later copies open their panels when started (the purchase promotions of 2016 would all pop up at every login)",
-  "replace": [
-   [
-    "   public class NewActivityBase extends EventDispatcher implements INewActivity\n   {",
-    "   public class NewActivityBase extends EventDispatcher implements INewActivity, IInteract\n   {\n      /** Set by the scene script service for a script of the login's list: it is not opened at once. */\n      public var revivalFirstExt:Boolean = false;\n\n      public function init() : void\n      {\n         if(!this.revivalFirstExt)\n         {\n            this.initActivity();\n         }\n         this.dispatchEvent(new InteractEvent(InteractEvent.INITED,null));\n      }\n\n      public function dispose() : void\n      {\n         this.disposeActivity();\n      }\n"
-   ]
-  ],
-  "import": [
-   "mmo.interfaces.interact.IInteract",
-   "mmo.interfaces.interact.InteractEvent"
-  ]
- },
- {
   "class": "mmo.interfaces.material.plantseed.PlantSeed",
   "why": "the 2014 ConfigReader has no farm_double_produce_seeds (a later list of seeds that gave twice): none do; without this the class, and the farm's Plant, UserPlant and PlantSeedService that use it, were stubbed",
   "replace": [
@@ -246,6 +232,30 @@
    [
     "this.waitMovie = Loading.getBMCInstance();",
     "return;"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.play.scene.command.loadgame.InitGameDataCommand",
+  "why": "the game service (game/gameservice, a later module: the later copies of the mini-games keep their code in it) is fetched first (tryGetService) when it is not loaded yet; getService does not fetch, and the game's load stopped; its init (which makes its list of games) is called once it is fetched (it had not run, and the game's container was null)",
+  "replace": [
+   [
+    "var _loc5_:IGameService = ServiceContainer.getService(IGameService);",
+    "if(param1[\"revivalGameService\"] == null)\n         {\n            var self:InitGameDataCommand = this;\n            ServiceContainer.tryGetService(IGameService,function(s:*, ... rest):void\n            {\n               // its init (the game list GameConfig) had not run when the container handed it over\n               if(s != null)\n               {\n                  try\n                  {\n                     s.init();\n                  }\n                  catch(e:Error)\n                  {\n                  }\n               }\n               param1[\"revivalGameService\"] = s == null ? false : s;\n               self.execute(param1);\n            });\n            return;\n         }\n         var _loc5_:IGameService = param1[\"revivalGameService\"] as IGameService;\n         var _loc6_:Sprite = _loc5_ == null ? null : _loc5_.getGameContainer(_loc3_.sceneName);"
+   ],
+   [
+    "var _loc6_:Sprite = _loc5_.getGameContainer(_loc3_.sceneName);\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "class": "mmo.material.money.MoneyService",
+  "why": "the 钻石 of 2014 are money 2 (MoneyType.DIAMOND) itself: the live service counts them as the later two kinds (25 bought, 26 given) only, so the panels said the player had none (the 2014 server's money 2 is counted too)",
+  "replace": [
+   [
+    "            return this.getMoneyByMoneytpye(MoneyType.RECHARGE_DIAMOND) + this.getMoneyByMoneytpye(MoneyType.GIVEN_DIAMOND);",
+    "            var own:UserMoney = getMyMaterialById(MoneyType.DIAMOND) as UserMoney;\n            return (own == null ? 0 : own.quantity) + this.getMoneyByMoneytpye(MoneyType.RECHARGE_DIAMOND) + this.getMoneyByMoneytpye(MoneyType.GIVEN_DIAMOND);"
    ]
   ]
  }

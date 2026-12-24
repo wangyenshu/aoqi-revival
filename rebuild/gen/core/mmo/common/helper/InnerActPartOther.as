@@ -87,11 +87,11 @@ package mmo.common.helper
          {
             var evt:NpcServiceEvent = param1;
             npcSerivce.removeEventListener(NpcServiceEvent.ON_END_NPC_TALK,onTalkEnd);
-            InnerActPartOther.lockScreen(true);
+            lockScreen(true);
             TweenLite.delayedCall(0.3,function():*
             {
-               InnerActPartOther.lockScreen(false);
-               InnerActPartOther.applyCallback(callback);
+               lockScreen(false);
+               applyCallback(callback);
             });
          };
          npcSerivce = ServiceContainer.getService(INpcService);
@@ -112,11 +112,11 @@ package mmo.common.helper
             if(!StringUtil.isNullOrEmpty(actionKey) && evt.params.action == actionKey)
             {
                TaskEventDispatcher.instance.removeEventListener(TaskEvent.ON_TASK_ACTION,onTaskAction);
-               InnerActPartOther.lockScreen(true);
+               lockScreen(true);
                TweenLite.delayedCall(0.3,function():*
                {
-                  InnerActPartOther.lockScreen(false);
-                  InnerActPartOther.applyCallback(callback);
+                  lockScreen(false);
+                  applyCallback(callback);
                });
             }
          };
@@ -545,10 +545,10 @@ package mmo.common.helper
          }
          InnerActPartOther.showGeneralRewardsNChoose1(reward.possessedRewards.map(InnerActPartOther.convertRewardToStd),true,null,function(param1:Object, param2:Function = null):void
          {
-            InnerActPartOther.tryEvoSubPetPrize(reward,param1,param2);
+            tryEvoSubPetPrize(reward,param1,param2);
          },function():*
          {
-            InnerActPartOther.applyCallback(reshowSelfCallBack);
+            applyCallback(reshowSelfCallBack);
          });
       }
       
@@ -565,14 +565,14 @@ package mmo.common.helper
          {
             var _loc2_:int = parseInt(param1["serverIndex"]);
             var _loc3_:Function = param1["callback"];
-            InnerActPartOther.applyCallback(_loc3_);
-            InnerActPartOther.applyCallback(selectCallBack,[_loc2_]);
+            applyCallback(_loc3_);
+            applyCallback(selectCallBack,[_loc2_]);
          },function(param1:Object, param2:Function = null):void
          {
-            InnerActPartOther.tryEvoSubPetPrize(reward,param1,param2);
+            tryEvoSubPetPrize(reward,param1,param2);
          },function():*
          {
-            InnerActPartOther.applyCallback(reshowSelfCallBack);
+            applyCallback(reshowSelfCallBack);
          });
       }
       
@@ -607,7 +607,7 @@ package mmo.common.helper
             {
                _loc2_.getPetPrize().setGain();
             }
-            InnerActPartOther.applyCallback(callbackAfterUpdated);
+            applyCallback(callbackAfterUpdated);
          });
       }
       

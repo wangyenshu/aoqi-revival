@@ -36,6 +36,19 @@ MODULE_2014 = {
     "TaskPanelService": ("mmo.taskpanel.TaskPanelService", "taskpanel/taskpanel"),
     # the 2014 精灵背包, rebuilt (rebuild/src/petpackage2014): the CDN's petpackage/petpackage is of 2026
     "PetPackage": ("mmo.petpackage2014.PetPackageService", "petpackage/petpackage2014"),
+    # the 2014 奥奇商城 and 个人信息, rebuilt (rebuild/src/mall2014, usercard2014): the CDN's are of 2025–2026
+    "RmbShoppingMallService": ("mmo.mall2014.RmbShoppingMallService", "rmbshoppingmall/rmbshoppingmall2014"),
+    "UserCardService": ("mmo.usercard2014.UserCardService", "usercard/usercard2014"),
+    # the 2014 王者之路 on its surviving 2014 pictures (rebuild/src/kingroad2014): the CDN's kingroadnew
+    # module says the feature is closed
+    "KingRoadService": ("mmo.kingroad2014.KingRoadService", "kingroad/kingroadservice2014"),
+    # the HUD icon places of 2014 (rebuild/src/iconservice2014): the CDN's baseservice/iconservice of
+    # 2023 puts the top-right icons where the 2014 周刊 book is
+    "IconServiceRightTop": ("mmo.iconservice2014.IconServiceRightTop", "baseservice/iconservice"),
+    "IconServiceLeftTop": ("mmo.iconservice2014.IconServiceLeftTop", "baseservice/iconservice"),
+    "IconServiceRightSide": ("mmo.iconservice2014.IconServiceRightSide", "baseservice/iconservice"),
+    "IconServicePetType": ("mmo.iconservice2014.IconServicePetType", "baseservice/iconservice"),
+    "IconServiceActivityType": ("mmo.iconservice2014.IconServiceActivityType", "baseservice/iconservice"),
 }
 
 

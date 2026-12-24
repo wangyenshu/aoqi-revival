@@ -227,7 +227,7 @@ package mmo.play.dialog
          {
             ModalDialogManager.getInstance().clearAll();
             var _loc2_:String = param1.split("_")[1];
-            InteractUtil.jumpScene(_loc2_);
+            jumpScene(_loc2_);
          });
       }
       
@@ -238,7 +238,7 @@ package mmo.play.dialog
          {
             ModalDialogManager.getInstance().clearAll();
             var _loc2_:String = param1.split("_")[1];
-            InteractUtil.addGuideArrowByKey(_loc2_);
+            addGuideArrowByKey(_loc2_);
          });
       }
       
@@ -248,7 +248,7 @@ package mmo.play.dialog
          new ClickHelper(res).regRegexFunc("btnCEvent[A-z]",function onClickArrow(param1:String):void
          {
             param1 = param1.replace("btnCEvent","");
-            InteractUtil.dispatchCommonEvent(param1);
+            dispatchCommonEvent(param1);
          });
       }
       
@@ -257,7 +257,7 @@ package mmo.play.dialog
          var res:Sprite = param1;
          new ClickHelper(res).regRegexFunc("btnGetService_[A-z]+(_[0-9]+)*",function onClickGetService(param1:String):void
          {
-            InteractUtil.getService(param1);
+            getService(param1);
          });
       }
       
@@ -363,12 +363,12 @@ package mmo.play.dialog
             }
             var _loc2_:Array = param1.split("_");
             var _loc3_:int = parseInt(_loc2_[1]);
-            if(InteractUtil.hasSuit(_loc3_))
+            if(hasSuit(_loc3_))
             {
                NewDialog.showFailMessage("你已经拥有这套衣服了！");
                return;
             }
-            InteractUtil.buySuit(_loc3_);
+            buySuit(_loc3_);
          };
          new ClickHelper(res).regRegexFunc("btnSuitBuy_([0-9]+[_])*",onSuitBuyClick);
       }
@@ -699,7 +699,7 @@ package mmo.play.dialog
             ++semaphore;
             if(semaphore >= downloadServiceNum)
             {
-               InteractUtil.applyCallback(callback);
+               applyCallback(callback);
             }
          };
          downloadServiceNum = int(servicesArr.length);

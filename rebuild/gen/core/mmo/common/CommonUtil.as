@@ -646,7 +646,7 @@ package mmo.common
          {
             if(digitObj is Sprite)
             {
-               CommonUtil.setScore(Sprite(digitObj),int(obj.currNum),false);
+               setScore(Sprite(digitObj),int(obj.currNum),false);
             }
             else if(digitObj is TextField)
             {

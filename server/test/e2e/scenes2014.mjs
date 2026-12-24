@@ -88,7 +88,11 @@ try {
     }
     // A scene that names another as its own (a room of a bigger scene) counts as opened.
     if (result === "timeout" && opened && opened !== "\u0000fail") result = "open as " + opened;
-    await page.screenshot({ path: path.join(a.out, `${sc.nm}.jpg`), type: "jpeg", quality: 50, clip: { x: box.x, y: box.y, width: 960, height: 560 } });
+    try {
+      await page.screenshot({ path: path.join(a.out, `${sc.nm}.jpg`), type: "jpeg", quality: 50, clip: { x: box.x, y: box.y, width: 960, height: 560 }, timeout: 60000 });
+    } catch (e) {
+      errors.push(`no picture: ${String(e).split("\n")[0]}`);
+    }
     const row = { nm: sc.nm, desc: sc.desc, result, seconds: Math.round((Date.now() - start) / 100) / 10, errors };
     results.push(row);
     console.log(`${sc.nm}\t${result}\t${row.seconds}s\t${sc.desc}`);

@@ -24,7 +24,7 @@ package mmo.common.aoqi.reward.helper
          var splitter:String = param3;
          var allContains:Array = elements.filter(function(param1:String, ... rest):Boolean
          {
-            return ActRewardElementsHelper.checkElements(key,[param1],splitter);
+            return checkElements(key,[param1],splitter);
          });
          return allContains.length > 0 ? allContains[0] : "";
       }

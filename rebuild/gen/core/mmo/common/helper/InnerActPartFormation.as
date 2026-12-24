@@ -66,7 +66,7 @@ package mmo.common.helper
          {
             var _loc4_:IFormationService = null;
             var _loc5_:FormationImageParams = null;
-            InnerActPartFormation.lockScreen(false);
+            lockScreen(false);
             var _loc3_:Object = param1.getFormationObjByTeamId(teamId);
             if(formationContainer != null)
             {
@@ -121,7 +121,7 @@ package mmo.common.helper
          {
             var _loc4_:IFormationService = null;
             var _loc5_:FormationImageParams = null;
-            InnerActPartFormation.lockScreen(false);
+            lockScreen(false);
             var _loc3_:Object = param1.getFormationObjByTeamId(teamId);
             if(formationContainer != null)
             {
@@ -326,7 +326,7 @@ package mmo.common.helper
          {
             var _loc4_:IFormationService = null;
             var _loc5_:FormationImageParams = null;
-            InnerActPartFormation.lockScreen(false);
+            lockScreen(false);
             var _loc3_:Object = param1.getFormationObjByTeamId(teamId);
             if(formationContainer != null)
             {
@@ -362,7 +362,7 @@ package mmo.common.helper
          InnerActPartFormation.lockScreen(true);
          ServiceContainer.tryGetService(IConfigureFormation,function(param1:IConfigureFormation, param2:Object):void
          {
-            InnerActPartFormation.lockScreen(false);
+            lockScreen(false);
             if(Boolean(container))
             {
                param1.addFormationByTeamId(container,configureFormatinParams);

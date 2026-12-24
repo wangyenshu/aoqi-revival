@@ -8,7 +8,7 @@ package mmo.commonhudv2
       public function DocClass()
       {
          super();
-         var keep:Class = CommonHud;
+         var keep:Array = [CommonHud, HudPanel];
       }
    }
 }

@@ -2,6 +2,7 @@
 package mmo.interfaces
 {
    import mmo.interfaces.login.ILoginService;
+   import mmo.revival.ActivityInteract;
    import mmo.revival.CoreClasses;
 
    public class CompileInterfaces
@@ -11,6 +12,8 @@ package mmo.interfaces
       private static function keep() : void
       {
          var all:Array = CoreClasses.ALL;
+         // our own helpers the rebuilt modules name (the scene script service's activity stand-in)
+         var own:Array = [ActivityInteract];
       }
 
       public static function compileMe() : void

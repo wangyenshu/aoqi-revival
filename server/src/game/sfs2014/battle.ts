@@ -21,6 +21,7 @@ import wild2014 from "./data/wild2014.json" with { type: "json" };
 import { S } from "./protocol.ts";
 import type { PlayerState, World } from "./server.ts";
 import { questEvent } from "./tasks.ts";
+import { ITEM, MONEY, amountOf, change, ownedOf } from "./materials.ts";
 
 export interface PetDef {
   id: number;
@@ -650,6 +651,25 @@ export function makeToolbox(w: World) {
         bag.unshift(x);
       }
       await w.save(p);
+    },
+    /** Adds 钻石 (2) or 金币 (1), or n of an item, and tells the client (3_0). */
+    async money(id: number, n: number): Promise<number> {
+      const p = me();
+      const s = w.sessionOf(p);
+      const add = Math.max(0, Math.floor(Number(n) || 0));
+      if (s) change(s, p, [[MONEY, Number(id), add]]);
+      else (ownedOf(p)[MONEY] ??= {})[Number(id)] = amountOf(p, MONEY, Number(id)) + add;
+      await w.save(p);
+      return amountOf(p, MONEY, Number(id));
+    },
+    async item(id: number, n: number): Promise<number> {
+      const p = me();
+      const s = w.sessionOf(p);
+      const add = Math.max(0, Math.floor(Number(n) || 0));
+      if (s) change(s, p, [[ITEM, Number(id), add]]);
+      else (ownedOf(p)[ITEM] ??= {})[Number(id)] = amountOf(p, ITEM, Number(id)) + add;
+      await w.save(p);
+      return amountOf(p, ITEM, Number(id));
     },
     /** The wild 精灵 of a scene (wpconfig): sid the scene's number, f the fight's. */
     wildOf: (scene: string) =>

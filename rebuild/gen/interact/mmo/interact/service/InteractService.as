@@ -1,5 +1,5 @@
 // LATER: decompiled from the live interact/interactservice.swf (the 2014 copy is lost), written by tools/gen_module.py.
-// REVIVAL: patched (tools/data/module-patches.json): the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once.
+// REVIVAL: patched (tools/data/module-patches.json): the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it).
 package mmo.interact.service
 {
    import com.adobe.utils.StringUtil;
@@ -11,6 +11,7 @@ package mmo.interact.service
    import flash.system.ApplicationDomain;
    import flash.utils.getDefinitionByName;
    import flash.utils.getQualifiedClassName;
+   import mmo.revival.ActivityInteract;
    import mmo.common.DateUtil;
    import mmo.common.InstanceUtil;
    import mmo.common.ProgressFullSprite;
@@ -242,7 +243,7 @@ package mmo.interact.service
             this._cls2iExtInfo.add(_loc1_.cls,_loc1_);
             if(ApplicationDomain.currentDomain.hasDefinition(_loc1_.cls))
             {
-               _loc3_ = InstanceUtil.getInstance(_loc1_.cls,ApplicationDomain.currentDomain) as IInteract;
+               _loc3_ = ActivityInteract.wrap(InstanceUtil.getInstance(_loc1_.cls,ApplicationDomain.currentDomain));
                this.onGetInteractRes(_loc3_);
             }
             else
@@ -273,9 +274,13 @@ package mmo.interact.service
          }
       }
       
-      private function onGetFirstExt(param1:IInteract) : void
+      private function onGetFirstExt(script:*) : void
       {
-         param1.init();
+         var param1:IInteract = ActivityInteract.wrap(script);
+         if(param1 != null)
+         {
+            param1.init();
+         }
          ++this._currentLen;
          if(this._currentLen >= this._totalLenth)
          {
@@ -283,8 +288,13 @@ package mmo.interact.service
          }
       }
       
-      private function onGetInteractRes(param1:IInteract) : void
+      private function onGetInteractRes(script:*) : void
       {
+         var param1:IInteract = ActivityInteract.wrap(script);
+         if(param1 == null)
+         {
+            return;
+         }
          this._waitInitQuene.push(param1);
          if(this._initingInteract == null)
          {
@@ -348,7 +358,7 @@ package mmo.interact.service
       private function initNextInteract() : void
       {
          this._initingInteract = this._waitInitQuene.shift();
-         var _loc1_:String = getQualifiedClassName(this._initingInteract).replace("::",".");
+         var _loc1_:String = getQualifiedClassName(this._initingInteract is ActivityInteract ? ActivityInteract(this._initingInteract).activity : this._initingInteract).replace("::",".");
          var _loc2_:InteractExtInfo = this._cls2iExtInfo.getValue(_loc1_);
          var _loc3_:String = _loc2_.params;
          var _loc4_:Object = this._cls2CacheData.getValue(_loc1_);

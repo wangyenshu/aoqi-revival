@@ -1014,3 +1014,20 @@
 {"path": "plantseed/view90.swf", "why": "the farm's seed and crop pictures: the 2014 copies are not on the CDN"}
 {"path": "plantview/view89.swf", "why": "the farm's seed and crop pictures: the 2014 copies are not on the CDN"}
 {"path": "plantview/view90.swf", "why": "the farm's seed and crop pictures: the 2014 copies are not on the CDN"}
+{"path": "game/gameservice.swf", "why": "the live game service (场景小游戏加载服务): the later copies of the mini-games keep their logic in it"}
+{"path": "gameking/gamekingpanel_res.swf", "why": "the 游戏王 panel of the game service (game/gameservice); the 2014 copy is lost"}
+{"path": "npcview/npc7.swf", "why": "the picture of NPC 7 in its talk (npcview/npc7); the 2014 copy is lost"}
+{"path": "interactext/activity20140410/millionexpcrystal/millionexpcrystal_res.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "interactext/activity20140530/aruisievolu/et_res.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "interactext/activity20140530/aruisievolu/fightpanel.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "interactext/activity20140530/runseriesdate/runseriesdate.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "interactext/activity20140711/lightking/lightking_res.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "interactext/activity20140725/bupofriend/bupofriend.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "interactext/archeology/archeologyservice.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "interactext/holydragon/holydragon_res.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "interactext/lvcapcapsule/lvcapcapsule_res.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "interactext/simplepanel/zczx_res.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "newactivityext/newact20140801/vip2thyearsfiveking/vip2thyearsfiveking_res.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "newactivityext/newact20140815/onediamondexpsurprize/onediamondexpsurprize_res.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "newactivityext/newact20140822/bramblechallenge/bramblechallenge_res.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}
+{"path": "newactivityext/newact20140930/onediamondexp/onediamondexp_res.swf", "why": "a resource the code of a 2014 activity or scene script names (its panels, its things in the scene); the 2014 copy is lost"}

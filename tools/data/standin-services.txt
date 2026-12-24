@@ -24,3 +24,5 @@ FriendshipService mmo.interfaces.friendship.IFriendshipService | 友谊 gifts of
 HonorMedalService mmo.interfaces.honormedal.IHonorMedalService | 荣誉勋章 (honour medals) came after 2014: none; the 人物 card's tabs ask for it
 PetflauntService mmo.interfaces.petflaunt.IPetflauntService | showing off a new 精灵 (炫耀) came after 2014: none; the reward panel asks for it when a reward holds a 精灵
 DoubleIncomeService mmo.interfaces.farm.IDoubleIncome | 双倍收益 (the farm's days of double crops) came after 2014: none; the farm's bar asks for it after its first movie and stopped there
+StopTimeService mmo.interfaces.stoptime.IStopTimeService | 停止时间 (a later timer of the 机器人 icon) came after 2014: none; the robot icon service asks for it at every scene and threw
+LeagueRentService mmo.interfaces.leaguerent.ILeagueRentService | 联盟租借 (renting a league's 精灵) came after 2014: none; the 战术 (formation) service asks for it at the first scene and threw

@@ -12,9 +12,14 @@ import { type ClientMsg, type SfsVar, type WireUser, S, decodeClientFrame, encod
 import { installActivities } from "./activities.ts";
 import { installFarm } from "./farm.ts";
 import { installPets } from "./pets.ts";
+import { installMall } from "./mall.ts";
+import { installGames } from "./games.ts";
+import { installKingRoad } from "./kingroad.ts";
+import { installActs2014 } from "./acts2014.ts";
 import { installHouse } from "./house.ts";
 import { installMaterials } from "./materials.ts";
 import { installTasks } from "./tasks.ts";
+import inferred from "./data/answers2014.json" with { type: "json" };
 
 /** int32 length counting the bytes after it. */
 export const SFS2014_FRAMING: FramingSpec = {
@@ -181,6 +186,12 @@ export class World {
     return s.data[PLAYER] as PlayerState | undefined;
   }
 
+  /** The session of a player in a room (the 工具箱 tells the client of what it gives through it). */
+  sessionOf(p: PlayerState): Session | undefined {
+    for (const m of p.room?.members ?? []) if (this.player(m) === p) return m;
+    return undefined;
+  }
+
   /** The players logged in (单机模式: one). */
   onlinePlayers(): PlayerState[] {
     return [...this.online];
@@ -244,8 +255,15 @@ export class World {
         if (!p) return void s.note(`sfs2014: ${key} before login`);
         if (!h) {
           s.note(`sfs2014: unhandled ${key} ${JSON.stringify(msg.kind === "xt" ? msg.params : msg.data.length)}`);
-          // DEFAULT_ANSWER (answers.ts): the command back, so a service waiting for it goes on.
-          if (msg.kind === "xt") s.sendBytes(S.ext({ _cmd: msg.cmd }), `default answer ${msg.cmd}`);
+          // DEFAULT_ANSWER (answers.ts): the command back, so a service waiting for it goes on; for a
+          // script whose reading of the answer was worked out (data/answers2014.json, tools/
+          // infer_answers.py: RECONSTRUCTED), an empty answer of that shape with r = 1, so that the
+          // script shows its first state rather than throwing on a missing field.
+          if (msg.kind === "xt") {
+            const shape = (inferred as Record<string, { shape?: Record<string, unknown> }>)[msg.cmd]?.shape;
+            const body = shape ? { ...structuredClone(shape), r: 1 } : {};
+            s.sendBytes(S.ext({ _cmd: msg.cmd, ...body }), `default answer ${msg.cmd}${shape ? " (inferred)" : ""}`);
+          }
           return;
         }
         await h(s, p, msg.kind === "xt" ? msg.params : msg.data, this);
@@ -331,6 +349,10 @@ export function installSfs2014(emu: Emulator): World {
   installHouse(w);
   installFarm(w);
   installPets(w);
+  installMall(w);
+  installGames(w);
+  installKingRoad(w);
+  installActs2014(w);
   installActivities(w);
   return w;
 }

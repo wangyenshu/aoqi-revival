@@ -2,6 +2,7 @@
 package mmo.common.helper
 {
    import com.adobe.utils.StringUtil;
+   import flash.utils.getDefinitionByName;
    import com.fairygui.GComponent;
    import com.fairygui.GMovieClip;
    import com.fairygui.GObject;
@@ -119,7 +120,7 @@ package mmo.common.helper
             {
                NewDialog.showSucceedMessage("亲爱的小奥奇，经系统验证，你还不符合参与该功能的指定年龄，请确认自己实名认证信息或参与其他功能看看吧！");
             }
-            ActUtil.applyCallback(callBack,[_loc2_]);
+            applyCallback(callBack,[_loc2_]);
          });
       }
       
@@ -306,7 +307,7 @@ package mmo.common.helper
             ActUtil.closeAll();
             showSkinEffect(raceId,function():*
             {
-               ActUtil.applyCallback(callBack);
+               applyCallback(callBack);
             });
          }
          else
@@ -331,7 +332,7 @@ package mmo.common.helper
          ActUtil.lockScreen(true);
          ServiceContainer.tryGetService(IStrengthenComboService,function(param1:IStrengthenComboService, param2:Object):void
          {
-            ActUtil.lockScreen(false);
+            lockScreen(false);
             param1.showPanelCombo(raceId + "");
          });
       }
@@ -351,7 +352,7 @@ package mmo.common.helper
          ActUtil.lockScreen(true);
          ServiceContainer.tryGetService(IStrengthenComboService,function(param1:IStrengthenComboService, param2:Object):void
          {
-            ActUtil.lockScreen(false);
+            lockScreen(false);
             param1.showPetList(arrayRaceIds);
          });
       }
@@ -532,7 +533,7 @@ package mmo.common.helper
          {
             if(param1 == null)
             {
-               ActUtil.applyCallback(unhandledCallback,[null,[]]);
+               applyCallback(unhandledCallback,[null,[]]);
                return;
             }
             param1.checkMaterialsAndPush(materials,enoughCallback,completeCallback,unhandledCallback);
@@ -562,7 +563,7 @@ package mmo.common.helper
          ActUtil.lockScreen(true);
          ServiceContainer.tryGetService(INavigateService,function(param1:INavigateService, param2:Object):void
          {
-            ActUtil.lockScreen(false);
+            lockScreen(false);
             param1.goToVip(false,callBack);
          });
       }
@@ -679,9 +680,9 @@ package mmo.common.helper
          {
             if(lockScreen)
             {
-               ActUtil.lockScreen(false);
+               getDefinitionByName("mmo.common.helper.ActUtil").lockScreen(false);
             }
-            ActUtil.applyCallback(callBack,[param1,param2]);
+            applyCallback(callBack,[param1,param2]);
          });
       }
       
@@ -766,7 +767,7 @@ package mmo.common.helper
          var lockScreen:Boolean = param2;
          tryGetService(IStrengthenComboService,function(param1:IStrengthenComboService, param2:Object = null):*
          {
-            ActUtil.applyCallback(callBack);
+            applyCallback(callBack);
          },lockScreen);
       }
       
@@ -781,7 +782,7 @@ package mmo.common.helper
          var lockScreen:Boolean = param2;
          tryGetService(IConfigureFormation,function(param1:IConfigureFormation, param2:Object = null):*
          {
-            ActUtil.applyCallback(callBack);
+            applyCallback(callBack);
          },lockScreen);
       }
       
@@ -948,9 +949,9 @@ package mmo.common.helper
             {
                if(needCloseAll)
                {
-                  ActUtil.closeAll();
+                  closeAll();
                }
-               ActUtil.applyCallback(reshowSelfCallBack);
+               applyCallback(reshowSelfCallBack);
             }
          });
       }
@@ -1255,9 +1256,9 @@ package mmo.common.helper
             {
                if(lockScreen)
                {
-                  ActUtil.lockScreen(false);
+                  getDefinitionByName("mmo.common.helper.ActUtil").lockScreen(false);
                }
-               ActUtil.applyCallback(callBack);
+               applyCallback(callBack);
             });
          }
       }

@@ -25,3 +25,6 @@ AllStar
 # The battle screen asks it for each fighter (FighterInfo: job, power), the 2014 dictionary data
 # being the <play> file pet/petdictionarydata.swf.
 PetDictionaryDataService
+# GameService: the later copies of the mini-games (game/*.swf of 2016 and after) keep their game code in it
+# (场景小游戏加载服务); the scene manager asks it for each game (InitGameDataCommand.getGameContainer).
+GameService

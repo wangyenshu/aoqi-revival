@@ -1,4 +1,5 @@
 // LATER: decompiled from the live play.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+// REVIVAL: patched (tools/data/core-patches.json): the game service (game/gameservice, a later module: the later copies of the mini-games keep their code in it) is fetched first (tryGetService) when it is not loaded yet; getService does not fetch, and the game's load stopped; its init (which makes its list of games) is called once it is fetched (it had not run, and the game's container was null).
 package mmo.play.scene.command.loadgame
 {
    import flash.display.Sprite;
@@ -24,9 +25,30 @@ package mmo.play.scene.command.loadgame
          var _loc2_:Object = param1["LoaderContent"];
          var _loc3_:SceneInfo = param1["SceneInfo"] as SceneInfo;
          var _loc4_:GameInfo = param1["GameInfo"] as GameInfo;
-         var _loc5_:IGameService = ServiceContainer.getService(IGameService);
-         var _loc6_:Sprite = _loc5_.getGameContainer(_loc3_.sceneName);
-         if(_loc6_ == null)
+         if(param1["revivalGameService"] == null)
+         {
+            var self:InitGameDataCommand = this;
+            ServiceContainer.tryGetService(IGameService,function(s:*, ... rest):void
+            {
+               // its init (the game list GameConfig) had not run when the container handed it over
+               if(s != null)
+               {
+                  try
+                  {
+                     s.init();
+                  }
+                  catch(e:Error)
+                  {
+                  }
+               }
+               param1["revivalGameService"] = s == null ? false : s;
+               self.execute(param1);
+            });
+            return;
+         }
+         var _loc5_:IGameService = param1["revivalGameService"] as IGameService;
+         var _loc6_:Sprite = _loc5_ == null ? null : _loc5_.getGameContainer(_loc3_.sceneName);
+                  if(_loc6_ == null)
          {
             _loc4_.game = (_loc2_ as DocGameBase).game;
          }

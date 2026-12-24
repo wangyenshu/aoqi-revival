@@ -349,7 +349,7 @@
  {
   "module": "interact",
   "class": "mmo.interact.service.InteractService",
-  "why": "the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once",
+  "why": "the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it)",
   "replace": [
    [
     "         if(!ConfigReader.instance.hasFilterActs)\n",
@@ -382,6 +382,26 @@
    [
     "         this.watchInit(this._initingInteract,_loc2_.file);\n",
     "         this.watchInit(this._initingInteract,_loc2_.file);\n         if(_loc5_ >= 0 && \"revivalFirstExt\" in Object(this._initingInteract))\n         {\n            Object(this._initingInteract)[\"revivalFirstExt\"] = true;\n         }\n"
+   ],
+   [
+    "   import flash.utils.getQualifiedClassName;\n",
+    "   import flash.utils.getQualifiedClassName;\n   import mmo.revival.ActivityInteract;\n"
+   ],
+   [
+    "               _loc3_ = InstanceUtil.getInstance(_loc1_.cls,ApplicationDomain.currentDomain) as IInteract;\n",
+    "               _loc3_ = ActivityInteract.wrap(InstanceUtil.getInstance(_loc1_.cls,ApplicationDomain.currentDomain));\n"
+   ],
+   [
+    "      private function onGetFirstExt(param1:IInteract) : void\n      {\n         param1.init();\n",
+    "      private function onGetFirstExt(script:*) : void\n      {\n         var param1:IInteract = ActivityInteract.wrap(script);\n         if(param1 != null)\n         {\n            param1.init();\n         }\n"
+   ],
+   [
+    "      private function onGetInteractRes(param1:IInteract) : void\n      {\n         this._waitInitQuene.push(param1);\n",
+    "      private function onGetInteractRes(script:*) : void\n      {\n         var param1:IInteract = ActivityInteract.wrap(script);\n         if(param1 == null)\n         {\n            return;\n         }\n         this._waitInitQuene.push(param1);\n"
+   ],
+   [
+    "         var _loc1_:String = getQualifiedClassName(this._initingInteract).replace(\"::\",\".\");\n",
+    "         var _loc1_:String = getQualifiedClassName(this._initingInteract is ActivityInteract ? ActivityInteract(this._initingInteract).activity : this._initingInteract).replace(\"::\",\".\");\n"
    ]
   ],
   "import": [
@@ -392,7 +412,7 @@
  {
   "module": "newactivity",
   "class": "mmo.newactivity.xml.NewActivityConfigReader",
-  "why": "the activities of later years came in configuration files of their own (config/configinemergency, configselfblock) the 2014 client does not load: none; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path). The 2014 activities are those of the 2014 configuration (mmo.config.DocClass newactivityconfig, newactivitysceneobjectconfig)",
+  "why": "the activities of later years came in configuration files of their own (config/configinemergency, configselfblock) the 2014 client does not load: none; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path). The 2014 activities are those of the 2014 configuration (mmo.config.DocClass newactivityconfig, newactivitysceneobjectconfig); ConfigReader.isTesting is later (the live test switch): off (an activity could not be opened from its thing in the scene)",
   "replace": [
    [
     "         var _loc2_:Class = getDefinitionByName(\"mmo.configinemergency.DocClass\") as Class;\n         return new XML(_loc2_[param1]);",
@@ -409,6 +429,10 @@
    [
     "   import mmo.play.BootLoader;\n",
     ""
+   ],
+   [
+    "if(Boolean(ConfigReader.isTesting) && this._onlineState.hasOwnProperty(param1))",
+    "if(false && this._onlineState.hasOwnProperty(param1))"
    ]
   ],
   "import": [

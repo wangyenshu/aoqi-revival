@@ -109,6 +109,14 @@ build loaderres     mmo.loader.loadingsprite.DocClass loader_res
 # The 2014 精灵背包, put together after the parts of it the 2014 奥奇指引 book shows (its buttons are
 # the book's pictures, cut above).
 build petpackage2014 mmo.petpackage2014.DocClass    petpackage/petpackage2014
+# The 2014 奥奇商城 around its surviving 2014 pieces (the rolling ad, the item panels), and the 2014
+# 个人信息 card (no picture of it survives: drawn in the look of the 2014 bag).
+build mall2014      mmo.mall2014.DocClass           rmbshoppingmall/rmbshoppingmall2014
+build usercard2014  mmo.usercard2014.DocClass       usercard/usercard2014
+# The 2014 王者之路 on its surviving 2014 pictures (kingroad/kingroadservice_res.swf).
+build kingroad2014  mmo.kingroad2014.DocClass       kingroad/kingroadservice2014
+# The HUD icon places of 2014 (the slots of the January 2014 game screenshot).
+build iconservice2014 mmo.iconservice2014.DocClass  baseservice/iconservice
 # Later modules rebuilt from their decompiled live copies with patches (tools/gen_module.py,
 # tools/data/module-patches.json): the world map, the 周刊, 奥奇指引, the house furniture service
 # (with the house base classes of house/housecommon, which its houses extend) and the battle module

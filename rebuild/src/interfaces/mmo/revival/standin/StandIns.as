@@ -26,7 +26,9 @@ package mmo.revival.standin
          FriendshipService2014,
          HonorMedalService2014,
          PetflauntService2014,
-         DoubleIncomeService2014
+         DoubleIncomeService2014,
+         StopTimeService2014,
+         LeagueRentService2014
       ];
    }
 }

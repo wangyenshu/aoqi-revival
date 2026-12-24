@@ -16,7 +16,7 @@
 | `server/test/` | tests; `e2e/boot2014.mjs` boots the site in headless Chrome (screenshots, console, every request with its time); `e2e/scenes2014.mjs` visits every scene of the 2014 configuration (the switched-off ones too) and opens the world map; `e2e/hud2014.mjs` tries the rebuilt 2014 control bar (each button, with a picture; `--at x,y` names what is drawn at a point); `e2e/battle2014.mjs` gives 精灵 with the 工具箱, fights with the 沙盒 and, with `--wild --wildclick`, clicks a wild 精灵 of 风铃路口 (pictures of the battle, `--every`, `--lead`; `--bag` opens the page again and presses the game's 精灵 button) |
 | `web/` | the page (`index.html`, `boot.js`, `config.js`, `tools.js`: the 工具箱 and the 沙盒) |
 | `scripts/` | `build-static.mjs` (dist/), `serve.mjs` |
-| `tools/` | `live_archive.py` (dates and downloads the CDN's files), `make_game_root.py` (assembles `game/`), `restore_scene_art.py` (puts 2014 backdrops back into redrawn scenes, list in `data/scene-art-2014.json`), `pack_game.py` (tar files of `game/` for a release), `gen_hud_mask.py` (the shapes of the 2014 control bar in the January 2014 screenshot), `make_map_bar2013.py` (the world map's 2013 bar of common places, cut at build time; `--make-mask` once), `fetch_game.py`, `swfinfo.py`, `add_missing.py` (adds the later copies a boot asked for, or the service table needs), `boot_report.py` and `scene_report.py` (the tables of FEATURES.md), `gen_pets2014.py` and `gen_wild2014.py` (the server's 精灵 of 2014 and the scenes' wild 精灵, `server/src/game/sfs2014/data/`), `gen_standins.py` (the stand-ins of later services, `rebuild/src/interfaces/mmo/revival/standin/`), `cut_bag2014.py` (the 2014 精灵背包's buttons, cut at build time from the 2014 奥奇指引 book); `data/`: the Wayback captures, the later copies used (`later.jsonl`), the later services kept (`later-services.txt`) and stood in for (`standin-services.txt`), the patches (`core-patches.json`, `module-patches.json`), the source list |
+| `tools/` | `live_archive.py` (dates and downloads the CDN's files), `make_game_root.py` (assembles `game/`), `restore_scene_art.py` (puts 2014 backdrops back into redrawn scenes, list in `data/scene-art-2014.json`), `pack_game.py` (tar files of `game/` for a release), `gen_hud_mask.py` (the shapes of the 2014 control bar in the January 2014 screenshot), `make_map_bar2013.py` (the world map's 2013 bar of common places, cut at build time; `--make-mask` once), `fetch_game.py`, `swfinfo.py`, `add_missing.py` (adds the later copies a boot asked for, or the service table needs), `boot_report.py` and `scene_report.py` (the tables of FEATURES.md), `gen_pets2014.py` and `gen_wild2014.py` (the server's 精灵 of 2014 and the scenes' wild 精灵, `server/src/game/sfs2014/data/`), `gen_standins.py` (the stand-ins of later services, `rebuild/src/interfaces/mmo/revival/standin/`), `cut_bag2014.py` (the 2014 精灵背包's buttons, cut at build time from the 2014 奥奇指引 book), `gen_mall2014.py` (the goods of the 2014 商城 and their prices: `rebuild/src/mall2014/mmo/mall2014/Goods2014.as`, `server/src/game/sfs2014/data/mall2014.json`), `script_report.py` (what the scenes' scripts asked the server and where they failed, from a scene visit's console), `infer_answers.py` (the shapes of the answers those scripts read, guessed from their decompiled code: `server/src/game/sfs2014/data/answers2014.json`, the server's answer to a request it has no rules for); `data/`: the Wayback captures, the later copies used (`later.jsonl`), the later services kept (`later-services.txt`) and stood in for (`standin-services.txt`), the patches (`core-patches.json`, `module-patches.json`), the source list |
 
 ## Building
 
@@ -31,7 +31,16 @@ npm run e2e -- --login
 node server/test/e2e/scenes2014.mjs --map     # every scene (work/e2e-scenes/results.json), then the world map
 node server/test/e2e/hud2014.mjs              # the 2014 control bar, button by button (work/e2e-hud/)
 node server/test/e2e/battle2014.mjs --wild --wildclick   # the 工具箱, a 沙盒 battle, a wild 精灵 (work/e2e-battle/)
+node server/test/e2e/play2014.mjs --profile /tmp/p     # a session driven by commands added to /tmp/play/cmd.txt (shot, click, goto, eval, grep …)
+node server/test/e2e/play2014.mjs --manual --profile /tmp/new --query "verbose=1"   # the start screen left to the commands (角色, boy or girl)
 ```
+
+The scene visit (`scenes2014.mjs --out DIR --from N --only a,b`) keeps the console of the visit
+(`DIR/console.txt`): `tools/script_report.py DIR/console.txt` lists the requests no rule answered
+and the scripts that stopped, and `tools/infer_answers.py --dec <decompiled modules> --out
+server/src/game/sfs2014/data/answers2014.json` works out the answers' shapes from the code of the
+modules that send them. A dungeon (fb…) or a mini-game entered by the travel bar can hold the page
+on its loading screen: visit them on their own.
 
 `build:swf` compiles each module with `as3c.sh` against `playerglobal.swc`
 and the SWCs of the modules before it (`rebuild/out/libswc/`): first the 2014
@@ -72,6 +81,13 @@ python3 tools/gen_core.py --api work/api-surface.json --extra … --src <each de
 
 `--compile` builds `library/interfaces.swf` with `rebuild/build/build-core.sh` after each round
 (`rebuild/out/libswc/loader.swc` must be there: run `npm run build:swf` once first).
+
+A trap of the compiler (Apache Royale's `mxmlc`): inside a static method it compiles the class's
+own name to `this`, also inside a function expression made in that method, where `this` is not
+the class any more (`InteractUtil.regArrowBtns`' handler called `this.addGuideArrowByKey`: Error
+#1006 when a panel's arrow button was clicked). `gen_core.py` writes such references unqualified
+(`unqualify_own_class_in_static_closures`); code of our own must not name its class inside a
+closure of a static method either.
 
 The later modules rebuilt from their decompiled live copies are regenerated with `gen_module.py`
 (`build-swf.sh` compiles the battle module and 奥奇指引 with `AS3C_FLAGS=-strict=false`; the

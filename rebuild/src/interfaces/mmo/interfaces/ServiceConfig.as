@@ -186,6 +186,8 @@ package mmo.interfaces
    import mmo.interfaces.petfb.IPetFbService;
    import mmo.interfaces.petflaunt.IPetflauntService;
    import mmo.interfaces.farm.IDoubleIncome;
+   import mmo.interfaces.leaguerent.ILeagueRentService;
+   import mmo.interfaces.game.IGameService;
    import mmo.interfaces.petfollow.IPetFollowPanel;
    import mmo.interfaces.pethatch.IPetHatch;
    import mmo.interfaces.petmarket.IPetMarketService;
@@ -327,15 +329,15 @@ package mmo.interfaces
          new ServiceInfo("ShoppingPanelService",IShoppingPanelService,"mmo.shoppingpanel.ShoppingPanelService","shoppingpanel/shoppingpanel_service",SINGLE_LOCATOR),
          new ServiceInfo("MapService",IMapService,"mmo.map.MapService","map/map_service",SINGLE_LOCATOR),
          new ServiceInfo("AvatarService",IAvatarService,"mmo.avatar.AvatarService","material/avatarservice",SINGLE_LOCATOR),
-         new ServiceInfo("UserCardService",IUserCardService,"mmo.usercard.UserCardService","usercard/usercardservice",SINGLE_LOCATOR),
+         new ServiceInfo("UserCardService",IUserCardService,"mmo.usercard2014.UserCardService","usercard/usercard2014",SINGLE_LOCATOR),
          new ServiceInfo("DressRoomService",IShowPanel,"mmo.dressroom.DressRoomService","dressroom/dressroomservice"),
-         new ServiceInfo("RmbShoppingMallService",IRmbShoppingMallPanel,"mmo.rmbshoppingmall.RmbShoppingMallService","rmbshoppingmall/rmbshoppingmall",null),
+         new ServiceInfo("RmbShoppingMallService",IRmbShoppingMallPanel,"mmo.mall2014.RmbShoppingMallService","rmbshoppingmall/rmbshoppingmall2014",null),
          new ServiceInfo("PetCollection",IPetCollection,"mmo.petcollectionv4.PetCollection","petcollectionv4/petcollection",SINGLE_LOCATOR),
-         new ServiceInfo("IconServiceRightTop",IIconService,"mmo.iconservice.IconServiceRightTop","baseservice/iconservice",SINGLE_LOCATOR),
-         new ServiceInfo("IconServiceLeftTop",IIconService,"mmo.iconservice.IconServiceLeftTop","baseservice/iconservice",SINGLE_LOCATOR),
-         new ServiceInfo("IconServiceRightSide",IIconService,"mmo.iconservice.IconServiceRightSide","baseservice/iconservice",SINGLE_LOCATOR),
-         new ServiceInfo("IconServicePetType",IIconService,"mmo.iconservice.IconServicePetType","baseservice/iconservice",SINGLE_LOCATOR),
-         new ServiceInfo("IconServiceActivityType",IIconService,"mmo.iconservice.IconServiceActivityType","baseservice/iconservice",SINGLE_LOCATOR),
+         new ServiceInfo("IconServiceRightTop",IIconService,"mmo.iconservice2014.IconServiceRightTop","baseservice/iconservice",SINGLE_LOCATOR),
+         new ServiceInfo("IconServiceLeftTop",IIconService,"mmo.iconservice2014.IconServiceLeftTop","baseservice/iconservice",SINGLE_LOCATOR),
+         new ServiceInfo("IconServiceRightSide",IIconService,"mmo.iconservice2014.IconServiceRightSide","baseservice/iconservice",SINGLE_LOCATOR),
+         new ServiceInfo("IconServicePetType",IIconService,"mmo.iconservice2014.IconServicePetType","baseservice/iconservice",SINGLE_LOCATOR),
+         new ServiceInfo("IconServiceActivityType",IIconService,"mmo.iconservice2014.IconServiceActivityType","baseservice/iconservice",SINGLE_LOCATOR),
          new ServiceInfo("SceneTalkService",ISceneTalkService,"mmo.scenetalk.SceneTalkService","baseservice/scenetalk",SINGLE_LOCATOR),
          new ServiceInfo("UserNameManager",IUserNameManager,"mmo.user.namemanager.UserNameManager","user/usernamemanager",SINGLE_LOCATOR),
          new ServiceInfo("ShootService",IShootService,"mmo.shoot.ShootService","shoot/shoot",SINGLE_LOCATOR),
@@ -384,7 +386,7 @@ package mmo.interfaces
          new ServiceInfo("FaceService",IFaceService,"mmo.faceservice.FaceService","baseservice/face",SINGLE_LOCATOR),
          new ServiceInfo("MoneyCatService",IMoneyCatService,"mmo.moneycat.MoneyCatService","moneycat/moneycat",SINGLE_LOCATOR),
          new ServiceInfo("NpcBuddy",INpcBuddy,"mmo.npcbuddy.NpcBuddy","npcbuddy/npcbuddy",SINGLE_LOCATOR),
-         new ServiceInfo("KingRoadService",IKingRoadService,"mmo.kingroadnew.KingRoadNewService","kingroadnew/kingroadnewservice",SINGLE_LOCATOR),
+         new ServiceInfo("KingRoadService",IKingRoadService,"mmo.kingroad2014.KingRoadService","kingroad/kingroadservice2014",SINGLE_LOCATOR),
          new ServiceInfo("Survey",ISurvey,"mmo.survey.Survey","survey/survey",SINGLE_LOCATOR),
          new ServiceInfo("BuyBackService",IBuyBackService,"mmo.buyback.BuyBackService","buyback/buybackservice",SINGLE_LOCATOR),
          new ServiceInfo("NewDiamondTask",IDailyTaskService,"mmo.dailytask.InstanceSelector","dailytask/dailytaskservice",SINGLE_LOCATOR),
@@ -490,7 +492,7 @@ package mmo.interfaces
          new ServiceInfo("PrettyImpressService",IPrettyImpressService,"mmo.prettyimpress.PrettyImpressService","prettyimpress/prettyimpressservice",SINGLE_LOCATOR),
          new ServiceInfo("XiuNuoCombineService",IXiuNuoCombine,"mmo.activityext.newact20140919.xiunuocombine.XiuNuoCombine","newactivityext/newact20140919/xiunuocombine/xiunuocombine",SINGLE_LOCATOR),
          new ServiceInfo("JewelService",IJewelService,"mmo.jewel.service.JewelService","jewel/service/jewelservice",SINGLE_LOCATOR),
-         new ServiceInfo("StopTimeService",IStopTimeService,"mmo.stoptime.StopTimeService","stoptime/stoptime_service",SINGLE_LOCATOR),
+         new ServiceInfo("StopTimeService",IStopTimeService,"mmo.revival.standin.StopTimeService2014","",SINGLE_LOCATOR),
          new ServiceInfo("ExtraActivityService",IExtraActivityService,"mmo.extraactivity.ExtraActivityService","extraactivity/extraactivityservice",SINGLE_LOCATOR),
          new ServiceInfo("SceneService",ISceneService,"mmo.scene.SceneService","scene/sceneservice",SINGLE_LOCATOR),
          new ServiceInfo("HouseFurnitureService",IHouseFurnitureService,"mmo.housefurniture.HouseFurnitureService","house/housefurnitureservice",SINGLE_LOCATOR),
@@ -516,7 +518,9 @@ package mmo.interfaces
          new ServiceInfo("FriendshipService",IFriendshipService,"mmo.revival.standin.FriendshipService2014","",SINGLE_LOCATOR),
          new ServiceInfo("HonorMedalService",IHonorMedalService,"mmo.revival.standin.HonorMedalService2014","",SINGLE_LOCATOR),
          new ServiceInfo("PetflauntService",IPetflauntService,"mmo.revival.standin.PetflauntService2014","",SINGLE_LOCATOR),
-         new ServiceInfo("DoubleIncomeService",IDoubleIncome,"mmo.revival.standin.DoubleIncomeService2014","",SINGLE_LOCATOR)
+         new ServiceInfo("DoubleIncomeService",IDoubleIncome,"mmo.revival.standin.DoubleIncomeService2014","",SINGLE_LOCATOR),
+         new ServiceInfo("LeagueRentService",ILeagueRentService,"mmo.revival.standin.LeagueRentService2014","",SINGLE_LOCATOR),
+         new ServiceInfo("GameService",IGameService,"mmo.game.GameService","game/gameservice",SINGLE_LOCATOR)
       ];
 
       public function ServiceConfig()

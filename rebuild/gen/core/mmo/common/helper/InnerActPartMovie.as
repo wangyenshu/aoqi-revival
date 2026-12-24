@@ -106,11 +106,11 @@ package mmo.common.helper
             var evt:BattleEvent = param1;
             battle.removeEventListener(type,onBattleDispose);
             battle = null;
-            InnerActPartMovie.lockScreen(true);
+            lockScreen(true);
             TweenLite.delayedCall(0.3,function():*
             {
-               InnerActPartMovie.lockScreen(false);
-               InnerActPartMovie.applyCallback(callBack);
+               lockScreen(false);
+               applyCallback(callBack);
             });
          };
          var battleSvc:IBattleService = ServiceContainer.getService(IBattleService);
@@ -170,12 +170,12 @@ package mmo.common.helper
             {
                if(isLock)
                {
-                  InnerActPartMovie.lockScreen(false);
+                  lockScreen(false);
                }
                var _loc1_:ComplexMovie = new ComplexMovie(spineUrl);
                if(Boolean(extra) && extra.hasOwnProperty("onLoaded"))
                {
-                  InnerActPartMovie.applyCallback(extra["onLoaded"],[_loc1_]);
+                  applyCallback(extra["onLoaded"],[_loc1_]);
                }
                playSpineMovie(container,_loc1_,spineCls,callback,isLoop,isLock,pX,pY,scale,useTwoColor,extra);
             },null,Loader.SPINE,SceneDomain.instance.getActMovieDomain());
@@ -229,9 +229,9 @@ package mmo.common.helper
                spineMovie = null;
                if(isLock)
                {
-                  InnerActPartMovie.lockScreen(false);
+                  lockScreen(false);
                }
-               InnerActPartMovie.applyCallback(callback);
+               applyCallback(callback);
             });
          }
       }
@@ -276,7 +276,7 @@ package mmo.common.helper
                      var cm:* = undefined;
                      ProgressFullSprite.close(pKey);
                      cm = new ComplexMovie(url);
-                     removeFunc = InnerActPartMovie.addWindowMiddleCenter(cm);
+                     removeFunc = addWindowMiddleCenter(cm);
                      cm.scaleX = optValue(playable,"scale",1);
                      cm.scaleY = optValue(playable,"scale",1);
                      cm.play(playable["cls"],false);
@@ -335,7 +335,7 @@ package mmo.common.helper
          var y:Number = param5;
          LoadResUtil.getResInDomian(url,cls,function(param1:MovieClip):*
          {
-            InnerActPartMovie.interactHelper.playMovie(param1,callback,true,x,y,false);
+            interactHelper.playMovie(param1,callback,true,x,y,false);
          },SceneDomain.instance.getActMovieDomain().app());
       }
       
@@ -364,9 +364,9 @@ package mmo.common.helper
             mc.gotoAndStop(1);
             if(needLock)
             {
-               InnerActPartMovie.lockScreen(false);
+               lockScreen(false);
             }
-            InnerActPartMovie.applyCallback(callback);
+            applyCallback(callback);
          });
          mc.visible = true;
          mc.gotoAndPlay(1);
@@ -484,7 +484,7 @@ package mmo.common.helper
          endCall = function():*
          {
             mvWrapper.visible = false;
-            InnerActPartMovie.lockScreen(false);
+            lockScreen(false);
             callback();
          };
          binder.bind(mvWrapper,CompactEvent.ENTER_FRAME,function(param1:Event):*

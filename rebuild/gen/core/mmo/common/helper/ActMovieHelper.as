@@ -559,7 +559,7 @@ package mmo.common.helper
                         ModalDialogManager.getInstance().removeModalDialog(container);
                         EnterFrameManager.instance.removeFun(checkResFrame);
                         panel.visible = true;
-                        ActMovieHelper.shake(panel,20,10,0.05,function():*
+                        shake(panel,20,10,0.05,function():*
                         {
                            ActUtil.lockScreen(false);
                         });
@@ -619,7 +619,7 @@ package mmo.common.helper
          {
             ActUtil.lockScreen(false);
             var _loc1_:GComponent = Loader.createObject(fguiUrl,cls).asCom;
-            ActMovieHelper.loadAndPlayPetStartMov(raceId,_loc1_,callback);
+            loadAndPlayPetStartMov(raceId,_loc1_,callback);
          },null,Loader.FUI,domain);
       }
       

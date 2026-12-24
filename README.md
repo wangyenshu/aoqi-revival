@@ -82,12 +82,17 @@ Early. What works now:
 - The 2014 精灵背包 is rebuilt: no copy and no screenshot of the whole bag survives, so it is put
   together after the parts the 2014 奥奇指引 book shows (the row of 精灵 balls, the 精灵's card
   with its buttons, the item grid, 全体恢复), with the book's own pictures of its buttons; the
-  loading screen shows the official site's promotion of the week of 29 September 2014.
+  loading screen shows the official site's promotion of the week of 29 September 2014. The 2014
+  奥奇商城 and 个人信息 are rebuilt in the same way.
+- The HUD of autumn 2014: the HUD activities' icons in the four top-left slots (their 2014 panels
+  open, with their buttons), the activities' own icons in the three top-right slots by the 周刊
+  book; the activities' things in the scenes open their panels.
+- 王者之路 on its 2014 pictures (from 乐天's 冒险大全 in 乐天庄园): its guards fight in turn.
+- The mini-games open from their machines in the scenes (精灵连连看 in 精灵中心 …), play, and pay
+  金币 for the score.
 
-Not yet: 战术's panel stops on an error and 动作 has nothing to do (no 2014 actions survive); the
-小屋 and the 农场 are to be tried in the game; the activities' rewards and the mini-games are
-being worked on (the plan in [docs/FEATURES.md](docs/FEATURES.md) lists what the 2014 files hold
-of each); other scenes
+Not yet: 战术's panel stops on an error and 动作 has nothing to do (no 2014 actions survive); most
+activities open on their first state but do not give their rewards yet (满级龙凤签到送 and 1钻经验步步高 do); other scenes
 redrawn after 2014 (the town around 奥奇广场) still show their later pictures, for want of a
 clean 2014 picture. [docs/FEATURES.md](docs/FEATURES.md) lists each service and scene
 and the plan. The archive of the 2012–2014 files that 百田's CDN still serves is

@@ -70,6 +70,12 @@
       showBag();
     } catch (e) { note(msg, String(e.message || e), true); }
   };
+  const giveMoney = async (what, f) => {
+    try { note($("money-note"), `${what}：现在有 ${await f()}。`); } catch (e) { note($("money-note"), String(e.message || e), true); }
+  };
+  $("give-diamond").onclick = () => giveMoney("钻石", () => tb().money(2, 1000));
+  $("give-gold").onclick = () => giveMoney("金币", () => tb().money(1, 10000));
+  $("give-fruit").onclick = () => giveMoney("超级经验果", () => tb().item(7, 10));
   $("give-pet").oninput = () => {
     if (!petsLoaded()) return;
     const p = findPet($("give-pet").value);

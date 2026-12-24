@@ -1,4 +1,5 @@
 // LATER: decompiled from the live material_materialservice.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+// REVIVAL: patched (tools/data/core-patches.json): the 钻石 of 2014 are money 2 (MoneyType.DIAMOND) itself: the live service counts them as the later two kinds (25 bought, 26 given) only, so the panels said the player had none (the 2014 server's money 2 is counted too).
 package mmo.material.money
 {
    import flash.display.DisplayObject;
@@ -57,7 +58,8 @@ package mmo.material.money
       {
          if(param1 == MoneyType.DIAMOND)
          {
-            return this.getMoneyByMoneytpye(MoneyType.RECHARGE_DIAMOND) + this.getMoneyByMoneytpye(MoneyType.GIVEN_DIAMOND);
+            var own:UserMoney = getMyMaterialById(MoneyType.DIAMOND) as UserMoney;
+            return (own == null ? 0 : own.quantity) + this.getMoneyByMoneytpye(MoneyType.RECHARGE_DIAMOND) + this.getMoneyByMoneytpye(MoneyType.GIVEN_DIAMOND);
          }
          var _loc2_:UserMoney = getMyMaterialById(param1) as UserMoney;
          if(_loc2_ == null)

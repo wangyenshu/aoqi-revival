@@ -1,0 +1,2248 @@
+{
+ "1008_20200717_vtq_0": {
+  "module": "m_vip_vipservice",
+  "shape": {
+   "ti": []
+  }
+ },
+ "1008_20200717_vtq_A": {
+  "module": "m_vip_vipservice",
+  "shape": {
+   "ti": []
+  }
+ },
+ "100_0_0": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "aoList": [],
+   "gi": {
+    "kc": 0,
+    "land": "",
+    "pmr": 0,
+    "pv": 0,
+    "tc": 0
+   },
+   "info": [],
+   "myRank": 0,
+   "pv": 0,
+   "rank": []
+  }
+ },
+ "100_0_2": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "aoList": [],
+   "info": [],
+   "myRank": 0,
+   "pv": 0,
+   "rank": []
+  }
+ },
+ "100_0_3": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "aoList": [],
+   "info": [],
+   "myRank": 0,
+   "pv": 0,
+   "rank": []
+  }
+ },
+ "100_0_4": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "aoList": [],
+   "info": [],
+   "myRank": 0,
+   "pv": 0,
+   "rank": []
+  }
+ },
+ "100_0_5": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "s": ""
+  }
+ },
+ "100_11_0": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "fi": [],
+   "gp": []
+  }
+ },
+ "100_13_0": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "pt": 0,
+   "rfc": 0
+  }
+ },
+ "100_1_0": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "info": []
+  }
+ },
+ "100_1_1": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "dft": 0,
+   "info": [],
+   "nru": 0
+  }
+ },
+ "100_1_13": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "ao": {
+    "fi": 0,
+    "ie": 0,
+    "ieg": 0,
+    "rci": 0,
+    "sll": 0
+   }
+  }
+ },
+ "100_1_2": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "ao": {
+    "fi": {
+     "fi": 0,
+     "hi": 0,
+     "rci": 0,
+     "se": 0,
+     "sl": 0
+    },
+    "ie": 0
+   }
+  }
+ },
+ "100_1_3": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "ao": {
+    "ie": 0,
+    "rci": 0,
+    "sll": 0
+   }
+  }
+ },
+ "100_1_6": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "exInfo": {
+    "rci": 0
+   }
+  }
+ },
+ "100_2_0": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "gp": 0,
+   "info": [],
+   "rfc": 0
+  }
+ },
+ "100_2_3": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "raceId": 0,
+   "sbPetId": 0
+  }
+ },
+ "100_2_8": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "info": []
+  }
+ },
+ "100_6_0": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "aoList": [],
+   "info": [],
+   "myRank": 0,
+   "pv": 0,
+   "rank": []
+  }
+ },
+ "100_6_1": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "bs": 0,
+   "ky": 0
+  }
+ },
+ "100_6_A": {
+  "module": "m_petpark_petparkservice",
+  "shape": {
+   "ao": {
+    "sc": 0
+   }
+  }
+ },
+ "1042_2": {
+  "module": "m_chatv2_chatservicev2",
+  "shape": {
+   "data": {
+    "id": 0
+   }
+  }
+ },
+ "1044_6": {
+  "module": "m_chatv2_chatservicev2",
+  "shape": {
+   "data": {
+    "channel": 0,
+    "messages": 0,
+    "window": {
+     "nickname": 0,
+     "peerDuoDuoId": 0,
+     "unreadTotal": 0
+    }
+   }
+  }
+ },
+ "107_00": {
+  "module": "m_interactext_activity20140523_sendpetpresent_sendpetpresent",
+  "shape": {
+   "hpr": 0,
+   "info": {
+    "dsc": 0,
+    "gmp": 0,
+    "hfs": 0,
+    "lwr": 0,
+    "lzdl": 0,
+    "rcw": 0,
+    "twr": 0,
+    "tzdl": 0,
+    "yvsc": 0
+   },
+   "yvrm": 0
+  }
+ },
+ "107_4": {
+  "module": "m_interactext_activity20140523_sendpetpresent_sendpetpresent",
+  "shape": {
+   "l": 0
+  }
+ },
+ "107_5": {
+  "module": "m_interactext_activity20140523_sendpetpresent_sendpetpresent",
+  "shape": {
+   "l": 0
+  }
+ },
+ "107_7": {
+  "module": "m_interactext_activity20140523_sendpetpresent_sendpetpresent",
+  "shape": {
+   "battlePower": 0,
+   "faceId": 0,
+   "gender": 0,
+   "gift": 0,
+   "giftDesc": 0,
+   "guardStoneId": 0,
+   "level": 0,
+   "name": 0,
+   "raceId": 0,
+   "starGodPower": 0,
+   "starGodSlotSequence": 0,
+   "v": 0
+  }
+ },
+ "108_1": {
+  "module": "h_aoqisafe",
+  "shape": {
+   "addHudIcon": 0,
+   "deleteHudIcon": 0,
+   "getChildByName": 0,
+   "getHudIcon": 0,
+   "getRedirectUrl": 0,
+   "gotoAndStop": 0,
+   "hgpa": 0,
+   "icgddcb": 0,
+   "icgvp": 0,
+   "ihbddc": 0,
+   "ihbmb": 0,
+   "ihbmp": 0,
+   "ihbrn": 0,
+   "ihbwx": 0,
+   "ipwda": 0,
+   "k": 0,
+   "mark": 0,
+   "mobileNo": 0,
+   "parent": {
+    "removeChild": 0
+   },
+   "qis": 0,
+   "qs": 0,
+   "sid": 0,
+   "ssi": {
+    "lc": 0,
+    "ngt": 0
+   },
+   "ssqi": 0,
+   "x": 0,
+   "y": 0
+  }
+ },
+ "108_9": {
+  "module": "h_aoqisafe",
+  "shape": {
+   "ql": 0
+  }
+ },
+ "109_107_1": {
+  "module": "act_goldclubpointparty",
+  "shape": {
+   "rc": 0
+  }
+ },
+ "110_4_0": {
+  "module": "act_togetherfight",
+  "shape": {
+   "ao": {
+    "hr": 0,
+    "ht": 0
+   },
+   "bsc": 0,
+   "mhp": 0,
+   "zn": {
+    "dhp": 0,
+    "dn": 0,
+    "lst": 0
+   }
+  }
+ },
+ "110_4_1": {
+  "module": "act_togetherfight",
+  "shape": {
+   "ao": {
+    "rk": []
+   }
+  }
+ },
+ "110_4_5": {
+  "module": "act_togetherfight",
+  "shape": {
+   "ao": {
+    "rk": [],
+    "sz": 0
+   },
+   "rl": [],
+   "s": 0,
+   "tmr": 0
+  }
+ },
+ "110_4_A": {
+  "module": "act_togetherfight",
+  "shape": {
+   "ao": {
+    "dn": 0,
+    "hi": 0,
+    "m": 0
+   }
+  }
+ },
+ "110_4_C": {
+  "module": "act_togetherfight",
+  "shape": {
+   "ao": {
+    "nn": ""
+   }
+  }
+ },
+ "110_4_E": {
+  "module": "act_togetherfight",
+  "shape": {
+   "ao": {
+    "dhp": 0
+   }
+  }
+ },
+ "115_178_0": {
+  "module": "m_arenav3_arenav3service",
+  "shape": {
+   "ac": 0,
+   "lac": 0,
+   "lwc": 0,
+   "ra": [],
+   "ri": 0,
+   "si": 0,
+   "wc": 0
+  }
+ },
+ "129_0": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "ic": 0,
+   "rc": 0,
+   "uc": 0
+  }
+ },
+ "129_0_0": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "dt": 0,
+   "lst": 0,
+   "sbt": 0,
+   "st": 0,
+   "tt": 0
+  }
+ },
+ "129_1_0": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "rr": {
+    "e": 0,
+    "i": 0,
+    "l": 0
+   }
+  }
+ },
+ "129_1_1": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "rr": {
+    "e": 0,
+    "i": 0,
+    "l": 0
+   }
+  }
+ },
+ "129_1_2": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "close": 0
+  }
+ },
+ "129_2": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "my": 0,
+   "rl": 0,
+   "rs": 0
+  }
+ },
+ "129_3_0": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "b": []
+  }
+ },
+ "129_A": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "i": 0
+  }
+ },
+ "129_B": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "ic": 0
+  }
+ },
+ "129_C": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "i": 0
+  }
+ },
+ "129_D": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "rc": []
+  }
+ },
+ "129_E": {
+  "module": "m_ridev2_ridev2",
+  "shape": {
+   "i": 0
+  }
+ },
+ "12_1": {
+  "module": "m_questionbank_questionbank",
+  "shape": {
+   "q": []
+  }
+ },
+ "16_1_0": {
+  "module": "m_arenav3_arenav3service",
+  "shape": {
+   "n": 0,
+   "nn": 0,
+   "t": 0
+  }
+ },
+ "16_24_1": {
+  "module": "m_arenav3_arenav3service",
+  "shape": {
+   "ln": 0,
+   "lnn": 0,
+   "wn": 0,
+   "wnn": 0
+  }
+ },
+ "16_24_2": {
+  "module": "m_arenav3_arenav3service",
+  "shape": {
+   "pcoa1": 0,
+   "pcoa2": 0,
+   "pcod1": 0,
+   "pcod2": 0,
+   "sweep": 0
+  }
+ },
+ "16_24_E": {
+  "module": "m_arenav3_arenav3service",
+  "shape": {
+   "a": 0,
+   "br": {
+    "bi": 0,
+    "wft": 0
+   },
+   "z": 0
+  }
+ },
+ "16_24_M": {
+  "module": "m_arenav3_arenav3service",
+  "shape": {
+   "jd": 0,
+   "ld": 0
+  }
+ },
+ "16_24_P": {
+  "module": "m_arenav3_arenav3service",
+  "shape": {
+   "basicDescription": "",
+   "limit": 0,
+   "originPrice": 0,
+   "raceIds": [],
+   "rewardParams": "",
+   "rewardType": "",
+   "serverIndex": 0,
+   "sortIndex": 0
+  }
+ },
+ "17_10": {
+  "module": "m_userdata_userdataservice",
+  "shape": {
+   "um": 0
+  }
+ },
+ "17_9": {
+  "module": "m_userdata_userdataservice",
+  "shape": {
+   "mx": 0
+  }
+ },
+ "18_3": {
+  "module": "gameservice",
+  "shape": {
+   "g": 0,
+   "pc": 0
+  }
+ },
+ "21_0_A": {
+  "module": "m_vipgift_vipgift",
+  "shape": {
+   "l": []
+  }
+ },
+ "21_0_C": {
+  "module": "m_vipgift_vipgift",
+  "shape": {
+   "apply": 0,
+   "m": 0
+  }
+ },
+ "21_1": {
+  "module": "m_vip_vipservice",
+  "shape": {
+   "eblv": 0,
+   "info": 0,
+   "lv": 0,
+   "s": 0
+  }
+ },
+ "21_1_1": {
+  "module": "m_interactext_restoration_restoration",
+  "shape": {
+   "cv": 0,
+   "ifs": []
+  }
+ },
+ "21_2": {
+  "module": "m_vip_vipservice",
+  "shape": {
+   "infos": []
+  }
+ },
+ "27_100_10": {
+  "module": "m_shoppingpoint_shoppingpointservice",
+  "shape": {
+   "a": []
+  }
+ },
+ "27_100_2": {
+  "module": "m_shoppingpoint_shoppingpointservice",
+  "shape": {
+   "li": 0
+  }
+ },
+ "27_100_3": {
+  "module": "m_shoppingpoint_shoppingpointservice",
+  "shape": {
+   "id": 0,
+   "li": 0
+  }
+ },
+ "27_100_8": {
+  "module": "m_shoppingpoint_shoppingpointservice",
+  "shape": {
+   "lc": 0,
+   "rs": []
+  }
+ },
+ "2_26_1": {
+  "module": "m_interactext_activity20140718_sigilofsky_sigilofsky",
+  "shape": {
+   "info": {
+    "dif": 0,
+    "hc": 0,
+    "wbc": 0
+   },
+   "isChallenge": 0
+  }
+ },
+ "2_26_2": {
+  "module": "m_interactext_activity20140718_sigilofsky_sigilofsky",
+  "shape": {
+   "d": 0
+  }
+ },
+ "2_26_3": {
+  "module": "m_interactext_activity20140718_sigilofsky_sigilofsky",
+  "shape": {
+   "d": 0
+  }
+ },
+ "2_26_5": {
+  "module": "m_interactext_activity20140718_sigilofsky_sigilofsky",
+  "shape": {
+   "br": {
+    "currentTarget": 0
+   },
+   "d": 0
+  }
+ },
+ "2_26_7": {
+  "module": "m_interactext_activity20140718_sigilofsky_sigilofsky",
+  "shape": {
+   "br": {
+    "currentTarget": 0
+   }
+  }
+ },
+ "2_29_1": {
+  "module": "kingroadnew",
+  "shape": {
+   "br": {
+    "win": 0
+   }
+  }
+ },
+ "2_29_12": {
+  "module": "kingroadnew",
+  "shape": {
+   "br": 0,
+   "cf": 0,
+   "currentTarget": 0,
+   "isWin": 0
+  }
+ },
+ "2_29_5": {
+  "module": "kingroadnew",
+  "shape": {
+   "ge": 0
+  }
+ },
+ "2_29_7": {
+  "module": "kingroadnew",
+  "shape": {
+   "pes": []
+  }
+ },
+ "2_4_0": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "getParam": 0,
+   "sgl": []
+  }
+ },
+ "2_4_A": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "iac": 0,
+   "sgcs": 0,
+   "sgl": [],
+   "sgls": 0,
+   "sgms": 0
+  }
+ },
+ "2_4_B": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "m": 0,
+   "mi": 0,
+   "pi": 0,
+   "sgms": 0
+  }
+ },
+ "2_4_C": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "ids_f": 0,
+   "ids_p": 0,
+   "msg": {
+    "id": 0
+   }
+  }
+ },
+ "2_4_D": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "ids": 0
+  }
+ },
+ "2_4_E": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "si": 0
+  }
+ },
+ "2_4_F": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "sg": {
+    "ce": 0,
+    "di": 0,
+    "id": 0,
+    "lv": 0,
+    "p": 0,
+    "sg": {
+     "id": 0,
+     "sg": 0
+    }
+   }
+  }
+ },
+ "2_4_G": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "id": 0,
+   "msg": {
+    "ce": 0,
+    "id": 0,
+    "lv": 0
+   },
+   "si": 0,
+   "starGodUniquePack": 0,
+   "stopImmediatePropagation": 0
+  }
+ },
+ "2_4_H": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "si": 0
+  }
+ },
+ "2_4_I": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "si": 0
+  }
+ },
+ "2_4_J": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "id": 0,
+   "msg": {
+    "ce": 0,
+    "id": 0,
+    "lv": 0
+   },
+   "si": 0,
+   "starGodUniquePack": 0
+  }
+ },
+ "2_4_K": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "sgcs": 0
+  }
+ },
+ "2_4_L": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "si": 0
+  }
+ },
+ "2_4_M": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "si": 0
+  }
+ },
+ "2_4_N": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "m": 0,
+   "sgms": 0
+  }
+ },
+ "2_4_Q": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "ids": 0
+  }
+ },
+ "2_4_T": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "m": 0,
+   "pis": 0
+  }
+ },
+ "2_9_0": {
+  "module": "h_kungfudao",
+  "shape": {
+   "hb": 0
+  }
+ },
+ "2_9_1": {
+  "module": "h_kungfudao",
+  "shape": {
+   "br": 0,
+   "kungfu": 0,
+   "rc": 0,
+   "si": 0
+  }
+ },
+ "2_9_2": {
+  "module": "h_kungfudao",
+  "shape": {
+   "br": 0,
+   "kungfu": 0,
+   "rc": 0,
+   "si": 0
+  }
+ },
+ "33_2": {
+  "module": "m_interactext_sailcompetition_sailcompetition",
+  "shape": {
+   "id": 0,
+   "res": 0
+  }
+ },
+ "33_3": {
+  "module": "m_interactext_sailcompetition_sailcompetition",
+  "shape": {
+   "ids": []
+  }
+ },
+ "35_1": {
+  "module": "sceneservice",
+  "shape": {
+   "res": 0
+  }
+ },
+ "37_139_1": {
+  "module": "m_interactext_getxiaolan_getxiaolan",
+  "shape": {
+   "cd": 0,
+   "in": 0,
+   "su": 0,
+   "tt": 0
+  }
+ },
+ "37_143_2": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "dr": 0,
+   "rr": 0
+  }
+ },
+ "37_143_3": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "dr": 0,
+   "rr": 0
+  }
+ },
+ "37_149_1": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "fc": 0,
+   "nd": 0,
+   "rc": 0,
+   "sc": 0,
+   "tc": 0,
+   "tst": 0,
+   "v": 0
+  }
+ },
+ "37_149_3": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "br": {
+    "win": 0
+   },
+   "d": 0
+  }
+ },
+ "37_149_4": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "br": {
+    "win": 0
+   },
+   "d": 0
+  }
+ },
+ "37_149_5": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "br": 0
+  }
+ },
+ "37_155_1": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "ae": 0,
+   "dbt": 0,
+   "tt": 0
+  }
+ },
+ "37_155_3": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "br": {
+    "win": 0
+   },
+   "currentTarget": {
+    "removeEventListener": 0
+   },
+   "win": 0
+  }
+ },
+ "37_155_5": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "br": 0
+  }
+ },
+ "37_155_6": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "br": 0
+  }
+ },
+ "37_157_1": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "ae": 0,
+   "ff": 0
+  }
+ },
+ "37_157_4": {
+  "module": "xiaoyanevolve",
+  "shape": {
+   "br": {
+    "win": 0
+   },
+   "win": 0
+  }
+ },
+ "37_162_1": {
+  "module": "act_athleticsstar",
+  "shape": {
+   "af": {
+    "ts": 0
+   },
+   "cf": {
+    "mr": 0,
+    "ri": 0
+   },
+   "gb": [],
+   "tv": 0
+  }
+ },
+ "37_164_1": {
+  "module": "m_interactext_flywingcat_flywingcat",
+  "shape": {
+   "ae": 0,
+   "fg": 0,
+   "fx": 0,
+   "jy": 0,
+   "zx": 0
+  }
+ },
+ "37_165_7": {
+  "module": "superdreammonster",
+  "shape": {
+   "bloodDigit": {
+    "gotoAndStop": 0
+   },
+   "lifeDigit": {
+    "gotoAndStop": 0
+   }
+  }
+ },
+ "37_165_8": {
+  "module": "superdreammonster",
+  "shape": {
+   "bloodDigit": {
+    "gotoAndStop": 0
+   },
+   "lifeDigit": {
+    "gotoAndStop": 0
+   }
+  }
+ },
+ "37_193_1": {
+  "module": "friendshippower",
+  "shape": {
+   "cd": 0,
+   "it": 0
+  }
+ },
+ "37_210_1": {
+  "module": "m_interactext_loyalheart_loyalheart",
+  "shape": {
+   "cd": 0,
+   "dt": 0,
+   "etfh": 0,
+   "etzh": 0,
+   "fc": 0,
+   "fh": 0,
+   "ft": 0,
+   "fzdl": 0,
+   "gocd": 0,
+   "gog": 0,
+   "gtcd": 0,
+   "igo": 0,
+   "wt": 0,
+   "xx": 0
+  }
+ },
+ "37_210_3": {
+  "module": "m_interactext_loyalheart_loyalheart",
+  "shape": {
+   "fc": 0,
+   "gocd": 0,
+   "gtcd": 0
+  }
+ },
+ "37_210_4": {
+  "module": "m_interactext_loyalheart_loyalheart",
+  "shape": {
+   "fc": 0,
+   "gocd": 0,
+   "gtcd": 0
+  }
+ },
+ "37_233_1": {
+  "module": "m_interactext_holydragon_holydragon",
+  "shape": {
+   "br": 0,
+   "td": 0
+  }
+ },
+ "37_274_8": {
+  "module": "fightonebosscommon",
+  "shape": {
+   "gotoAndStop": 0
+  }
+ },
+ "37_316_1": {
+  "module": "m_interactext_activity20140711_xiaomingfriend_xiaomingfriend",
+  "shape": {
+   "info": {
+    "exp": 0,
+    "isGet": 0,
+    "moqieCount": 0,
+    "shouhu": 0,
+    "transferCount": 0,
+    "yongqi": 0,
+    "zhizuo": 0
+   }
+  }
+ },
+ "37_316_4": {
+  "module": "m_interactext_activity20140711_xiaomingfriend_xiaomingfriend",
+  "shape": {
+   "result": 0
+  }
+ },
+ "37_316_7": {
+  "module": "m_interactext_activity20140711_xiaomingfriend_xiaomingfriend",
+  "shape": {
+   "hasExp": 0
+  }
+ },
+ "37_336_0": {
+  "module": "act_ancientpetexp",
+  "shape": {
+   "ao": {
+    "exp": 0,
+    "ls": [],
+    "ptm": 0,
+    "sp": 0
+   }
+  }
+ },
+ "37_336_1": {
+  "module": "act_ancientpetexp",
+  "shape": {
+   "ao": {
+    "sp": 0
+   }
+  }
+ },
+ "37_336_2": {
+  "module": "act_ancientpetexp",
+  "shape": {
+   "lu": 0
+  }
+ },
+ "37_336_3": {
+  "module": "act_ancientpetexp",
+  "shape": {
+   "ge": 0
+  }
+ },
+ "37_338_0": {
+  "module": "act_petturnback",
+  "shape": {
+   "an": 0,
+   "dg": 0,
+   "ft": 0,
+   "se": 0
+  }
+ },
+ "37_338_1": {
+  "module": "act_petturnback",
+  "shape": {
+   "se": 0
+  }
+ },
+ "37_338_4": {
+  "module": "act_petturnback",
+  "shape": {
+   "se": 0
+  }
+ },
+ "37_338_5": {
+  "module": "act_petturnback",
+  "shape": {
+   "dg": 0
+  }
+ },
+ "37_338_6": {
+  "module": "act_petturnback",
+  "shape": {
+   "lv": 0
+  }
+ },
+ "37_338_8": {
+  "module": "act_petturnback",
+  "shape": {
+   "dg": 0
+  }
+ },
+ "37_344_0": {
+  "module": "act_flytomoon",
+  "shape": {
+   "cd": 0,
+   "gp": 0,
+   "hg": 0,
+   "mcn": 0,
+   "ti": 0
+  }
+ },
+ "37_344_1": {
+  "module": "act_flytomoon",
+  "shape": {
+   "apply": 0
+  }
+ },
+ "37_346_1": {
+  "module": "act_investmentplan",
+  "shape": {
+   "info": {
+    "fd": 0,
+    "fzdl": 0,
+    "hgg": 0,
+    "mzdl": 0,
+    "sd": 0,
+    "si": 0,
+    "szdl": 0
+   }
+  }
+ },
+ "37_346_2": {
+  "module": "act_investmentplan",
+  "shape": {
+   "fd": 0
+  }
+ },
+ "37_348_0": {
+  "module": "act_healthysoup",
+  "shape": {
+   "cd": 0,
+   "gp": 0,
+   "he": 0,
+   "mst": 0,
+   "st": 0,
+   "ti": 0
+  }
+ },
+ "37_348_9": {
+  "module": "act_healthysoup",
+  "shape": {
+   "eao": [
+    {}
+   ]
+  }
+ },
+ "37_351_0": {
+  "module": "act_lightenholypower",
+  "shape": {
+   "ao": {
+    "bs": [],
+    "cd": 0,
+    "ps": 0,
+    "tm": 0
+   }
+  }
+ },
+ "37_353_0": {
+  "module": "act_expppp",
+  "shape": {
+   "ao": {
+    "oal": [],
+    "tg": 0
+   }
+  }
+ },
+ "37_353_A": {
+  "module": "act_expppp",
+  "shape": {
+   "nn": 0,
+   "t": 0,
+   "un": 0
+  }
+ },
+ "37_354_0": {
+  "module": "act_activestar",
+  "shape": {
+   "ao": {
+    "bs": [],
+    "sc": 0,
+    "tis": "",
+    "tm": []
+   },
+   "cv": 0,
+   "gi": 0,
+   "v": 0
+  }
+ },
+ "37_354_3": {
+  "module": "act_activestar",
+  "shape": {
+   "ge": 0
+  }
+ },
+ "37_355_0": {
+  "module": "act_vip2thyearsfiveking",
+  "shape": {
+   "scs": 0
+  }
+ },
+ "37_361_1": {
+  "module": "act_holyspiritpet",
+  "shape": {
+   "addFrameScript": 0,
+   "al": 0,
+   "gotoAndPlay": 0,
+   "rn": 0,
+   "stop": 0
+  }
+ },
+ "37_361_2": {
+  "module": "act_holyspiritpet",
+  "shape": {
+   "bh": 0,
+   "br": 0,
+   "id": 0
+  }
+ },
+ "37_384_1": {
+  "module": "gameking",
+  "shape": {
+   "er": {
+    "ds": 0
+   }
+  }
+ },
+ "37_92_2": {
+  "module": "act_activestar",
+  "shape": {
+   "ao": {
+    "bs": [],
+    "sc": 0,
+    "tis": "",
+    "tm": []
+   },
+   "cv": 0,
+   "gi": 0,
+   "mr": 0,
+   "mv": 0,
+   "ri": 0,
+   "ts": 0,
+   "v": 0
+  }
+ },
+ "439_1": {
+  "module": "m_interactext_xinshengadmit_xinshengadmit",
+  "shape": {
+   "extr": 0
+  }
+ },
+ "439_2": {
+  "module": "m_interactext_xinshengadmit_xinshengadmit",
+  "shape": {
+   "extr": 0
+  }
+ },
+ "62_2": {
+  "module": "m_questionbank_questionbank",
+  "shape": {
+   "al": 0,
+   "q": 0
+  }
+ },
+ "62_5": {
+  "module": "m_questionbank_questionbank",
+  "shape": {
+   "showDeleteCardPanel": 0
+  }
+ },
+ "62_A": {
+  "module": "m_questionbank_questionbank",
+  "shape": {
+   "l": {
+    "ct": 0,
+    "di": 0,
+    "dt": 0,
+    "gf": 0,
+    "gt": 0,
+    "lc": "",
+    "li": 0,
+    "rd": 0,
+    "sn": 0,
+    "st": 0,
+    "tt": 0
+   }
+  }
+ },
+ "7_1G": {
+  "module": "m_familytalk_familytalk",
+  "shape": {
+   "a": {
+    "c": ""
+   },
+   "d": ""
+  }
+ },
+ "7_2_0": {
+  "module": "m_familytalk_familytalk",
+  "shape": {
+   "c": 0,
+   "ecis": 0,
+   "m": [],
+   "nnc": 0,
+   "s": 0,
+   "t": 0
+  }
+ },
+ "7_2_A": {
+  "module": "m_familytalk_familytalk",
+  "shape": {
+   "ml": []
+  }
+ },
+ "7_2_C": {
+  "module": "m_familytalk_familytalk",
+  "shape": {
+   "ml": []
+  }
+ },
+ "7_2_D": {
+  "module": "m_familytalk_familytalk",
+  "shape": {
+   "ns": []
+  }
+ },
+ "7_9_11": {
+  "module": "sceneservice",
+  "shape": {
+   "rl": 0
+  }
+ },
+ "87_5_5": {
+  "module": "act_signforsuperlingfeng",
+  "shape": {
+   "showPerfectMainPanelByConfig": 0
+  }
+ },
+ "88_10_1": {
+  "module": "act_givegodattriride",
+  "shape": {
+   "ifs": 0
+  }
+ },
+ "88_10_2": {
+  "module": "act_givegodattriride",
+  "shape": {
+   "showWakenSucPanel": 0
+  }
+ },
+ "88_19_1": {
+  "module": "act_vip2thyearsfiveking",
+  "shape": {
+   "ifs": []
+  }
+ },
+ "88_66_0": {
+  "module": "m_robot_robotassistservice",
+  "shape": {
+   "coin": 0,
+   "days": 0,
+   "dc": 0,
+   "gvag": 0,
+   "hb": [],
+   "is": 0,
+   "itemNum": 0,
+   "rd": {
+    "ebi": 0,
+    "ebos": [],
+    "ebs": [],
+    "ebt": [],
+    "ed": 0,
+    "hb": [],
+    "hglp": [],
+    "hgrp": [
+     {},
+     {},
+     {}
+    ],
+    "il": [],
+    "ld": 0,
+    "lv": 0,
+    "ps": [],
+    "t": 0
+   },
+   "rtp": 0,
+   "rtpa": 0,
+   "uri": {
+    "bgrn": 0,
+    "cvn": 0,
+    "cvpgn": 0,
+    "cvrgn": 0,
+    "dcn": 0,
+    "dcrg": 0,
+    "dcrgn": 0,
+    "sgrn": 0
+   },
+   "vb": {
+    "coin": 0,
+    "days": 0,
+    "dc": 0,
+    "gvag": 0,
+    "hb": [],
+    "is": 0,
+    "itemNum": 0,
+    "rtp": 0,
+    "rtpa": 0,
+    "uri": {
+     "bgrn": 0,
+     "cvn": 0,
+     "cvpgn": 0,
+     "cvrgn": 0,
+     "dcn": 0,
+     "dcrg": 0,
+     "dcrgn": 0,
+     "sgrn": 0
+    },
+    "wc": 0
+   },
+   "vc": {
+    "coin": 0,
+    "days": 0,
+    "dc": 0,
+    "gvag": 0,
+    "hb": [],
+    "is": 0,
+    "itemNum": 0,
+    "rtp": 0,
+    "rtpa": 0,
+    "uri": {
+     "bgrn": 0,
+     "cvn": 0,
+     "cvpgn": 0,
+     "cvrgn": 0,
+     "dcn": 0,
+     "dcrg": 0,
+     "dcrgn": 0,
+     "sgrn": 0
+    },
+    "wc": 0
+   },
+   "vm": {
+    "ebi": 0,
+    "ebos": [],
+    "ebs": [],
+    "ebt": [],
+    "ed": 0,
+    "hb": [],
+    "hglp": [],
+    "hgrp": [
+     {},
+     {},
+     {}
+    ],
+    "il": [],
+    "ld": 0,
+    "lv": 0,
+    "ps": [],
+    "t": 0
+   },
+   "vp": {
+    "ebi": 0,
+    "ebos": [],
+    "ebs": [],
+    "ebt": [],
+    "ed": 0,
+    "hb": [],
+    "hglp": [],
+    "hgrp": [
+     {},
+     {},
+     {}
+    ],
+    "il": [],
+    "ld": 0,
+    "lv": 0,
+    "ps": [],
+    "t": 0
+   },
+   "wc": 0
+  }
+ },
+ "88_66_0_1": {
+  "module": "m_robot_robotassistservice",
+  "shape": {
+   "lv": 0
+  }
+ },
+ "88_66_0_2": {
+  "module": "m_robot_robotassistservice",
+  "shape": {
+   "lv": 0
+  }
+ },
+ "88_66_2_a": {
+  "module": "m_robot_robotassistservice",
+  "shape": {
+   "47": 0,
+   "48": 0
+  }
+ },
+ "88_66_6_0": {
+  "module": "m_robot_robotassistservice",
+  "shape": {
+   "coin": 0,
+   "days": 0,
+   "dc": 0,
+   "gvag": 0,
+   "hb": [],
+   "is": 0,
+   "itemNum": 0,
+   "rtp": 0,
+   "rtpa": 0,
+   "uri": {
+    "bgrn": 0,
+    "cvn": 0,
+    "cvpgn": 0,
+    "cvrgn": 0,
+    "dcn": 0,
+    "dcrg": 0,
+    "dcrgn": 0,
+    "sgrn": 0
+   },
+   "wc": 0
+  }
+ },
+ "88_66_6_1": {
+  "module": "m_robot_robotassistservice",
+  "shape": {
+   "items": 0,
+   "spec5": 0
+  }
+ },
+ "90_114_1": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "ge": 0,
+   "hfc": 0,
+   "pe": 0
+  }
+ },
+ "90_114_2": {
+  "module": "m_stargodv3_stargodservice",
+  "shape": {
+   "i": {
+    "ge": 0,
+    "pe": 0
+   }
+  }
+ },
+ "90_117_1": {
+  "module": "m_interactext_activity20140711_twoholypets_twoholypets_ext",
+  "shape": {
+   "cif": {
+    "e": 0,
+    "ga": 0,
+    "gb": 0
+   },
+   "fif": {
+    "cd": 0,
+    "fc": 0
+   },
+   "sifs": 0
+  }
+ },
+ "90_117_11": {
+  "module": "m_interactext_activity20140711_twoholypets_twoholypets_ext",
+  "shape": {
+   "cif": {
+    "e": 0,
+    "ga": 0,
+    "gb": 0
+   },
+   "fif": {
+    "cd": 0,
+    "fc": 0
+   },
+   "sifs": 0
+  }
+ },
+ "90_117_12": {
+  "module": "m_interactext_activity20140711_twoholypets_twoholypets_ext",
+  "shape": {
+   "cif": {
+    "e": 0,
+    "ga": 0,
+    "gb": 0
+   },
+   "fif": {
+    "cd": 0,
+    "fc": 0
+   },
+   "sifs": 0
+  }
+ },
+ "90_117_2": {
+  "module": "m_interactext_activity20140711_twoholypets_twoholypets_ext",
+  "shape": {
+   "e": 0
+  }
+ },
+ "90_117_4": {
+  "module": "m_interactext_activity20140711_twoholypets_twoholypets_ext",
+  "shape": {
+   "br": 0
+  }
+ },
+ "90_117_7": {
+  "module": "m_interactext_activity20140711_twoholypets_twoholypets_ext",
+  "shape": {
+   "cif": {
+    "e": 0,
+    "ga": 0,
+    "gb": 0
+   },
+   "fif": {
+    "cd": 0,
+    "fc": 0
+   },
+   "sifs": 0
+  }
+ },
+ "90_117_8": {
+  "module": "m_interactext_activity20140711_twoholypets_twoholypets_ext",
+  "shape": {
+   "br": 0
+  }
+ },
+ "90_121_0": {
+  "module": "act_getxinhuang",
+  "shape": {
+   "al": 0,
+   "info": {
+    "bc": 0,
+    "d": 0,
+    "fc1": 0,
+    "fc2": 0,
+    "hfl": 0,
+    "ls": [],
+    "ns": 0,
+    "ps": [],
+    "wc": 0
+   }
+  }
+ },
+ "90_121_1": {
+  "module": "act_getxinhuang",
+  "shape": {
+   "br": 0
+  }
+ },
+ "90_121_2": {
+  "module": "act_getxinhuang",
+  "shape": {
+   "al": 0
+  }
+ },
+ "90_121_4": {
+  "module": "act_getxinhuang",
+  "shape": {
+   "br": 0
+  }
+ },
+ "90_121_7": {
+  "module": "act_getxinhuang",
+  "shape": {
+   "al": 0
+  }
+ },
+ "90_121_8": {
+  "module": "act_getxinhuang",
+  "shape": {
+   "spi": 0
+  }
+ },
+ "90_121_9": {
+  "module": "act_getxinhuang",
+  "shape": {
+   "exo": 0
+  }
+ },
+ "90_134_0": {
+  "module": "act_onediamondexpsurprize",
+  "shape": {
+   "rl": []
+  }
+ },
+ "90_134_1": {
+  "module": "act_onediamondexpsurprize",
+  "shape": {
+   "gi": 0
+  }
+ },
+ "90_136_1": {
+  "module": "act_bramblechallenge",
+  "shape": {
+   "ao": {
+    "dc": 0,
+    "fc": 0,
+    "ic": 0,
+    "ig": []
+   }
+  }
+ },
+ "90_136_2": {
+  "module": "act_bramblechallenge",
+  "shape": {
+   "dc": 0,
+   "ic": 0,
+   "result": 0
+  }
+ },
+ "90_136_3": {
+  "module": "act_bramblechallenge",
+  "shape": {
+   "prize": 0
+  }
+ },
+ "90_136_7": {
+  "module": "act_bramblechallenge",
+  "shape": {
+   "gc": 0
+  }
+ },
+ "90_140_1": {
+  "module": "act_delivertag",
+  "shape": {
+   "ao": {
+    "ao": {
+     "ao": 0,
+     "cn": 0,
+     "ig": []
+    },
+    "cn": 0,
+    "ig": []
+   },
+   "cn": 0,
+   "ig": []
+  }
+ },
+ "90_140_3": {
+  "module": "act_delivertag",
+  "shape": {
+   "id": 0
+  }
+ },
+ "90_142_1": {
+  "module": "act_holyspiritpet",
+  "shape": {
+   "al": 0,
+   "ao": {
+    "sm": 0
+   },
+   "as": [
+    {},
+    {}
+   ],
+   "bf": [],
+   "gi": {
+    "rc": 0
+   },
+   "gl": 0,
+   "gt": 0,
+   "ha": 0,
+   "hgp": 0,
+   "hp": 0,
+   "info": {
+    "al": 0,
+    "as": [
+     {},
+     {}
+    ],
+    "bf": [],
+    "gi": {
+     "rc": 0
+    },
+    "gl": 0,
+    "gt": 0,
+    "ha": 0,
+    "hgp": 0,
+    "hp": 0,
+    "pgi": {
+     "bs": 0,
+     "bsi": 0,
+     "cd": 0,
+     "cf": 0,
+     "d": 0,
+     "gps": [],
+     "sm": 0
+    },
+    "pui": {
+     "rgc": 0,
+     "rlc": 0
+    }
+   },
+   "pgi": {
+    "bs": 0,
+    "bsi": 0,
+    "cd": 0,
+    "cf": 0,
+    "d": 0,
+    "gps": [],
+    "sm": 0
+   },
+   "pui": {
+    "rgc": 0,
+    "rlc": 0
+   }
+  }
+ },
+ "90_142_15": {
+  "module": "act_holyspiritpet",
+  "shape": {
+   "team": 0
+  }
+ },
+ "90_142_5": {
+  "module": "act_holyspiritpet",
+  "shape": {
+   "index": 0
+  }
+ },
+ "90_142_7": {
+  "module": "act_holyspiritpet",
+  "shape": {
+   "or": 0
+  }
+ },
+ "90_142_A": {
+  "module": "act_holyspiritpet",
+  "shape": {
+   "cf": 0
+  }
+ },
+ "90_143_2": {
+  "module": "act_mooncase",
+  "shape": {
+   "pi": 0
+  }
+ },
+ "90_146_1": {
+  "module": "act_holyspiritpet",
+  "shape": {
+   "info": {
+    "d": 0,
+    "gp": 0,
+    "s": 0,
+    "w": 0
+   }
+  }
+ },
+ "90_149_0": {
+  "module": "act_mingyechallenge",
+  "shape": {
+   "ao": {
+    "bc": 0,
+    "cd": 0,
+    "cs": 0,
+    "cub": 0,
+    "igp": 0
+   }
+  }
+ },
+ "90_149_1": {
+  "module": "act_mingyechallenge",
+  "shape": {
+   "bc": 0,
+   "br": {
+    "win": 0
+   },
+   "cd": 0,
+   "cs": 0,
+   "cub": 0,
+   "igp": 0
+  }
+ },
+ "90_150_1": {
+  "module": "act_xuandouzhiwang",
+  "shape": {
+   "info": {
+    "c": "",
+    "cd": 0,
+    "e": 0,
+    "n": "",
+    "nn": "",
+    "nnc": "",
+    "p": 0,
+    "w": 0
+   }
+  }
+ },
+ "90_150_2": {
+  "module": "act_xuandouzhiwang",
+  "shape": {
+   "battleResult": {
+    "winerTeamId": 0
+   },
+   "br": {
+    "target": 0
+   },
+   "info": {
+    "c": "",
+    "cd": 0,
+    "e": 0,
+    "n": "",
+    "nn": "",
+    "nnc": "",
+    "p": 0,
+    "w": 0
+   }
+  }
+ },
+ "90_150_3": {
+  "module": "act_xuandouzhiwang",
+  "shape": {
+   "info": {
+    "c": "",
+    "cd": 0,
+    "e": 0,
+    "n": "",
+    "nn": "",
+    "nnc": "",
+    "p": 0,
+    "w": 0
+   }
+  }
+ },
+ "90_150_4": {
+  "module": "act_xuandouzhiwang",
+  "shape": {
+   "info": {
+    "c": "",
+    "cd": 0,
+    "e": 0,
+    "n": "",
+    "nn": "",
+    "nnc": "",
+    "p": 0,
+    "w": 0
+   }
+  }
+ },
+ "90_153_1": {
+  "module": "act_strengthenstar",
+  "shape": {
+   "info": {
+    "drlc": 0,
+    "gps": [],
+    "laiv": 0,
+    "lapi": 0,
+    "nti": 0,
+    "rs": 0,
+    "s": 0,
+    "zdl": 0
+   }
+  }
+ },
+ "90_153_2": {
+  "module": "act_strengthenstar",
+  "shape": {
+   "nti": 0
+  }
+ },
+ "90_153_A": {
+  "module": "act_strengthenstar",
+  "shape": {
+   "info": {
+    "gs": 0,
+    "ns": 0,
+    "ti": 0
+   }
+  }
+ },
+ "90_156_1": {
+  "module": "act_nationdaycloth",
+  "shape": {
+   "ao": {
+    "ibc": 0
+   }
+  }
+ },
+ "90_157_1": {
+  "module": "act_longfenglottery",
+  "shape": {
+   "ao": {
+    "hd": 0,
+    "hp": 0,
+    "id": 0,
+    "ip": 0,
+    "is": 0,
+    "sc": 0
+   }
+  }
+ },
+ "90_157_2": {
+  "module": "act_longfenglottery",
+  "shape": {
+   "result": 0
+  }
+ },
+ "90_157_3": {
+  "module": "act_longfenglottery",
+  "shape": {
+   "result": 0
+  }
+ },
+ "90_158_1": {
+  "module": "act_onediamondexp",
+  "shape": {
+   "ao": {
+    "exp": 0,
+    "rc": 0,
+    "times": []
+   }
+  }
+ },
+ "90_158_3": {
+  "module": "act_onediamondexp",
+  "shape": {
+   "times": 0
+  }
+ },
+ "90_158_4": {
+  "module": "act_onediamondexp",
+  "shape": {
+   "result": 0
+  }
+ },
+ "90_159_0": {
+  "module": "act_holyspiritpet",
+  "shape": {
+   "al": 0,
+   "ao": {
+    "gf": 0,
+    "sd": 0,
+    "sm": 0
+   },
+   "as": [
+    {},
+    {}
+   ],
+   "bf": [],
+   "gi": {
+    "rc": 0
+   },
+   "gl": 0,
+   "gt": 0,
+   "ha": 0,
+   "hgp": 0,
+   "hp": 0,
+   "info": {
+    "al": 0,
+    "as": [
+     {},
+     {}
+    ],
+    "bf": [],
+    "gi": {
+     "rc": 0
+    },
+    "gl": 0,
+    "gt": 0,
+    "ha": 0,
+    "hgp": 0,
+    "hp": 0,
+    "pgi": {
+     "bs": 0,
+     "bsi": 0,
+     "cd": 0,
+     "cf": 0,
+     "d": 0,
+     "gps": [],
+     "sm": 0
+    },
+    "pui": {
+     "rgc": 0,
+     "rlc": 0
+    }
+   },
+   "pgi": {
+    "bs": 0,
+    "bsi": 0,
+    "cd": 0,
+    "cf": 0,
+    "d": 0,
+    "gps": [],
+    "sm": 0
+   },
+   "pui": {
+    "rgc": 0,
+    "rlc": 0
+   }
+  }
+ },
+ "90_159_3": {
+  "module": "act_holyspiritpet",
+  "shape": {
+   "bsi": 0
+  }
+ },
+ "90_193_1": {
+  "module": "m_interactext_xinshengadmit_xinshengadmit",
+  "shape": {
+   "cc": 0,
+   "cp": 0,
+   "itd": 0
+  }
+ },
+ "90_193_2": {
+  "module": "m_interactext_xinshengadmit_xinshengadmit",
+  "shape": {
+   "extr": 0
+  }
+ },
+ "90_33_1": {
+  "module": "act_exchange4angel",
+  "shape": {
+   "ifl": [],
+   "n": 0
+  }
+ },
+ "90_44_1": {
+  "module": "m_interactext_lvcapcapsule_lvcapcapsule",
+  "shape": {
+   "tc": 0
+  }
+ },
+ "90_44_2": {
+  "module": "m_interactext_lvcapcapsule_lvcapcapsule",
+  "shape": {
+   "lvao": 0
+  }
+ },
+ "90_65_1": {
+  "module": "m_interactext_activity20140410_millionexpcrystal_millionexpcrystal",
+  "shape": {
+   "info": {
+    "c": 0,
+    "p": 0
+   },
+   "rl": []
+  }
+ },
+ "90_65_2": {
+  "module": "m_interactext_activity20140410_millionexpcrystal_millionexpcrystal",
+  "shape": {
+   "ip": 0
+  }
+ },
+ "90_65_3": {
+  "module": "m_interactext_activity20140410_millionexpcrystal_millionexpcrystal",
+  "shape": {
+   "lu": 0
+  }
+ },
+ "90_97_3": {
+  "module": "act_chaojinhuavote2",
+  "shape": {
+   "al": 0,
+   "hv": 0
+  }
+ },
+ "92_1": {
+  "module": "act_expppp",
+  "shape": {
+   "ao": {
+    "rk": [],
+    "sz": 0
+   },
+   "rl": 0,
+   "s": 0,
+   "tmr": 0
+  }
+ }
+}

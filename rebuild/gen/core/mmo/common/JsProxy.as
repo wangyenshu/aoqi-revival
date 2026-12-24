@@ -130,7 +130,7 @@ package mmo.common
          var showNotSupportH5GameUrl:Function = function():void
          {
             var _loc1_:* = VersManager.getVerURLRequest("notSupportH5","html").url;
-            JsProxy.getValue("showUrlByInnerHtml",null,_loc1_,true);
+            getValue("showUrlByInnerHtml",null,_loc1_,true);
          };
          if(FlashJSConnector.isAvailable())
          {

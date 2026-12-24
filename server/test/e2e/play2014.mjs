@@ -1,7 +1,7 @@
 // An interactive session in headless Chrome for trying the game by hand from a shell: boots the
 // site, logs in (a new player, or the kept one with --profile), then reads commands from a file and
 // carries them out, one per line, as they are added:
-//   node server/test/e2e/play2014.mjs [--dir /tmp/play] [--port 8095] [--query "bootwait=2500"] [--profile dir]
+//   node server/test/e2e/play2014.mjs [--dir /tmp/play] [--port 8095] [--query "bootwait=2500"] [--profile dir] [--manual]
 // Commands (append lines to <dir>/cmd.txt; results go to <dir>/out.txt, pictures to <dir>/NAME.png):
 //   shot NAME            a screenshot of the page
 //   click X Y            a click on the game's stage (960×560 coordinates)
@@ -27,6 +27,8 @@ const { values: a } = parseArgs({
     port: { type: "string", default: "8095" },
     query: { type: "string", default: "verbose=1&bootwait=2500&autologin=" + encodeURIComponent("奥奇") },
     profile: { type: "string", default: "" },
+    // the start screen is left to the commands (trying the profiles and the new player's choices)
+    manual: { type: "boolean", default: false },
   },
 });
 mkdirSync(a.dir, { recursive: true });
@@ -55,15 +57,20 @@ const stageClick = async (x, y) => {
 };
 try {
   await page.goto(`http://127.0.0.1:${a.port}/?${a.query}`);
-  // 进入游戏 on the rebuilt start screen, once it is up.
-  await page.waitForTimeout(12000);
-  await stageClick(310 + 95 + 75, 300 + 142 + 19);
-  await page.waitForTimeout(1500);
-  await stageClick(310 + 95 + 75, 300 + 142 + 19);
-  out("logged in; waiting for the first scene");
-  const t0 = Date.now();
-  while (!log.some((l) => l.includes("scene open:")) && Date.now() - t0 < 600000) await page.waitForTimeout(2000);
-  out(`ready (${Math.round((Date.now() - t0) / 1000)} s)`);
+  if (a.manual) {
+    await page.waitForTimeout(12000);
+    out("start screen");
+  } else {
+    // 进入游戏 on the rebuilt start screen, once it is up.
+    await page.waitForTimeout(12000);
+    await stageClick(310 + 95 + 75, 300 + 142 + 19);
+    await page.waitForTimeout(1500);
+    await stageClick(310 + 95 + 75, 300 + 142 + 19);
+    out("logged in; waiting for the first scene");
+    const t0 = Date.now();
+    while (!log.some((l) => l.includes("scene open:")) && Date.now() - t0 < 600000) await page.waitForTimeout(2000);
+    out(`ready (${Math.round((Date.now() - t0) / 1000)} s)`);
+  }
   let done = 0;
   for (;;) {
     const lines = readFileSync(cmdFile, "utf8").split("\n").filter((l) => l.trim());

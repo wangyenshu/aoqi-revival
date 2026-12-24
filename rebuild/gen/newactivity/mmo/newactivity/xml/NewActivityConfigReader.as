@@ -1,5 +1,5 @@
 // LATER: decompiled from the live newactivity/newactivityservice.swf (the 2014 copy is lost), written by tools/gen_module.py.
-// REVIVAL: patched (tools/data/module-patches.json): the activities of later years came in configuration files of their own (config/configinemergency, configselfblock) the 2014 client does not load: none; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path). The 2014 activities are those of the 2014 configuration (mmo.config.DocClass newactivityconfig, newactivitysceneobjectconfig).
+// REVIVAL: patched (tools/data/module-patches.json): the activities of later years came in configuration files of their own (config/configinemergency, configselfblock) the 2014 client does not load: none; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path). The 2014 activities are those of the 2014 configuration (mmo.config.DocClass newactivityconfig, newactivitysceneobjectconfig); ConfigReader.isTesting is later (the live test switch): off (an activity could not be opened from its thing in the scene).
 package mmo.newactivity.xml
 {
    import flash.utils.getDefinitionByName;
@@ -922,7 +922,7 @@ package mmo.newactivity.xml
       public function getActivityByName(param1:String, param2:Boolean = true) : NewActivityConfigInfo
       {
          var _loc3_:String = null;
-         if(Boolean(ConfigReader.isTesting) && this._onlineState.hasOwnProperty(param1))
+         if(false && this._onlineState.hasOwnProperty(param1))
          {
             if(Boolean(this._onlineState[param1]) && this._allActivityMap.hasOwnProperty(param1))
             {
