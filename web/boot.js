@@ -83,6 +83,9 @@
     };
     await readProfiles();
     window.aoqiRevivalProfiles = () => profiles.map((p) => ({ name: p.name, gender: p.gender, avatar: p.avatar }));
+    window.aoqiRevivalStarterAvatars = () => {
+      try { return window.aoqi.world.starterAvatars(); } catch (e) { return []; }
+    };
     window.aoqiRevivalAutoLogin = () => {
       const m = /[?&]autologin=([^&]*)/.exec(location.search);
       return m ? decodeURIComponent(m[1]) : "";

@@ -133,6 +133,9 @@ build kingroad2014  mmo.kingroad2014.DocClass       kingroad/kingroadservice2014
 # rebuilt after the 2012 walkthrough, with the quest's surviving tip panels (tasktips0, tasktips1).
 build task0of2012   mmo.task0.DocClass              taskext/task0
 build task1of2012   mmo.task1.DocClass              taskext/task1
+# 阵型学习 of 战术空间, 大地空间 and 天空空间 in its 2014 flow (the CDN keeps the rewrite of 2016,
+# which only hands out the 九宫精灵's eggs): served in place of the later copy.
+build formationstudy2014 mmo.interact.ext.formationstudy.DocClass interactext/formationstudy
 # The HUD icon places of 2014 (the slots of the January 2014 game screenshot).
 build iconservice2014 mmo.iconservice2014.DocClass  baseservice/iconservice
 # The 精灵图鉴 (the 2012–2014 petcollection is lost; the later ones are FairyGUI panels).

@@ -33,6 +33,8 @@ const exts = (sent: Uint8Array[]): Obj[] =>
 const wait = () => new Promise((r) => setTimeout(r, 20));
 let n = 1;
 const xt = (cmd: string, params: Obj) => encodeClientFrame(n++, clientPayload(1, Up.XtReq, -1).i16(3).utf(cmd).raw(amf3Encode(params)).body());
+/** A PJXExtension request (extension 2). */
+const xtp = (cmd: string, params: Obj) => encodeClientFrame(n++, clientPayload(1, Up.XtReq, -1).i16(2).utf(cmd).raw(amf3Encode(params)).body());
 
 test("buying for 钻石 and 金币, a 礼包, a 精灵 egg, and not enough money", async () => {
   const { s, sent, world } = setup();
@@ -66,4 +68,51 @@ test("buying for 钻石 and 金币, a 礼包, a 精灵 egg, and not enough money
   assert.equal((await buy("4:2:3")).r, 33);
   // not sold
   assert.equal((await buy("4:999999:1")).r, 31);
+});
+
+test("a VIP pays the goods table's VIP price (the buy panel's 节省)", async () => {
+  const { s, sent, world } = setup();
+  s.receive(encodeClientFrame(0, clientPayload(0, Up.Login, -1).utf("aoqi").utf("小美").utf("").body()));
+  await wait();
+  const p = world.onlinePlayers()[0];
+  const tb = makeToolbox(world);
+  await tb.money(1, 10000);
+  const before = amountOf(p, MONEY, 1);
+  // 初级精灵球 (4:1): 200 金币, 160 for a VIP
+  sent.length = 0;
+  s.receive(xt("3_3_1", { bg: "4:1:1", ci: -9, id: -1, tki: -1 }));
+  await wait();
+  assert.equal(before - amountOf(p, MONEY, 1), 200);
+  await tb.vip(1);
+  s.receive(xt("3_3_1", { bg: "4:1:1", ci: -9, id: -1, tki: -1 }));
+  await wait();
+  assert.equal(before - amountOf(p, MONEY, 1), 360);
+});
+
+test("阵型: a level-up for 金币 up to 10, 智慧阵 opened for 20000 金币", async () => {
+  const { s, sent, world } = setup();
+  s.receive(encodeClientFrame(0, clientPayload(0, Up.Login, -1).utf("aoqi").utf("小林").utf("").body()));
+  await wait();
+  const p = world.onlinePlayers()[0];
+  const tb = makeToolbox(world);
+  const ask = async (cmd: string, params: Obj) => {
+    sent.length = 0;
+    s.receive(xtp(cmd, params));
+    await wait();
+    return exts(sent);
+  };
+  // a new player has 格挡阵 at level 1: the first level-up costs 1000 金币, the next 2000
+  const gold = amountOf(p, MONEY, 1);
+  let r = (await ask("2_2_13", { id: 1 })).find((m) => m._cmd === "2_2_13")!;
+  assert.deepEqual([r.r, r.lv, gold - amountOf(p, MONEY, 1)], gold >= 1000 ? [1, 2, 1000] : [14, undefined, 0]);
+  if (gold >= 1000 && gold < 3000) assert.equal((await ask("2_2_13", { id: 1 })).find((m) => m._cmd === "2_2_13")!.r, 14);
+  await tb.money(1, 100000);
+  if (gold < 1000) assert.equal((await ask("2_2_13", { id: 1 })).find((m) => m._cmd === "2_2_13")!.lv, 2);
+  for (let lv = 3; lv <= 10; lv++) assert.equal((await ask("2_2_13", { id: 1 })).find((m) => m._cmd === "2_2_13")!.lv, lv);
+  assert.equal((await ask("2_2_13", { id: 1 })).find((m) => m._cmd === "2_2_13")!.r, 0);
+  const left = amountOf(p, MONEY, 1);
+  const got = await ask("2_2_18", { id: 10 });
+  assert.equal(got.find((m) => m._cmd === "2_2_1")!.fs.id, 10);
+  assert.deepEqual([got.find((m) => m._cmd === "2_2_18")!.r, left - amountOf(p, MONEY, 1)], [1, 20000]);
+  assert.equal((await ask("2_2_18", { id: 10 })).find((m) => m._cmd === "2_2_18")!.r, 0);
 });

@@ -307,6 +307,11 @@ export class World {
     return out.sort((a, b) => b.last - a.last);
   }
 
+  /** The clothes a new boy (0) and girl (1) wears (the login screen's 创建角色 shows them). */
+  starterAvatars(): string[] {
+    return [starterAvatar(0), starterAvatar(1)];
+  }
+
   /** Deletes a kept player (the login screen's 删除). */
   async deleteProfile(name: string): Promise<boolean> {
     const key = `player/${encodeURIComponent(name)}`;

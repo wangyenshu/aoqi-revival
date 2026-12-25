@@ -22,7 +22,7 @@
 
 import type { Session } from "../../core/emulator.ts";
 import tasksData from "./data/tasks2014.json" with { type: "json" };
-import { bagOf, givePet } from "./battle.ts";
+import { FORMATION_QUESTS, bagOf, givePet, learnFormation } from "./battle.ts";
 import { JIN_BI, MONEY, TYPE_PET, announce, change } from "./materials.ts";
 import { S } from "./protocol.ts";
 import type { PlayerState, World } from "./server.ts";
@@ -123,6 +123,7 @@ function advance(w: World, s: Session, p: PlayerState, id: string, step: number,
     const pet = PET_REWARDS[id];
     if (pet && givePet(s, p, pet[0], pet[1])) announce(s, [[TYPE_PET, pet[0], 1]], set);
     change(s, p, [...reward(id), ...(ITEM_REWARDS[id] ?? [])], set);
+    if (FORMATION_QUESTS[id]) learnFormation(s, p, FORMATION_QUESTS[id]);
     push(s, id, q, 3);
     openAuto(w, s, p);
   } else {

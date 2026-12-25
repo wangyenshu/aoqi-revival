@@ -13,6 +13,7 @@ package mmo.controlbar
    import flash.events.TimerEvent;
    import flash.filters.ColorMatrixFilter;
    import flash.filters.GlowFilter;
+   import flash.geom.Point;
    import flash.geom.Rectangle;
    import flash.text.TextField;
    import flash.text.TextFieldType;
@@ -20,6 +21,7 @@ package mmo.controlbar
    import flash.text.TextFormatAlign;
    import flash.ui.Keyboard;
    import flash.utils.Timer;
+   import flash.utils.getDefinitionByName;
    import mmo.common.user.UserInfo;
    import mmo.interfaces.buddy.IBuddyListService;
    import mmo.interfaces.energy.IEnergyService;
@@ -47,6 +49,14 @@ package mmo.controlbar
       private var qiqi:Sprite = new Sprite();
       private var timer:Timer;
 
+      // RECONSTRUCTED: the mascot in the VIP badge's pot (tools/make_vip_mascot.py: cut from the
+      // official site's pictures of 2012, where it stands in the same pot at the bar's left end;
+      // the one 2014 picture shows the pot without it). MASCOT_AT: its place in the 2014 picture,
+      // with the blue opening of its 2012 pot on the 2014 pot's.
+      [Embed(source="/art/vip-mascot-2012.png")]
+      private static const Mascot:Class;
+      private static const MASCOT_AT:Point = new Point(-4, 460);
+
       public function ControlBar2014()
       {
          super();
@@ -64,6 +74,15 @@ package mmo.controlbar
          this.vipGrey.filters = [new ColorMatrixFilter([0.3, 0.59, 0.11, 0, 0, 0.3, 0.59, 0.11, 0, 0, 0.3, 0.59, 0.11, 0, 0, 0, 0, 0, 1, 0])];
          this.vipGrey.visible = false;
          addChild(this.vipGrey);
+         // the mascot takes no clicks (a container with neither mouseEnabled nor mouseChildren):
+         // the scene under its box, and the badge's button under its petals, get them
+         var mascot:Sprite = new Sprite();
+         mascot.addChild(new Mascot() as Bitmap);
+         mascot.x = MASCOT_AT.x + Hud2014.PICTURE_TO_STAGE.x;
+         mascot.y = MASCOT_AT.y + Hud2014.PICTURE_TO_STAGE.y;
+         mascot.mouseEnabled = false;
+         mascot.mouseChildren = false;
+         addChild(mascot);
          this.chatLog = new ChatLogPanel();
          this.chatLog.x = 90;
          this.chatLog.y = 330;
@@ -346,10 +365,29 @@ package mmo.controlbar
 
       private function showActions() : void
       {
-         // The 2014 动作 panel is lost, and the clothes of 2012–2014 (skin/a0000xx …) hold only the
-         // standing and walking frames (40 a part: 8 directions × 5): the sitting and dancing rows
-         // of later figures are not in them, so a later action leaves the figure blank.
-         HudTip.note("动作面板的2014年文件已经失传，2014年的衣服也只有站和走的画面，还不能做动作。", this.buttons["btnAction"] as HudButton);
+         // The 2014 动作 panel is lost. The clothes of 2012–2014 (skin/a0000xx …) carry, beside standing
+         // and walking, one more row of frames (the actions <direction>sn, 5 frames: the figure blinks
+         // and moves its arms) and the riding and flying rows; no sitting or dancing ones. The button
+         // plays that one for a few seconds, through the scene's action helper as the 2014 actions
+         // went (the room sees it: SocketClient.sendAction). RECONSTRUCTED: one action, no panel.
+         try
+         {
+            var sm:Object = getDefinitionByName("mmo.play.scene.SceneManager");
+            var pm:Object = getDefinitionByName("mmo.play.player.PlayerManager");
+            var scene:Object = sm.getInstance().loadedSceneInfo.scene;
+            var me:Object = pm.getInstance().myPlayer;
+            var now:String = String(me.currentAction() || "ldzn");
+            var dir:String = now.length >= 2 ? now.substr(0, 2) : "ld";
+            if(dir == "ll" || dir == "rr")
+            {
+               dir = dir == "ll" ? "ld" : "rd";
+            }
+            scene.actionHelper.doAction(dir + "sn", me, null, 3000, true);
+         }
+         catch(err:Error)
+         {
+            HudTip.note("动作面板的2014年文件已经失传。", this.buttons["btnAction"] as HudButton);
+         }
       }
    }
 }

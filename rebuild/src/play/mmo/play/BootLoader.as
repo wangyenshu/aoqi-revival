@@ -13,6 +13,7 @@ package mmo.play
    import flash.external.ExternalInterface;
    import flash.geom.Point;
    import flash.utils.getQualifiedClassName;
+   import flash.utils.getDefinitionByName;
    import flash.utils.getTimer;
    import flash.utils.clearTimeout;
    import flash.utils.setTimeout;
@@ -38,6 +39,7 @@ package mmo.play
    import mmo.revival.ConfigCompat;
    import mmo.revival.MagicSpring2014;
    import mmo.revival.SceneDoors2014;
+   import mmo.revival.FormationLevels2014;
    import mmo.interfaces.task.ITaskService;
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
    import mmo.pet.petdictionarydata.PetDictionaryDataContentsUpdate;
@@ -599,6 +601,7 @@ package mmo.play
          this.hookPage();
          // The doors of the 精灵副本 in their scenes (the later scene classes no longer open them).
          SceneDoors2014.install();
+         FormationLevels2014.install();
          // The 魔术之泉's button of the 精灵医院's copy (the newbie quest's) over its spring.
          MagicSpring2014.install();
          try
@@ -776,6 +779,43 @@ package mmo.play
             // Every display object whose bounds hold the point, buttons and objects that take no
             // mouse included (getObjectsUnderPoint leaves SimpleButtons out): for finding what drew
             // something on the screen.
+            // Every display object whose class name holds the text, with its path (and the mouse
+            // flags of its containers) and bounds.
+            ExternalInterface.addCallback("aoqiRevivalFindAll", function(text:String):Array
+            {
+               var found:Array = [];
+               var st3:* = LayerManager.getBaseApp().stage;
+               var walk2:Function = function(o:*, path:String, depth:int):void
+               {
+                  if(found.length >= 30 || depth > 16 || o == null)
+                  {
+                     return;
+                  }
+                  var cls:String = getQualifiedClassName(o).split("::").pop();
+                  var name:String = path + "/" + (o.name || "") + ":" + cls + ("mouseEnabled" in o && !o.mouseEnabled ? "(-m)" : "") + ("mouseChildren" in o && !o.mouseChildren ? "(-c)" : "") + (o.visible ? "" : "(hidden)");
+                  if(cls.indexOf(text) >= 0)
+                  {
+                     try
+                     {
+                        var b:* = o.getBounds(st3);
+                        found.push(name + " [" + int(b.x) + "," + int(b.y) + " " + int(b.width) + "x" + int(b.height) + "]");
+                     }
+                     catch(e7:Error)
+                     {
+                        found.push(name);
+                     }
+                  }
+                  if("numChildren" in o && "getChildAt" in o)
+                  {
+                     for(var i7:int = 0; i7 < o.numChildren; i7++)
+                     {
+                        walk2(o.getChildAt(i7), name, depth + 1);
+                     }
+                  }
+               };
+               walk2(st3, "", 0);
+               return found;
+            });
             ExternalInterface.addCallback("aoqiRevivalDumpAt", function(x:Number, y:Number):Array
             {
                var found:Array = [];
@@ -786,7 +826,7 @@ package mmo.play
                   {
                      return;
                   }
-                  var name:String = path + "/" + (o.name || "") + ":" + getQualifiedClassName(o).split("::").pop();
+                  var name:String = path + "/" + (o.name || "") + ":" + getQualifiedClassName(o).split("::").pop() + ("mouseEnabled" in o && !o.mouseEnabled ? "(-m)" : "") + ("mouseChildren" in o && !o.mouseChildren ? "(-c)" : "");
                   try
                   {
                      var b:* = o.getBounds(st2);
@@ -887,6 +927,72 @@ package mmo.play
          catch(e6:Error)
          {
             log("the page's callbacks: " + e6.message);
+         }
+         try
+         {
+            // Debug: read a value by a dotted path from a class, e.g.
+            // aoqiRevivalProbe("mmo.framework.domain.ServiceContainer", "getService(mmo.interfaces.anticheat.IAntiCheatService)")
+            // or ("mmo.scene.PlayerManager", "getInstance().myPlayer.strategy"). A step "x()" calls x with no
+            // arguments; "x(a.b.C)" calls x with the class a.b.C; the answer is the value's class and text.
+            // Debug: log the target of every mouse click (with its path) to the page log.
+            var clickTracer:Function = function(ev:*):void
+            {
+               var t:* = ev.target;
+               var p:String = "";
+               while(t != null && p.length < 400)
+               {
+                  p = (t.name || "") + ":" + getQualifiedClassName(t).split("::").pop() + (p ? " / " + p : "");
+                  t = t.parent;
+               }
+               log("click (" + ev.type + ") at " + int(ev.stageX) + "," + int(ev.stageY) + ": " + p);
+            };
+            ExternalInterface.addCallback("aoqiRevivalTraceClicks", function(on:Boolean):Boolean
+            {
+               var st4:* = LayerManager.getBaseApp().stage;
+               for each(var tn:String in ["click", "mouseDown", "mouseUp", "rollOver", "rollOut"])
+               {
+                  st4.removeEventListener(tn, clickTracer, true);
+                  if(on)
+                  {
+                     st4.addEventListener(tn, clickTracer, true, 1000);
+                  }
+               }
+               return on;
+            });
+            ExternalInterface.addCallback("aoqiRevivalProbe", function(cls:String, path:String):String
+            {
+               try
+               {
+                  var o:* = getDefinitionByName(cls);
+                  var steps:Array = path ? path.split(/\.(?![^(]*\))/) : [];
+                  for each(var st:String in steps)
+                  {
+                     if(o == null)
+                     {
+                        return "null before " + st;
+                     }
+                     var m:Array = st.match(/^(\w+)\((.*)\)$/);
+                     if(m)
+                     {
+                        var args:Array = m[2] ? [m[2].indexOf(".") >= 0 ? getDefinitionByName(m[2]) : m[2]] : [];
+                        o = (o[m[1]] as Function).apply(o, args);
+                     }
+                     else
+                     {
+                        o = o[st];
+                     }
+                  }
+                  return (o == null ? "null" : getQualifiedClassName(o)) + " " + String(o).substr(0, 300);
+               }
+               catch(pe:Error)
+               {
+                  return "error: " + pe.message;
+               }
+               return "";
+            });
+         }
+         catch(e7:Error)
+         {
          }
       }
    }

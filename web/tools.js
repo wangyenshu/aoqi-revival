@@ -88,15 +88,18 @@
   const showVip = () => {
     try { $("vip-level").value = String(tb().vipLevel()); } catch (e) { /* not logged in yet */ }
   };
-  $("vip-set").onclick = async () => {
+  const setVip = async (level) => {
     const msg = $("vip-note");
     try {
-      const l = await tb().vip(Number($("vip-level").value));
+      const l = await tb().vip(level);
+      $("vip-level").value = String(l);
       note(msg, l ? `现在是 VIP ${l}（一年）。` : "现在不是 VIP。");
       // the game takes the new standing when a scene starts: enter this one again
       if (scene && player() && player().aoqiRevivalGoto) player().aoqiRevivalGoto(scene);
     } catch (e) { note(msg, String(e.message || e), true); }
   };
+  $("vip-set").onclick = () => setVip(Number($("vip-level").value));
+  $("vip-become").onclick = () => setVip(Math.max(1, Number($("vip-level").value) || 0));
   $("give-pet").oninput = () => {
     if (!petsLoaded()) return;
     const p = findPet($("give-pet").value);
@@ -182,4 +185,94 @@
     for (const v of last.a) addRow("a", v);
     for (const v of last.b) addRow("b", v);
   }, { once: true });
+})();
+
+// 导出存档 / 导入存档 (not of the 2014 game): the saves are the in-page server's IndexedDB store
+// (server/src/browser/idbStore.ts: database "aoqi-revival", object store "kv"; keys player/<name>
+// for the three profiles, meta/* for the account). Export writes every key into one JSON file;
+// import checks the file, replaces the whole store with it and reloads the page, so that the
+// in-page server starts from the imported saves (it keeps the logged-in player in memory).
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const FORMAT = "aoqi-revival-save";
+  const note = (t, bad) => { const n = $("save-note"); n.textContent = t; n.className = "note" + (bad ? " bad" : ""); };
+  const openDb = () => new Promise((resolve, reject) => {
+    const req = indexedDB.open("aoqi-revival", 1);
+    req.onupgradeneeded = () => req.result.createObjectStore("kv");
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  const done = (t) => new Promise((resolve, reject) => {
+    t.oncomplete = () => resolve();
+    t.onabort = () => reject(t.error || new Error("IndexedDB transaction aborted"));
+    t.onerror = () => reject(t.error);
+  });
+  const readAll = async () => {
+    const db = await openDb();
+    const t = db.transaction("kv", "readonly");
+    const s = t.objectStore("kv");
+    const keys = s.getAllKeys();
+    const vals = s.getAll();
+    await done(t);
+    db.close();
+    const kv = {};
+    keys.result.forEach((k, i) => { kv[String(k)] = vals.result[i]; });
+    return kv;
+  };
+  const writeAll = async (kv) => {
+    const db = await openDb();
+    const t = db.transaction("kv", "readwrite");
+    const s = t.objectStore("kv");
+    s.clear();
+    for (const [k, v] of Object.entries(kv)) s.put(v, k);
+    await done(t);
+    db.close();
+  };
+  const profiles = (kv) => Object.keys(kv).filter((k) => k.startsWith("player/")).map((k) => decodeURIComponent(k.slice(7)));
+  $("save-export").onclick = async () => {
+    try {
+      const kv = await readAll();
+      const names = profiles(kv);
+      if (!names.length) { note("这个浏览器里还没有存档", true); return; }
+      const file = { format: FORMAT, version: 1, exported: new Date().toISOString(), profiles: names, kv };
+      const blob = new Blob([JSON.stringify(file, null, 1)], { type: "application/json" });
+      const a = document.createElement("a");
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      a.download = `aoqi-revival-save-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+      a.href = URL.createObjectURL(blob);
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      note(`已导出：${names.join("、")}`);
+    } catch (e) {
+      note("导出失败：" + (e && e.message ? e.message : e), true);
+    }
+  };
+  $("save-import").onclick = () => { $("save-file").value = ""; $("save-file").click(); };
+  $("save-file").onchange = async () => {
+    const f = $("save-file").files[0];
+    if (!f) return;
+    try {
+      const file = JSON.parse(await f.text());
+      if (!file || file.format !== FORMAT || typeof file.kv !== "object" || !file.kv) throw new Error("不是 aoqi-revival 导出的存档文件");
+      const kv = {};
+      for (const [k, v] of Object.entries(file.kv)) {
+        if (!/^(player|meta)\//.test(k) || typeof v !== "string") continue;
+        JSON.parse(v); // each value is the server's JSON text
+        kv[k] = v;
+      }
+      const names = profiles(kv);
+      if (!names.length) throw new Error("文件里没有角色");
+      if (!confirm(`用文件里的存档（${names.join("、")}）换掉这个浏览器里现在的全部存档？换掉的存档不能找回，可以先导出备份。`)) return;
+      window.aoqiSavesFrozen = true;
+      await writeAll(kv);
+      note("已导入，正在重新载入……");
+      setTimeout(() => location.reload(), 300);
+    } catch (e) {
+      window.aoqiSavesFrozen = false;
+      note("导入失败：" + (e && e.message ? e.message : e), true);
+    }
+  };
 })();

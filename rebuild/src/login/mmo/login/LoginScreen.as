@@ -7,7 +7,8 @@
 // AvatarMotion keeps three), and a new account was made (激活) by choosing a boy or a girl and a
 // name (the activation panel: two people, clothID 0 the boy and 1 the girl, and a random name). Here
 // the 角色 are the players kept in this browser (at most three): click one to play, 删除 to remove it,
-// 创建角色 to make one: 男孩 or 女孩 (the red or the pink 新手 clothes) and a name. The page's
+// 创建角色 to make one: the 新手 in the red clothes and a name (no 男孩/女孩 choice: the player's
+// request, as they remember the 2014 activation). The page's
 // ?autologin=<name> logs in at once (the automated tests).
 // RECONSTRUCTED: the panel's layout and drawings, and the random names.
 package mmo.login
@@ -32,6 +33,12 @@ package mmo.login
    import mmo.loader.CustomLoader;
    import mmo.loader.CustomLoaderEvent;
    import mmo.loader.LoadingSpriteType;
+   import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.avatar.IAvatarService;
+   import mmo.interfaces.material.clothes.AvatarInfo;
+   import flash.display.DisplayObject;
+   import flash.events.Event;
+   import flash.geom.Rectangle;
 
    public class LoginScreen extends Sprite
    {
@@ -211,6 +218,80 @@ package mmo.login
          return s;
       }
 
+      /**
+       * The player as the game draws them, in the clothes they wear (the avatar service's full
+       * figure, IAvatarService.getFullAvatar: the clothes' pictures of skin/), put in the box
+       * (w × h, its bottom centre at x, y) in place of the drawn 新手 once it is there; the drawn
+       * one stays if the service cannot draw (before the libraries load, or a missing picture).
+       */
+      private static function dressed(holder:Sprite, avatar:String, gender:int, x:Number, y:Number, w:Number, h:Number, scale:Number) : void
+      {
+         var stand:Shape = figure(gender, scale);
+         stand.x = x;
+         stand.y = y - 60 * scale;
+         holder.addChild(stand);
+         if(!avatar)
+         {
+            return;
+         }
+         try
+         {
+            ServiceContainer.tryGetService(IAvatarService, function(svc:IAvatarService, p:Object):void
+            {
+               try
+               {
+                  var info:AvatarInfo = new AvatarInfo();
+                  info.setAvatarInfoWithString(avatar);
+                  var fig:DisplayObject = svc.getFullAvatar(w, h, info);
+                  if(fig == null)
+                  {
+                     return;
+                  }
+                  // its pictures come in one by one and its size is its own: fit it into the
+                  // box, standing on the box's bottom, while they come (for a few seconds)
+                  var frames:int = 0;
+                  var fit:Function = function(ev:Event = null):void
+                  {
+                     var b:Rectangle = fig.getBounds(fig);
+                     if(b.width > 4 && b.height > 4)
+                     {
+                        var k:Number = Math.min(w / b.width, h / b.height);
+                        fig.scaleX = fig.scaleY = k;
+                        fig.x = x - (b.x + b.width / 2) * k;
+                        fig.y = y - (b.y + b.height) * k;
+                        fig.visible = true;
+                        if(stand.parent == holder)
+                        {
+                           holder.removeChild(stand);
+                        }
+                     }
+                     if(++frames > 150)
+                     {
+                        fig.removeEventListener(Event.ENTER_FRAME, fit);
+                     }
+                  };
+                  fig.visible = false;
+                  holder.addChild(fig);
+                  fig.addEventListener(Event.ENTER_FRAME, fit);
+               }
+               catch(e2:Error)
+               {
+                  trace("[login] the figure of " + avatar + ": " + e2.message);
+               }
+            });
+         }
+         catch(e:Error)
+         {
+            trace("[login] the avatar service: " + e.message);
+         }
+      }
+
+      private static function starterAvatar(gender:int) : String
+      {
+         var list:Array = page("aoqiRevivalStarterAvatars") as Array;
+         return list != null && list.length > gender ? String(list[gender]) : "";
+      }
+
       private function showProfiles() : void
       {
          this.clear("选择角色");
@@ -239,12 +320,12 @@ package mmo.login
       private function fillProfile(slot:Sprite, p:Object) : void
       {
          var name:String = String(p.name);
-         var f:Shape = figure(int(p.gender), 1);
-         f.x = 85;
-         f.y = 72;
-         slot.addChild(f);
+         var fig:Sprite = new Sprite();
+         fig.mouseEnabled = false;
+         fig.mouseChildren = false;
+         slot.addChild(fig);
+         dressed(fig, String(p.avatar || ""), int(p.gender), 85, 132, 96, 106, 1);
          slot.addChild(label(name, 14, 0xffffff, 0, 134, 170, true, TextFormatAlign.CENTER));
-         slot.addChild(label(int(p.gender) == 1 ? "女孩" : "男孩", 12, 0xffd98a, 0, 8, 170, false, TextFormatAlign.CENTER));
          slot.buttonMode = true;
          slot.useHandCursor = true;
          var self:LoginScreen = this;
@@ -314,37 +395,20 @@ package mmo.login
          this.clear("创建角色");
          this.genderMarks = [];
          var self:LoginScreen = this;
-         for(var g:int = 0; g < 2; g++)
-         {
-            var pick:Sprite = new Sprite();
-            pick.graphics.beginFill(0x4a2626, 0.9);
-            pick.graphics.drawRoundRect(0, 0, 130, 150, 16, 16);
-            pick.graphics.endFill();
-            var mark:Shape = new Shape();
-            mark.graphics.lineStyle(4, 0xffe680);
-            mark.graphics.drawRoundRect(0, 0, 130, 150, 16, 16);
-            pick.addChild(mark);
-            this.genderMarks.push(mark);
-            var f:Shape = figure(g, 0.95);
-            f.x = 65;
-            f.y = 64;
-            pick.addChild(f);
-            pick.addChild(label(g == 1 ? "女孩" : "男孩", 15, 0xffffff, 0, 122, 130, true, TextFormatAlign.CENTER));
-            pick.x = 40 + g * 150;
-            pick.y = 54;
-            pick.buttonMode = true;
-            pick.useHandCursor = true;
-            pick.mouseChildren = false;
-            pick.addEventListener(MouseEvent.CLICK, g == 1 ? function(e:MouseEvent):void
-            {
-               self.choose(1);
-            } : function(e:MouseEvent):void
-            {
-               self.choose(0);
-            });
-            this.body.addChild(pick);
-         }
-         this.choose(this.gender);
+         // the 新手 in the red clothes, as the 2014 activation showed (the player's request: one
+         // character, no 男孩/女孩 choice); a new player is a boy (clothID 0)
+         this.gender = 0;
+         var pick:Sprite = new Sprite();
+         pick.graphics.beginFill(0x4a2626, 0.9);
+         pick.graphics.drawRoundRect(0, 0, 170, 170, 16, 16);
+         pick.graphics.endFill();
+         var fig:Sprite = new Sprite();
+         pick.addChild(fig);
+         dressed(fig, starterAvatar(0), 0, 85, 160, 120, 150, 1.1);
+         pick.x = 90;
+         pick.y = 50;
+         pick.mouseChildren = false;
+         this.body.addChild(pick);
          this.body.addChild(label("奥奇名字", 14, 0xffffff, 350, 70, 100));
          this.nameField = new TextField();
          this.nameField.type = TextFieldType.INPUT;

@@ -11,6 +11,7 @@ import { givePet } from "./battle.ts";
 import mall from "./data/mall2014.json" with { type: "json" };
 import { CLOTHES, ITEM, MONEY, TYPE_PET, amountOf, announce, change } from "./materials.ts";
 import { S } from "./protocol.ts";
+import { vipOf } from "./vip.ts";
 import type { PlayerState, World } from "./server.ts";
 
 /** Money ids (MoneyType): 钻石. */
@@ -18,7 +19,8 @@ export const DIAMOND = 2;
 const JIN_BI = 1;
 const PACK = 109;
 const EGG = 9;
-const GOODS = mall.goods as unknown as Record<string, [number, number]>;
+/** [金币, 钻石, a VIP's 金币, a VIP's 钻石] by "type_id" (the goods table's common and vip prices). */
+const GOODS = mall.goods as unknown as Record<string, [number, number, number?, number?]>;
 const PACKS = mall.packs as Record<string, string>;
 const EGGS = mall.eggs as Record<string, number>;
 
@@ -32,11 +34,14 @@ function parse(s: string): Line[] {
     .map((x) => [x[0], x[1], x[2]] as Line);
 }
 
-/** The price of n of a good: [金币, 钻石], or undefined when it is not sold. */
-export function priceOf(type: number, id: number, n: number): [number, number] | undefined {
+/** The price of n of a good: [金币, 钻石], or undefined when it is not sold. A VIP pays the goods
+ *  table's vip price (as the buy panel, BuySingleMaterialPanel.setPrice, shows it: "VIP或者特价为你节省了"). */
+export function priceOf(type: number, id: number, n: number, vip = false): [number, number] | undefined {
   const g = GOODS[`${type}_${id}`];
   if (!g) return undefined;
-  return g[1] > 0 ? [0, g[1] * n] : [g[0] * n, 0];
+  const gold = vip && g[2] ? g[2] : g[0];
+  const rmb = vip && g[3] ? g[3] : g[1];
+  return g[1] > 0 ? [0, rmb * n] : [gold * n, 0];
 }
 
 export function installMall(w: World): void {
@@ -50,8 +55,9 @@ async function buy(w: World, s: Session, p: PlayerState, params: unknown): Promi
   const reply = (r: number, res = "") => s.sendBytes(S.ext({ _cmd: "3_3_1", r, res }), `3_3_1 r=${r}`);
   let gold = 0;
   let diamonds = 0;
+  const vip = !!vipOf(p, w.now().getTime());
   for (const [t, i, n] of lines) {
-    const pr = priceOf(t, i, n);
+    const pr = priceOf(t, i, n, vip);
     if (!pr) return reply(31);
     gold += pr[0];
     diamonds += pr[1];

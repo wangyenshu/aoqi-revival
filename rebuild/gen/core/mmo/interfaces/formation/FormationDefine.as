@@ -44,7 +44,21 @@ package mmo.interfaces.formation
       
       public function get attribute() : String
       {
-         return this._attribute;
+         return scaled(this._attribute, this.level);
+      }
+
+      /** RECONSTRUCTED: a formation's bonus grows with its level, the table's (level 10) value a tenth a level (格挡阵: 格挡率+2% at level 1 … +20% at level 10). */
+      public static function scaled(text:String, level:int) : String
+      {
+         if(text == null || level >= 10 || level <= 0)
+         {
+            return text;
+         }
+         return text.replace(/(\d+(?:\.\d+)?)%/g, function(... m):String
+         {
+            var v:Number = Math.round(Number(m[1]) * level) / 10;
+            return String(v) + "%";
+         });
       }
       
       public function get advancedAttribute() : String
@@ -91,14 +105,18 @@ package mmo.interfaces.formation
          return this._summoneeOccupied;
       }
       
+      /** The level of each formation the player has learned (Formation.create, and the panel's level-ups: play/BootLoader). */
+      public static var playerLevels:Object = {};
+
       public function get level() : int
       {
-         return this._level;
+         return playerLevels[this.id] != null ? int(playerLevels[this.id]) : this._level;
       }
       
+      /** RECONSTRUCTED: 金币 for the next level, 1000 for each level the formation has (none at level 10). */
       public function get levelUpMoney() : int
       {
-         return 0;
+         return this.level < 10 ? 1000 * this.level : 0;
       }
       
       public function get upgradeMoney() : int

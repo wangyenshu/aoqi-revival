@@ -37,6 +37,9 @@ export class IdbStore implements Store {
   }
 
   async setText(key: string, json: string): Promise<void> {
+    // The page's 导入存档 (web/tools.js) sets this while it replaces the saves and reloads: a write
+    // of the player still in memory would put the old save back.
+    if ((globalThis as { aoqiSavesFrozen?: boolean }).aoqiSavesFrozen) return;
     await this.tx("readwrite", (s) => s.put(json, key));
   }
 

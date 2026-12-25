@@ -5,14 +5,33 @@
 // on 流星草原, 炽焰溶洞 on 末日山, 闪电遗迹 on 落泪崖, 镜花水月 on 天地一半. Each gets a round place to click
 // there (RECONSTRUCTED: its size), which opens the dungeon's panel (IPetFbService.showFBMainPanel)
 // as the doors did. play/BootLoader installs it.
+//
+// The same for the counters of the 道具店 (itemshop, itemshopcopy): the later scene class still has
+// their handlers (mmo.scene.itemshop.ItemShop onShoppingClick, onClickBuyPet, onHandBookClick) but no
+// longer adds them, so the counter, the 精灵 egg machine and the 材料手册 on the wall took no clicks.
+// They open what those handlers opened: the 商城 on its 道具 page and on its 精灵 page, and the 材料
+// 手册's 经验 page.
+//
+// And the 家具店 (furnitureshop): its later scene class still has the 2014 shop's handlers (the two
+// furniture catalogs, 优品家具 and 精品家具, at FURNITURE_CATALOG_POS) and its scene file still has
+// their icons (mmo.scene.furnitureshop.FurnitureCatalogIcon, VipFurnitureCatalogIcon), but nothing
+// puts them in the room any more: they are put back at their places and open the catalogs
+// (IBookService.showCatalog: 家具手册-小美优品 and 家具手册-钻石精品), where the furniture is bought.
 package mmo.revival
 {
    import flash.display.DisplayObjectContainer;
+   import flash.display.InteractiveObject;
    import flash.display.Sprite;
    import flash.events.MouseEvent;
    import mmo.common.utils.tips.TipsManager;
    import mmo.interfaces.ServiceContainer;
    import mmo.interfaces.petfb.IPetFbService;
+   import mmo.interfaces.rmbshoppingmall.IRmbShoppingMallPanel;
+   import mmo.interfaces.materialhandbook.IMaterialHandbookService;
+   import mmo.interfaces.catalog.IBookService;
+   import flash.utils.getDefinitionByName;
+   import flash.system.ApplicationDomain;
+   import flash.display.DisplayObject;
    import mmo.play.scene.SceneManager;
    import mmo.play.scene.SceneManagerEvent;
 
@@ -52,6 +71,16 @@ package mmo.revival
          try
          {
             var name:String = SceneManager.getInstance().loadedSceneInfo.sceneName;
+            if(name == "itemshop" || name == "itemshopcopy")
+            {
+               shopCounters();
+               return;
+            }
+            if(name == "furnitureshop")
+            {
+               furnitureCatalogs();
+               return;
+            }
             var door:Array = DOORS[name] as Array;
             if(door == null)
             {
@@ -89,6 +118,110 @@ package mmo.revival
          {
             Trace.log("the dungeon door of " + name + ": " + err.message);
          }
+      }
+
+      /** [the icon's class in the scene file, the catalog (CatalogNames), its tip, x, y] (FurnitureShop's
+       *  FURNITURE_CATALOG_POS and tips). */
+      private static const FURNITURE_CATALOGS:Array = [
+         ["mmo.scene.furnitureshop.FurnitureCatalogIcon", "120520", "优品家具", 543.9, 174.25],
+         ["mmo.scene.furnitureshop.VipFurnitureCatalogIcon", "120521", "精品家具", 656.5, 174.25]
+      ];
+
+      private static function furnitureCatalogs() : void
+      {
+         var scene:Object = SceneManager.getInstance().loadedSceneInfo.scene;
+         var layer:DisplayObjectContainer = scene.foreGround as DisplayObjectContainer;
+         if(layer == null || layer.getChildByName("revivalCatalog0") != null)
+         {
+            return;
+         }
+         for(var i:int = 0; i < FURNITURE_CATALOGS.length; i++)
+         {
+            var c:Array = FURNITURE_CATALOGS[i] as Array;
+            var icon:InteractiveObject = null;
+            try
+            {
+               // the class is the scene file's: in the domain the scene's pictures were loaded into
+               var dom:ApplicationDomain = null;
+               try
+               {
+                  dom = SceneManager.getInstance().loadedSceneInfo.applicationDomain;
+               }
+               catch(e1:Error)
+               {
+               }
+               var cls:Class = (dom != null && dom.hasDefinition(String(c[0])) ? dom.getDefinition(String(c[0])) : getDefinitionByName(String(c[0]))) as Class;
+               icon = new cls() as InteractiveObject;
+            }
+            catch(e:Error)
+            {
+               Trace.log("家具店: no " + c[0]);
+               continue;
+            }
+            icon.name = "revivalCatalog" + i;
+            icon.x = Number(c[3]);
+            icon.y = Number(c[4]);
+            var book:String = String(c[1]);
+            icon.addEventListener(MouseEvent.CLICK, catalogOpener(book));
+            layer.addChild(icon);
+            TipsManager.getInstance().addTips(icon, String(c[2]));
+         }
+         Trace.log("家具店: the catalogs");
+      }
+
+      private static function catalogOpener(book:String) : Function
+      {
+         return function(ev:MouseEvent):void
+         {
+            ev.stopImmediatePropagation();
+            ServiceContainer.tryGetService(IBookService, function(b:IBookService, p:Object):void
+            {
+               b.showCatalog(book);
+            });
+         };
+      }
+
+      /** MallPanel's pages (rebuild/src/mall2014): 推荐, 礼包, 服装, 精灵, 道具. */
+      private static const MALL_PETS:int = 3;
+      private static const MALL_ITEMS:int = 4;
+
+      private static function shopCounters() : void
+      {
+         var scene:Object = SceneManager.getInstance().loadedSceneInfo.scene;
+         var wire:Function = function(layerName:String, button:String, act:Function):void
+         {
+            var layer:DisplayObjectContainer = scene[layerName] as DisplayObjectContainer;
+            var b:InteractiveObject = layer == null ? null : layer.getChildByName(button) as InteractiveObject;
+            if(b == null || b.hasEventListener(MouseEvent.CLICK))
+            {
+               return;
+            }
+            b.addEventListener(MouseEvent.CLICK, function(ev:MouseEvent):void
+            {
+               ev.stopImmediatePropagation();
+               act();
+            });
+            Trace.log("道具店: " + button);
+         };
+         var mall:Function = function(page:int):Function
+         {
+            return function():void
+            {
+               ServiceContainer.tryGetService(IRmbShoppingMallPanel, function(m:IRmbShoppingMallPanel, p:Object):void
+               {
+                  m.showRmbShoppingMallPanel(page);
+               });
+            };
+         };
+         wire("backGround", "btnShopping", mall(MALL_ITEMS));
+         wire("foreGround", "btnBuyPet", mall(MALL_PETS));
+         wire("backGround", "materialhandbook", function():void
+         {
+            ServiceContainer.tryGetService(IMaterialHandbookService, function(h:IMaterialHandbookService, p:Object):void
+            {
+               h.show(0);
+            });
+         });
       }
    }
 }

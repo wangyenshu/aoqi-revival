@@ -23,7 +23,7 @@ import wild2014 from "./data/wild2014.json" with { type: "json" };
 import { S } from "./protocol.ts";
 import type { PlayerState, World } from "./server.ts";
 import { questEvent } from "./tasks.ts";
-import { CLOTHES, ITEM, MONEY, amountOf, change, ownedOf } from "./materials.ts";
+import { CLOTHES, ITEM, JIN_BI, MONEY, amountOf, change, ownedOf } from "./materials.ts";
 
 export interface PetDef {
   id: number;
@@ -298,6 +298,31 @@ interface Formations {
   cfid: number;
   list: FormationRec[];
 }
+/** The formations' levels (阵型升级): learned at level 1, up to 10; a level-up's 金币. */
+export const FORMATION_MAX_LEVEL = 10;
+export function formationLevelUpCost(level: number): number {
+  return 1000 * level;
+}
+/** 阵型学习 (the formation service's StudyAndChallengePanel, FormationStudy in 战术空间, 大地空间 and
+ *  天空空间): the quests of the eight formations and the formation each teaches when it ends (by the
+ *  quest's name: 学习阵型【物防阵】 …), and the quest opponents of their study and challenge fights. */
+export const FORMATION_QUESTS: Record<string, number> = { 7: 1, 8: 3, 9: 2, 98: 4, 288: 5, 291: 8, 421: 6, 578: 7 };
+const FORMATION_STUDY_FIGHTS = [0, 9, 8, 38, 70, 72, 91, 95];
+const FORMATION_CHALLENGE_FIGHTS = [10, 12, 11, 39, 71, 73, 92, 96];
+/** A formation learned (a quest's end): added at level 1 and told to the client (2_2_1). */
+export function learnFormation(s: Session, p: PlayerState, id: number): boolean {
+  const f = formationsOf(p);
+  if (f.list.some((x) => x.id === id)) return false;
+  const cur = f.list.find((x) => x.id === f.cfid);
+  const rec = { id, lv: 1, ps: placeOn(id, cur ? cur.ps.split("#").map(Number).filter((x) => x > 0) : bagOf(p).map((x) => x.uid)) };
+  f.list.push(rec);
+  s.note(`formation: ${p.name} learns formation ${id}`);
+  s.sendBytes(S.ext({ _cmd: "2_2_1", fs: { ...formationRow(rec), hr: false } }), "2_2_1 new formation");
+  return true;
+}
+/** 智慧阵 and 奇迹阵, opened with 金币 from their panels (2_2_18), and the price. */
+export const OPENED_FORMATIONS = [10, 11];
+export const FORMATION_OPEN_COST = 20000;
 /** The open cells of the 2014 formations (FormationImageConfig, cells 0–8 row by row). */
 const FORMATION_CELLS: Record<number, number[]> = {
   1: [1, 3, 4, 5, 7], 2: [0, 3, 4, 7, 8], 3: [0, 2, 3, 5, 7], 4: [0, 1, 2, 4, 7], 5: [1, 2, 3, 5, 6], 6: [1, 3, 5, 6, 8],
@@ -408,7 +433,12 @@ export function installBattles(w: World): void {
     const tmid = Number(q.tmid) || 0;
     const me = sideOfPlayer(p);
     const newbie = NEWBIE_FIGHTS[tmid];
-    const lvl = Math.max(...me.pets.map((x) => x.lvl), 5);
+    // 阵型学习's fights (the formation service's StudyAndChallengePanel: the study fight with the
+    // 九宫精灵's team, then its challenge): weaker than the player's best, by the formation's order
+    // (RECONSTRUCTED: the panel asks a power of 400–2000 for the study and 1800–6000 for the challenge).
+    const study = FORMATION_STUDY_FIGHTS.indexOf(tmid);
+    const challenge = FORMATION_CHALLENGE_FIGHTS.indexOf(tmid);
+    const lvl = study >= 0 ? 8 + 4 * study : challenge >= 0 ? 20 + 8 * challenge : Math.max(...me.pets.map((x) => x.lvl), 5);
     const pool = allPets().filter((x) => (x.rare || 1) <= 2);
     const foe = newbie ? newbie.foes.map((x) => ({ ...x })) : Array.from({ length: 3 }, (_, i) => ({ id: pool[(tmid * 7 + i * 131) % pool.length].id, lvl }));
     const foeName = newbie?.catches ? PETS.get(foe[0].id)?.name ?? "野生精灵" : "任务对手";
@@ -493,6 +523,42 @@ export function installBattles(w: World): void {
     f.list.push(rec);
     await w.save(p);
     s.sendBytes(S.ext({ _cmd: "2_2_12", r: 1, id, lv: 1, ps: rec.ps, hs: 0, pcs: 0 }), "2_2_12");
+  });
+  // 阵型升级 (FormationData.levelUpFormation: id → r, id, lv, ps "grid$…", ct the cool-down's end;
+  // r 14 not enough 金币). RECONSTRUCTED: the 2014 costs are lost; the client's FormationDefine
+  // (patched, tools/data/core-patches.json) asks 1000 金币 for each level the formation has, up to 10.
+  w.on("PJXExtension.2_2_13", async (s, p, params) => {
+    const id = Number((params as { id?: number })?.id);
+    const f = formationsOf(p);
+    const rec = f.list.find((x) => x.id === id);
+    if (!rec || rec.lv >= FORMATION_MAX_LEVEL) return void s.sendBytes(S.ext({ _cmd: "2_2_13", r: 0 }), "2_2_13");
+    const cost = formationLevelUpCost(rec.lv);
+    if (amountOf(p, MONEY, JIN_BI) < cost) return void s.sendBytes(S.ext({ _cmd: "2_2_13", r: 14 }), "2_2_13");
+    change(s, p, [[MONEY, JIN_BI, -cost]]);
+    rec.lv += 1;
+    await w.save(p);
+    s.note(`formation: ${p.name} levels formation ${id} up to ${rec.lv} for ${cost} 金币`);
+    s.sendBytes(S.ext({ _cmd: "2_2_13", r: 1, id, lv: rec.lv, ps: rec.ps + "$", ct: 0 }), "2_2_13");
+  });
+  // 开启阵型 (FormationData.upgradeFormation → 2_2_18 {id}): the panels of 智慧阵 and 奇迹阵 (the two
+  // formations of FormationAdvancedConfig.NEW_FORMATION_IDS, "未开启" in the 战术 list) open them for
+  // 20000 金币 (the 智慧阵 panel's own price; 奇迹阵's RECONSTRUCTED as the same). The new formation is
+  // told first (2_2_1 fs: the client adds it, FormationData.onFormationChanged), then the answer
+  // (r, id, lv, ps, ct; r 14 not enough 金币). The others are made 高阶 already (the client's class),
+  // so their 升阶 is refused.
+  w.on("PJXExtension.2_2_18", async (s, p, params) => {
+    const id = Number((params as { id?: number })?.id);
+    const f = formationsOf(p);
+    if (!OPENED_FORMATIONS.includes(id) || f.list.some((x) => x.id === id)) return void s.sendBytes(S.ext({ _cmd: "2_2_18", r: 0 }), "2_2_18");
+    if (amountOf(p, MONEY, JIN_BI) < FORMATION_OPEN_COST) return void s.sendBytes(S.ext({ _cmd: "2_2_18", r: 14 }), "2_2_18");
+    change(s, p, [[MONEY, JIN_BI, -FORMATION_OPEN_COST]]);
+    const cur = f.list.find((x) => x.id === f.cfid);
+    const rec = { id, lv: 1, ps: placeOn(id, cur ? cur.ps.split("#").map(Number).filter((x) => x > 0) : bagOf(p).map((x) => x.uid)) };
+    f.list.push(rec);
+    await w.save(p);
+    s.note(`formation: ${p.name} opens formation ${id} for ${FORMATION_OPEN_COST} 金币`);
+    s.sendBytes(S.ext({ _cmd: "2_2_1", fs: { ...formationRow(rec), hr: false } }), "2_2_1 new formation");
+    s.sendBytes(S.ext({ _cmd: "2_2_18", r: 1, id, lv: rec.lv, ps: rec.ps + "$", ct: 0 }), "2_2_18");
   });
   // The 精灵 the player keeps of those caught (BattleClient.notifyCatchRusult {bid, c: "ids"}):
   // they join the bag (the warehouse past six), and the client is sent the new bag (2_1_2).

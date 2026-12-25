@@ -1,6 +1,7 @@
 // LATER: decompiled from the live library_interfaces.swf (the 2014 copy is lost), taken by tools/gen_core.py.
 package mmo.interfaces.formation
 {
+   import flash.utils.getQualifiedClassName;
    public class Formation extends FormationBase
    {
       
@@ -15,7 +16,11 @@ package mmo.interfaces.formation
       public function Formation(param1:int, param2:int, param3:String, param4:Number = 0, param5:int = 0, param6:Boolean = false, param7:int = 0, param8:String = "")
       {
          super();
-         this.fill(param1,10,param3,param4,param5,true,param7,param8);
+         this.fill(param1,param2 > 0 ? param2 : 10,param3,param4,param5,true,param7,param8);
+         if(param2 > 0 && getQualifiedClassName(this).indexOf("MyFormation") >= 0)
+         {
+            FormationDefine.playerLevels[param1] = param2;
+         }
       }
       
       public static function create(param1:Object) : Formation
@@ -23,7 +28,9 @@ package mmo.interfaces.formation
          var _loc3_:Object = null;
          var _loc2_:int = int(param1["id"]);
          var _loc4_:String = param1["ps"];
-         var _loc5_:Formation = new Formation(_loc2_,10,_loc4_);
+         var _loc0_:int = param1["lv"] != null && int(param1["lv"]) > 0 ? int(param1["lv"]) : 10;
+         FormationDefine.playerLevels[_loc2_] = _loc0_;
+         var _loc5_:Formation = new Formation(_loc2_,_loc0_,_loc4_);
          _loc5_._petArray = getValue(["pets","cl"],param1);
          _loc3_ = getValue(["heroSkill","hs"],param1);
          _loc5_._heroSkill = _loc3_ == null ? 0 : int(_loc3_);

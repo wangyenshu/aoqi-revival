@@ -178,15 +178,39 @@ package mmo.revival
        */
       private static const NO_SCENE_FOR:Array = ["interactext/digstone"];
 
+      /**
+       * Scene objects of the 2014 configuration (newactivitysceneobjectconfig: the row's name and its
+       * scene) left out at the player's request: 兑钻送海神波塞冬 (exchange4angel, shown as 兑钻送火神
+       * 普罗米修斯 after its turn) on 奥奇广场 and VIP广场, and 1钻经验步步高 (onediamondexp) on 奥奇广场.
+       */
+      private static const LEFT_OUT_OBJECTS:Array = ["square/exchange4angel", "vipsquare/exchange4angel", "square/onediamondexp"];
+
+      /**
+       * Scene scripts left out at the player's request (iconfig rows by their file): 修炼兑换
+       * (interactext/xiulianexchange, its figure on 奥奇广场) and 战斗力狂飙仪
+       * (interactext/powerupengine, its sign on 奥奇广场). Each puts its figure on 奥奇广场 only.
+       */
+      private static const LEFT_OUT_SCRIPTS:Array = ["interactext/xiulianexchange/xiulianexchange", "interactext/powerupengine/powerupengine"];
+
       public static function checkXmlIsShow(x:XML) : Boolean
       {
          if(x == null)
          {
             return true;
          }
-         if(x.@file != undefined && NO_SCENE_FOR.indexOf(String(x.@file)) >= 0)
+         if(x.@file != undefined && (NO_SCENE_FOR.indexOf(String(x.@file)) >= 0 || LEFT_OUT_SCRIPTS.indexOf(String(x.@file)) >= 0))
          {
             return false;
+         }
+         try
+         {
+            if(String(x.localName()) == "s" && x.parent() != null && x.parent().@name != undefined && LEFT_OUT_OBJECTS.indexOf(String(x.parent().@name) + "/" + String(x.@name)) >= 0)
+            {
+               return false;
+            }
+         }
+         catch(e:Error)
+         {
          }
          return checkObjIsShow({
             "startTime":String(x.@startTime),

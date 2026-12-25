@@ -278,7 +278,7 @@
  },
  {
   "class": "mmo.interfaces.formation.FormationDefine",
-  "why": "the scene scripts of 2014 (aoyixingge's 超级阵 …) make formations with the 2014 arguments (id, name, level, positions, attribute, the power it needs): the live class takes (id, name, positions, attribute, pet limit, summonee) and threw (\"cannot convert 10 to Array\"); both are taken, the 2014 level kept",
+  "why": "the scene scripts of 2014 (aoyixingge's 超级阵 …) make formations with the 2014 arguments (id, name, level, positions, attribute, the power it needs): the live class takes (id, name, positions, attribute, pet limit, summonee) and threw (\"cannot convert 10 to Array\"); both are taken, the 2014 level kept; and the 2014 levels of the formations (1–10, learned at level 1; the live classes keep every formation at level 10): the level is the player's (FormationDefine.playerLevels), the bonus grows with it, a level-up costs 金币",
   "replace": [
    [
     "      private var _summoneeOccupied:Boolean;\n      \n      public function FormationDefine(param1:int, param2:String, param3:Array, param4:String, param5:int = 0, param6:Boolean = false)\n      {\n         super();\n         this.id = param1;\n         this.name = Translator.translate(param2);\n         this.data = param3;\n         this._attribute = param4;\n         this._normalPetLimit = param5 == 0 ? int(this.data.length) : param5;\n         this._summoneeOccupied = param6;\n      }",
@@ -286,7 +286,15 @@
    ],
    [
     "      public function get level() : int\n      {\n         return 10;\n      }",
-    "      public function get level() : int\n      {\n         return this._level;\n      }"
+    "      /** The level of each formation the player has learned (Formation.create, and the panel's level-ups: play/BootLoader). */\n      public static var playerLevels:Object = {};\n\n      public function get level() : int\n      {\n         return playerLevels[this.id] != null ? int(playerLevels[this.id]) : this._level;\n      }"
+   ],
+   [
+    "      public function get attribute() : String\n      {\n         return this._attribute;\n      }",
+    "      public function get attribute() : String\n      {\n         return scaled(this._attribute, this.level);\n      }\n\n      /** RECONSTRUCTED: a formation's bonus grows with its level, the table's (level 10) value a tenth a level (格挡阵: 格挡率+2% at level 1 … +20% at level 10). */\n      public static function scaled(text:String, level:int) : String\n      {\n         if(text == null || level >= 10 || level <= 0)\n         {\n            return text;\n         }\n         return text.replace(/(\\d+(?:\\.\\d+)?)%/g, function(... m):String\n         {\n            var v:Number = Math.round(Number(m[1]) * level) / 10;\n            return String(v) + \"%\";\n         });\n      }"
+   ],
+   [
+    "      public function get levelUpMoney() : int\n      {\n         return 0;\n      }",
+    "      /** RECONSTRUCTED: 金币 for the next level, 1000 for each level the formation has (none at level 10). */\n      public function get levelUpMoney() : int\n      {\n         return this.level < 10 ? 1000 * this.level : 0;\n      }"
    ]
   ]
  },
@@ -360,6 +368,23 @@
     "      public function getDefinition(param1:String, param2:String = \"\") : Object\n      {\n         return null;\n      }",
     "      public function getDefinition(param1:String, param2:String = \"\") : Object\n      {\n         return this.__revival_app.hasDefinition(param1) ? this.__revival_app.getDefinition(param1) : null;\n      }"
    ]
+  ]
+ },
+ {
+  "class": "mmo.interfaces.formation.Formation",
+  "why": "the 2014 levels of the formations: a formation is made at the level the server gives (lv), and the player's level is kept for FormationDefine (the live class makes every one at level 10)",
+  "replace": [
+   [
+    "         this.fill(param1,10,param3,param4,param5,true,param7,param8);",
+    "         this.fill(param1,param2 > 0 ? param2 : 10,param3,param4,param5,true,param7,param8);\n         if(param2 > 0 && getQualifiedClassName(this).indexOf(\"MyFormation\") >= 0)\n         {\n            FormationDefine.playerLevels[param1] = param2;\n         }"
+   ],
+   [
+    "         var _loc5_:Formation = new Formation(_loc2_,10,_loc4_);",
+    "         var _loc0_:int = param1[\"lv\"] != null && int(param1[\"lv\"]) > 0 ? int(param1[\"lv\"]) : 10;\n         FormationDefine.playerLevels[_loc2_] = _loc0_;\n         var _loc5_:Formation = new Formation(_loc2_,_loc0_,_loc4_);"
+   ]
+  ],
+  "import": [
+   "flash.utils.getQualifiedClassName"
   ]
  }
 ]

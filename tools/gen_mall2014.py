@@ -39,11 +39,13 @@ def main() -> None:
     goods = {}
     for g in GOODS.findall(read("GoodsData.as")):
         t, i, price, rmb = int(g[0]), int(g[1]), int(g[3]), int(g[6])
+        vprice, vrmb = int(g[4]), int(g[7])
         if t in VIEW and (price > 0 or rmb > 0) and VIEW[t].format(i) in era:
-            goods[(t, i)] = (price, rmb)
+            # [金币, 钻石, a VIP's 金币, a VIP's 钻石] (the buy panel asks a VIP the vip prices)
+            goods[(t, i)] = (price, rmb, vprice if vprice > 0 else price, vrmb if vrmb > 0 else rmb)
     # the mall (奥奇商城) sold for 钻石; goods for 金币 were sold in the shops of the scenes (服装店 …),
     # which buy through the same server request, so the server knows all of their prices
-    mall = {k for k, (price, rmb) in goods.items() if rmb > 0}
+    mall = {k for k, (price, rmb, _vp, _vr) in goods.items() if rmb > 0}
     clothes = sorted(i for t, i in mall if t == 1)
     suits = []
     for sid, name, parts in SUIT.findall(read("ClothesData.as")):

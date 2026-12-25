@@ -111,6 +111,29 @@ in `loader.swf?20140930` (the dragon and 小奥奇 of the 2014 loading screen); 
 picture in its frame (`loader_res.swf?140929`, the news of the week) is lost,
 and the live copy (2026) shows a 2026 精灵, so the frame stays empty.
 
+## Update 16: the names the client builds
+
+Update 15's archive asked the CDN for every name it could list: the
+manifests, the configuration's files, the names in the decompiled code and in
+the SWFs' strings. It missed the names the client puts together at run time
+and the names written only in files it had not scanned. Update 16 found 2,261
+more files on the CDN (1,825 of them copies of 2012–2015; listed in
+`tools/data/later.jsonl` with why each is needed, fetched by
+`tools/make_game_root.py` like the other later copies):
+
+- the pages of the catalogs and weeklies of the 2014 configuration (`bconfig`
+  `<catalog f p cf>`: the file name and each page's number, 722 files:
+  小美优品, 家具手册, 钻石服装册, VIP服装册, 精灵手册, 奥奇快报 …);
+- the art of the services (`<service>_res`, 28: the anti-cheat question of the
+  21st battle, `taskpanel/taskpanel_res` of 2014 …);
+- every name in the strings of the game's SWFs (not the 精灵, clothes and
+  scene files) whose folder exists but whose file was missing, asked as it is
+  (1,294: 925 of 2012–2015, and 369 later copies named by a 2012–2015 file or
+  by the 2014 manifest);
+- the numbered series those names begin (a name not found as it is, with a
+  number 1–8 and `_res` or nothing after it: `formation/cartoon1_res` …
+  `aoqiguide/panelpageres/page1` …, 200).
+
 ## game/FILES.jsonl
 
 One line per file of `game/`: `path`, `size`, `sha1`, `origin` (`capture`,
