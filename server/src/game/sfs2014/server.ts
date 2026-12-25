@@ -20,6 +20,11 @@ import { installTempActs } from "./tempacts.ts";
 import { installPetFb } from "./petfb.ts";
 import { installHouse } from "./house.ts";
 import { installMaterials } from "./materials.ts";
+import { installVip, vipVar } from "./vip.ts";
+import { installNpcBuddy } from "./npcbuddy.ts";
+import { installLegendDragon } from "./legenddragon.ts";
+import { installSwimming } from "./swimming.ts";
+import { installJewel } from "./jewel.ts";
 import { NEWBIE_VERSION, installTasks } from "./tasks.ts";
 import inferredShapes from "./data/answers2014.json" with { type: "json" };
 import manualShapes from "./data/answers2014-manual.json" with { type: "json" };
@@ -344,6 +349,8 @@ export class World {
     p.vars.set("avatar", encodeVar("avatar", record.avatar as string));
     // The 精灵 that follows the player (PetFollowManager: "<race>,<shiny>", or "" for none).
     p.vars.set("fp", encodeVar("fp", typeof record.follow === "string" ? record.follow : ""));
+    // A VIP (made one in the page's 工具箱): the room draws their name in VIP colours (vip.ts).
+    vipVar(p, this.now().getTime());
     const old = this.player(s);
     if (old) this.online.delete(old);
     s.data[PLAYER] = p;
@@ -357,9 +364,14 @@ export function installSfs2014(emu: Emulator): World {
   const w = new World(emu);
   installAnswers(w);
   installMaterials(w);
+  installVip(w);
   installBattles(w);
   installTasks(w);
   installHouse(w);
+  installNpcBuddy(w);
+  installLegendDragon(w);
+  installSwimming(w);
+  installJewel(w);
   installFarm(w);
   installPets(w);
   installMall(w);

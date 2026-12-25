@@ -76,6 +76,27 @@
   $("give-diamond").onclick = () => giveMoney("钻石", () => tb().money(2, 1000));
   $("give-gold").onclick = () => giveMoney("金币", () => tb().money(1, 10000));
   $("give-fruit").onclick = () => giveMoney("超级经验果", () => tb().item(7, 10));
+  // 衣服: a piece of clothing by its number (the clothes table of the material data).
+  $("give-cloth").onclick = async () => {
+    const id = Math.floor(Number($("cloth-id").value) || 0);
+    try {
+      note($("cloth-note"), (await tb().clothes(id)) ? `领取了 ${id} 号衣服。` : `${id} 号衣服已经有了（或没有这个编号）。`);
+    } catch (e) { note($("cloth-note"), String(e.message || e), true); }
+  };
+  // VIP (server/src/game/sfs2014/vip.ts): levels 1–9, for a year.
+  for (let l = 1; l <= 9; l++) $("vip-level").append(el("option", { value: String(l), textContent: `VIP ${l}` }));
+  const showVip = () => {
+    try { $("vip-level").value = String(tb().vipLevel()); } catch (e) { /* not logged in yet */ }
+  };
+  $("vip-set").onclick = async () => {
+    const msg = $("vip-note");
+    try {
+      const l = await tb().vip(Number($("vip-level").value));
+      note(msg, l ? `现在是 VIP ${l}（一年）。` : "现在不是 VIP。");
+      // the game takes the new standing when a scene starts: enter this one again
+      if (scene && player() && player().aoqiRevivalGoto) player().aoqiRevivalGoto(scene);
+    } catch (e) { note(msg, String(e.message || e), true); }
+  };
   $("give-pet").oninput = () => {
     if (!petsLoaded()) return;
     const p = findPet($("give-pet").value);
@@ -145,7 +166,7 @@
   const open = (name) => {
     for (const [k, p] of Object.entries(panels)) p.hidden = k !== name || !p.hidden;
     petsLoaded();
-    if (!panels.toolbox.hidden) showBag();
+    if (!panels.toolbox.hidden) { showBag(); showVip(); }
     if (!panels.sandbox.hidden) showWild();
   };
   $("open-toolbox").onclick = () => open("toolbox");

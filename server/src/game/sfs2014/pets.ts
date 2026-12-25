@@ -2,6 +2,12 @@
 //   2_1_11 {pps: "id#id…", ppt: 0 bag / 1 warehouse}  the new order of one list; the answer is the
 //                                         whole bag list (as 2_1_10) with r = 1
 //   2_1_12 {id}                          the 精灵 that follows the player (0: none)
+//   2_1_S                                the warehouse (the 小屋's 仓库: petwarehousev2, a later copy):
+//                                         {ns: the warehouse's 精灵, rb: those marked to let go,
+//                                         es: those marked 精英} (PetWarehouseInfo: id, ri, n, fr, lv,
+//                                         gd the day had, pr)
+//   2_1_R  {pi}                          one 精灵 of the warehouse in full ({p}, as in 2_1_10)
+//   2_1_O  {pi, e} / 2_1_P {pi, f}       mark it 精英 / to let go (kept: elite, bye)
 //   2_1_16 {id} / 2_1_17 / 2_1_18        heal one / all (for 金币) / all (free)
 //   3_1_0  {t, id, n, ext: [pet]}        use n of an item (MaterialClient.useMaterial) on a 精灵; the
 //                                         answer {r, t, id, n, p} carries in p the 精灵's experience
@@ -74,6 +80,33 @@ export function installPets(w: World): void {
     send(s, "2_1_12", { r: 1, id: p.record.followPet });
     await w.save(p);
   });
+  const brief = (x: ReturnType<typeof bagOf>[number]) => {
+    const wire = petWire(x);
+    return { id: wire.id, ri: wire.r, n: wire.n, fr: wire.fr, lv: wire.lv, gd: Number((x as { got?: number }).got ?? w.now().getTime()), pr: wire.pr };
+  };
+  w.on("PJXExtension.2_1_S", (s, p) => {
+    const { rest } = bagAndWarehouse(p);
+    const flag = (x: object, k: string) => (x as Record<string, unknown>)[k] === true;
+    send(s, "2_1_S", {
+      ns: rest.filter((x) => !flag(x, "elite") && !flag(x, "bye")).map(brief),
+      rb: rest.filter((x) => flag(x, "bye")).map(brief),
+      es: rest.filter((x) => flag(x, "elite") && !flag(x, "bye")).map(brief),
+    });
+  });
+  w.on("PJXExtension.2_1_R", (s, p, params) => {
+    const id = Number((params as { pi?: unknown }).pi) || 0;
+    const x = bagOf(p).find((y) => y.uid === id);
+    send(s, "2_1_R", x ? { r: 1, p: petWire(x) } : { r: 0 });
+  });
+  for (const [cmd, key, arg] of [["2_1_O", "elite", "e"], ["2_1_P", "bye", "f"]] as const) {
+    w.on(`PJXExtension.${cmd}`, async (s, p, params) => {
+      const q = (params ?? {}) as Record<string, unknown>;
+      const x = bagOf(p).find((y) => y.uid === (Number(q.pi) || 0)) as unknown as Record<string, unknown> | undefined;
+      if (x) x[key] = q[arg] === true || q[arg] === "true" || q[arg] === 1;
+      send(s, cmd, { r: x ? 1 : 0 });
+      await w.save(p);
+    });
+  }
   w.on("PJXExtension.2_1_16", (s, p, params) => send(s, "2_1_16", { r: 1, id: Number((params as { id?: unknown }).id) || 0, c: 0 }));
   w.on("PJXExtension.2_1_17", (s) => send(s, "2_1_17", { r: 1, c: 0 }));
   w.on("PJXExtension.2_1_18", (s) => send(s, "2_1_18", { r: 1 }));

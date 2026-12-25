@@ -115,6 +115,7 @@ The stand-ins of later services and the server's 精灵 tables:
 
 ```bash
 python3 tools/gen_standins.py            # from tools/data/standin-services.txt; then gen_service_config.py (above)
+python3 tools/gen_petbook2015.py         # the 精灵图鉴's list (rebuild/src/petcollection2014/.../Races.as) from the server's table
 python3 tools/gen_wild2014.py --cfg <decompiled 2014 config.swf>/binaryData
 python3 tools/gen_pets2014.py --contents <decompiled pet/petdictionarydata.swf>/scripts/mmo/pet/petdictionarydata/PetDictionaryDataContents.as   # [--until 2014]
 python3 tools/gen_taskdefines2014.py --src <decompiled task/taskdefines.swf>   # the quest list module and data/tasks2014.json
@@ -127,7 +128,9 @@ newbie quests (`OLD_NEWBIE_DEFINES`, `OLD_NEWBIE_TE`) and the tip that ends ques
 their scripts are `rebuild/src/task0of2012` and `task1of2012` (built as `taskext/task0`, `task1`). The activity service (`rebuild/gen/newactivity`)
 is regenerated like the other later modules (`gen_module.py --name newactivity --src <decompiled
 newactivity/newactivityservice>/scripts --lib newactivity/newactivityservice.swf`; its patches leave
-out the libraries its own code does not use, with `"drop": true`).
+out the libraries its own code does not use, with `"drop": true`, and leave to the scene's own 2014
+script an activity that later scene code starts by name, `SCENE_SCRIPT_ACTS`: 黄金海岸's
+swimmingpool). Builds of it need `-strict=false`, as `build-swf.sh` gives it.
 
 `gen_pets2014.py` keeps the 精灵 whose battle figure (`battleaction/action<race>`) is a 2014 file of
 `game/`, or a later copy when its 精灵 icon (`peticon/peticon<race>`) is a 2014 file: run it after
@@ -154,6 +157,24 @@ python3 tools/gen_scenes2015.py --live <export>/7_mmo.config.DocClass__configXml
 
 It writes `rebuild/src/shared/mmo/revival/Scenes2015.as` and `tools/data/scenes2015.json`; their
 scene files are in `tools/data/later.jsonl` (`tools/add_missing.py --paths`).
+
+The world map's tips and areas (the 2014 configuration has no `tipsresource`) come from the same
+export, cut to the places of 2012–2015:
+
+```bash
+python3 tools/gen_maptips2015.py --live <export>/9_mmo.config.DocClass_tipsresourceCls.bin
+```
+
+It writes `rebuild/src/shared/mmo/revival/MapTips2015.as`; the icons its tips name are in
+`tools/data/later.jsonl`. The harness has `hover X Y` (the mouse over a stage point, for tips). The game answers the
+page's `aoqiPlayer.aoqiRevivalWhatIsAt(x, y)` (what takes the mouse there) and
+`aoqiRevivalDumpAt(x, y)` (every display object whose bounds hold the point, buttons and objects
+that take no mouse included); with `verbose=1` the log names each HUD icon added (`hud icon: key
+(tip)`, and whether it is kept off the bar).
+The page reads `config.js` fresh on each visit and asks for its scripts by the build's revision;
+`scripts/serve.mjs` answers with `Cache-Control: no-cache` (as `web/_headers` asks of a host), and
+`boot.js` waits for the service worker of this build to take the page over (after an update the
+last build's worker served the last build's files).
 
 ## Later copies the game asks for
 

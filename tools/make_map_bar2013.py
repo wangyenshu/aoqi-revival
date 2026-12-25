@@ -14,8 +14,11 @@ two rows of bubbles on the platform: 星辉圣殿, VIP殿堂, 奥奇广场, 商�
 This writes <dir>/map2013-bar.png (RGBA): the bar cut with the shape of
 rebuild/src/shared/art/map2013-bar-mask.png (made with --make-mask by GrabCut: this project's
 work, 百田's pixels stay in game/). In the picture the player stood in VIP殿堂, so the game's
-"you are here" head covers that bubble: it is painted out (OpenCV inpainting) and the name plate
-under it is cleared to its gold, for MapPlaces2014 to write VIP殿堂 on it (RECONSTRUCTED).
+"you are here" head covers that bubble: it is painted out (OpenCV inpainting), the hall under it is
+drawn again (draw_vip_hall: the crystal spire whose top shows above the head, carried down to a
+white hall with a gold rim and a door; the inpainting alone left a pale blot that looked broken) and
+the name plate under it is cleared to its gold, for MapPlaces2014 to write VIP殿堂 on it
+(RECONSTRUCTED).
 Needs opencv-python (opencv-contrib-python-headless for the shift-map inpainting).
 """
 from __future__ import annotations
@@ -66,6 +69,51 @@ def inpaint(img: np.ndarray, hole: np.ndarray) -> np.ndarray:
     return cv2.inpaint(img, hole, 5, cv2.INPAINT_TELEA)
 
 
+def draw_vip_hall(img: np.ndarray, hole: np.ndarray) -> np.ndarray:
+    """VIP殿堂's hall where the head was (RECONSTRUCTED), drawn 8× and scaled down (antialiased).
+    The picture keeps the top of a pale crystal spire (apex at 316,426) between two teal wings."""
+    x0, y0 = BOX[0], BOX[1]
+    s = 8
+    h, w = img.shape[:2]
+
+    def pt(x: float, y: float) -> tuple[int, int]:
+        return int(round((x - x0) * s)), int(round((y - y0) * s))
+
+    art = np.zeros((h * s, w * s, 3), np.uint8)
+    cover = np.zeros((h * s, w * s), np.uint8)
+
+    def poly(pts: list, col: tuple) -> None:
+        q = [np.array([pt(*p) for p in pts], np.int32)]
+        cv2.fillPoly(art, q, col, cv2.LINE_AA)
+        cv2.fillPoly(cover, q, 255, cv2.LINE_AA)
+
+    def line(a: tuple, b: tuple, col: tuple, width: float) -> None:
+        cv2.line(art, pt(*a), pt(*b), col, max(1, int(width * s)), cv2.LINE_AA)
+
+    white, shade, gold = (244, 250, 250), (214, 226, 232), (40, 180, 236)      # BGR
+    teal, teal_light, teal_dark, blue = (197, 217, 152), (226, 240, 205), (150, 170, 90), (205, 140, 60)
+    wing = (240, 222, 181)
+    poly([(295, 447), (305, 441), (307, 450), (297, 453)], wing)               # the two wings
+    poly([(327, 441), (339, 444), (337, 451), (327, 450)], wing)
+    poly([(298, 449), (336, 449), (337, 468), (297, 468)], white)             # the hall
+    for x in (301.5, 306.5, 326.5, 331.5):                                    # its columns
+        line((x, 452), (x, 467), shade, 1.1)
+    line((297.5, 449.5), (336.5, 449.5), gold, 1.6)
+    cv2.ellipse(art, pt(317, 459), (int(3.2 * s), 4 * s), 0, 180, 360, blue, -1, cv2.LINE_AA)
+    poly([(313.8, 459), (320.2, 459), (320.2, 468), (313.8, 468)], blue)      # the door
+    poly([(316, 426), (304, 450), (316, 450)], teal_light)                    # the spire, two faces
+    poly([(316, 426), (329, 450), (316, 450)], teal)
+    line((316, 426), (304, 450), teal_dark, 0.8)
+    line((316, 426), (329, 450), teal_dark, 0.8)
+    line((316, 427), (316, 450), (250, 252, 245), 0.7)
+    line((303, 450), (330, 450), gold, 1.4)
+    small = cv2.resize(art, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)
+    a = cv2.resize(cover, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    a *= (cv2.dilate(hole, np.ones((9, 9), np.uint8)) > 0)                      # only about the head
+    a = a[..., None]
+    return (img.astype(np.float32) * (1 - a) + small * a).astype(np.uint8)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shot", required=True)
@@ -88,10 +136,11 @@ def main() -> None:
     px0, py0, px1, py1 = VIP_PLATE
     hole[py0 - y0:py1 - y0, px0 - x0:px1 - x0] = 0     # the plate is done below
     img = inpaint(img, hole)
+    img = draw_vip_hall(img, hole)
     # VIP殿堂's plate: its gold, row by row, from the end of the plate before the text
     for y in range(py0 + 2, py1 - 2):
         row = shot[y, px0 + 2:px0 + 6].astype(np.float32).mean(axis=0)
-        img[y - y0, px0 + 4 - x0:px1 - 4 - x0] = row.astype(np.uint8)
+        img[y - y0, px0 + 4 - x0:px1 - 2 - x0] = row.astype(np.uint8)
     mask = cv2.imread(MASK, cv2.IMREAD_GRAYSCALE)
     if mask is None or mask.shape != img.shape[:2]:
         raise SystemExit(f"{MASK} missing or of another size")

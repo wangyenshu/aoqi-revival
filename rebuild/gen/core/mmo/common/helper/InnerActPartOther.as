@@ -1,8 +1,9 @@
 // LATER: decompiled from the live library_common.swf (the 2014 copy is lost), taken by tools/gen_core.py.
-// REVIVAL: patched (tools/data/core-patches.json): the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560).
+// REVIVAL: patched (tools/data/core-patches.json): the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560); the later 农场 activity (farmv2, which the later 小屋's door opens) is the farm of 2014 (mmo.revival.Revival2014Farm).
 package mmo.common.helper
 {
    import com.adobe.utils.StringUtil;
+   import mmo.revival.Revival2014Farm;
    import com.fairygui.GComponent;
    import com.fairygui.GObject;
    import com.fairygui.event.GTouchEvent;
@@ -406,6 +407,12 @@ package mmo.common.helper
       public static function toShowNewAct(param1:String, param2:Object = "showMainPanel") : void
       {
          var _loc3_:INewActivityService = ServiceContainer.getService(INewActivityService);
+         if(param1 == "farmv2")
+         {
+            // REVIVAL: the later 农场 activity is the farm of 2014 (farm/farmservice): the 小屋's door
+            Revival2014Farm.enter();
+            return;
+         }
          if(!actIsOnline(param1))
          {
             if(InnerActPartOther.isDebug())

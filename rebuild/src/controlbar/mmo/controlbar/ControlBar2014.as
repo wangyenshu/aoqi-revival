@@ -32,6 +32,7 @@ package mmo.controlbar
    import mmo.interfaces.scenetalk.ISceneTalkService;
    import mmo.interfaces.usercard.IUserCardService;
    import mmo.interfaces.vip.IVipService;
+   import mmo.interfaces.viphandbook.IVipHandbookService;
    import mmo.interfaces.house.IHouseFurnitureService;
    import mmo.loader.layer.LayerManager;
 
@@ -70,9 +71,29 @@ package mmo.controlbar
          this.makeEnergy();
          this.addButton("vip", new Rectangle(2, 514, 82, 50), function():void
          {
-            // A 2014 badge sent a player without VIP to the site's page for paying (VipService.gotoBecomeVip);
-            // the single-player revival takes no payment.
-            HudTip.note("VIP要在奥奇官网用钱开通，单机复刻版没有这一项。", buttons["vip"] as HudButton);
+            // A VIP's badge opened the VIP handbook (VIP特权); a 2014 badge sent a player without
+            // VIP to the site's page for paying (VipService.gotoBecomeVip): the single-player
+            // revival takes no payment, its page's 工具箱 makes the player a VIP for testing.
+            var vipNow:IVipService = Calls.now(IVipService) as IVipService;
+            var isVip:Boolean = false;
+            try
+            {
+               isVip = vipNow != null && vipNow.isVip();
+            }
+            catch(e:Error)
+            {
+            }
+            if(isVip)
+            {
+               Calls.svc(IVipHandbookService, function(h:IVipHandbookService):void
+               {
+                  h.show();
+               }, "VipHandbookService");
+            }
+            else
+            {
+               HudTip.note("VIP要在奥奇官网用钱开通；单机复刻版不收钱，测试时在页面的工具箱里开通。", buttons["vip"] as HudButton);
+            }
          }, "VIP");
          this.addButton("faces", new Rectangle(98, 523, 30, 27), this.toggleFaces, "表情", "ellipse");
          this.addButton("quick", new Rectangle(291, 524, 24, 25), this.toggleChatLog, "聊天记录", "ellipse");

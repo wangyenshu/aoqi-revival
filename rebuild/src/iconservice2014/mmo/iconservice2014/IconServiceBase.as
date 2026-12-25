@@ -6,6 +6,7 @@ package mmo.iconservice2014
    import flash.display.InteractiveObject;
    import flash.events.EventDispatcher;
    import flash.utils.Dictionary;
+   import mmo.revival.Trace;
    import mmo.common.DisplayUtil;
    import mmo.common.event.EnterFrameManager;
    import mmo.common.utils.dt.GodMode;
@@ -34,10 +35,11 @@ package mmo.iconservice2014
       /** REVIVAL: icons kept off the bars (the player's choice): the activities' icons of the HUD
        *  (空皇超进化 yingxiongkonghuang, 大地主宰 dadizhuzai, 魔尊降临 mozuncome, 月夜狂欢
        *  monthcarnival), 每日好礼 (zaixianshouhu, the online gift), 烈焰Y (simplepanelhud,
-       *  奥奇广场's), 满级龙凤 (longfenglottery), 月签到 (monthlysignin), 活跃之星 (activestar) and
-       *  钻石任务 (by its tip).
+       *  奥奇广场's), 满级龙凤 (longfenglottery), 月签到 (monthlysignin), 活跃之星 (activestar),
+       *  年费倒数·次元圣使 (ciyuanshengshi: the year VIP of 2015, which a later copy of the login
+       *  script interactext/loginaddicon put at the top left for a VIP) and 钻石任务 (by its tip).
        *  They are kept (getIconByKey still answers, for the code that adds them), not shown. */
-      public static const HIDDEN_KEYS:Array = ["yingxiongkonghuang", "dadizhuzai", "mozuncome", "monthcarnival", "zaixianshouhu", "simplepanelhud", "longfenglottery", "monthlysignin", "activestar"];
+      public static const HIDDEN_KEYS:Array = ["yingxiongkonghuang", "dadizhuzai", "mozuncome", "monthcarnival", "zaixianshouhu", "simplepanelhud", "longfenglottery", "monthlysignin", "activestar", "ciyuanshengshi"];
 
       public static const HIDDEN_TIPS:Array = ["钻石任务"];
 
@@ -53,6 +55,7 @@ package mmo.iconservice2014
          {
             throw new Error(this + "key[" + param1 + "] 已经存在!");
          }
+         Trace.log("hud icon: " + param1 + " (" + param4 + ")" + ((HIDDEN_KEYS.indexOf(param1) >= 0 || HIDDEN_TIPS.indexOf(param4) >= 0) ? ", kept off" : ""));
          if(HIDDEN_KEYS.indexOf(param1) >= 0 || HIDDEN_TIPS.indexOf(param4) >= 0)
          {
             this._hidden[param1] = new IconInfo(param1,param2,param3,param4,param5,param6);

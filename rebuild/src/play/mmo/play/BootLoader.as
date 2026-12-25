@@ -545,6 +545,8 @@ package mmo.play
       private function afterAll() : void
       {
          log("boot done; passed over " + this.skipped.length + ": " + this.skipped.join(","));
+         // from now on a service first asked for is started on that use, as the live loader does
+         ServiceContainer.initOnGet = true;
          try
          {
             this.files.close();
@@ -770,6 +772,49 @@ package mmo.play
                   out.push("error: " + e6.message);
                }
                return out;
+            });
+            // Every display object whose bounds hold the point, buttons and objects that take no
+            // mouse included (getObjectsUnderPoint leaves SimpleButtons out): for finding what drew
+            // something on the screen.
+            ExternalInterface.addCallback("aoqiRevivalDumpAt", function(x:Number, y:Number):Array
+            {
+               var found:Array = [];
+               var st2:* = LayerManager.getBaseApp().stage;
+               var walk:Function = function(o:*, path:String, depth:int):void
+               {
+                  if(found.length >= 40 || depth > 14 || o == null || !o.visible)
+                  {
+                     return;
+                  }
+                  var name:String = path + "/" + (o.name || "") + ":" + getQualifiedClassName(o).split("::").pop();
+                  try
+                  {
+                     var b:* = o.getBounds(st2);
+                     if(b.contains(x, y) && b.width < 400 && b.height < 300)
+                     {
+                        found.push(name + " [" + int(b.x) + "," + int(b.y) + " " + int(b.width) + "x" + int(b.height) + "]");
+                     }
+                  }
+                  catch(e9:Error)
+                  {
+                  }
+                  if("numChildren" in o && "getChildAt" in o)
+                  {
+                     for(var i9:int = 0; i9 < o.numChildren; i9++)
+                     {
+                        walk(o.getChildAt(i9), name, depth + 1);
+                     }
+                  }
+               };
+               try
+               {
+                  walk(st2, "", 0);
+               }
+               catch(e8:Error)
+               {
+                  found.push("error: " + e8.message);
+               }
+               return found;
             });
             // The page's 音乐 button: the scenes' music on or off (SoundManager keeps it per player).
             ExternalInterface.addCallback("aoqiRevivalMusic", function(on:Boolean):Boolean

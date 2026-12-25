@@ -421,6 +421,14 @@ def main() -> int:
                 body = empty_class(n)
             # Imports of names that are gone become comments.
             body = re.sub(r"^(\s*)import\s+([\w.$]+)\s*;", lambda m: m.group(0) if ok(m.group(2)) else f"{m.group(1)}// import {m.group(2)}; (not in the 2014 client)", body, flags=re.M)
+            pt = patches.get(n)
+            if pt and pt.get("stub"):
+                # a stub filled in where the 2014 client needs it to work (tools/data/core-patches.json)
+                for old_t, new_t in pt["replace"]:
+                    if old_t not in body:
+                        print(f"patch of stub {n}: text not found: {old_t[:60]!r}", file=sys.stderr)
+                    body = body.replace(old_t, new_t)
+                body = f"// REVIVAL: patched (tools/data/core-patches.json): {pt['why']}.\n" + body
             text = (HEADER_ERA if lib in era_roots else HEADER).format(lib=lib, stub=", as a stub (its code needs what the 2014 client lacks)") + body
         else:
             pt = patches.get(n)

@@ -1,8 +1,9 @@
 // LATER: decompiled from the live map/map_service.swf (the 2014 copy is lost), written by tools/gen_module.py.
-// REVIVAL: patched (tools/data/module-patches.json): a type the decompiler lost (the icons are SimpleButtons).
+// REVIVAL: patched (tools/data/module-patches.json): a type the decompiler lost (the icons are SimpleButtons); the areas of later years (no place of them is in the 2014 configuration or of 2015: tools/gen_maptips2015.py leaves them out of the tips) are hidden with their names (mmo.revival.MapPlaces2014.hideNamesOf).
 package mmo.map.componet
 {
    import com.greensock.TweenLite;
+   import mmo.revival.MapPlaces2014;
    import com.greensock.easing.Linear;
    import flash.display.InteractiveObject;
    import flash.display.MovieClip;
@@ -119,6 +120,7 @@ package mmo.map.componet
          this.initAreas();
          this.initAreaListener();
          this._hotIconGroupSp.setShowHotIcon(param1);
+         MapPlaces2014.hideNamesOf(this._icons,this._areaNameSp,this._res);
       }
       
       private function initAreas() : void
@@ -140,6 +142,7 @@ package mmo.map.componet
                }
                else if(_loc3_.name.indexOf(MapServiceConfig.AREA_NAME_PREFIX) != -1)
                {
+                  _loc3_.visible = TipsResourceReader.instance.getScenesInArea(_loc3_.name) != null;
                   if(this._icons.indexOf(_loc3_ as SimpleButton) < 0)
                   {
                      this._icons.push(_loc3_ as SimpleButton);

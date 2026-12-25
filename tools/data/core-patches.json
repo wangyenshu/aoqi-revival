@@ -163,7 +163,7 @@
  },
  {
   "class": "mmo.common.helper.InnerActPartOther",
-  "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560)",
+  "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560); the later 农场 activity (farmv2, which the later 小屋's door opens) is the farm of 2014 (mmo.revival.Revival2014Farm)",
   "replace": [
    [
     "LoaderContainer.designHeight",
@@ -172,7 +172,14 @@
    [
     "LoaderContainer.designWidth",
     "LoaderContainer.stageWidth"
+   ],
+   [
+    "      public static function toShowNewAct(param1:String, param2:Object = \"showMainPanel\") : void\n      {\n         var _loc3_:INewActivityService = ServiceContainer.getService(INewActivityService);\n         if(!actIsOnline(param1))",
+    "      public static function toShowNewAct(param1:String, param2:Object = \"showMainPanel\") : void\n      {\n         var _loc3_:INewActivityService = ServiceContainer.getService(INewActivityService);\n         if(param1 == \"farmv2\")\n         {\n            // REVIVAL: the later 农场 activity is the farm of 2014 (farm/farmservice): the 小屋's door\n            Revival2014Farm.enter();\n            return;\n         }\n         if(!actIsOnline(param1))"
    ]
+  ],
+  "import": [
+   "mmo.revival.Revival2014Farm"
   ]
  },
  {
@@ -290,6 +297,68 @@
    [
     "         return \"mmo.common.utils.tips.TipsView_Res\";",
     "         return \"mmo.common.utils.tips.TipsView\";"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.loader.SceneDomain",
+  "stub": true,
+  "why": "a shell of the live loader's domains, filled in where the later panels need it: SceneDomain.domain is the game's own domain and getActAutoDomain a new child of it (AQPanel, AQGComponent, the warehouse, threw on the shell's null)",
+  "replace": [
+   [
+    "      private static var __revival_one:SceneDomain;",
+    "      private static var __revival_one:SceneDomain;\n      private static var __revival_domain:CompactDomain;"
+   ],
+   [
+    "      public static function get domain() : CompactDomain\n      {\n         return null;\n      }",
+    "      public static function get domain() : CompactDomain\n      {\n         if(__revival_domain == null)\n         {\n            __revival_domain = new CompactDomain(ApplicationDomain.currentDomain);\n         }\n         return __revival_domain;\n      }"
+   ],
+   [
+    "      public function getActAutoDomain(param1:String, param2:Array = null, param3:Boolean = true, param4:Boolean = false, param5:String = \"\") : CompactDomain\n      {\n         return null;\n      }",
+    "      public function getActAutoDomain(param1:String, param2:Array = null, param3:Boolean = true, param4:Boolean = false, param5:String = \"\") : CompactDomain\n      {\n         return new CompactDomain(new ApplicationDomain(ApplicationDomain.currentDomain));\n      }"
+   ],
+   [
+    "      public function getActMovieDomain() : CompactDomain\n      {\n         return null;\n      }",
+    "      public function getActMovieDomain() : CompactDomain\n      {\n         return new CompactDomain(new ApplicationDomain(ApplicationDomain.currentDomain));\n      }"
+   ]
+  ]
+ },
+ {
+  "class": "mmo.loader.CompactDomain",
+  "stub": true,
+  "why": "a shell of the live loader's domain wrapper, filled in: it holds an ApplicationDomain (a new child of the game's own if none is given) and answers app(), inner(), hasDefinition, getDefinition, newObj from it",
+  "replace": [
+   [
+    "      public static var currentDomain:CompactDomain;",
+    "      public static var currentDomain:CompactDomain;\n      private var __revival_app:ApplicationDomain;"
+   ],
+   [
+    "      public function CompactDomain(param1:ApplicationDomain = null, param2:Boolean = false)\n      {\n         \n      }",
+    "      public function CompactDomain(param1:ApplicationDomain = null, param2:Boolean = false)\n      {\n         this.__revival_app = param1 != null ? param1 : new ApplicationDomain(ApplicationDomain.currentDomain);\n      }"
+   ],
+   [
+    "      public function app() : ApplicationDomain\n      {\n         return null;\n      }",
+    "      public function app() : ApplicationDomain\n      {\n         return this.__revival_app;\n      }"
+   ],
+   [
+    "      public function inner() : ApplicationDomain\n      {\n         return null;\n      }",
+    "      public function inner() : ApplicationDomain\n      {\n         return this.__revival_app;\n      }"
+   ],
+   [
+    "      public function newObj(param1:*, param2:String = \"\") : *\n      {\n         return null;\n      }",
+    "      public function newObj(param1:*, param2:String = \"\") : *\n      {\n         var c:Class = param1 as Class;\n         if(c == null && param1 is String && this.__revival_app.hasDefinition(param1))\n         {\n            c = this.__revival_app.getDefinition(param1) as Class;\n         }\n         return c != null ? new c() : null;\n      }"
+   ],
+   [
+    "      public function checkHasDefinition(param1:String, param2:Array = null) : Boolean\n      {\n         return false;\n      }",
+    "      public function checkHasDefinition(param1:String, param2:Array = null) : Boolean\n      {\n         return this.__revival_app.hasDefinition(param1);\n      }"
+   ],
+   [
+    "      public function hasDefinition(param1:String, param2:String = \"\") : Boolean\n      {\n         return false;\n      }",
+    "      public function hasDefinition(param1:String, param2:String = \"\") : Boolean\n      {\n         return this.__revival_app.hasDefinition(param1);\n      }"
+   ],
+   [
+    "      public function getDefinition(param1:String, param2:String = \"\") : Object\n      {\n         return null;\n      }",
+    "      public function getDefinition(param1:String, param2:String = \"\") : Object\n      {\n         return this.__revival_app.hasDefinition(param1) ? this.__revival_app.getDefinition(param1) : null;\n      }"
    ]
   ]
  }

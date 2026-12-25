@@ -2672,3 +2672,373 @@
 {"path": "scene/zhongqiuscene2015.swf", "why": "a scene of October 2014 to December 2015 (the live configuration's roomMap rows numbered after the 2014 configuration's, up to 圣诞乐园 2015, id 473: mmo.revival.Scenes2015), or its music; the scene files are exports of 2024 or later"}
 {"path": "ciyuanshengshi/et_res.swf", "why": "the pictures of 次元圣殿's scene script (dimensionaltemple, a scene of December 2014: mmo.revival.Scenes2015), which the scene asks for"}
 {"path": "prettyimpress/prettyimpress_board.swf", "why": "the board of 精灵印象 (PrettyImpressService loads it as it starts: without it the service never said it was ready)"}
+{"path": "map/sceneicons/icon_bingyaqiaobi.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_chenguang.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_chenxiscene.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_christmaspark2014.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_dragoncitypark.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_dragonvalley.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_fengyunmijing.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_guangmingtan.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_guoqing2015.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_huohuoscene.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_kingclothesscene.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_liubohaiyu.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_longshenjindi.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_namecardbattlefield.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_potentialscene.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_qingtengqianting.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_rainbowdragon.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_sealspace.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_shanggushenshou.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_shenshouzhidian.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_shenshuiactivity.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_shenshuxing.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_stonehill.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_superaruisi.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_superpeteden.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_superphenix.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_superyuanhuang.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_swordgatecity.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_tiankongzhandao.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_triumphdoor.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_vipanniversary2015.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_windarea.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_wujifeng.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_xiaonuoparty.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_xiqilingu.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_yinshijiemen.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/sceneicons/icon_youyeai.swf", "why": "a file of the world map (map/map_service.swf, a later copy, asks for it in an area's tip, tools/gen_maptips2015.py); no 2014 copy"}
+{"path": "map/area/area_resource_forest.swf", "why": "an area of the world map (map/map_service.swf, a later copy, opens it; the area's places of 2012–2015 are shown, the later ones hidden); no copy of 2015 or before"}
+{"path": "map/area/area_resource_galaxy.swf", "why": "an area of the world map (map/map_service.swf, a later copy, opens it; the area's places of 2012–2015 are shown, the later ones hidden); no copy of 2015 or before"}
+{"path": "map/area/area_resource_holyarea.swf", "why": "an area of the world map (map/map_service.swf, a later copy, opens it; the area's places of 2012–2015 are shown, the later ones hidden); no copy of 2015 or before"}
+{"path": "map/area/area_resource_icefirecity.swf", "why": "an area of the world map (map/map_service.swf, a later copy, opens it; the area's places of 2012–2015 are shown, the later ones hidden); no copy of 2015 or before"}
+{"path": "map/area/area_resource_skyend.swf", "why": "an area of the world map (map/map_service.swf, a later copy, opens it; the area's places of 2012–2015 are shown, the later ones hidden); no copy of 2015 or before"}
+{"path": "taskpanelicon/icon2.swf", "why": "the quest panel's list icon of quest 2 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon4.swf", "why": "the quest panel's list icon of quest 4 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon1.swf", "why": "the quest panel's list icon of quest 1 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon3.swf", "why": "the quest panel's list icon of quest 3 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon5.swf", "why": "the quest panel's list icon of quest 5 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp4.swf", "why": "the quest panel's page of quest 4 (the quest panel of before 2018 asks for it); a copy of 10 May 2018, the one of 2015 or before is lost"}
+{"path": "taskpanelicon/icon0.swf", "why": "the quest panel's list icon of quest 0 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon15.swf", "why": "the quest panel's list icon of quest 15 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon10.swf", "why": "the quest panel's list icon of quest 10 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon14.swf", "why": "the quest panel's list icon of quest 14 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon11.swf", "why": "the quest panel's list icon of quest 11 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon16.swf", "why": "the quest panel's list icon of quest 16 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon27.swf", "why": "the quest panel's list icon of quest 27 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon13.swf", "why": "the quest panel's list icon of quest 13 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon18.swf", "why": "the quest panel's list icon of quest 18 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon35.swf", "why": "the quest panel's list icon of quest 35 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon44.swf", "why": "the quest panel's list icon of quest 44 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon46.swf", "why": "the quest panel's list icon of quest 46 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon49.swf", "why": "the quest panel's list icon of quest 49 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon53.swf", "why": "the quest panel's list icon of quest 53 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon54.swf", "why": "the quest panel's list icon of quest 54 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon6.swf", "why": "the quest panel's list icon of quest 6 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon59.swf", "why": "the quest panel's list icon of quest 59 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon51.swf", "why": "the quest panel's list icon of quest 51 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon66.swf", "why": "the quest panel's list icon of quest 66 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon67.swf", "why": "the quest panel's list icon of quest 67 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon68.swf", "why": "the quest panel's list icon of quest 68 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon73.swf", "why": "the quest panel's list icon of quest 73 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon74.swf", "why": "the quest panel's list icon of quest 74 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon79.swf", "why": "the quest panel's list icon of quest 79 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon91.swf", "why": "the quest panel's list icon of quest 91 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon93.swf", "why": "the quest panel's list icon of quest 93 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon97.swf", "why": "the quest panel's list icon of quest 97 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon100.swf", "why": "the quest panel's list icon of quest 100 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon101.swf", "why": "the quest panel's list icon of quest 101 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon86.swf", "why": "the quest panel's list icon of quest 86 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon88.swf", "why": "the quest panel's list icon of quest 88 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon109.swf", "why": "the quest panel's list icon of quest 109 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon110.swf", "why": "the quest panel's list icon of quest 110 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon60.swf", "why": "the quest panel's list icon of quest 60 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon95.swf", "why": "the quest panel's list icon of quest 95 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon119.swf", "why": "the quest panel's list icon of quest 119 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon121.swf", "why": "the quest panel's list icon of quest 121 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon120.swf", "why": "the quest panel's list icon of quest 120 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon123.swf", "why": "the quest panel's list icon of quest 123 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon122.swf", "why": "the quest panel's list icon of quest 122 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon129.swf", "why": "the quest panel's list icon of quest 129 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon130.swf", "why": "the quest panel's list icon of quest 130 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon150.swf", "why": "the quest panel's list icon of quest 150 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon152.swf", "why": "the quest panel's list icon of quest 152 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon153.swf", "why": "the quest panel's list icon of quest 153 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon149.swf", "why": "the quest panel's list icon of quest 149 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon156.swf", "why": "the quest panel's list icon of quest 156 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon154.swf", "why": "the quest panel's list icon of quest 154 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon155.swf", "why": "the quest panel's list icon of quest 155 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon162.swf", "why": "the quest panel's list icon of quest 162 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon165.swf", "why": "the quest panel's list icon of quest 165 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon172.swf", "why": "the quest panel's list icon of quest 172 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon151.swf", "why": "the quest panel's list icon of quest 151 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon181.swf", "why": "the quest panel's list icon of quest 181 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon182.swf", "why": "the quest panel's list icon of quest 182 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon187.swf", "why": "the quest panel's list icon of quest 187 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon190.swf", "why": "the quest panel's list icon of quest 190 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon191.swf", "why": "the quest panel's list icon of quest 191 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon196.swf", "why": "the quest panel's list icon of quest 196 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon199.swf", "why": "the quest panel's list icon of quest 199 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon200.swf", "why": "the quest panel's list icon of quest 200 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon189.swf", "why": "the quest panel's list icon of quest 189 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon211.swf", "why": "the quest panel's list icon of quest 211 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon218.swf", "why": "the quest panel's list icon of quest 218 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon219.swf", "why": "the quest panel's list icon of quest 219 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon224.swf", "why": "the quest panel's list icon of quest 224 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon228.swf", "why": "the quest panel's list icon of quest 228 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon235.swf", "why": "the quest panel's list icon of quest 235 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon236.swf", "why": "the quest panel's list icon of quest 236 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon244.swf", "why": "the quest panel's list icon of quest 244 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon248.swf", "why": "the quest panel's list icon of quest 248 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon249.swf", "why": "the quest panel's list icon of quest 249 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon247.swf", "why": "the quest panel's list icon of quest 247 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp250.swf", "why": "the quest panel's page of quest 250 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelres/tp253.swf", "why": "the quest panel's page of quest 253 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon253.swf", "why": "the quest panel's list icon of quest 253 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon252.swf", "why": "the quest panel's list icon of quest 252 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon273.swf", "why": "the quest panel's list icon of quest 273 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon279.swf", "why": "the quest panel's list icon of quest 279 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp279.swf", "why": "the quest panel's page of quest 279 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon250.swf", "why": "the quest panel's list icon of quest 250 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp281.swf", "why": "the quest panel's page of quest 281 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon282.swf", "why": "the quest panel's list icon of quest 282 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon287.swf", "why": "the quest panel's list icon of quest 287 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp289.swf", "why": "the quest panel's page of quest 289 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon289.swf", "why": "the quest panel's list icon of quest 289 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon292.swf", "why": "the quest panel's list icon of quest 292 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp292.swf", "why": "the quest panel's page of quest 292 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon281.swf", "why": "the quest panel's list icon of quest 281 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp287.swf", "why": "the quest panel's page of quest 287 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon310.swf", "why": "the quest panel's list icon of quest 310 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp310.swf", "why": "the quest panel's page of quest 310 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon311.swf", "why": "the quest panel's list icon of quest 311 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp311.swf", "why": "the quest panel's page of quest 311 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon312.swf", "why": "the quest panel's list icon of quest 312 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp312.swf", "why": "the quest panel's page of quest 312 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon313.swf", "why": "the quest panel's list icon of quest 313 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp322.swf", "why": "the quest panel's page of quest 322 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon322.swf", "why": "the quest panel's list icon of quest 322 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon324.swf", "why": "the quest panel's list icon of quest 324 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon328.swf", "why": "the quest panel's list icon of quest 328 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon329.swf", "why": "the quest panel's list icon of quest 329 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon331.swf", "why": "the quest panel's list icon of quest 331 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon332.swf", "why": "the quest panel's list icon of quest 332 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp331.swf", "why": "the quest panel's page of quest 331 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon333.swf", "why": "the quest panel's list icon of quest 333 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp333.swf", "why": "the quest panel's page of quest 333 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon334.swf", "why": "the quest panel's list icon of quest 334 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon309.swf", "why": "the quest panel's list icon of quest 309 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon338.swf", "why": "the quest panel's list icon of quest 338 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp338.swf", "why": "the quest panel's page of quest 338 (the quest panel of before 2018 asks for it); a copy of 05 Jul 2018, the one of 2015 or before is lost"}
+{"path": "taskpanelicon/icon341.swf", "why": "the quest panel's list icon of quest 341 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp341.swf", "why": "the quest panel's page of quest 341 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelres/tp328.swf", "why": "the quest panel's page of quest 328 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon349.swf", "why": "the quest panel's list icon of quest 349 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon343.swf", "why": "the quest panel's list icon of quest 343 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon342.swf", "why": "the quest panel's list icon of quest 342 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon354.swf", "why": "the quest panel's list icon of quest 354 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon370.swf", "why": "the quest panel's list icon of quest 370 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon372.swf", "why": "the quest panel's list icon of quest 372 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon371.swf", "why": "the quest panel's list icon of quest 371 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon378.swf", "why": "the quest panel's list icon of quest 378 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon379.swf", "why": "the quest panel's list icon of quest 379 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon377.swf", "why": "the quest panel's list icon of quest 377 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon392.swf", "why": "the quest panel's list icon of quest 392 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp395.swf", "why": "the quest panel's page of quest 395 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon386.swf", "why": "the quest panel's list icon of quest 386 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon396.swf", "why": "the quest panel's list icon of quest 396 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp396.swf", "why": "the quest panel's page of quest 396 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon397.swf", "why": "the quest panel's list icon of quest 397 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp397.swf", "why": "the quest panel's page of quest 397 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon399.swf", "why": "the quest panel's list icon of quest 399 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon400.swf", "why": "the quest panel's list icon of quest 400 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp399.swf", "why": "the quest panel's page of quest 399 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon401.swf", "why": "the quest panel's list icon of quest 401 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp400.swf", "why": "the quest panel's page of quest 400 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon350.swf", "why": "the quest panel's list icon of quest 350 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon404.swf", "why": "the quest panel's list icon of quest 404 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp404.swf", "why": "the quest panel's page of quest 404 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelres/tp405.swf", "why": "the quest panel's page of quest 405 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon405.swf", "why": "the quest panel's list icon of quest 405 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp406.swf", "why": "the quest panel's page of quest 406 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon407.swf", "why": "the quest panel's list icon of quest 407 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp407.swf", "why": "the quest panel's page of quest 407 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelres/tp408.swf", "why": "the quest panel's page of quest 408 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon408.swf", "why": "the quest panel's list icon of quest 408 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon409.swf", "why": "the quest panel's list icon of quest 409 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon410.swf", "why": "the quest panel's list icon of quest 410 (the quest panel of before 2018 asks for it); a copy of 03 May 2018, the one of 2015 or before is lost"}
+{"path": "taskpanelres/tp409.swf", "why": "the quest panel's page of quest 409 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon412.swf", "why": "the quest panel's list icon of quest 412 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon413.swf", "why": "the quest panel's list icon of quest 413 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon414.swf", "why": "the quest panel's list icon of quest 414 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon394.swf", "why": "the quest panel's list icon of quest 394 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon395.swf", "why": "the quest panel's list icon of quest 395 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon420.swf", "why": "the quest panel's list icon of quest 420 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp423.swf", "why": "the quest panel's page of quest 423 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon423.swf", "why": "the quest panel's list icon of quest 423 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon424.swf", "why": "the quest panel's list icon of quest 424 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon426.swf", "why": "the quest panel's list icon of quest 426 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon428.swf", "why": "the quest panel's list icon of quest 428 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon429.swf", "why": "the quest panel's list icon of quest 429 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon432.swf", "why": "the quest panel's list icon of quest 432 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon393.swf", "why": "the quest panel's list icon of quest 393 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon438.swf", "why": "the quest panel's list icon of quest 438 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon427.swf", "why": "the quest panel's list icon of quest 427 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelres/tp401.swf", "why": "the quest panel's page of quest 401 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon451.swf", "why": "the quest panel's list icon of quest 451 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon453.swf", "why": "the quest panel's list icon of quest 453 (the quest panel of before 2018 asks for it); a copy of 03 May 2018, the one of 2015 or before is lost"}
+{"path": "taskpanelicon/icon457.swf", "why": "the quest panel's list icon of quest 457 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon459.swf", "why": "the quest panel's list icon of quest 459 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon465.swf", "why": "the quest panel's list icon of quest 465 (the quest panel of before 2018 asks for it); a copy of 16 Jan 2014"}
+{"path": "taskpanelicon/icon466.swf", "why": "the quest panel's list icon of quest 466 (the quest panel of before 2018 asks for it); a copy of 23 Jan 2014"}
+{"path": "taskpanelicon/icon468.swf", "why": "the quest panel's list icon of quest 468 (the quest panel of before 2018 asks for it); a copy of 13 Feb 2014"}
+{"path": "taskpanelicon/icon469.swf", "why": "the quest panel's list icon of quest 469 (the quest panel of before 2018 asks for it); a copy of 20 Feb 2014"}
+{"path": "taskpanelicon/icon470.swf", "why": "the quest panel's list icon of quest 470 (the quest panel of before 2018 asks for it); a copy of 27 Feb 2014"}
+{"path": "taskpanelicon/icon406.swf", "why": "the quest panel's list icon of quest 406 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon479.swf", "why": "the quest panel's list icon of quest 479 (the quest panel of before 2018 asks for it); a copy of 06 Mar 2014"}
+{"path": "taskpanelicon/icon481.swf", "why": "the quest panel's list icon of quest 481 (the quest panel of before 2018 asks for it); a copy of 13 Mar 2014"}
+{"path": "taskpanelicon/icon492.swf", "why": "the quest panel's list icon of quest 492 (the quest panel of before 2018 asks for it); a copy of 20 Mar 2014"}
+{"path": "taskpanelicon/icon458.swf", "why": "the quest panel's list icon of quest 458 (the quest panel of before 2018 asks for it); a copy of 09 Jan 2014"}
+{"path": "taskpanelicon/icon494.swf", "why": "the quest panel's list icon of quest 494 (the quest panel of before 2018 asks for it); a copy of 27 Mar 2014"}
+{"path": "taskpanelicon/icon532.swf", "why": "the quest panel's list icon of quest 532 (the quest panel of before 2018 asks for it); a copy of 03 Apr 2014"}
+{"path": "taskpanelres/tp532.swf", "why": "the quest panel's page of quest 532 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon534.swf", "why": "the quest panel's list icon of quest 534 (the quest panel of before 2018 asks for it); a copy of 10 Apr 2014"}
+{"path": "taskpanelres/tp538.swf", "why": "the quest panel's page of quest 538 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelres/tp536.swf", "why": "the quest panel's page of quest 536 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon538.swf", "why": "the quest panel's list icon of quest 538 (the quest panel of before 2018 asks for it); a copy of 23 Apr 2014"}
+{"path": "taskpanelicon/icon541.swf", "why": "the quest panel's list icon of quest 541 (the quest panel of before 2018 asks for it); a copy of 08 May 2014"}
+{"path": "taskpanelicon/icon542.swf", "why": "the quest panel's list icon of quest 542 (the quest panel of before 2018 asks for it); a copy of 14 May 2014"}
+{"path": "taskpanelres/tp541.swf", "why": "the quest panel's page of quest 541 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelres/tp542.swf", "why": "the quest panel's page of quest 542 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelres/tp545.swf", "why": "the quest panel's page of quest 545 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon545.swf", "why": "the quest panel's list icon of quest 545 (the quest panel of before 2018 asks for it); a copy of 22 May 2014"}
+{"path": "taskpanelicon/icon547.swf", "why": "the quest panel's list icon of quest 547 (the quest panel of before 2018 asks for it); a copy of 29 May 2014"}
+{"path": "taskpanelres/tp547.swf", "why": "the quest panel's page of quest 547 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon548.swf", "why": "the quest panel's list icon of quest 548 (the quest panel of before 2018 asks for it); a copy of 05 Jun 2014"}
+{"path": "taskpanelres/tp548.swf", "why": "the quest panel's page of quest 548 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon549.swf", "why": "the quest panel's list icon of quest 549 (the quest panel of before 2018 asks for it); a copy of 12 Jun 2014"}
+{"path": "taskpanelres/tp549.swf", "why": "the quest panel's page of quest 549 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon551.swf", "why": "the quest panel's list icon of quest 551 (the quest panel of before 2018 asks for it); a copy of 19 Jun 2014"}
+{"path": "taskpanelres/tp551.swf", "why": "the quest panel's page of quest 551 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelres/tp534.swf", "why": "the quest panel's page of quest 534 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon556.swf", "why": "the quest panel's list icon of quest 556 (the quest panel of before 2018 asks for it); a copy of 26 Jun 2014"}
+{"path": "taskpanelres/tp556.swf", "why": "the quest panel's page of quest 556 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon558.swf", "why": "the quest panel's list icon of quest 558 (the quest panel of before 2018 asks for it); a copy of 03 Jul 2014"}
+{"path": "taskpanelicon/icon561.swf", "why": "the quest panel's list icon of quest 561 (the quest panel of before 2018 asks for it); a copy of 10 Jul 2014"}
+{"path": "taskpanelicon/icon536.swf", "why": "the quest panel's list icon of quest 536 (the quest panel of before 2018 asks for it); a copy of 17 Apr 2014"}
+{"path": "taskpanelicon/icon562.swf", "why": "the quest panel's list icon of quest 562 (the quest panel of before 2018 asks for it); a copy of 10 Jul 2014"}
+{"path": "taskpanelicon/icon564.swf", "why": "the quest panel's list icon of quest 564 (the quest panel of before 2018 asks for it); a copy of 16 Jul 2014"}
+{"path": "taskpanelres/tp564.swf", "why": "the quest panel's page of quest 564 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon565.swf", "why": "the quest panel's list icon of quest 565 (the quest panel of before 2018 asks for it); a copy of 16 Jul 2014"}
+{"path": "taskpanelicon/icon566.swf", "why": "the quest panel's list icon of quest 566 (the quest panel of before 2018 asks for it); a copy of 24 Jul 2014"}
+{"path": "taskpanelres/tp566.swf", "why": "the quest panel's page of quest 566 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon567.swf", "why": "the quest panel's list icon of quest 567 (the quest panel of before 2018 asks for it); a copy of 31 Jul 2014"}
+{"path": "taskpanelres/tp567.swf", "why": "the quest panel's page of quest 567 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelres/tp568.swf", "why": "the quest panel's page of quest 568 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon569.swf", "why": "the quest panel's list icon of quest 569 (the quest panel of before 2018 asks for it); a copy of 14 Aug 2014"}
+{"path": "taskpanelres/tp569.swf", "why": "the quest panel's page of quest 569 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon570.swf", "why": "the quest panel's list icon of quest 570 (the quest panel of before 2018 asks for it); a copy of 21 Aug 2014"}
+{"path": "taskpanelres/tp570.swf", "why": "the quest panel's page of quest 570 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon571.swf", "why": "the quest panel's list icon of quest 571 (the quest panel of before 2018 asks for it); a copy of 28 Aug 2014"}
+{"path": "taskpanelres/tp558.swf", "why": "the quest panel's page of quest 558 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon572.swf", "why": "the quest panel's list icon of quest 572 (the quest panel of before 2018 asks for it); a copy of 04 Sep 2014"}
+{"path": "taskpanelicon/icon575.swf", "why": "the quest panel's list icon of quest 575 (the quest panel of before 2018 asks for it); a copy of 11 Sep 2014"}
+{"path": "taskpanelicon/icon576.swf", "why": "the quest panel's list icon of quest 576 (the quest panel of before 2018 asks for it); a copy of 18 Sep 2014"}
+{"path": "taskpanelicon/icon577.swf", "why": "the quest panel's list icon of quest 577 (the quest panel of before 2018 asks for it); a copy of 18 Sep 2014"}
+{"path": "taskpanelicon/icon580.swf", "why": "the quest panel's list icon of quest 580 (the quest panel of before 2018 asks for it); a copy of 25 Sep 2014"}
+{"path": "taskpanelres/tp561.swf", "why": "the quest panel's page of quest 561 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon581.swf", "why": "the quest panel's list icon of quest 581 (the quest panel of before 2018 asks for it); a copy of 29 Sep 2014"}
+{"path": "taskpanelres/tp582.swf", "why": "the quest panel's page of quest 582 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon568.swf", "why": "the quest panel's list icon of quest 568 (the quest panel of before 2018 asks for it); a copy of 07 Aug 2014"}
+{"path": "taskpanelres/tp583.swf", "why": "the quest panel's page of quest 583 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon584.swf", "why": "the quest panel's list icon of quest 584 (the quest panel of before 2018 asks for it); a copy of 23 Oct 2014"}
+{"path": "taskpanelres/tp584.swf", "why": "the quest panel's page of quest 584 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelres/tp585.swf", "why": "the quest panel's page of quest 585 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon587.swf", "why": "the quest panel's list icon of quest 587 (the quest panel of before 2018 asks for it); a copy of 06 Nov 2014"}
+{"path": "taskpanelres/tp587.swf", "why": "the quest panel's page of quest 587 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelres/tp588.swf", "why": "the quest panel's page of quest 588 (the quest panel of before 2018 asks for it); a copy of 15 Jan 2015"}
+{"path": "taskpanelicon/icon579.swf", "why": "the quest panel's list icon of quest 579 (the quest panel of before 2018 asks for it); a copy of 25 Sep 2014"}
+{"path": "taskpanelres/tp589.swf", "why": "the quest panel's page of quest 589 (the quest panel of before 2018 asks for it); a copy of 08 Nov 2018, the one of 2015 or before is lost"}
+{"path": "taskpanelicon/icon589.swf", "why": "the quest panel's list icon of quest 589 (the quest panel of before 2018 asks for it); a copy of 20 Nov 2014"}
+{"path": "taskpanelicon/icon582.swf", "why": "the quest panel's list icon of quest 582 (the quest panel of before 2018 asks for it); a copy of 10 Oct 2014"}
+{"path": "taskpanelicon/icon592.swf", "why": "the quest panel's list icon of quest 592 (the quest panel of before 2018 asks for it); a copy of 04 Dec 2014"}
+{"path": "taskpanelicon/icon583.swf", "why": "the quest panel's list icon of quest 583 (the quest panel of before 2018 asks for it); a copy of 16 Oct 2014"}
+{"path": "taskpanelicon/icon594.swf", "why": "the quest panel's list icon of quest 594 (the quest panel of before 2018 asks for it); a copy of 11 Dec 2014"}
+{"path": "taskpanelicon/icon596.swf", "why": "the quest panel's list icon of quest 596 (the quest panel of before 2018 asks for it); a copy of 18 Dec 2014"}
+{"path": "taskpanelicon/icon597.swf", "why": "the quest panel's list icon of quest 597 (the quest panel of before 2018 asks for it); a copy of 18 Dec 2014"}
+{"path": "taskpanelicon/icon598.swf", "why": "the quest panel's list icon of quest 598 (the quest panel of before 2018 asks for it); a copy of 25 Dec 2014"}
+{"path": "taskpanelicon/icon599.swf", "why": "the quest panel's list icon of quest 599 (the quest panel of before 2018 asks for it); a copy of 30 Dec 2014"}
+{"path": "taskpanelicon/icon585.swf", "why": "the quest panel's list icon of quest 585 (the quest panel of before 2018 asks for it); a copy of 30 Oct 2014"}
+{"path": "taskpanelicon/icon586.swf", "why": "the quest panel's list icon of quest 586 (the quest panel of before 2018 asks for it); a copy of 30 Oct 2014"}
+{"path": "taskpanelicon/icon591.swf", "why": "the quest panel's list icon of quest 591 (the quest panel of before 2018 asks for it); a copy of 27 Nov 2014"}
+{"path": "taskpanelicon/icon588.swf", "why": "the quest panel's list icon of quest 588 (the quest panel of before 2018 asks for it); a copy of 13 Nov 2014"}
+{"path": "furniturekit/kit1.swf", "why": "the 小屋's 一键装扮 picture of a furniture kit (the 2014 furniture decorator asks for it); a copy of 09 Jan 2014"}
+{"path": "furniturekit/kit6.swf", "why": "the 小屋's 一键装扮 picture of a furniture kit (the 2014 furniture decorator asks for it); a copy of 09 Jan 2014"}
+{"path": "furniturekit/kit7.swf", "why": "the 小屋's 一键装扮 picture of a furniture kit (the 2014 furniture decorator asks for it); a copy of 09 Jan 2014"}
+{"path": "furniturekit/kit4.swf", "why": "the 小屋's 一键装扮 picture of a furniture kit (the 2014 furniture decorator asks for it); a copy of 09 Jan 2014"}
+{"path": "furniturekit/kit3.swf", "why": "the 小屋's 一键装扮 picture of a furniture kit (the 2014 furniture decorator asks for it); a copy of 09 Jan 2014"}
+{"path": "furniturekit/kit5.swf", "why": "the 小屋's 一键装扮 picture of a furniture kit (the 2014 furniture decorator asks for it); a copy of 09 Jan 2014"}
+{"path": "robot/qiqibubble/qiqibubble8.swf", "why": "a file of the 奇奇 robot (the robot service asks for it); a copy of 12 Oct 2018, the one of 2015 or before is lost"}
+{"path": "robot/qiqibubble/qiqibubble3.swf", "why": "a file of the 奇奇 robot (the robot service asks for it); a copy of 05 Nov 2026, the one of 2015 or before is lost"}
+{"path": "robot/roboticonresource_vip3.swf", "why": "a file of the 奇奇 robot (the robot service asks for it); a copy of 24 Jul 2025, the one of 2015 or before is lost"}
+{"path": "questionbank/questionbank_res.swf", "why": "the 邮箱's panel (questionbank/questionbank.swf, a later copy, asks for it; its letter papers of 2014 are in game/); a copy of 27 Nov 2025, the one of 2015 or before is lost"}
+{"path": "npcbuddy/npcbuddy_res.swf", "why": "a file of the NPC friends' houses (npcbuddy/npcbuddy.swf asks for it: the 明星 friends' panels, games, gifts); a copy of 09 Jan 2014"}
+{"path": "npcbuddy/npcbuddyres/npcbuddy2.swf", "why": "a file of the NPC friends' houses (npcbuddy/npcbuddy.swf asks for it: the 明星 friends' panels, games, gifts); a copy of 22 Jun 2017, the one of 2015 or before is lost"}
+{"path": "npcbuddy/npcbuddyres/npcbuddy3.swf", "why": "a file of the NPC friends' houses (npcbuddy/npcbuddy.swf asks for it: the 明星 friends' panels, games, gifts); a copy of 22 Jun 2017, the one of 2015 or before is lost"}
+{"path": "npcbuddy/npcbuddyres/npcbuddygame2.swf", "why": "a file of the NPC friends' houses (npcbuddy/npcbuddy.swf asks for it: the 明星 friends' panels, games, gifts); a copy of 09 Jan 2014"}
+{"path": "npcbuddy/npcbuddyres/npcbuddygame3.swf", "why": "a file of the NPC friends' houses (npcbuddy/npcbuddy.swf asks for it: the 明星 friends' panels, games, gifts); a copy of 09 Jan 2014"}
+{"path": "pet/wildpettitle.swf", "why": "a file of the NPC friends' houses (npcbuddy/npcbuddy.swf asks for it: the 明星 friends' panels, games, gifts); a copy of 09 Jan 2014"}
+{"path": "skin/a020190.swf", "why": "a file of the NPC friends' houses (npcbuddy/npcbuddy.swf asks for it: the 明星 friends' panels, games, gifts); a copy of 09 Jan 2014"}
+{"path": "skin/a020206.swf", "why": "a file of the NPC friends' houses (npcbuddy/npcbuddy.swf asks for it: the 明星 friends' panels, games, gifts); a copy of 09 Jan 2014"}
+{"path": "npcbuddy/npcbuddyres/npcbuddy52.swf", "why": "a file of the NPC friends' houses (npcbuddy/npcbuddy.swf asks for it: 诗诗's and 咚咚's panels and 诗诗's game); a copy of 22 Jun 2017, the one of 2015 or before is lost"}
+{"path": "npcbuddy/npcbuddyres/npcbuddygame52.swf", "why": "a file of the NPC friends' houses (npcbuddy/npcbuddy.swf asks for it: 诗诗's and 咚咚's panels and 诗诗's game); a copy of 09 Jan 2014"}
+{"path": "npcbuddy/npcbuddyres/npcbuddy174.swf", "why": "a file of the NPC friends' houses (npcbuddy/npcbuddy.swf asks for it: 诗诗's and 咚咚's panels and 诗诗's game); a copy of 22 Jun 2017, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140801/goldendragonevolu/goldendragonevolu.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 30 Jun 2016, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140725/baijifu/baijifu.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 27 Aug 2015"}
+{"path": "newactivityext/newact20140725/noblehirepet/noblehirepet_ext.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 08 Jan 2015"}
+{"path": "interactext/activity20140516/expeditionofthreekingdoms/expeditionofthreekingdoms.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 11 Dec 2025, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140725/baijifu/baijifu_sceneres.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 27 Aug 2015"}
+{"path": "newactivityext/newact20140815/yanzunchallenge/yanzunchallenge.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 27 Aug 2015"}
+{"path": "newactivityext/newact20140822/superxingge/superxingge.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 23 Feb 2017, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140829/fighttianzun/fighttianzun.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 30 Jul 2015"}
+{"path": "newactivityext/newact20140822/superxingge/et_res.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 23 Feb 2017, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140905/lingfengchallenge/lingfengchallenge.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 24 Sep 2015"}
+{"path": "newactivityext/newact20140905/fightyueying/fightyueying_sceneobject.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 21 Dec 2017, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140905/lingfengsuperevo/lingfengsuperevo.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 11 Dec 2025, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140912/learnlab/learnlab_sceneobject.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 11 Aug 2016, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140912/treasuretrip/treasuretrip.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 03 Mar 2016, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140912/treasuretrip/sceneobjects_res.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 24 Aug 2017, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140919/goldenballfightbattle/goldenballfightbattle.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 17 May 2018, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140912/fightmozun/fightmozun.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 14 Sep 2017, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140919/onedmbuyexp/onedmbuyexp_ext.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 10 Dec 2015"}
+{"path": "newactivityext/newact20140919/goldenballfightbattle/sceneobjects_res.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 17 May 2018, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140919/hufeifei/hufeifei_sceneobject.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 29 Jan 2015"}
+{"path": "newactivityext/newact20140926/everyonefulllevel/everyonefulllevel.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 11 Sep 2020, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140919/xiunuofusechallenge/xiunuofusechallenge.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 31 Oct 2024, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140926/superskyking/superskyking.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 22 Oct 2015"}
+{"path": "newactivityext/newact20140926/superskyking/superskyking_sceneobject.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 13 Oct 2016, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140926/vpet/vpet.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 28 Dec 2018, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140930/holylight/holylight.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 24 Sep 2015"}
+{"path": "newactivityext/newact20140815/swingjump/swingjump.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 13 Jul 2023, the one of 2015 or before is lost"}
+{"path": "interactext/activity20140627/longyansuperevolue/longyansuperevolue.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 26 May 2016, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140912/learnlab/learnlab.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 02 Mar 2017, the one of 2015 or before is lost"}
+{"path": "newactivityext/newact20140905/fightyueying/fightyueying.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 09 Jul 2015"}
+{"path": "newactivityext/newact20140919/hufeifei/hufeifei.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 22 Jan 2015"}
+{"path": "newactivityext/newact20140926/shengqiliexin/shengqiliexin.swf", "why": "a file the 2014 activity configuration names (newactivityconfig, newactivitysceneobjectconfig or iconfig of config/config.swf?140929); a copy of 02 Jul 2015"}
+{"path": "interactext/legenddragon/legenddragon_res.swf", "why": "asked for by a 2014 scene or activity (a 404 in a visit); a copy of 25 May 2023, the one of 2015 or before is lost"}
+{"path": "interactext/legenddragon/fightpanel.swf", "why": "a panel of 传奇真龙 (interactext/legenddragon/legenddragon asks for it); a copy of 05 Nov 2015"}
+{"path": "interactext/legenddragon/tips_res.swf", "why": "a panel of 传奇真龙 (interactext/legenddragon/legenddragon asks for it); a copy of 28 Jan 2014"}
+{"path": "skin/a020148.swf", "why": "the clothes of a 明星 friend in their house (a 404 in a visit); a copy of 09 Jan 2014"}
+{"path": "skin/a020201.swf", "why": "the clothes of a 明星 friend in their house (a 404 in a visit); a copy of 09 Jan 2014"}
+{"path": "skin/a020455.swf", "why": "the clothes of a 明星 friend in their house (a 404 in a visit); a copy of 09 Jan 2014"}
+{"path": "jewel/game/jewelgame.swf", "why": "宝石探险 of 宝石山 (the scene of December 2014: its jewel service, the game and its panels); a copy of 22 Jan 2015"}
+{"path": "jewel/game/jewelgameguide.swf", "why": "宝石探险 of 宝石山 (the scene of December 2014: its jewel service, the game and its panels); a copy of 18 Dec 2014"}
+{"path": "jewel/service/jewel_panel_res.swf", "why": "宝石探险 of 宝石山 (the scene of December 2014: its jewel service, the game and its panels); a copy of 23 Feb 2017, the one of 2015 or before is lost"}
+{"path": "jewel/service/jewel_itemshop_res.swf", "why": "宝石探险 of 宝石山 (the scene of December 2014: its jewel service, the game and its panels); a copy of 11 Dec 2014"}
+{"path": "jewel/service/jewel_buddy_res.swf", "why": "宝石探险 of 宝石山 (the scene of December 2014: its jewel service, the game and its panels); a copy of 04 Dec 2014"}
+{"path": "jewel/service/jewel_exchange_res.swf", "why": "宝石探险 of 宝石山 (the scene of December 2014: its jewel service, the game and its panels); a copy of 11 Dec 2014"}
+{"path": "jewel/service/jewel_guide_res.swf", "why": "宝石探险 of 宝石山 (the scene of December 2014: its jewel service, the game and its panels); a copy of 11 Dec 2014"}
+{"path": "jewel/service/jewel_intro_res.swf", "why": "宝石探险 of 宝石山 (the scene of December 2014: its jewel service, the game and its panels); a copy of 25 Aug 2022, the one of 2015 or before is lost"}
+{"path": "jewel/service/jewel_achievement_res.swf", "why": "宝石探险 of 宝石山 (the scene of December 2014: its jewel service, the game and its panels); a copy of 04 Dec 2014"}
+{"path": "jewel/service/jewel_level_res.swf", "why": "宝石探险 of 宝石山 (the scene of December 2014: its jewel service, the game and its panels); a copy of 04 Dec 2014"}

@@ -1,578 +1,625 @@
 [
- {
-  "module": "map",
-  "class": "mmo.map.componet.CommonMapSp",
-  "why": "the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw); its bar of common places (later) gives way to the bar of the world map of January 2013, the nearest surviving picture of it (mmo.revival.MapPlaces2014)",
-  "replace": [
-   [
-    "            if(_loc5_ == null)\n            {\n               throw new Error(\"Can not find desc of scene name: \\\"\" + _loc4_ + \"\\\"\");\n            }",
-    "            if(_loc5_ == null)\n            {\n               _loc2_.visible = false;\n               continue;\n            }"
-   ],
-   [
-    "         this.showTouXiang();\n         this.addChild(this._res);\n",
-    "         this.addChild(this._res);\n         MapPlaces2014.bar2013(this,this._res,MapServiceUtil.jumpScene);\n         this.showTouXiang();\n"
-   ],
-   [
-    "            if(_loc2_ == _loc4_)\n            {\n               _loc3_.addChild(this._tx);\n            }\n         }\n",
-    "            if(_loc2_ == _loc4_)\n            {\n               _loc3_.addChild(this._tx);\n            }\n         }\n         MapPlaces2014.markHere(this._tx,_loc2_ || _loc1_);\n"
-   ]
-  ],
-  "import": [
-   "mmo.revival.MapPlaces2014"
-  ]
- },
- {
-  "module": "map",
-  "class": "mmo.map.areamap.AreaMapBase",
-  "why": "the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw)",
-  "replace": [
-   [
-    "            if(_loc3_ != null)\n            {\n               TipsManager.getInstance().addTips(param1,_loc3_);\n            }",
-    "            if(_loc3_ != null)\n            {\n               TipsManager.getInstance().addTips(param1,_loc3_);\n            }\n            else\n            {\n               param1.visible = false;\n            }"
-   ]
-  ]
- },
- {
-  "module": "map",
-  "class": "mmo.map.search.SceneSearchPanel",
-  "why": "a weekly scene the 2014 configuration does not know shows by its name (the live map threw)",
-  "replace": [
-   [
-    "               if(_loc10_ == null)\n               {\n                  throw new Error(\"Can not find config at config.xml, the scene name is \" + _loc9_);\n               }\n               _loc8_ = _loc10_.desc;",
-    "               _loc8_ = _loc10_ != null ? _loc10_.desc : _loc9_;"
-   ],
-   [
-    "_loc8_ = SceneMatchData.instance.findSceneObjConfig(_loc9_).desc;",
-    "_loc8_ = SceneMatchData.instance.findSceneObjConfig(_loc9_) != null ? SceneMatchData.instance.findSceneObjConfig(_loc9_).desc : _loc9_;"
-   ]
-  ]
- },
- {
-  "module": "map",
-  "class": "mmo.map.componet.AreaModuleSp",
-  "why": "a type the decompiler lost (the icons are SimpleButtons)",
-  "replace": [
-   [
-    "if(this._icons.indexOf(_loc3_) < 0)",
-    "if(this._icons.indexOf(_loc3_ as SimpleButton) < 0)"
-   ],
-   [
-    "this._icons.push(_loc3_);",
-    "this._icons.push(_loc3_ as SimpleButton);"
-   ]
-  ]
- },
- {
-  "module": "map",
-  "class": "mmo.map.componet.RecentScenesPanel",
-  "why": "the recent places the live loader's ConfigReader keeps are kept by mmo.revival.ConfigCompat (the 2014 ConfigReader has none)",
-  "replace": [
-   [
-    "ConfigReader.SHOW_RECENT_PLACES_NUM",
-    "ConfigCompat.SHOW_RECENT_PLACES_NUM"
-   ],
-   [
-    "ConfigReader.instance.historyScenes",
-    "ConfigCompat.historyScenes"
-   ]
-  ],
-  "import": [
-   "mmo.revival.ConfigCompat"
-  ]
- },
- {
-  "module": "map",
-  "class": "mmo.map.gamma.GammaManager",
-  "why": "the 2014 ConfigReader has no isTesting (not a test server)",
-  "replace": [
-   [
-    "if(ConfigReader.isTesting)",
-    "if(false)"
-   ]
-  ]
- },
- {
-  "module": "map",
-  "class": "mmo.map.gamma.view.GammaMainPanel",
-  "why": "the 2014 ConfigReader has no getSceneResClass (mmo.revival.ConfigCompat)",
-  "replace": [
-   [
-    "ConfigReader.instance.getSceneResClass(",
-    "ConfigCompat.getSceneResClass("
-   ]
-  ],
-  "import": [
-   "mmo.revival.ConfigCompat"
-  ]
- },
- {
-  "module": "map",
-  "class": "mmo.map.search.SceneMatchData",
-  "why": "the namespace the decompiler lost; the pet dictionary (a later service whose data library the 2014 client lacks) is left out, so the map's pet search lists none",
-  "replace": [
-   [
-    "Translator.simplized(",
-    "Translator.translator_internal::simplized("
-   ],
-   [
-    "this._dicticonartService = ServiceContainer.getService(IPetDictionaryDataService) as IPetDictionaryDataService;",
-    "try\n         {\n            this._dicticonartService = ServiceContainer.getService(IPetDictionaryDataService) as IPetDictionaryDataService;\n         }\n         catch(e:Error)\n         {\n            this._dicticonartService = null;\n         }"
-   ],
-   [
-    "var _loc2_:Object = this._dicticonartService.getAllDatas();",
-    "var _loc2_:Object = this._dicticonartService != null ? this._dicticonartService.getAllDatas() : {};"
-   ]
-  ],
-  "import": [
-   "mmo.region.translator_internal"
-  ]
- },
- {
-  "module": "map",
-  "class": "mmo.map.search.SearchPanelBase",
-  "why": "a constant set in the constructor, which the compiler refuses as decompiled",
-  "replace": [
-   [
-    "private const START_TIPS_TEXT:String;",
-    "private var START_TIPS_TEXT:String;"
-   ]
-  ]
- },
- {
-  "module": "battle",
-  "class": "mmo.battle.service.BattleService",
-  "why": "the H5 battle player of later years is not there; the 2014 ConfigReader has no isBattleH5Movie (sealed: the write threw and the service stopped); a wild 精灵 is fought without the client's checks of the formation, which the revival's server does not keep (it fights with the player's first 精灵)",
-  "replace": [
-   [
-    "         ConfigReader.instance.isBattleH5Movie = param1;\n",
-    "         // REVIVAL: no H5 battle player in 2014 (ConfigReader.isBattleH5Movie is later).\n"
-   ],
-   [
-    "      public function fightWithWildPet(param1:int, param2:int) : void\n      {\n         if(!this.checkCanFight())\n         {",
-    "      public function fightWithWildPet(param1:int, param2:int) : void\n      {\n         // REVIVAL: the server fights with the player's first 精灵 (the revival's server keeps no\n         // 2014 formation): the client's checks of the formation (战术) and of the anti-addiction\n         // time are left out; only a battle already running stops another.\n         if(this._isFighting)\n         {"
-   ]
-  ]
- },
- {
-  "module": "battle",
-  "class": "mmo.battle.entity.BattleBase",
-  "why": "the battle is played by the Flash battle player only (the H5 one and ConfigReader.isBattleH5Movie, isTesting are later)",
-  "replace": [
-   [
-    "(ConfigReader.instance.isBattleH5Movie ? PlayBattleH5Command : PlayBattleCommand)",
-    "PlayBattleCommand"
-   ],
-   [
-    "(ConfigReader.instance.isBattleH5Movie ? PlayBattleH5Command : PlayBattleFlowCommand)",
-    "PlayBattleFlowCommand"
-   ],
-   [
-    "return Boolean(ConfigReader.isTesting) && Boolean(_loc1_);",
-    "return false;"
-   ]
-  ]
- },
- {
-  "module": "battle",
-  "class": "mmo.battle.command.playbattle.StartBattleFlowCommand",
-  "why": "the twice-as-fast battle uses twice the 2014 battle frame rate (ConfigReader.vipBattleFrameRate is later)",
-  "replace": [
-   [
-    "ConfigReader.instance.vipBattleFrameRate",
-    "ConfigReader.instance.battleFrameRate * 2"
-   ]
-  ]
- },
- {
-  "module": "battle",
-  "class": "mmo.battle.ui.BattleUI",
-  "why": "the twice-as-fast battle uses twice the 2014 battle frame rate (ConfigReader.vipBattleFrameRate is later)",
-  "replace": [
-   [
-    "ConfigReader.instance.vipBattleFrameRate",
-    "ConfigReader.instance.battleFrameRate * 2"
-   ]
-  ]
- },
- {
-  "module": "battle",
-  "class": "mmo.battle.command.playbattle.DownloadLoadingStyleCommand",
-  "why": "the loading screen of the battle is the 2014 loader's (LoadingSpriteType.BATTLE); the chosen loading styles of later years and LoadingSpriteType.getBattleLoadingStyleSprite are later",
-  "replace": [
-   [
-    "         this._loadingStyleSvc.loadStyleRes(styleIds,function(param1:Sprite):void\n         {\n            var _loc2_:ILoadingSprite = LoadingSpriteType.getBattleLoadingStyleSprite(param1,!BattleUserInfoCarrier.isDefault());\n            var _loc3_:BattleLoadingStyleSpriteBySpecCtrl = _loc2_ as BattleLoadingStyleSpriteBySpecCtrl;\n            if(_loc3_ != null && BattleBridge.isLoadingProgressHandled())\n            {\n               _loc3_.setLoadingProgressHandler(BattleBridge.setLoadingProgress);\n            }\n            BattleContentUtil.setContentProperty(self._content,BattleContentUtil.PN_LOADING_STYLE,_loc2_);\n            self.tryFinishCommand();\n         },BattleContentUtil.getContentProperty(this._content,BattleContentUtil.PN_DOMAIN));",
-    "         var _loc2_:ILoadingSprite = LoadingSpriteType.getLoadingSprite(LoadingSpriteType.BATTLE,null);\n         BattleContentUtil.setContentProperty(self._content,BattleContentUtil.PN_LOADING_STYLE,_loc2_);\n         self.tryFinishCommand();"
-   ]
-  ]
- },
- {
-  "module": "battle",
-  "class": "mmo.battle.command.playbattle.RealDownloadCommand",
-  "why": "the 2014 loading screen has no places for the players' figures (ILoadingSprite.mainRes is later), and no battle figure of 2014 is a Spine file (.aqz: SpineLoader, Promise); a file that fails falls back on its default (the live module skipped that when the loader has version data, as the 2014 loader always has); a lost buff picture or unique skill movie is left out instead of stopping the battle",
-  "replace": [
-   [
-    "         this._loader.LoadC(this._downloadList,_loc3_,false,LOADING_MSG);\n         this.addPlayerAvatar();\n",
-    "         this._loader.LoadC(this._downloadList,_loc3_,false,LOADING_MSG);\n"
-   ],
-   [
-    "         var e:CustomLoaderEvent = param1;\n         var ps:Array = this._downloadList.filter(function(param1:*, param2:int, param3:Array):Boolean\n         {\n            return \"type\" in param1 && param1.type == FileType.AQZ;\n         }).map(function(param1:*, param2:int, param3:Array):Promise\n         {\n            return SpineLoader.load(String(param1.url).replace(\".\" + FileType.AQZ,\"\"));\n         });\n         Promise.all(ps).then(function(param1:Array):void\n         {\n            _downloadCompleteFlag = true;\n            preparePetIcons();\n         });",
-    "         this._downloadCompleteFlag = true;\n         this.preparePetIcons();"
-   ],
-   [
-    "         if(VersManager.version.length > 0)\n         {\n            this.onLoadDefaultComplete(null);\n            return;\n         }\n",
-    "         // REVIVAL: the 2014 loader always has version data (VersManager.version): a file that\n         // fails still falls back on its default, as in the live client.\n"
-   ],
-   [
-    "            this._error2Need2Notify.push(\"缺少战斗特效资源【\" + param1.file + \"】\");\n         }\n         else\n         {",
-    "            this._error2Need2Notify.push(\"缺少战斗特效资源【\" + param1.file + \"】\");\n         }\n         else if(param1.file.indexOf(\"battlebuffer/\") != -1 || param1.file.indexOf(\"battlemovie/\") != -1)\n         {\n            // REVIVAL: a buff's picture or a unique skill's movie that is lost is left out; the battle goes on.\n            this._error2Need2Notify.push(\"缺少战斗资源【\" + param1.file + \"】\");\n         }\n         else\n         {"
-   ]
-  ]
- },
- {
-  "module": "battle",
-  "class": "mmo.battle.ui.BattleMessageUI",
-  "why": "the battle's lines are shown in a text field (mmo.revival.BattleTextArea): fl.controls.TextArea is in no library of the client",
-  "replace": [
-   [
-    "   import fl.controls.TextArea;\n",
-    "   import mmo.revival.BattleTextArea;\n"
-   ],
-   [
-    "private var _txtArea:TextArea;",
-    "private var _txtArea:BattleTextArea;"
-   ],
-   [
-    "this._txtArea = new TextArea();",
-    "this._txtArea = new BattleTextArea();"
-   ]
-  ]
- },
- {
-  "module": "battle",
-  "class": "mmo.battle.avatar.BattleAvatar",
-  "why": "Cubic of com.greensock is not in the 2014 libraries: the slide back eases with Quad",
-  "replace": [
-   [
-    "\"ease\":Cubic.easeOut,",
-    "\"ease\":Quad.easeOut,"
-   ],
-   [
-    "   import com.greensock.easing.Cubic;\n",
-    "   import com.greensock.easing.Quad;\n"
-   ]
-  ]
- },
- {
-  "module": "battle",
-  "class": "mmo.battle.util.BattleActionCacheSupport",
-  "why": "the key of a fighter's cached figure is made without JSON (not in the 2014 player's API)",
-  "replace": [
-   [
-    "return JSON.stringify([param1,param2,param3]);",
-    "return [param1,param2,param3].join(\"|\");"
-   ]
-  ]
- },
- {
-  "module": "battle",
-  "class": "mmo.battle.command.playbattle.DownloadBackgroundCommand",
-  "why": "the battles have the 2014 backgrounds (battlebg/), not the chosen backgrounds of later years; a scene's own background only when the 2014 manifest has it (the live list names scenes that got one later)",
-  "replace": [
-   [
-    "         var _loc6_:int = this.selectBackground(_loc4_,_loc5_);\n         _loc3_.push(NEW_BACKGROUND_FILE_PREFIX + \"_\" + _loc6_);\n         BattleContentUtil.setContentProperty(param1,BattleContentUtil.BACKGROUND,_loc6_);\n",
-    "         // REVIVAL: the battle backgrounds a player chooses (battlebackground/bg_<n>) are later;\n         // the 2014 battles have the 2014 background of the scene (battlebg/), or the default one.\n         BattleContentUtil.setContentProperty(param1,BattleContentUtil.BACKGROUND,0);\n"
-   ],
-   [
-    "         if(_loc2_.backgroundScenes.indexOf(_loc7_) != -1)",
-    "         if(_loc2_.backgroundScenes.indexOf(_loc7_) != -1 && VersManager.versionMap[BACKGROUND_FILE_PREFIX + _loc7_] != null)"
-   ]
-  ],
-  "import": [
-   "mmo.loader.scheduler.VersManager"
-  ]
- },
- {
-  "module": "weekly",
-  "class": "mmo.weekly.WeeklyService",
-  "why": "the live 周刊 opens the catalog \"weekly\" of the later configuration; the 2014 configuration (config.swf?140929) names each issue (weekly0 … weekly127) and its newest in <weekly>, so the newest 2014 issue is opened (奥奇快报第127期, its pages of 29 September 2014)",
-  "replace": [
-   [
-    "         param1.showCatalog(this.WeeklyKey,this._pageNum);",
-    "         param1.showCatalog(ConfigReader.instance.weekly,this._pageNum);"
-   ]
-  ]
- },
- {
-  "module": "aoqiguide",
-  "class": "mmo.aoqiguide.AoqiGuideService",
-  "why": "the live service's showMainPanel is empty (the later game dropped the 奥奇指引 panel); the 2014 star at the right of the scene opened it: it opens the manager's main panel again (aoqiguide/aoqiguidepanel_res, a file of November 2013)",
-  "replace": [
-   [
-    "      public function showMainPanel() : void\n      {\n      }",
-    "      public function showMainPanel() : void\n      {\n         AoqiGuideManager.instance.showMainPanel();\n      }"
-   ]
-  ]
- },
- {
-  "module": "housefurniture",
-  "class": "mmo.housefurniture.HouseFurnitureService",
-  "why": "the house scene asks this service for the house's class before its init has run (the 2014 table has no such service to start it): its configuration is made when first needed",
-  "replace": [
-   [
-    "      public function getSceneClass(param1:String, param2:Object = null) : Class\n      {\n",
-    "      public function getSceneClass(param1:String, param2:Object = null) : Class\n      {\n         if(this._config == null)\n         {\n            this._config = new HouseFurnitureConfig();\n         }\n"
-   ]
-  ]
- },
- {
-  "module": "npc",
-  "class": "mmo.npcservice.config.NpcConfigLoader",
-  "why": "the 2014 configuration's NpcConfig has no npcRealIdMap (a later table of NPCs drawn by another NPC's picture): it is read only when there, else every NPC is drawn by its own picture",
-  "replace": [
-   [
-    "         this._npcRealIdMap = _loc2_.npcRealIdMap;",
-    "         this._npcRealIdMap = \"npcRealIdMap\" in _loc2_ ? _loc2_[\"npcRealIdMap\"] : {};"
-   ]
-  ]
- },
- {
-  "module": "npc",
-  "class": "mmo.npcservice.barrage.module.TaskBarrageTextFilter",
-  "why": "the decompiled constant is set in the constructor, which the compiler refuses: a variable",
-  "replace": [
-   [
-    "      private const filterFunc:Array;",
-    "      private var filterFunc:Array;"
-   ]
-  ]
- },
- {
-  "module": "interact",
-  "class": "mmo.interact.service.InteractService",
-  "why": "the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it). A script of the login's list that stops for want of a scene (a later copy that puts its object into the scene, where there is none yet at login) is started again with the first scene. A script left out (not ready in 8 seconds, or its init threw) is taken off the list the scene waits for at once, even while other scripts are still queued (it stayed on it, and the scene's ALL_INTERACT_INITED never came), and it is disposed with the scene's others when the scene is left (its listeners and timers piled up with every scene)",
-  "replace": [
-   [
-    "         if(!ConfigReader.instance.hasFilterActs)\n",
-    "         if(!ConfigCompat.hasFilterActs())\n"
-   ],
-   [
-    "BootLoader.checkXmlIsShow(",
-    "ConfigCompat.checkXmlIsShow("
-   ],
-   [
-    "   import mmo.play.BootLoader;\n",
-    ""
-   ],
-   [
-    "      private function onInteractResError(param1:IOErrorEvent) : void\n      {\n         throw new Error(param1.toString());\n      }",
-    "      private function onInteractResError(param1:IOErrorEvent) : void\n      {\n         // REVIVAL: a scene script whose file is lost is left out (it threw, and the scene's load\n         // waited for it for ever): the others go on.\n         this.leaveOut(param1.text);\n      }\n\n      private function leaveOut(file:String) : void\n      {\n         var i:int = 0;\n         while(this._waitDownloadQuene != null && i < this._waitDownloadQuene.length)\n         {\n            if(InteractExtInfo(this._waitDownloadQuene[i]).file == file)\n            {\n               this._waitDownloadQuene.splice(i,1);\n               break;\n            }\n            i++;\n         }\n         if(this._initingInteract == null && this._waitInitQuene.length == 0 && this._waitDownloadQuene != null && this._waitDownloadQuene.length == this._curSceneExts.length)\n         {\n            this.onAllInteractInited();\n         }\n      }"
-   ],
-   [
-    "         if(StringUtil.isNullOrEmpty(_loc3_))\n         {\n            if(_loc4_ == null)\n            {\n               this._initingInteract.addEventListener(InteractEvent.INITED,this.onInteractInited);\n               this._initingInteract.init();\n            }\n            else\n            {\n               ICacheableInteract(this._initingInteract).initFromAO(_loc4_);\n               this.onInteractInited(null);\n            }\n         }\n         else\n         {\n            ICacheableInteract(this._initingInteract).initFromAoWithParams(_loc4_,_loc3_);\n            this.onInteractInited(null);\n         }\n",
-    "         // REVIVAL: a scene script that stops on an error (what it needs of the lost 2014 client or\n         // server) is left out; the others go on. One that said it was ready before it stopped is\n         // already in, and the service has gone on (INITED ran).\n         var failed:IInteract = this._initingInteract;\n         try\n         {\n            if(StringUtil.isNullOrEmpty(_loc3_))\n            {\n               if(_loc4_ == null)\n               {\n                  failed.addEventListener(InteractEvent.INITED,this.onInteractInited);\n                  failed.init();\n                  return;\n               }\n               ICacheableInteract(failed).initFromAO(_loc4_);\n            }\n            else\n            {\n               ICacheableInteract(failed).initFromAoWithParams(_loc4_,_loc3_);\n            }\n         }\n         catch(e:Error)\n         {\n            failed.removeEventListener(InteractEvent.INITED,this.onInteractInited);\n            if(_loc5_ >= 0 && this._initingInteract === failed && SceneManager.getInstance().loadedSceneInfo.scene == null)\n            {\n               // A script of the login's list (a later copy where the 2014 one is lost) that puts\n               // its object into the scene: there is no scene yet at login, so it is started again\n               // with the first scene, and counted in now.\n               trace(\"scene script \" + _loc2_.file + \": started again with the first scene (\" + e.message + \")\");\n               this.startWithScene(failed,_loc2_.file);\n               this.onInteractInited(null);\n               return;\n            }\n            trace(\"scene script \" + _loc2_.file + \": \" + e.message);\n            // thrown again on its own, for the player's log to show where it stopped\n            flash.utils.setTimeout(function():void { throw e; },1);\n            if(this._initingInteract !== failed)\n            {\n               return;\n            }\n            this._initingInteract = null;\n            if(this._waitInitQuene.length > 0)\n            {\n               this.initNextInteract();\n            }\n            else\n            {\n               this.leaveOut(_loc2_.file);\n            }\n            return;\n         }\n         this.onInteractInited(null);\n"
-   ],
-   [
-    "         TimeOutMonitor.instance.addItem(_loc5_ >= 0 ? TimeOutKey.InitInteract_FirstExt : TimeOutKey.InitInteract_SceneExt,60000,_loc5_ >= 0 ? _loc5_ : _loc7_.indexOf(_loc2_));\n",
-    "         this.watchInit(this._initingInteract,_loc2_.file);\n"
-   ],
-   [
-    "      private function onInteractResError(param1:IOErrorEvent) : void\n",
-    "      // REVIVAL: a scene script still not ready after 8 seconds is left out (the scene goes on).\n      private function watchInit(script:Object, file:String) : void\n      {\n         var self:InteractService = this;\n         flash.utils.setTimeout(function():void\n         {\n            if(self._initingInteract !== script || script == null)\n            {\n               return;\n            }\n            trace(\"scene script \" + file + \": not ready in 8 s; left out\");\n            self._initingInteract.removeEventListener(InteractEvent.INITED,self.onInteractInited);\n            self._initingInteract = null;\n            if(self._waitInitQuene.length > 0)\n            {\n               self.initNextInteract();\n            }\n            else\n            {\n               self.leaveOut(file);\n            }\n         },8000);\n      }\n\n      private function onInteractResError(param1:IOErrorEvent) : void\n"
-   ],
-   [
-    "         this.watchInit(this._initingInteract,_loc2_.file);\n",
-    "         this.watchInit(this._initingInteract,_loc2_.file);\n         if(_loc5_ >= 0 && \"revivalFirstExt\" in Object(this._initingInteract))\n         {\n            Object(this._initingInteract)[\"revivalFirstExt\"] = true;\n         }\n"
-   ],
-   [
-    "   import flash.utils.getQualifiedClassName;\n",
-    "   import flash.utils.getQualifiedClassName;\n   import mmo.revival.ActivityInteract;\n"
-   ],
-   [
-    "               _loc3_ = InstanceUtil.getInstance(_loc1_.cls,ApplicationDomain.currentDomain) as IInteract;\n",
-    "               _loc3_ = ActivityInteract.wrap(InstanceUtil.getInstance(_loc1_.cls,ApplicationDomain.currentDomain));\n"
-   ],
-   [
-    "      private function onGetFirstExt(param1:IInteract) : void\n      {\n         param1.init();\n",
-    "      private function onGetFirstExt(script:*) : void\n      {\n         var param1:IInteract = ActivityInteract.wrap(script);\n         if(param1 != null)\n         {\n            param1.init();\n         }\n"
-   ],
-   [
-    "      private function onGetInteractRes(param1:IInteract) : void\n      {\n         this._waitInitQuene.push(param1);\n",
-    "      private function onGetInteractRes(script:*) : void\n      {\n         var param1:IInteract = ActivityInteract.wrap(script);\n         if(param1 == null)\n         {\n            return;\n         }\n         this._waitInitQuene.push(param1);\n"
-   ],
-   [
-    "         var _loc1_:String = getQualifiedClassName(this._initingInteract).replace(\"::\",\".\");\n",
-    "         var _loc1_:String = getQualifiedClassName(this._initingInteract is ActivityInteract ? ActivityInteract(this._initingInteract).activity : this._initingInteract).replace(\"::\",\".\");\n"
-   ],
-   [
-    "      private function onInteractInited(param1:InteractEvent) : void",
-    "      // REVIVAL: a login script that stopped for want of a scene, started again with the first one.\n      private function startWithScene(script:IInteract, file:String) : void\n      {\n         var again:Function = function(ev:SceneManagerEvent):void\n         {\n            SceneManager.getInstance().removeEventListener(SceneManagerEvent.SCENE_INITED,again);\n            try\n            {\n               script.init();\n            }\n            catch(e2:Error)\n            {\n               trace(\"scene script \" + file + \": \" + e2.message);\n               flash.utils.setTimeout(function():void { throw e2; },1);\n            }\n         };\n         SceneManager.getInstance().addEventListener(SceneManagerEvent.SCENE_INITED,again);\n      }\n\n      private function onInteractInited(param1:InteractEvent) : void"
-   ],
-   [
-    "      private var _waitDownloadQuene:Array = [];\n",
-    "      private var _waitDownloadQuene:Array = [];\n\n      // REVIVAL: the scene scripts left out (not ready in 8 s, or their init threw): disposed with the\n      // scene's others when it is left, so that their listeners and timers do not pile up.\n      private var _leftOutExts:Array = [];\n"
-   ],
-   [
-    "            trace(\"scene script \" + file + \": not ready in 8 s; left out\");\n            self._initingInteract.removeEventListener(InteractEvent.INITED,self.onInteractInited);\n            self._initingInteract = null;\n            if(self._waitInitQuene.length > 0)\n            {\n               self.initNextInteract();\n            }\n            else\n            {\n               self.leaveOut(file);\n            }",
-    "            trace(\"scene script \" + file + \": not ready in 8 s; left out\");\n            self._initingInteract.removeEventListener(InteractEvent.INITED,self.onInteractInited);\n            self._leftOutExts.push(self._initingInteract);\n            self._initingInteract = null;\n            // out of the count first, or the scene's last check (all the scripts in) never matches\n            self.forget(file);\n            if(self._waitInitQuene.length > 0)\n            {\n               self.initNextInteract();\n            }\n            else\n            {\n               self.checkAllInited();\n            }"
-   ],
-   [
-    "      private function leaveOut(file:String) : void\n      {\n         var i:int = 0;\n         while(this._waitDownloadQuene != null && i < this._waitDownloadQuene.length)\n         {\n            if(InteractExtInfo(this._waitDownloadQuene[i]).file == file)\n            {\n               this._waitDownloadQuene.splice(i,1);\n               break;\n            }\n            i++;\n         }\n         if(this._initingInteract == null && this._waitInitQuene.length == 0 && this._waitDownloadQuene != null && this._waitDownloadQuene.length == this._curSceneExts.length)\n         {\n            this.onAllInteractInited();\n         }\n      }",
-    "      private function leaveOut(file:String) : void\n      {\n         this.forget(file);\n         this.checkAllInited();\n      }\n\n      /** Takes a script left out off the list the scene waits for. */\n      private function forget(file:String) : void\n      {\n         var i:int = 0;\n         while(this._waitDownloadQuene != null && i < this._waitDownloadQuene.length)\n         {\n            if(InteractExtInfo(this._waitDownloadQuene[i]).file == file)\n            {\n               this._waitDownloadQuene.splice(i,1);\n               break;\n            }\n            i++;\n         }\n      }\n\n      private function checkAllInited() : void\n      {\n         if(this._initingInteract == null && this._waitInitQuene.length == 0 && this._waitDownloadQuene != null && this._waitDownloadQuene.length == this._curSceneExts.length)\n         {\n            this.onAllInteractInited();\n         }\n      }"
-   ],
-   [
-    "            if(this._initingInteract !== failed)\n            {\n               return;\n            }\n            this._initingInteract = null;\n            if(this._waitInitQuene.length > 0)\n            {\n               this.initNextInteract();\n            }\n            else\n            {\n               this.leaveOut(_loc2_.file);\n            }\n            return;",
-    "            if(this._initingInteract !== failed)\n            {\n               return;\n            }\n            this._leftOutExts.push(failed);\n            this._initingInteract = null;\n            this.forget(_loc2_.file);\n            if(this._waitInitQuene.length > 0)\n            {\n               this.initNextInteract();\n            }\n            else\n            {\n               this.checkAllInited();\n            }\n            return;"
-   ],
-   [
-    "            _loc1_.dispose();\n         }\n         this._curSceneExts = [];\n      }",
-    "            _loc1_.dispose();\n         }\n         this._curSceneExts = [];\n         for each(_loc1_ in this._leftOutExts)\n         {\n            try\n            {\n               _loc1_.dispose();\n            }\n            catch(e:Error)\n            {\n            }\n         }\n         this._leftOutExts = [];\n      }"
-   ]
-  ],
-  "import": [
-   "mmo.revival.ConfigCompat",
-   "flash.utils.setTimeout"
-  ]
- },
- {
-  "module": "newactivity",
-  "class": "mmo.newactivity.xml.NewActivityConfigReader",
-  "why": "the activities of later years came in configuration files of their own (config/configinemergency, configselfblock) the 2014 client does not load: none; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path). The 2014 activities are those of the 2014 configuration (mmo.config.DocClass newactivityconfig, newactivitysceneobjectconfig); ConfigReader.isTesting is later (the live test switch): off (an activity could not be opened from its thing in the scene)",
-  "replace": [
-   [
-    "         var _loc2_:Class = getDefinitionByName(\"mmo.configinemergency.DocClass\") as Class;\n         return new XML(_loc2_[param1]);",
-    "         var _loc2_:Class = null;\n         try\n         {\n            _loc2_ = getDefinitionByName(\"mmo.configinemergency.DocClass\") as Class;\n            return new XML(_loc2_[param1]);\n         }\n         catch(e:Error)\n         {\n         }\n         return new XML(\"<config/>\");"
-   ],
-   [
-    "         var _loc1_:Class = getDefinitionByName(\"mmo.configselfblock.DocClass\") as Class;\n         this._allBlockedActivityMap = _loc1_[\"selfBlockActJsonObj\"];",
-    "         this._allBlockedActivityMap = {};\n         try\n         {\n            var _loc1_:Class = getDefinitionByName(\"mmo.configselfblock.DocClass\") as Class;\n            this._allBlockedActivityMap = _loc1_[\"selfBlockActJsonObj\"] || {};\n         }\n         catch(e:Error)\n         {\n         }"
-   ],
-   [
-    "BootLoader.checkXmlIsShow(",
-    "ConfigCompat.checkXmlIsShow("
-   ],
-   [
-    "   import mmo.play.BootLoader;\n",
-    ""
-   ],
-   [
-    "if(Boolean(ConfigReader.isTesting) && this._onlineState.hasOwnProperty(param1))",
-    "if(false && this._onlineState.hasOwnProperty(param1))"
-   ]
-  ],
-  "import": [
-   "mmo.revival.ConfigCompat"
-  ]
- },
- {
-  "module": "newactivity",
-  "class": "mmo.newactivity.control.NewActivityControl",
-  "why": "the 2014 ConfigReader has no hasFilterActs (a later switch that held activities back while some were filtered): the activities load as they did in 2014",
-  "replace": [
-   [
-    "ConfigReader.instance.hasFilterActs",
-    "ConfigCompat.hasFilterActs()"
-   ]
-  ],
-  "import": [
-   "mmo.revival.ConfigCompat"
-  ]
- },
- {
-  "module": "newactivity",
-  "class": "mmo.newactivity.control.command.NewActivityLoadSceneActivityCommand",
-  "why": "the 2014 ConfigReader has no hasFilterActs (a later switch that held activities back while some were filtered): the activities load as they did in 2014",
-  "replace": [
-   [
-    "Boolean(ConfigReader.instance.hasFilterActs)",
-    "ConfigCompat.hasFilterActs()"
-   ]
-  ],
-  "import": [
-   "mmo.revival.ConfigCompat"
-  ]
- },
- {
-  "module": "newactivity",
-  "class": "mx.collections.ListCollectionView",
-  "why": "the Flex collection the module's own code does not use; its decompiled code has jumps that do not compile",
-  "drop": true,
-  "replace": []
- },
- {
-  "module": "newactivity",
-  "class": "mx.collections.ArrayCollection",
-  "why": "the Flex collection the module's own code does not use; its decompiled code has jumps that do not compile",
-  "drop": true,
-  "replace": []
- },
- {
-  "module": "newactivity",
-  "class": "com.as3xls.*",
-  "why": "a spreadsheet library the module's own code does not use; it needs the Flex collections left out",
-  "drop": true,
-  "replace": []
- },
- {
-  "module": "newactivity",
-  "class": "mmo.newactivity.versionoverview.VersionActs2Excel",
-  "why": "the developers' export of a version's activities to a spreadsheet (it needs the spreadsheet library left out)",
-  "drop": true,
-  "replace": []
- },
- {
-  "module": "newactivity",
-  "class": "mmo.newactivity.versionoverview.VersionOverViewMainPanel",
-  "why": "the developers' export of a version's activities to a spreadsheet is left out",
-  "replace": [
-   [
-    "new VersionActs2Excel().act2excel(_currentVersion,_loc1_);",
-    "// (the export to a spreadsheet is left out)"
-   ],
-   [
-    "new VersionActs2Excel().undoAct2Excel(_loc1_);",
-    "// (the export to a spreadsheet is left out)"
-   ]
-  ]
- },
- {
-  "module": "npc",
-  "class": "mmo.npcservice.npc.NpcViewLoader",
-  "why": "a talk can name an expression its NPC's talk picture does not have (52 of the 2012–2014 quest talks do, in the live files too: the live game threw resourceReflectError and showed no picture): the NPC's first expression is shown; the default figure's (npcview/npc0, for an NPC without a picture) has expressions 1–5 only",
-  "replace": [
-   [
-    "         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            var _loc2_:Class = domain.getDefinition(className) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },className,function(param1:IOErrorEvent):*\n         {\n            onIOIconError(npcIdReal,iconId,domain,callback,thisObj);\n         },null,ResPriority.NORMAL,true,domain);",
-    "         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            // REVIVAL: a talk can name an expression its NPC's picture lacks (52 of the quest talks\n            // of 2012–2014 do, in the live files too): the NPC's first expression is shown\n            var cls:String = domain.hasDefinition(className) ? className : NPC_ICON_CLASS_PREFIX + npcIdReal.toString() + \"_1\";\n            if(!domain.hasDefinition(cls))\n            {\n               return;\n            }\n            var _loc2_:Class = domain.getDefinition(cls) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },\"\",function(param1:IOErrorEvent):*\n         {\n            onIOIconError(npcIdReal,iconId,domain,callback,thisObj);\n         },null,ResPriority.NORMAL,true,domain);"
-   ],
-   [
-    "         className = DEFAULT_NPC_ICON_CLASS_PREFIX + iconId.toString();\n         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            var _loc2_:Class = domain.getDefinition(className) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },className,null,null,ResPriority.NORMAL,true,domain);",
-    "         className = DEFAULT_NPC_ICON_CLASS_PREFIX + iconId.toString();\n         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            // REVIVAL: the default figure (npcview/npc0) has expressions 1–5 only\n            var cls:String = domain.hasDefinition(className) ? className : DEFAULT_NPC_ICON_CLASS_PREFIX + \"1\";\n            var _loc2_:Class = domain.getDefinition(cls) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },\"\",null,null,ResPriority.NORMAL,true,domain);"
-   ]
-  ]
- },
- {
-  "module": "battle",
-  "class": "mmo.battle.catchpanel.CatchCard",
-  "why": "the catch panel's card draws the caught 精灵's 星神 slots (a system of 2017 and later) through the 星神 service, whose pictures were never loaded: it stopped the panel (LoadResUtil: domain 不能为 null), and the battle with it. A 精灵 caught in 2012–2014 has no 星神 slots (the server sends none, an empty sgs): the card leaves that part empty",
-  "replace": [
-   [
-    "      private function setStargod(param1:String) : void\n      {\n         var _loc2_:IStarGodService = ServiceContainer.getService(IStarGodService) as IStarGodService;",
-    "      private function setStargod(param1:String) : void\n      {\n         if(param1 == null || param1 == \"\")\n         {\n            return;\n         }\n         var _loc2_:IStarGodService = ServiceContainer.getService(IStarGodService) as IStarGodService;"
-   ]
-  ]
- },
- {
-  "module": "petcollectionv4",
-  "class": "mmo.petcollectionv4.model.Pcv4Model",
-  "why": "the 精灵图鉴 (a later module: the 2014 petcollection is lost) lists its hot 精灵 and its 超能 精灵 by race; those of later years are not in the 2012–2015 pet dictionary (getDataItemByRaceId answers null) and the panel stopped on them (#1009 in Pcv4Behalf.valueFromDicItem): they are left out",
-  "replace": [
-   [
-    "            dicItemsHotPet.unshift(this._petDicSvc.getDataItemByRaceId(hotPetRaceId));\n",
-    "            // REVIVAL: a 精灵 of later years is not in the 2012–2015 pet dictionary\n            if(this._petDicSvc.getDataItemByRaceId(hotPetRaceId) != null)\n            {\n               dicItemsHotPet.unshift(this._petDicSvc.getDataItemByRaceId(hotPetRaceId));\n            }\n"
-   ],
-   [
-    "            _psychicsBehalves.push(Pcv4Behalf.valueFromDicItem(_petDicSvc.getDataItemByRaceId(param1.raceId)).setGimmick(param1.tag));\n",
-    "            // REVIVAL: the 超能 精灵 of later years are not in the 2012–2015 pet dictionary\n            if(_petDicSvc.getDataItemByRaceId(param1.raceId) != null)\n            {\n               _psychicsBehalves.push(Pcv4Behalf.valueFromDicItem(_petDicSvc.getDataItemByRaceId(param1.raceId)).setGimmick(param1.tag));\n            }\n"
-   ]
-  ]
- }
+  {
+    "module": "map",
+    "class": "mmo.map.componet.CommonMapSp",
+    "why": "the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw); its bar of common places (later) gives way to the bar of the world map of January 2013, the nearest surviving picture of it (mmo.revival.MapPlaces2014)",
+    "replace": [
+      [
+        "            if(_loc5_ == null)\n            {\n               throw new Error(\"Can not find desc of scene name: \\\"\" + _loc4_ + \"\\\"\");\n            }",
+        "            if(_loc5_ == null)\n            {\n               _loc2_.visible = false;\n               continue;\n            }"
+      ],
+      [
+        "         this.showTouXiang();\n         this.addChild(this._res);\n",
+        "         this.addChild(this._res);\n         MapPlaces2014.bar2013(this,this._res,MapServiceUtil.jumpScene);\n         this.showTouXiang();\n"
+      ],
+      [
+        "            if(_loc2_ == _loc4_)\n            {\n               _loc3_.addChild(this._tx);\n            }\n         }\n",
+        "            if(_loc2_ == _loc4_)\n            {\n               _loc3_.addChild(this._tx);\n            }\n         }\n         MapPlaces2014.markHere(this._tx,_loc2_ || _loc1_);\n"
+      ]
+    ],
+    "import": [
+      "mmo.revival.MapPlaces2014"
+    ]
+  },
+  {
+    "module": "map",
+    "class": "mmo.map.areamap.AreaMapBase",
+    "why": "the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw), and so are their names (mmo.revival.MapPlaces2014.hideNamesOf: the area's picture holds them apart from the places)",
+    "replace": [
+      [
+        "            if(_loc3_ != null)\n            {\n               TipsManager.getInstance().addTips(param1,_loc3_);\n            }",
+        "            if(_loc3_ != null)\n            {\n               TipsManager.getInstance().addTips(param1,_loc3_);\n            }\n            else\n            {\n               param1.visible = false;\n            }"
+      ],
+      [
+        "            this.addTips(_loc1_);\n         }\n      }",
+        "            this.addTips(_loc1_);\n         }\n         MapPlaces2014.hideNamesOf(this._arrArea,this._areaMaps,this._areaMaps);\n      }"
+      ],
+      [
+        "         this.refreshSceneIconName(MapServiceConfig.isShowAreaName);\n      }",
+        "         this.refreshSceneIconName(MapServiceConfig.isShowAreaName);\n         if(this._arrArea != null)\n         {\n            MapPlaces2014.hideNamesOf(this._arrArea,this._areaMaps,this._areaMaps);\n         }\n      }"
+      ]
+    ],
+    "import": [
+      "mmo.revival.MapPlaces2014"
+    ]
+  },
+  {
+    "module": "map",
+    "class": "mmo.map.search.SceneSearchPanel",
+    "why": "a weekly scene the 2014 configuration does not know shows by its name (the live map threw)",
+    "replace": [
+      [
+        "               if(_loc10_ == null)\n               {\n                  throw new Error(\"Can not find config at config.xml, the scene name is \" + _loc9_);\n               }\n               _loc8_ = _loc10_.desc;",
+        "               _loc8_ = _loc10_ != null ? _loc10_.desc : _loc9_;"
+      ],
+      [
+        "_loc8_ = SceneMatchData.instance.findSceneObjConfig(_loc9_).desc;",
+        "_loc8_ = SceneMatchData.instance.findSceneObjConfig(_loc9_) != null ? SceneMatchData.instance.findSceneObjConfig(_loc9_).desc : _loc9_;"
+      ]
+    ]
+  },
+  {
+    "module": "map",
+    "class": "mmo.map.componet.AreaModuleSp",
+    "why": "a type the decompiler lost (the icons are SimpleButtons); the areas of later years (no place of them is in the 2014 configuration or of 2015: tools/gen_maptips2015.py leaves them out of the tips) are hidden with their names (mmo.revival.MapPlaces2014.hideNamesOf)",
+    "replace": [
+      [
+        "if(this._icons.indexOf(_loc3_) < 0)",
+        "if(this._icons.indexOf(_loc3_ as SimpleButton) < 0)"
+      ],
+      [
+        "this._icons.push(_loc3_);",
+        "this._icons.push(_loc3_ as SimpleButton);"
+      ],
+      [
+        "               else if(_loc3_.name.indexOf(MapServiceConfig.AREA_NAME_PREFIX) != -1)\n               {\n",
+        "               else if(_loc3_.name.indexOf(MapServiceConfig.AREA_NAME_PREFIX) != -1)\n               {\n                  _loc3_.visible = TipsResourceReader.instance.getScenesInArea(_loc3_.name) != null;\n"
+      ],
+      [
+        "         this._hotIconGroupSp.setShowHotIcon(param1);\n      }",
+        "         this._hotIconGroupSp.setShowHotIcon(param1);\n         MapPlaces2014.hideNamesOf(this._icons,this._areaNameSp,this._res);\n      }"
+      ]
+    ],
+    "import": [
+      "mmo.revival.MapPlaces2014"
+    ]
+  },
+  {
+    "module": "map",
+    "class": "mmo.map.componet.RecentScenesPanel",
+    "why": "the recent places the live loader's ConfigReader keeps are kept by mmo.revival.ConfigCompat (the 2014 ConfigReader has none)",
+    "replace": [
+      [
+        "ConfigReader.SHOW_RECENT_PLACES_NUM",
+        "ConfigCompat.SHOW_RECENT_PLACES_NUM"
+      ],
+      [
+        "ConfigReader.instance.historyScenes",
+        "ConfigCompat.historyScenes"
+      ]
+    ],
+    "import": [
+      "mmo.revival.ConfigCompat"
+    ]
+  },
+  {
+    "module": "map",
+    "class": "mmo.map.gamma.GammaManager",
+    "why": "the 2014 ConfigReader has no isTesting (not a test server)",
+    "replace": [
+      [
+        "if(ConfigReader.isTesting)",
+        "if(false)"
+      ]
+    ]
+  },
+  {
+    "module": "map",
+    "class": "mmo.map.gamma.view.GammaMainPanel",
+    "why": "the 2014 ConfigReader has no getSceneResClass (mmo.revival.ConfigCompat)",
+    "replace": [
+      [
+        "ConfigReader.instance.getSceneResClass(",
+        "ConfigCompat.getSceneResClass("
+      ]
+    ],
+    "import": [
+      "mmo.revival.ConfigCompat"
+    ]
+  },
+  {
+    "module": "map",
+    "class": "mmo.map.tips.TipsResourceReader",
+    "why": "the 2014 configuration library has no tipsresource (every tip of the map was an empty panel and no area knew its places): the tips and areas of 2012–2015 (mmo.revival.MapTips2015, tools/gen_maptips2015.py)",
+    "replace": [
+      [
+        "this._tipsResourceXml = new XML(_loc1_[\"tipsresource\"]);",
+        "this._tipsResourceXml = new XML(MapTips2015.TEXT);"
+      ]
+    ],
+    "import": [
+      "mmo.revival.MapTips2015"
+    ]
+  },
+  {
+    "module": "map",
+    "class": "mmo.map.componet.WeeklySceneIcon",
+    "why": "a place an area adds to its picture (光明坛 in 召唤师大陆) loads its icon into the map's own domain: the live loader's SceneDomain.domain, which it named, is an empty shell in the 2014 client (it threw, and the area did not open)",
+    "replace": [
+      [
+        "},SceneDomain.domain.app(),false);",
+        "},MapServiceUtil.resDomain,false);"
+      ]
+    ]
+  },
+  {
+    "module": "map",
+    "class": "mmo.map.search.SceneMatchData",
+    "why": "the namespace the decompiler lost; the pet dictionary (a later service whose data library the 2014 client lacks) is left out, so the map's pet search lists none",
+    "replace": [
+      [
+        "Translator.simplized(",
+        "Translator.translator_internal::simplized("
+      ],
+      [
+        "this._dicticonartService = ServiceContainer.getService(IPetDictionaryDataService) as IPetDictionaryDataService;",
+        "try\n         {\n            this._dicticonartService = ServiceContainer.getService(IPetDictionaryDataService) as IPetDictionaryDataService;\n         }\n         catch(e:Error)\n         {\n            this._dicticonartService = null;\n         }"
+      ],
+      [
+        "var _loc2_:Object = this._dicticonartService.getAllDatas();",
+        "var _loc2_:Object = this._dicticonartService != null ? this._dicticonartService.getAllDatas() : {};"
+      ]
+    ],
+    "import": [
+      "mmo.region.translator_internal"
+    ]
+  },
+  {
+    "module": "map",
+    "class": "mmo.map.search.SearchPanelBase",
+    "why": "a constant set in the constructor, which the compiler refuses as decompiled",
+    "replace": [
+      [
+        "private const START_TIPS_TEXT:String;",
+        "private var START_TIPS_TEXT:String;"
+      ]
+    ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.service.BattleService",
+    "why": "the H5 battle player of later years is not there; the 2014 ConfigReader has no isBattleH5Movie (sealed: the write threw and the service stopped); a wild 精灵 is fought without the client's checks of the formation, which the revival's server does not keep (it fights with the player's first 精灵)",
+    "replace": [
+      [
+        "         ConfigReader.instance.isBattleH5Movie = param1;\n",
+        "         // REVIVAL: no H5 battle player in 2014 (ConfigReader.isBattleH5Movie is later).\n"
+      ],
+      [
+        "      public function fightWithWildPet(param1:int, param2:int) : void\n      {\n         if(!this.checkCanFight())\n         {",
+        "      public function fightWithWildPet(param1:int, param2:int) : void\n      {\n         // REVIVAL: the server fights with the player's first 精灵 (the revival's server keeps no\n         // 2014 formation): the client's checks of the formation (战术) and of the anti-addiction\n         // time are left out; only a battle already running stops another.\n         if(this._isFighting)\n         {"
+      ]
+    ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.entity.BattleBase",
+    "why": "the battle is played by the Flash battle player only (the H5 one and ConfigReader.isBattleH5Movie, isTesting are later)",
+    "replace": [
+      [
+        "(ConfigReader.instance.isBattleH5Movie ? PlayBattleH5Command : PlayBattleCommand)",
+        "PlayBattleCommand"
+      ],
+      [
+        "(ConfigReader.instance.isBattleH5Movie ? PlayBattleH5Command : PlayBattleFlowCommand)",
+        "PlayBattleFlowCommand"
+      ],
+      [
+        "return Boolean(ConfigReader.isTesting) && Boolean(_loc1_);",
+        "return false;"
+      ]
+    ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.command.playbattle.StartBattleFlowCommand",
+    "why": "the twice-as-fast battle uses twice the 2014 battle frame rate (ConfigReader.vipBattleFrameRate is later)",
+    "replace": [
+      [
+        "ConfigReader.instance.vipBattleFrameRate",
+        "ConfigReader.instance.battleFrameRate * 2"
+      ]
+    ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.ui.BattleUI",
+    "why": "the twice-as-fast battle uses twice the 2014 battle frame rate (ConfigReader.vipBattleFrameRate is later)",
+    "replace": [
+      [
+        "ConfigReader.instance.vipBattleFrameRate",
+        "ConfigReader.instance.battleFrameRate * 2"
+      ]
+    ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.command.playbattle.DownloadLoadingStyleCommand",
+    "why": "the loading screen of the battle is the 2014 loader's (LoadingSpriteType.BATTLE); the chosen loading styles of later years and LoadingSpriteType.getBattleLoadingStyleSprite are later",
+    "replace": [
+      [
+        "         this._loadingStyleSvc.loadStyleRes(styleIds,function(param1:Sprite):void\n         {\n            var _loc2_:ILoadingSprite = LoadingSpriteType.getBattleLoadingStyleSprite(param1,!BattleUserInfoCarrier.isDefault());\n            var _loc3_:BattleLoadingStyleSpriteBySpecCtrl = _loc2_ as BattleLoadingStyleSpriteBySpecCtrl;\n            if(_loc3_ != null && BattleBridge.isLoadingProgressHandled())\n            {\n               _loc3_.setLoadingProgressHandler(BattleBridge.setLoadingProgress);\n            }\n            BattleContentUtil.setContentProperty(self._content,BattleContentUtil.PN_LOADING_STYLE,_loc2_);\n            self.tryFinishCommand();\n         },BattleContentUtil.getContentProperty(this._content,BattleContentUtil.PN_DOMAIN));",
+        "         var _loc2_:ILoadingSprite = LoadingSpriteType.getLoadingSprite(LoadingSpriteType.BATTLE,null);\n         BattleContentUtil.setContentProperty(self._content,BattleContentUtil.PN_LOADING_STYLE,_loc2_);\n         self.tryFinishCommand();"
+      ]
+    ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.command.playbattle.RealDownloadCommand",
+    "why": "the 2014 loading screen has no places for the players' figures (ILoadingSprite.mainRes is later), and no battle figure of 2014 is a Spine file (.aqz: SpineLoader, Promise); a file that fails falls back on its default (the live module skipped that when the loader has version data, as the 2014 loader always has); a lost buff picture or unique skill movie is left out instead of stopping the battle",
+    "replace": [
+      [
+        "         this._loader.LoadC(this._downloadList,_loc3_,false,LOADING_MSG);\n         this.addPlayerAvatar();\n",
+        "         this._loader.LoadC(this._downloadList,_loc3_,false,LOADING_MSG);\n"
+      ],
+      [
+        "         var e:CustomLoaderEvent = param1;\n         var ps:Array = this._downloadList.filter(function(param1:*, param2:int, param3:Array):Boolean\n         {\n            return \"type\" in param1 && param1.type == FileType.AQZ;\n         }).map(function(param1:*, param2:int, param3:Array):Promise\n         {\n            return SpineLoader.load(String(param1.url).replace(\".\" + FileType.AQZ,\"\"));\n         });\n         Promise.all(ps).then(function(param1:Array):void\n         {\n            _downloadCompleteFlag = true;\n            preparePetIcons();\n         });",
+        "         this._downloadCompleteFlag = true;\n         this.preparePetIcons();"
+      ],
+      [
+        "         if(VersManager.version.length > 0)\n         {\n            this.onLoadDefaultComplete(null);\n            return;\n         }\n",
+        "         // REVIVAL: the 2014 loader always has version data (VersManager.version): a file that\n         // fails still falls back on its default, as in the live client.\n"
+      ],
+      [
+        "            this._error2Need2Notify.push(\"缺少战斗特效资源【\" + param1.file + \"】\");\n         }\n         else\n         {",
+        "            this._error2Need2Notify.push(\"缺少战斗特效资源【\" + param1.file + \"】\");\n         }\n         else if(param1.file.indexOf(\"battlebuffer/\") != -1 || param1.file.indexOf(\"battlemovie/\") != -1)\n         {\n            // REVIVAL: a buff's picture or a unique skill's movie that is lost is left out; the battle goes on.\n            this._error2Need2Notify.push(\"缺少战斗资源【\" + param1.file + \"】\");\n         }\n         else\n         {"
+      ]
+    ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.ui.BattleMessageUI",
+    "why": "the battle's lines are shown in a text field (mmo.revival.BattleTextArea): fl.controls.TextArea is in no library of the client",
+    "replace": [
+      [
+        "   import fl.controls.TextArea;\n",
+        "   import mmo.revival.BattleTextArea;\n"
+      ],
+      [
+        "private var _txtArea:TextArea;",
+        "private var _txtArea:BattleTextArea;"
+      ],
+      [
+        "this._txtArea = new TextArea();",
+        "this._txtArea = new BattleTextArea();"
+      ]
+    ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.avatar.BattleAvatar",
+    "why": "Cubic of com.greensock is not in the 2014 libraries: the slide back eases with Quad",
+    "replace": [
+      [
+        "\"ease\":Cubic.easeOut,",
+        "\"ease\":Quad.easeOut,"
+      ],
+      [
+        "   import com.greensock.easing.Cubic;\n",
+        "   import com.greensock.easing.Quad;\n"
+      ]
+    ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.util.BattleActionCacheSupport",
+    "why": "the key of a fighter's cached figure is made without JSON (not in the 2014 player's API)",
+    "replace": [
+      [
+        "return JSON.stringify([param1,param2,param3]);",
+        "return [param1,param2,param3].join(\"|\");"
+      ]
+    ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.command.playbattle.DownloadBackgroundCommand",
+    "why": "the battles have the 2014 backgrounds (battlebg/), not the chosen backgrounds of later years; a scene's own background only when the 2014 manifest has it (the live list names scenes that got one later)",
+    "replace": [
+      [
+        "         var _loc6_:int = this.selectBackground(_loc4_,_loc5_);\n         _loc3_.push(NEW_BACKGROUND_FILE_PREFIX + \"_\" + _loc6_);\n         BattleContentUtil.setContentProperty(param1,BattleContentUtil.BACKGROUND,_loc6_);\n",
+        "         // REVIVAL: the battle backgrounds a player chooses (battlebackground/bg_<n>) are later;\n         // the 2014 battles have the 2014 background of the scene (battlebg/), or the default one.\n         BattleContentUtil.setContentProperty(param1,BattleContentUtil.BACKGROUND,0);\n"
+      ],
+      [
+        "         if(_loc2_.backgroundScenes.indexOf(_loc7_) != -1)",
+        "         if(_loc2_.backgroundScenes.indexOf(_loc7_) != -1 && VersManager.versionMap[BACKGROUND_FILE_PREFIX + _loc7_] != null)"
+      ]
+    ],
+    "import": [
+      "mmo.loader.scheduler.VersManager"
+    ]
+  },
+  {
+    "module": "weekly",
+    "class": "mmo.weekly.WeeklyService",
+    "why": "the live 周刊 opens the catalog \"weekly\" of the later configuration; the 2014 configuration (config.swf?140929) names each issue (weekly0 … weekly127) and its newest in <weekly>, so the newest 2014 issue is opened (奥奇快报第127期, its pages of 29 September 2014)",
+    "replace": [
+      [
+        "         param1.showCatalog(this.WeeklyKey,this._pageNum);",
+        "         param1.showCatalog(ConfigReader.instance.weekly,this._pageNum);"
+      ]
+    ]
+  },
+  {
+    "module": "aoqiguide",
+    "class": "mmo.aoqiguide.AoqiGuideService",
+    "why": "the live service's showMainPanel is empty (the later game dropped the 奥奇指引 panel); the 2014 star at the right of the scene opened it: it opens the manager's main panel again (aoqiguide/aoqiguidepanel_res, a file of November 2013)",
+    "replace": [
+      [
+        "      public function showMainPanel() : void\n      {\n      }",
+        "      public function showMainPanel() : void\n      {\n         AoqiGuideManager.instance.showMainPanel();\n      }"
+      ]
+    ]
+  },
+  {
+    "module": "housefurniture",
+    "class": "mmo.housefurniture.HouseFurnitureService",
+    "why": "the house scene asks this service for the house's class before its init has run (the 2014 table has no such service to start it): its configuration is made when first needed",
+    "replace": [
+      [
+        "      public function getSceneClass(param1:String, param2:Object = null) : Class\n      {\n",
+        "      public function getSceneClass(param1:String, param2:Object = null) : Class\n      {\n         if(this._config == null)\n         {\n            this._config = new HouseFurnitureConfig();\n         }\n"
+      ]
+    ]
+  },
+  {
+    "module": "npc",
+    "class": "mmo.npcservice.config.NpcConfigLoader",
+    "why": "the 2014 configuration's NpcConfig has no npcRealIdMap (a later table of NPCs drawn by another NPC's picture): it is read only when there, else every NPC is drawn by its own picture",
+    "replace": [
+      [
+        "         this._npcRealIdMap = _loc2_.npcRealIdMap;",
+        "         this._npcRealIdMap = \"npcRealIdMap\" in _loc2_ ? _loc2_[\"npcRealIdMap\"] : {};"
+      ]
+    ]
+  },
+  {
+    "module": "npc",
+    "class": "mmo.npcservice.barrage.module.TaskBarrageTextFilter",
+    "why": "the decompiled constant is set in the constructor, which the compiler refuses: a variable",
+    "replace": [
+      [
+        "      private const filterFunc:Array;",
+        "      private var filterFunc:Array;"
+      ]
+    ]
+  },
+  {
+    "module": "interact",
+    "class": "mmo.interact.service.InteractService",
+    "why": "the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it). A script of the login's list that stops for want of a scene (a later copy that puts its object into the scene, where there is none yet at login) is started again with the first scene. A script left out (not ready in 8 seconds, or its init threw) is taken off the list the scene waits for at once, even while other scripts are still queued (it stayed on it, and the scene's ALL_INTERACT_INITED never came), and it is disposed with the scene's others when the scene is left (its listeners and timers piled up with every scene). A script of the scene before whose file came after the player had left it is dropped (it stopped the new scene's scripts with Error #1009)",
+    "replace": [
+      [
+        "         if(!ConfigReader.instance.hasFilterActs)\n",
+        "         if(!ConfigCompat.hasFilterActs())\n"
+      ],
+      [
+        "BootLoader.checkXmlIsShow(",
+        "ConfigCompat.checkXmlIsShow("
+      ],
+      [
+        "   import mmo.play.BootLoader;\n",
+        ""
+      ],
+      [
+        "      private function onInteractResError(param1:IOErrorEvent) : void\n      {\n         throw new Error(param1.toString());\n      }",
+        "      private function onInteractResError(param1:IOErrorEvent) : void\n      {\n         // REVIVAL: a scene script whose file is lost is left out (it threw, and the scene's load\n         // waited for it for ever): the others go on.\n         this.leaveOut(param1.text);\n      }\n\n      private function leaveOut(file:String) : void\n      {\n         var i:int = 0;\n         while(this._waitDownloadQuene != null && i < this._waitDownloadQuene.length)\n         {\n            if(InteractExtInfo(this._waitDownloadQuene[i]).file == file)\n            {\n               this._waitDownloadQuene.splice(i,1);\n               break;\n            }\n            i++;\n         }\n         if(this._initingInteract == null && this._waitInitQuene.length == 0 && this._waitDownloadQuene != null && this._waitDownloadQuene.length == this._curSceneExts.length)\n         {\n            this.onAllInteractInited();\n         }\n      }"
+      ],
+      [
+        "         if(StringUtil.isNullOrEmpty(_loc3_))\n         {\n            if(_loc4_ == null)\n            {\n               this._initingInteract.addEventListener(InteractEvent.INITED,this.onInteractInited);\n               this._initingInteract.init();\n            }\n            else\n            {\n               ICacheableInteract(this._initingInteract).initFromAO(_loc4_);\n               this.onInteractInited(null);\n            }\n         }\n         else\n         {\n            ICacheableInteract(this._initingInteract).initFromAoWithParams(_loc4_,_loc3_);\n            this.onInteractInited(null);\n         }\n",
+        "         // REVIVAL: a scene script that stops on an error (what it needs of the lost 2014 client or\n         // server) is left out; the others go on. One that said it was ready before it stopped is\n         // already in, and the service has gone on (INITED ran).\n         var failed:IInteract = this._initingInteract;\n         try\n         {\n            if(StringUtil.isNullOrEmpty(_loc3_))\n            {\n               if(_loc4_ == null)\n               {\n                  failed.addEventListener(InteractEvent.INITED,this.onInteractInited);\n                  failed.init();\n                  return;\n               }\n               ICacheableInteract(failed).initFromAO(_loc4_);\n            }\n            else\n            {\n               ICacheableInteract(failed).initFromAoWithParams(_loc4_,_loc3_);\n            }\n         }\n         catch(e:Error)\n         {\n            failed.removeEventListener(InteractEvent.INITED,this.onInteractInited);\n            if(_loc5_ >= 0 && this._initingInteract === failed && SceneManager.getInstance().loadedSceneInfo.scene == null)\n            {\n               // A script of the login's list (a later copy where the 2014 one is lost) that puts\n               // its object into the scene: there is no scene yet at login, so it is started again\n               // with the first scene, and counted in now.\n               trace(\"scene script \" + _loc2_.file + \": started again with the first scene (\" + e.message + \")\");\n               this.startWithScene(failed,_loc2_.file);\n               this.onInteractInited(null);\n               return;\n            }\n            trace(\"scene script \" + _loc2_.file + \": \" + e.message);\n            // thrown again on its own, for the player's log to show where it stopped\n            flash.utils.setTimeout(function():void { throw e; },1);\n            if(this._initingInteract !== failed)\n            {\n               return;\n            }\n            this._initingInteract = null;\n            if(this._waitInitQuene.length > 0)\n            {\n               this.initNextInteract();\n            }\n            else\n            {\n               this.leaveOut(_loc2_.file);\n            }\n            return;\n         }\n         this.onInteractInited(null);\n"
+      ],
+      [
+        "         TimeOutMonitor.instance.addItem(_loc5_ >= 0 ? TimeOutKey.InitInteract_FirstExt : TimeOutKey.InitInteract_SceneExt,60000,_loc5_ >= 0 ? _loc5_ : _loc7_.indexOf(_loc2_));\n",
+        "         this.watchInit(this._initingInteract,_loc2_.file);\n"
+      ],
+      [
+        "      private function onInteractResError(param1:IOErrorEvent) : void\n",
+        "      // REVIVAL: a scene script still not ready after 8 seconds is left out (the scene goes on).\n      private function watchInit(script:Object, file:String) : void\n      {\n         var self:InteractService = this;\n         flash.utils.setTimeout(function():void\n         {\n            if(self._initingInteract !== script || script == null)\n            {\n               return;\n            }\n            trace(\"scene script \" + file + \": not ready in 8 s; left out\");\n            self._initingInteract.removeEventListener(InteractEvent.INITED,self.onInteractInited);\n            self._initingInteract = null;\n            if(self._waitInitQuene.length > 0)\n            {\n               self.initNextInteract();\n            }\n            else\n            {\n               self.leaveOut(file);\n            }\n         },8000);\n      }\n\n      private function onInteractResError(param1:IOErrorEvent) : void\n"
+      ],
+      [
+        "         this.watchInit(this._initingInteract,_loc2_.file);\n",
+        "         this.watchInit(this._initingInteract,_loc2_.file);\n         if(_loc5_ >= 0 && \"revivalFirstExt\" in Object(this._initingInteract))\n         {\n            Object(this._initingInteract)[\"revivalFirstExt\"] = true;\n         }\n"
+      ],
+      [
+        "   import flash.utils.getQualifiedClassName;\n",
+        "   import flash.utils.getQualifiedClassName;\n   import mmo.revival.ActivityInteract;\n"
+      ],
+      [
+        "               _loc3_ = InstanceUtil.getInstance(_loc1_.cls,ApplicationDomain.currentDomain) as IInteract;\n",
+        "               _loc3_ = ActivityInteract.wrap(InstanceUtil.getInstance(_loc1_.cls,ApplicationDomain.currentDomain));\n"
+      ],
+      [
+        "      private function onGetFirstExt(param1:IInteract) : void\n      {\n         param1.init();\n",
+        "      private function onGetFirstExt(script:*) : void\n      {\n         var param1:IInteract = ActivityInteract.wrap(script);\n         if(param1 != null)\n         {\n            param1.init();\n         }\n"
+      ],
+      [
+        "      private function onGetInteractRes(param1:IInteract) : void\n      {\n         this._waitInitQuene.push(param1);\n",
+        "      private function onGetInteractRes(script:*) : void\n      {\n         var param1:IInteract = ActivityInteract.wrap(script);\n         if(param1 == null)\n         {\n            return;\n         }\n         // REVIVAL: a script of the scene before, whose file came after the player had left it, is\n         // not this scene's (its class is not in this scene's list): dropped. It stopped\n         // initNextInteract (Error #1009) and held this scene's own scripts back.\n         if(this._cls2iExtInfo.getValue(getQualifiedClassName(param1 is ActivityInteract ? ActivityInteract(param1).activity : param1).replace(\"::\",\".\")) == null)\n         {\n            trace(\"scene script \" + getQualifiedClassName(script) + \": of the scene before; dropped\");\n            return;\n         }\n         this._waitInitQuene.push(param1);\n"
+      ],
+      [
+        "         var _loc1_:String = getQualifiedClassName(this._initingInteract).replace(\"::\",\".\");\n",
+        "         var _loc1_:String = getQualifiedClassName(this._initingInteract is ActivityInteract ? ActivityInteract(this._initingInteract).activity : this._initingInteract).replace(\"::\",\".\");\n"
+      ],
+      [
+        "      private function onInteractInited(param1:InteractEvent) : void",
+        "      // REVIVAL: a login script that stopped for want of a scene, started again with the first one.\n      private function startWithScene(script:IInteract, file:String) : void\n      {\n         var again:Function = function(ev:SceneManagerEvent):void\n         {\n            SceneManager.getInstance().removeEventListener(SceneManagerEvent.SCENE_INITED,again);\n            try\n            {\n               script.init();\n            }\n            catch(e2:Error)\n            {\n               trace(\"scene script \" + file + \": \" + e2.message);\n               flash.utils.setTimeout(function():void { throw e2; },1);\n            }\n         };\n         SceneManager.getInstance().addEventListener(SceneManagerEvent.SCENE_INITED,again);\n      }\n\n      private function onInteractInited(param1:InteractEvent) : void"
+      ],
+      [
+        "      private var _waitDownloadQuene:Array = [];\n",
+        "      private var _waitDownloadQuene:Array = [];\n\n      // REVIVAL: the scene scripts left out (not ready in 8 s, or their init threw): disposed with the\n      // scene's others when it is left, so that their listeners and timers do not pile up.\n      private var _leftOutExts:Array = [];\n"
+      ],
+      [
+        "            trace(\"scene script \" + file + \": not ready in 8 s; left out\");\n            self._initingInteract.removeEventListener(InteractEvent.INITED,self.onInteractInited);\n            self._initingInteract = null;\n            if(self._waitInitQuene.length > 0)\n            {\n               self.initNextInteract();\n            }\n            else\n            {\n               self.leaveOut(file);\n            }",
+        "            trace(\"scene script \" + file + \": not ready in 8 s; left out\");\n            self._initingInteract.removeEventListener(InteractEvent.INITED,self.onInteractInited);\n            self._leftOutExts.push(self._initingInteract);\n            self._initingInteract = null;\n            // out of the count first, or the scene's last check (all the scripts in) never matches\n            self.forget(file);\n            if(self._waitInitQuene.length > 0)\n            {\n               self.initNextInteract();\n            }\n            else\n            {\n               self.checkAllInited();\n            }"
+      ],
+      [
+        "      private function leaveOut(file:String) : void\n      {\n         var i:int = 0;\n         while(this._waitDownloadQuene != null && i < this._waitDownloadQuene.length)\n         {\n            if(InteractExtInfo(this._waitDownloadQuene[i]).file == file)\n            {\n               this._waitDownloadQuene.splice(i,1);\n               break;\n            }\n            i++;\n         }\n         if(this._initingInteract == null && this._waitInitQuene.length == 0 && this._waitDownloadQuene != null && this._waitDownloadQuene.length == this._curSceneExts.length)\n         {\n            this.onAllInteractInited();\n         }\n      }",
+        "      private function leaveOut(file:String) : void\n      {\n         this.forget(file);\n         this.checkAllInited();\n      }\n\n      /** Takes a script left out off the list the scene waits for. */\n      private function forget(file:String) : void\n      {\n         var i:int = 0;\n         while(this._waitDownloadQuene != null && i < this._waitDownloadQuene.length)\n         {\n            if(InteractExtInfo(this._waitDownloadQuene[i]).file == file)\n            {\n               this._waitDownloadQuene.splice(i,1);\n               break;\n            }\n            i++;\n         }\n      }\n\n      private function checkAllInited() : void\n      {\n         if(this._initingInteract == null && this._waitInitQuene.length == 0 && this._waitDownloadQuene != null && this._waitDownloadQuene.length == this._curSceneExts.length)\n         {\n            this.onAllInteractInited();\n         }\n      }"
+      ],
+      [
+        "            if(this._initingInteract !== failed)\n            {\n               return;\n            }\n            this._initingInteract = null;\n            if(this._waitInitQuene.length > 0)\n            {\n               this.initNextInteract();\n            }\n            else\n            {\n               this.leaveOut(_loc2_.file);\n            }\n            return;",
+        "            if(this._initingInteract !== failed)\n            {\n               return;\n            }\n            this._leftOutExts.push(failed);\n            this._initingInteract = null;\n            this.forget(_loc2_.file);\n            if(this._waitInitQuene.length > 0)\n            {\n               this.initNextInteract();\n            }\n            else\n            {\n               this.checkAllInited();\n            }\n            return;"
+      ],
+      [
+        "            _loc1_.dispose();\n         }\n         this._curSceneExts = [];\n      }",
+        "            _loc1_.dispose();\n         }\n         this._curSceneExts = [];\n         for each(_loc1_ in this._leftOutExts)\n         {\n            try\n            {\n               _loc1_.dispose();\n            }\n            catch(e:Error)\n            {\n            }\n         }\n         this._leftOutExts = [];\n      }"
+      ]
+    ],
+    "import": [
+      "mmo.revival.ConfigCompat",
+      "flash.utils.setTimeout"
+    ]
+  },
+  {
+    "module": "newactivity",
+    "class": "mmo.newactivity.xml.NewActivityConfigReader",
+    "why": "the activities of later years came in configuration files of their own (config/configinemergency, configselfblock) the 2014 client does not load: none; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path). The 2014 activities are those of the 2014 configuration (mmo.config.DocClass newactivityconfig, newactivitysceneobjectconfig); ConfigReader.isTesting is later (the live test switch): off (an activity could not be opened from its thing in the scene)",
+    "replace": [
+      [
+        "         var _loc2_:Class = getDefinitionByName(\"mmo.configinemergency.DocClass\") as Class;\n         return new XML(_loc2_[param1]);",
+        "         var _loc2_:Class = null;\n         try\n         {\n            _loc2_ = getDefinitionByName(\"mmo.configinemergency.DocClass\") as Class;\n            return new XML(_loc2_[param1]);\n         }\n         catch(e:Error)\n         {\n         }\n         return new XML(\"<config/>\");"
+      ],
+      [
+        "         var _loc1_:Class = getDefinitionByName(\"mmo.configselfblock.DocClass\") as Class;\n         this._allBlockedActivityMap = _loc1_[\"selfBlockActJsonObj\"];",
+        "         this._allBlockedActivityMap = {};\n         try\n         {\n            var _loc1_:Class = getDefinitionByName(\"mmo.configselfblock.DocClass\") as Class;\n            this._allBlockedActivityMap = _loc1_[\"selfBlockActJsonObj\"] || {};\n         }\n         catch(e:Error)\n         {\n         }"
+      ],
+      [
+        "BootLoader.checkXmlIsShow(",
+        "ConfigCompat.checkXmlIsShow("
+      ],
+      [
+        "   import mmo.play.BootLoader;\n",
+        ""
+      ],
+      [
+        "if(Boolean(ConfigReader.isTesting) && this._onlineState.hasOwnProperty(param1))",
+        "if(false && this._onlineState.hasOwnProperty(param1))"
+      ]
+    ],
+    "import": [
+      "mmo.revival.ConfigCompat"
+    ]
+  },
+  {
+    "module": "newactivity",
+    "class": "mmo.newactivity.control.NewActivityControl",
+    "why": "the 2014 ConfigReader has no hasFilterActs (a later switch that held activities back while some were filtered): the activities load as they did in 2014",
+    "replace": [
+      [
+        "ConfigReader.instance.hasFilterActs",
+        "ConfigCompat.hasFilterActs()"
+      ]
+    ],
+    "import": [
+      "mmo.revival.ConfigCompat"
+    ]
+  },
+  {
+    "module": "newactivity",
+    "class": "mmo.newactivity.control.command.NewActivityLoadSceneActivityCommand",
+    "why": "the 2014 ConfigReader has no hasFilterActs (a later switch that held activities back while some were filtered): the activities load as they did in 2014",
+    "replace": [
+      [
+        "Boolean(ConfigReader.instance.hasFilterActs)",
+        "ConfigCompat.hasFilterActs()"
+      ]
+    ],
+    "import": [
+      "mmo.revival.ConfigCompat"
+    ]
+  },
+  {
+    "module": "newactivity",
+    "class": "mx.collections.ListCollectionView",
+    "why": "the Flex collection the module's own code does not use; its decompiled code has jumps that do not compile",
+    "drop": true,
+    "replace": []
+  },
+  {
+    "module": "newactivity",
+    "class": "mx.collections.ArrayCollection",
+    "why": "the Flex collection the module's own code does not use; its decompiled code has jumps that do not compile",
+    "drop": true,
+    "replace": []
+  },
+  {
+    "module": "newactivity",
+    "class": "com.as3xls.*",
+    "why": "a spreadsheet library the module's own code does not use; it needs the Flex collections left out",
+    "drop": true,
+    "replace": []
+  },
+  {
+    "module": "newactivity",
+    "class": "mmo.newactivity.versionoverview.VersionActs2Excel",
+    "why": "the developers' export of a version's activities to a spreadsheet (it needs the spreadsheet library left out)",
+    "drop": true,
+    "replace": []
+  },
+  {
+    "module": "newactivity",
+    "class": "mmo.newactivity.versionoverview.VersionOverViewMainPanel",
+    "why": "the developers' export of a version's activities to a spreadsheet is left out",
+    "replace": [
+      [
+        "new VersionActs2Excel().act2excel(_currentVersion,_loc1_);",
+        "// (the export to a spreadsheet is left out)"
+      ],
+      [
+        "new VersionActs2Excel().undoAct2Excel(_loc1_);",
+        "// (the export to a spreadsheet is left out)"
+      ]
+    ]
+  },
+  {
+    "module": "npc",
+    "class": "mmo.npcservice.npc.NpcViewLoader",
+    "why": "a talk can name an expression its NPC's talk picture does not have (52 of the 2012–2014 quest talks do, in the live files too: the live game threw resourceReflectError and showed no picture): the NPC's first expression is shown; the default figure's (npcview/npc0, for an NPC without a picture) has expressions 1–5 only",
+    "replace": [
+      [
+        "         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            var _loc2_:Class = domain.getDefinition(className) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },className,function(param1:IOErrorEvent):*\n         {\n            onIOIconError(npcIdReal,iconId,domain,callback,thisObj);\n         },null,ResPriority.NORMAL,true,domain);",
+        "         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            // REVIVAL: a talk can name an expression its NPC's picture lacks (52 of the quest talks\n            // of 2012–2014 do, in the live files too): the NPC's first expression is shown\n            var cls:String = domain.hasDefinition(className) ? className : NPC_ICON_CLASS_PREFIX + npcIdReal.toString() + \"_1\";\n            if(!domain.hasDefinition(cls))\n            {\n               return;\n            }\n            var _loc2_:Class = domain.getDefinition(cls) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },\"\",function(param1:IOErrorEvent):*\n         {\n            onIOIconError(npcIdReal,iconId,domain,callback,thisObj);\n         },null,ResPriority.NORMAL,true,domain);"
+      ],
+      [
+        "         className = DEFAULT_NPC_ICON_CLASS_PREFIX + iconId.toString();\n         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            var _loc2_:Class = domain.getDefinition(className) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },className,null,null,ResPriority.NORMAL,true,domain);",
+        "         className = DEFAULT_NPC_ICON_CLASS_PREFIX + iconId.toString();\n         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            // REVIVAL: the default figure (npcview/npc0) has expressions 1–5 only\n            var cls:String = domain.hasDefinition(className) ? className : DEFAULT_NPC_ICON_CLASS_PREFIX + \"1\";\n            var _loc2_:Class = domain.getDefinition(cls) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },\"\",null,null,ResPriority.NORMAL,true,domain);"
+      ]
+    ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.catchpanel.CatchCard",
+    "why": "the catch panel's card draws the caught 精灵's 星神 slots (a system of 2017 and later) through the 星神 service, whose pictures were never loaded: it stopped the panel (LoadResUtil: domain 不能为 null), and the battle with it. A 精灵 caught in 2012–2014 has no 星神 slots (the server sends none, an empty sgs): the card leaves that part empty",
+    "replace": [
+      [
+        "      private function setStargod(param1:String) : void\n      {\n         var _loc2_:IStarGodService = ServiceContainer.getService(IStarGodService) as IStarGodService;",
+        "      private function setStargod(param1:String) : void\n      {\n         if(param1 == null || param1 == \"\")\n         {\n            return;\n         }\n         var _loc2_:IStarGodService = ServiceContainer.getService(IStarGodService) as IStarGodService;"
+      ]
+    ]
+  },
+  {
+    "module": "newactivity",
+    "class": "mmo.newactivity.NewActivityService",
+    "why": "the later scene of 黄金海岸 starts the activity swimmingpool when its bath house or water is clicked; the 2014 configuration has no such activity (it said 该活动已下线) and runs the pool as the scene's own script (interactext/swimmingpool), which answers the same click: such an activity is left to the scene's script",
+    "replace": [
+      [
+        "      public function loadAndInitNormalActivity(param1:String, param2:Object = null, param3:Boolean = false) : void\n      {\n",
+        "      public function loadAndInitNormalActivity(param1:String, param2:Object = null, param3:Boolean = false) : void\n      {\n         // REVIVAL: an activity that later scene code starts by name and that the 2014\n         // configuration runs as the scene's own script (黄金海岸's swimmingpool: the 2014 iconfig's\n         // interactext/swimmingpool answers the same click): left to that script, not \"offline\".\n         if(SCENE_SCRIPT_ACTS.indexOf(param1) >= 0 && !this.hasActivityConfig(param1))\n         {\n            return;\n         }\n"
+      ],
+      [
+        "   public class NewActivityService extends EventDispatcher implements INewActivityService\n   {\n",
+        "   public class NewActivityService extends EventDispatcher implements INewActivityService\n   {\n      // REVIVAL: activities the 2014 configuration runs as a scene's own script.\n      private static const SCENE_SCRIPT_ACTS:Array = [\"swimmingpool\"];\n\n"
+      ]
+    ]
+  }
 ]

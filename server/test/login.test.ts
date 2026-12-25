@@ -72,7 +72,8 @@ test("a new player's things and clothes (MaterialExtension 3_11, 3_0_1)", async 
   await wait();
   const things = ext(sent[sent.length - 1]);
   assert.equal(things._cmd, "3_11");
-  assert.deepEqual(things["1"], []); // clothes
+  // clothes: the starting clothes worn are the player's own (materials.ts ownedOf, for 换装)
+  assert.deepEqual(things["1"], [2, 5, 6, 7, 8, 10, 11].map((i) => ({ i, n: 1 })));
   assert.deepEqual(things["8"], [{ i: 1, n: 2000 }]); // money: the starting 金币 (materials.ts)
   s.receive(xt(2, "3_0_1"));
   await wait();

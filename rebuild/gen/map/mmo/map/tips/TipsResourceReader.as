@@ -1,7 +1,9 @@
 // LATER: decompiled from the live map/map_service.swf (the 2014 copy is lost), written by tools/gen_module.py.
+// REVIVAL: patched (tools/data/module-patches.json): the 2014 configuration library has no tipsresource (every tip of the map was an empty panel and no area knew its places): the tips and areas of 2012–2015 (mmo.revival.MapTips2015, tools/gen_maptips2015.py).
 package mmo.map.tips
 {
    import com.adobe.utils.StringUtil;
+   import mmo.revival.MapTips2015;
    import flash.utils.getDefinitionByName;
    import mmo.loader.common.datastructures.HashMap;
    import mmo.map.areamap.ScenesInArea;
@@ -33,7 +35,7 @@ package mmo.map.tips
       {
          super();
          var _loc1_:Class = getDefinitionByName("mmo.config.DocClass") as Class;
-         this._tipsResourceXml = new XML(_loc1_["tipsresource"]);
+         this._tipsResourceXml = new XML(MapTips2015.TEXT);
          this._tipsResourceMap = new HashMap(true);
          this._areaScenesConfig = new HashMap(true);
          this._hotIconsConfig = new HashMap(true);

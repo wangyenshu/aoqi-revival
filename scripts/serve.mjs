@@ -71,7 +71,9 @@ function handle(req, res) {
   res.writeHead(200, {
     "Content-Type": TYPES[ext] ?? "application/octet-stream",
     "Content-Length": st.size,
-    "Cache-Control": "max-age=600",
+    // checked again on every use, as web/_headers asks of a host: the rebuilt modules, config.js
+    // and files/index.json change under the same names with each build
+    "Cache-Control": "no-cache",
     "X-Content-Type-Options": "nosniff",
   });
   if (req.method === "HEAD") res.end();

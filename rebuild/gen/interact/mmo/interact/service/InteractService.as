@@ -1,5 +1,5 @@
 // LATER: decompiled from the live interact/interactservice.swf (the 2014 copy is lost), written by tools/gen_module.py.
-// REVIVAL: patched (tools/data/module-patches.json): the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it). A script of the login's list that stops for want of a scene (a later copy that puts its object into the scene, where there is none yet at login) is started again with the first scene. A script left out (not ready in 8 seconds, or its init threw) is taken off the list the scene waits for at once, even while other scripts are still queued (it stayed on it, and the scene's ALL_INTERACT_INITED never came), and it is disposed with the scene's others when the scene is left (its listeners and timers piled up with every scene).
+// REVIVAL: patched (tools/data/module-patches.json): the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it). A script of the login's list that stops for want of a scene (a later copy that puts its object into the scene, where there is none yet at login) is started again with the first scene. A script left out (not ready in 8 seconds, or its init threw) is taken off the list the scene waits for at once, even while other scripts are still queued (it stayed on it, and the scene's ALL_INTERACT_INITED never came), and it is disposed with the scene's others when the scene is left (its listeners and timers piled up with every scene). A script of the scene before whose file came after the player had left it is dropped (it stopped the new scene's scripts with Error #1009).
 package mmo.interact.service
 {
    import com.adobe.utils.StringUtil;
@@ -297,6 +297,14 @@ package mmo.interact.service
          var param1:IInteract = ActivityInteract.wrap(script);
          if(param1 == null)
          {
+            return;
+         }
+         // REVIVAL: a script of the scene before, whose file came after the player had left it, is
+         // not this scene's (its class is not in this scene's list): dropped. It stopped
+         // initNextInteract (Error #1009) and held this scene's own scripts back.
+         if(this._cls2iExtInfo.getValue(getQualifiedClassName(param1 is ActivityInteract ? ActivityInteract(param1).activity : param1).replace("::",".")) == null)
+         {
+            trace("scene script " + getQualifiedClassName(script) + ": of the scene before; dropped");
             return;
          }
          this._waitInitQuene.push(param1);

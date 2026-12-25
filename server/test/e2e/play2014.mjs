@@ -95,6 +95,13 @@ try {
       if (cmd === "quit") break;
       else if (cmd === "shot") await page.screenshot({ path: path.join(a.dir, `${rest[0] || "shot"}.png`) });
       else if (cmd === "click") await stageClick(Number(rest[0]), Number(rest[1]));
+      // the mouse over a stage point, without a click (tips)
+      else if (cmd === "hover") {
+        const box = await page.locator("#stage").boundingBox();
+        const sx = box.width / 960, sy = box.height / 560;
+        await page.mouse.move(box.x + Number(rest[0]) * sx - 6, box.y + Number(rest[1]) * sy - 6);
+        await page.mouse.move(box.x + Number(rest[0]) * sx, box.y + Number(rest[1]) * sy, { steps: 4 });
+      }
       else if (cmd === "drag") {
         const box = await page.locator("#stage").boundingBox();
         const sx = box.width / 960, sy = box.height / 560;

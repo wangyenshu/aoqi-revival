@@ -1,4 +1,5 @@
 // LATER: decompiled from the live map/map_service.swf (the 2014 copy is lost), written by tools/gen_module.py.
+// REVIVAL: patched (tools/data/module-patches.json): a place an area adds to its picture (光明坛 in 召唤师大陆) loads its icon into the map's own domain: the live loader's SceneDomain.domain, which it named, is an empty shell in the 2014 client (it threw, and the area did not open).
 package mmo.map.componet
 {
    import flash.display.MovieClip;
@@ -111,7 +112,7 @@ package mmo.map.componet
                }
                spIconCon.addChild(param1);
             }
-         },SceneDomain.domain.app(),false);
+         },MapServiceUtil.resDomain,false);
       }
       
       private function onButtonClick(param1:MouseEvent) : void

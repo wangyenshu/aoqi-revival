@@ -57,6 +57,14 @@
     <button id="give-diamond" type="button">钻石 +1000</button>
     <button id="give-gold" type="button">金币 +10000</button>
     <button id="give-fruit" type="button">超级经验果 +10</button><span id="money-note" class="note"></span>
+    <h3>衣服</h3>
+    <p class="hint">按服装表的编号领取一件衣服（2014 年的衣服在服装店、商城和活动里得到），然后在“人物 → 换装”里穿上。</p>
+    衣服编号 <input id="cloth-id" class="lv" type="number" min="1" value="15">
+    <button id="give-cloth" type="button">领取</button><span id="cloth-note" class="note"></span>
+    <h3>VIP</h3>
+    <p class="hint">2014 年的 VIP 要在奥奇官网充值开通，这里不收钱：测试 VIP 时在这里开通（一年），游戏会显示它的“成为VIP”面板并重新载入。</p>
+    VIP 等级 <select id="vip-level"><option value="0">不是 VIP</option></select>
+    <button id="vip-set" type="button">确定</button><span id="vip-note" class="note"></span>
     <h3>我的精灵</h3>
     <p class="hint">前三只出战（野生精灵、沙盒对战）。</p>
     <ul id="bag-list"></ul>
@@ -86,9 +94,17 @@
     aoqi-revival：2014 年秋天的奥奇传说，在浏览器里运行（单机模式，进度保存在本浏览器）。游戏美术与原代码属于广州百田信息科技有限公司。
   </footer>
 </div>
-<script src="config.js"></script>
-<script src="emulator.js"></script>
-<script src="boot.js"></script>
-<script src="tools.js"></script>
+<script>
+  // The settings are read fresh on every visit (a cached config.js would name the last build's
+  // revision, and its service worker would serve the last build's files); the page's scripts are
+  // asked for by that revision, so that a new build's are not taken from a cache either.
+  document.write('<script src="config.js?t=' + Date.now() + '"><\/script>');
+</script>
+<script>
+  ["emulator.js", "boot.js", "tools.js"].forEach(function (s) {
+    var rev = (window.AOQI_CONFIG && window.AOQI_CONFIG.rev) || String(Date.now());
+    document.write('<script src="' + s + '?rev=' + encodeURIComponent(rev) + '"><\/script>');
+  });
+</script>
 </body>
 </html>

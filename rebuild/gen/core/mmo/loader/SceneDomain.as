@@ -1,4 +1,5 @@
 // LATER: decompiled from the live loader (the 2014 copy is lost), taken by tools/gen_core.py, as a stub (its code needs what the 2014 client lacks).
+// REVIVAL: patched (tools/data/core-patches.json): a shell of the live loader's domains, filled in where the later panels need it: SceneDomain.domain is the game's own domain and getActAutoDomain a new child of it (AQPanel, AQGComponent, the warehouse, threw on the shell's null).
 package mmo.loader
 {
    import com.adobe.utils.StringUtil;
@@ -12,6 +13,7 @@ package mmo.loader
    public class SceneDomain
    {
       private static var __revival_one:SceneDomain;
+      private static var __revival_domain:CompactDomain;
       public function SceneDomain()
       {
          
@@ -26,7 +28,11 @@ package mmo.loader
       }
       public static function get domain() : CompactDomain
       {
-         return null;
+         if(__revival_domain == null)
+         {
+            __revival_domain = new CompactDomain(ApplicationDomain.currentDomain);
+         }
+         return __revival_domain;
       }
       public static function release() : void
       {
@@ -54,7 +60,7 @@ package mmo.loader
       }
       public function getActAutoDomain(param1:String, param2:Array = null, param3:Boolean = true, param4:Boolean = false, param5:String = "") : CompactDomain
       {
-         return null;
+         return new CompactDomain(new ApplicationDomain(ApplicationDomain.currentDomain));
       }
       public function tryAddUrlCounter(param1:String, param2:String = "") : void
       {
@@ -74,7 +80,7 @@ package mmo.loader
       }
       public function getActMovieDomain() : CompactDomain
       {
-         return null;
+         return new CompactDomain(new ApplicationDomain(ApplicationDomain.currentDomain));
       }
       public function resetWindowLayerState(param1:Boolean) : void
       {

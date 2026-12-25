@@ -1,8 +1,9 @@
 // LATER: decompiled from the live map/map_service.swf (the 2014 copy is lost), written by tools/gen_module.py.
-// REVIVAL: patched (tools/data/module-patches.json): the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw).
+// REVIVAL: patched (tools/data/module-patches.json): the live world map has places of later years; the 2014 configuration does not know them, so they are hidden (the live map threw), and so are their names (mmo.revival.MapPlaces2014.hideNamesOf: the area's picture holds them apart from the places).
 package mmo.map.areamap
 {
    import com.greensock.TweenLite;
+   import mmo.revival.MapPlaces2014;
    import com.greensock.easing.Linear;
    import flash.display.InteractiveObject;
    import flash.display.MovieClip;
@@ -154,6 +155,10 @@ package mmo.map.areamap
             this._areaMaps.gotoAndStop(1);
          }
          this.refreshSceneIconName(MapServiceConfig.isShowAreaName);
+         if(this._arrArea != null)
+         {
+            MapPlaces2014.hideNamesOf(this._arrArea,this._areaMaps,this._areaMaps);
+         }
       }
       
       private function refreshSceneIconName(param1:Boolean) : void
@@ -238,6 +243,7 @@ package mmo.map.areamap
             _loc1_.addEventListener(MouseEvent.CLICK,this.onButtonClick);
             this.addTips(_loc1_);
          }
+         MapPlaces2014.hideNamesOf(this._arrArea,this._areaMaps,this._areaMaps);
       }
       
       private function addTips(param1:InteractiveObject) : void

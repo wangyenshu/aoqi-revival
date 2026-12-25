@@ -8,6 +8,8 @@
 // service waiting for it goes on; the request is logged.
 
 import { STARTER_AVATAR, setVar } from "./server.ts";
+import { bagOf, bookOf } from "./battle.ts";
+import { vipOf } from "./vip.ts";
 import { S } from "./protocol.ts";
 import type { World, XtHandler } from "./server.ts";
 
@@ -28,11 +30,7 @@ export function installAnswers(w: World): void {
   // The player's things (MaterialExtension 3_11): materials.ts.
   // The clothes worn (ClothesService.initMyCloths: c = "<model>@<ids;…>&<ids;…>" or the ids of the
   // classic model; csi = the suit in use + 1; s = the saved suits): none yet.
-  // The player's VIP standing (VipService: VipInfo.parseServerResponse of params.info: l level,
-  // s score, t type (0 not a VIP), n name, d detail, e the end date "y-m-d" or ""): not a VIP.
-  w.on("VipExtension.21_1", (s, p) => {
-    s.sendBytes(ok("21_1", { info: { l: 0, s: 0, t: 0, n: p.name, d: 0, e: "" } }), "21_1");
-  });
+  // The player's VIP standing (VipExtension 21_*): vip.ts.
   w.on("MaterialExtension.3_0_1", (s) => {
     const p = w.player(s);
     const c = p && typeof p.record.avatar === "string" ? p.record.avatar : "";
@@ -120,7 +118,7 @@ export function installAnswers(w: World): void {
     const days = Math.max(1, Math.ceil((now() - Number(p.record.created || now())) / 86400000));
     s.sendBytes(ok("17_0", {
       uid: p.id, n: p.name, nnc: 0, did: 0, rt: days, pc: Math.max(1, pets.length), mpl: maxLvl, zdl: maxLvl * 30,
-      b: "", gt: 0, ti: 0, mwtf: 0, mstf: 0, vipt: 0, vipl: 0, bxl: 0, fsf: 0, s: 0, ol: true, isd: true, usi: 1,
+      b: "", gt: 0, ti: 0, mwtf: 0, mstf: 0, vipt: vipOf(p, now()) ? 1 : 0, vipl: vipOf(p, now())?.l ?? 0, bxl: 0, fsf: 0, s: 0, ol: true, isd: true, usi: 1,
       pwsst: 0, ab: 0, uis: "", mzdl: maxLvl * 30, cv: 0, sv: 0, hi: p.id, zn: "单机", isz: false, isf: true, hkp: false,
       hkc: false, gi: 0, gh: false, miu: 0, ad: 1, krg: 0, hld: "", pwss: 0, pwisk: false, fpi: null,
       ip: { code: 0, country: "中国", province: "", city: "", ext: "" }, shl: 0, cbl: 0, lczdl: 0, islczdl: false,
@@ -156,5 +154,13 @@ export function installAnswers(w: World): void {
   w.on("GiftBagExtension.33_3", (s, _p, params) => {
     const ids = Array.isArray((params as { ids?: unknown })?.ids) ? ((params as { ids: unknown[] }).ids) : [];
     s.sendBytes(ok("33_3", { ids, r: ids.map(() => -1) }), "33_3");
+  });
+
+  // 精灵图鉴 (PJXExtension 2_35_0: rids, the 精灵 the player has had): those given or caught since
+  // update 12 (bookOf) and those in the bag and the warehouse.
+  w.on("PJXExtension.2_35_0", (s, p) => {
+    const ids = new Set<number>(bookOf(p));
+    for (const x of bagOf(p)) ids.add(x.id);
+    s.sendBytes(ok("2_35_0", { rids: [...ids].sort((a, b) => a - b), hrids: [] }), "2_35_0");
   });
 }

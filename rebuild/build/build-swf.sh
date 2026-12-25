@@ -135,6 +135,11 @@ build task0of2012   mmo.task0.DocClass              taskext/task0
 build task1of2012   mmo.task1.DocClass              taskext/task1
 # The HUD icon places of 2014 (the slots of the January 2014 game screenshot).
 build iconservice2014 mmo.iconservice2014.DocClass  baseservice/iconservice
+# The 精灵图鉴 (the 2012–2014 petcollection is lost; the later ones are FairyGUI panels).
+build petcollection2014 mmo.petcollection2014.DocClass petcollection/petcollection2014
+build viphandbook2014 mmo.viphandbook2014.DocClass viphandbook/viphandbook2014
+build petwarehouse2014 mmo.petwarehouse2014.DocClass petwarehousev2/petwarehouse2014
+build jewel2014     mmo.jewel2014.DocClass          jewel/service/jewelservice2014
 # Later modules rebuilt from their decompiled live copies with patches (tools/gen_module.py,
 # tools/data/module-patches.json): the world map, the 周刊, 奥奇指引, the house furniture service
 # (with the house base classes of house/housecommon, which its houses extend) and the battle module
@@ -157,11 +162,6 @@ build newactivity   mmo.newactivity.NewActivityDoc  newactivity/newactivityservi
 unset AS3C_FLAGS
 export AS3C_FLAGS="-strict=false"
 build battle        mmo.battle.DocClass             battle/battle
-unset AS3C_FLAGS
-# The 精灵图鉴 (petcollectionv4, a later module: the 2014 petcollection is lost), patched to leave out
-# the 精灵 of later years that the 2012–2015 pet dictionary does not have.
-export AS3C_FLAGS="-strict=false"
-build petcollectionv4 mmo.petcollectionv4.DocClass  petcollectionv4/petcollection
 unset AS3C_FLAGS
 SRC="$ROOT/rebuild/src"
 # Files the rebuilt client reads that the 2014 servers gave (static/: start.xml …).

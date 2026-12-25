@@ -4,7 +4,7 @@
 // of the 2014 奥奇指引 book: a blue panel, a parchment card, a dark blue field): the player's figure
 // on the card with the name under it, and the player's numbers the server keeps (UserDisplay 17_0:
 // 奥奇号, 战斗力, 精灵, the highest level, days played) with the money; buttons to the player's 精灵,
-// 小屋 and 换装. Another player's card shows what the room knows of them (their name and figure).
+// 小屋 and 换装 (Wardrobe). Another player's card shows what the room knows of them (their name and figure).
 package mmo.usercard2014
 {
    import flash.display.DisplayObject;
@@ -222,11 +222,9 @@ package mmo.usercard2014
 
       private function onDress(e:MouseEvent) : void
       {
+         // the player's clothes (Wardrobe; the CDN's DressRoomService is the later 试衣间)
          this.closeUserCard();
-         ServiceContainer.tryGetService("DressRoomService", function(s:*, ... rest):void
-         {
-            (s as IShowPanel).showPanel();
-         });
+         Wardrobe.open();
       }
    }
 }

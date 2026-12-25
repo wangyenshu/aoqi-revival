@@ -9,7 +9,8 @@ Sources, in this order of preference for one path:
            play page scripts, start.swf?140324, loader.swf?20140930, versiondata.swf?20140930,
            config.xml?20140930, config/config.swf?140929), at the URL the 2014 client asks for
   era      a file of the live CDN (http://aoqi.100bt.com/play/…) whose upload date
-           (Last-Modified) is before 2015 (tools/live_archive.py fetch writes <archive>/index.jsonl)
+           (Last-Modified) is before 2016: 2012–2014, and since update 15 the content of 2015
+           (tools/live_archive.py fetch writes <archive>/index.jsonl)
   later    a later copy used where no 2012–2014 one survives (tools/data/later.jsonl: the
            path, why it is needed); fetched here from the live CDN
 

@@ -132,6 +132,11 @@ package mmo.interfaces
          });
       }
       
+      /** REVIVAL: set when the boot is done: a service that starts (IInitService) and is first
+       *  asked for after it is started on that first use (ServiceInitCommand), as the live loader
+       *  does; the boot starts its own services itself (BootLoader). */
+      public static var initOnGet:Boolean = false;
+
       /** REVIVAL: whether the table has the service (an id or an interface): the boot passes over
        *  at once a service of the configuration the table lacks (tryGetService does not call back
        *  for one). */

@@ -44,6 +44,27 @@ OLD_NEWBIE_TE = {
     "formationcentercopy": [(1, "1", False)],
     "hospitalcopy": [(1, "1", False)],
 }
+# The quest panel of before 2018 (taskpanel/taskpanel: 奥奇故事) lists under 传说之旅 the places of
+# its config's <detailTasks> (<task desc> places, <title desc> quest series), each place's name
+# drawn from its own picture of names in that order (mmo.taskpanel.ChooseFont, frames 1–19). The live
+# list has no <detailTasks> any more (the later panel reads the chapters of pconfig); they are made
+# again from pconfig's series of quests up to 599, each set to the panel's place (RECONSTRUCTED).
+PANEL_PLACES = ["精灵乐园", "清涧森林", "宝石群岛", "雷霆大陆", "冰火之山", "无尽沙漠", "心之圣域", "奇迹之地", "召唤师大陆",
+                "隐世灵界", "天际尽头", "万灵世界", "竞技空间", "奥奇城", "小诺的故事", "阿修的故事", "小天的故事", "阿瑞的故事", "小炎的故事"]
+# pconfig's (area, scene or "*", series or "*") -> the panel's place; the first match wins.
+PANEL_PLACE_OF = [
+    ("*", "*", "第五个伙伴阿瑞", "阿瑞的故事"), ("*", "*", "初遇小诺阿修", "小诺的故事"), ("*", "*", "寻找蓝龙", "阿修的故事"),
+    ("*", "*", "未来之王小天", "小天的故事"), ("*", "*", "神秘少年小炎", "小炎的故事"),
+    ("青涧森林", "*", "*", "清涧森林"), ("宝石群岛", "*", "*", "宝石群岛"), ("雷霆大陆", "*", "*", "雷霆大陆"),
+    ("冰火迷城", "失落之地", "*", "无尽沙漠"), ("冰火迷城", "*", "*", "冰火之山"), ("灵界圣域", "隐世界门", "*", "隐世灵界"),
+    ("灵界圣域", "*", "*", "心之圣域"), ("奇迹之地", "*", "*", "奇迹之地"), ("召唤师大陆", "*", "*", "召唤师大陆"),
+    ("天际尽头", "*", "*", "天际尽头"), ("万灵世界", "*", "*", "万灵世界"), ("竞技空间", "*", "*", "竞技空间"),
+    ("精灵乐园", "*", "*", "精灵乐园"), ("*", "*", "*", "奥奇城"),
+]
+# 本周热点 (the panel's hot quests, <hotTask>): the newest series of late 2014; the panel offers the
+# step of each that can be done (it goes back through a quest's earlier ones).
+HOT_TASKS = [599, 589, 584, 580, 581]
+
 # The tip the quest service shows when quest 0 ends (its key: the quest's number): its own of 2014.
 NEWBIE_TIPS = {"0": ("tasktips/tasktips0", "mmo.task0.TaskTipsEnd")}
 
@@ -78,6 +99,7 @@ def main() -> int:
     # 2014 they were being played, and every script they use is in the game files: all are on.
     on = re.compile(r'^(\d+,"[^"]*",\d+,\d+,)0,')
     keep_start = [(t, on.sub(r"\g<1>1,", args)) for t, args in keep_start]
+    chapter0 = re.compile(r'^(\d+,"[^"]*",\d+,)0,')
 
     def xml_of(name: str) -> str:
         p = [f for f in os.listdir(os.path.join(a.src, "binaryData")) if f.endswith(name)][0]
@@ -109,6 +131,21 @@ def main() -> int:
     pconfig = re.sub(r'(<group [^>]*taskIds=")([^"]*)("[^>]*/>)', keep_group, pconfig)
     pconfig = re.sub(r'<scene name="[^"]*"\s*>\s*</scene>\s*', "", pconfig)
     pconfig = re.sub(r'<area [^>]*>\s*</area>\s*', "", pconfig)
+    # 传说之旅: the panel's places, made from pconfig's series (above).
+    places: dict[str, list[tuple[str, list[str]]]] = {n: [] for n in PANEL_PLACES}
+    for am in re.finditer(r'<area name="([^"]*)"[^>]*>([\s\S]*?)</area>', pconfig):
+        for sm in re.finditer(r'<scene name="([^"]*)"[^>]*>([\s\S]*?)</scene>', am.group(2)):
+            for gm in re.finditer(r'<group name="([^"]*)"[^>]*taskIds="([^"]*)"', sm.group(2)):
+                ids = [i.strip() for i in gm.group(2).split(",") if i.strip()]
+                place = next(pl for ar, sc, gr, pl in PANEL_PLACE_OF if ar in ("*", am.group(1)) and sc in ("*", sm.group(1)) and gr in ("*", gm.group(1)))
+                places[place].append((gm.group(1), ids))
+    detail = "\n    <detailTasks>" + "".join(
+        f'\n        <task desc="{n}">' + ("".join(f'\n            <title desc="{g}">{",".join(ids)}</title>' for g, ids in places[n])
+                                          # a place with no series still needs a title: the panel reads its last one
+                                          or '\n            <title desc=""></title>') + "\n        </task>"
+        for n in PANEL_PLACES) + "\n    </detailTasks>\n    <hotTask>" + ",".join(str(t) for t in HOT_TASKS) + "</hotTask>\n"
+    config = config.replace("</config>", detail + "</config>", 1)
+    in_panel = {int(i) for v in places.values() for _, ids in v for i in ids} | set(HOT_TASKS)
 
     os.makedirs(os.path.join(a.out, "mmo", "taskdefines"), exist_ok=True)
     head = ("// REBUILT: the quest list of 2012–2014 (tools/gen_taskdefines2014.py): the live task/taskdefines.swf's\n"
@@ -122,7 +159,7 @@ def main() -> int:
            "      public static const defines:Object = {\n",
            ",\n".join(f'         "{t}_{s}":new TaskDefine({args})' for t, s, args in keep_def),
            "\n      };\n\n      public static const starters:Object = {\n",
-           ",\n".join(f'         "{t}":new TaskStarter({args})' for t, args in keep_start),
+           ",\n".join(f'         "{t}":new TaskStarter({chapter0.sub(r"\g<1>1,", args) if t in in_panel else args})' for t, args in keep_start),
            "\n      };\n\n      public function TaskDefines()\n      {\n         super();\n      }\n   }\n}\n"]
     open(os.path.join(a.out, "mmo", "taskdefines", "TaskDefines.as"), "w", encoding="utf-8").write("".join(out))
     # The quest panel's pictures (TaskPanelResDefine) and the quests' pointers (TaskTipsDefine), of

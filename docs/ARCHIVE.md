@@ -2,7 +2,7 @@
 
 The target is the release of 30 September 2014, the last one whose whole boot
 chain the Wayback Machine saved (captures of 6 October 2014). Files of 2012 to
-the end of 2014 are taken wherever they survive.
+the end of 2014 are taken wherever they survive, and since update 15 those of 2015 too.
 
 ## Sources
 
@@ -68,6 +68,26 @@ items (176), the 精灵 system (`fairy/` 39 modules and `fairyicon/` 100, all of
 January–June 2014), clothes (`skin/`, `skinicon/`, `skinview/`, `suitview/`),
 the activity panels of the HUD (`commonhud/hudres/`, 106), the 游戏王 files of the
 mini-games (`gameking/`, 21), the shop, catalogues and music.
+
+### Update 15: 2015, and the names of the 2026 tables
+
+The archive was taken on to the end of 2015 (files whose upload date is before 2016) and searched
+again with what the earlier passes did not have:
+
+- the files of 2014–2015 already found on the CDN and left out for their date: 577;
+- every clothes item, pack, item and 精灵 egg of the 2026 material tables (`library/materialdata`
+  of the live client: 5,261 clothes, 530 packs, 1,207 items, 341 eggs) that had not been asked
+  for: 12,353 names, 3,622 of them uploaded before 2016 (clothes `skin/`, `skinview/`,
+  `skinicon/`; packs; items);
+- every NPC (2,617), title (711), quest (823: its script, panel pictures, tips and icon) and mount
+  card of the live configuration and quest list: 6,425 names, 268 before 2016; the furniture and
+  plants of the 2026 tables: 92 more; the activities of 2014–2015 the live configuration still
+  names: 66;
+- the paths named inside the activity and quest files of 2014–2015 so fetched (their movies,
+  panels and comics): 765 more, after which a further pass found nothing new.
+
+The archive now holds **23,917 files of 2012–2015, 2,103 MB** (3,332 of them of 2015, 287 MB);
+all of them go into `game/` (origin `era`).
 
 ### Lost
 

@@ -24,19 +24,24 @@
       (cfg.index ? `&index=${encodeURIComponent(cfg.index)}` : "") +
       (cfg.rev ? `&rev=${encodeURIComponent(cfg.rev)}` : "") +
       (cfg.build ? `&build=${encodeURIComponent(cfg.build)}` : "");
-    await navigator.serviceWorker.register(swUrl);
-    if (!navigator.serviceWorker.controller) {
-      const taken = new Promise((r) => navigator.serviceWorker.addEventListener("controllerchange", () => r(true), { once: true }));
-      const reg = await navigator.serviceWorker.ready;
-      if (!navigator.serviceWorker.controller) {
-        if (reg.active) reg.active.postMessage("aoqi-claim");
-        const ok = await Promise.race([taken, new Promise((r) => setTimeout(() => r(false), 4000))]);
-        if (!ok && !navigator.serviceWorker.controller) {
-          let again = false;
-          try { again = sessionStorage.getItem("aoqi-sw-reload") === "1"; sessionStorage.setItem("aoqi-sw-reload", "1"); } catch (e) {}
-          if (!again) return location.reload();
-          await taken;
-        }
+    const reg = await navigator.serviceWorker.register(swUrl);
+    // The page must be served by the worker of this build (its URL carries the build's revision):
+    // after an update the worker of the last visit still controls the page, and it would serve the
+    // files of the last build. The new one installs, skips waiting and claims the page.
+    const want = new URL(swUrl, location.href).href;
+    const ours = () => !!navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL === want;
+    if (!ours()) {
+      const t0 = Date.now();
+      while (!ours() && Date.now() - t0 < 15000) {
+        const changed = new Promise((r) => navigator.serviceWorker.addEventListener("controllerchange", () => r(true), { once: true }));
+        if (reg.active && reg.active.scriptURL === want) reg.active.postMessage("aoqi-claim");
+        await Promise.race([changed, new Promise((r) => setTimeout(r, 500))]);
+      }
+      if (!ours()) {
+        let again = false;
+        try { again = sessionStorage.getItem("aoqi-sw-reload") === "1"; sessionStorage.setItem("aoqi-sw-reload", "1"); } catch (e) {}
+        if (!again) return location.reload();
+        if (!navigator.serviceWorker.controller) await new Promise((r) => navigator.serviceWorker.addEventListener("controllerchange", r, { once: true }));
       }
     }
     try { sessionStorage.removeItem("aoqi-sw-reload"); } catch (e) {}

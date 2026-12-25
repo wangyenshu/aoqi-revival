@@ -4,6 +4,7 @@
 package mmo.controlbar
 {
    import flash.external.ExternalInterface;
+   import flash.utils.setTimeout;
    import mmo.interfaces.ServiceContainer;
 
    public class Calls
@@ -41,6 +42,12 @@ package mmo.controlbar
                catch(e:Error)
                {
                   log((what || String(id)) + ": " + e.message);
+                  // thrown again outside the interface's call, so that the player prints where it
+                  // came from (a release player gives no stack to getStackTrace)
+                  setTimeout(function():void
+                  {
+                     throw e;
+                  }, 0);
                }
             });
          }

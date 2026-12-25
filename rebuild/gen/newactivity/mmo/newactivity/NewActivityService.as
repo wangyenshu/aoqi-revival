@@ -1,4 +1,5 @@
 // LATER: decompiled from the live newactivity/newactivityservice.swf (the 2014 copy is lost), written by tools/gen_module.py.
+// REVIVAL: patched (tools/data/module-patches.json): the later scene of 黄金海岸 starts the activity swimmingpool when its bath house or water is clicked; the 2014 configuration has no such activity (it said 该活动已下线) and runs the pool as the scene's own script (interactext/swimmingpool), which answers the same click: such an activity is left to the scene's script.
 package mmo.newactivity
 {
    import com.adobe.utils.StringUtil;
@@ -38,6 +39,9 @@ package mmo.newactivity
    
    public class NewActivityService extends EventDispatcher implements INewActivityService
    {
+      // REVIVAL: activities the 2014 configuration runs as a scene's own script.
+      private static const SCENE_SCRIPT_ACTS:Array = ["swimmingpool"];
+
       
       private var _loadingActInContainerMap:Dictionary = new Dictionary(true);
       
@@ -58,6 +62,13 @@ package mmo.newactivity
       
       public function loadAndInitNormalActivity(param1:String, param2:Object = null, param3:Boolean = false) : void
       {
+         // REVIVAL: an activity that later scene code starts by name and that the 2014
+         // configuration runs as the scene's own script (黄金海岸's swimmingpool: the 2014 iconfig's
+         // interactext/swimmingpool answers the same click): left to that script, not "offline".
+         if(SCENE_SCRIPT_ACTS.indexOf(param1) >= 0 && !this.hasActivityConfig(param1))
+         {
+            return;
+         }
          NewActivityControl.instance.loadAndInitNormalActiviy(param1,param2,param3);
       }
       

@@ -170,11 +170,23 @@ package mmo.revival
        * live one's checks of zones, Taiwan times and page parameters are left out (none of them
        * applies to the single-player revival).
        */
+      /**
+       * Scene scripts whose scene parts the surviving scene file no longer has: 宝石山挖矿
+       * (interactext/digstone) works the mine of 宝石山's picture of 2012–2014 (its digArea,
+       * btnAd and btnBuyItem); the only copy of the scene is its picture of December 2014, where
+       * 宝石探险 (the jewel game) took the mine's place. Left out instead of stopping on them.
+       */
+      private static const NO_SCENE_FOR:Array = ["interactext/digstone"];
+
       public static function checkXmlIsShow(x:XML) : Boolean
       {
          if(x == null)
          {
             return true;
+         }
+         if(x.@file != undefined && NO_SCENE_FOR.indexOf(String(x.@file)) >= 0)
+         {
+            return false;
          }
          return checkObjIsShow({
             "startTime":String(x.@startTime),

@@ -35,6 +35,12 @@ export function ownedOf(p: PlayerState): Owned {
     for (const [t, i, n] of STARTING) (m[t] ??= {})[i] = n;
     p.record.materials = m;
   }
+  // The clothes worn are the player's own (a new player's starting clothes among them): the 换装
+  // panel lists the clothes owned (ClothesService.getMyClothesInfos).
+  if (typeof p.record.avatar === "string") {
+    const clothes = (m[CLOTHES] ??= {});
+    for (const id of p.record.avatar.split(/[;,]/)) if (/^\d+$/.test(id) && !clothes[id]) clothes[id] = 1;
+  }
   return m;
 }
 
@@ -76,8 +82,45 @@ export function announce(s: Session, list: [number, number, number][], set: numb
   for (const [t, i, n] of list) s.sendBytes(S.ext({ _cmd: "3_0", t, c: set, l: [{ i, n }] }), `3_0 type ${t}`);
 }
 
+/**
+ * The exchange formulas the server knows (the 2014 server's table is lost; each is written from the
+ * client that offers it): what one exchange takes and gives, and how often it may be done.
+ */
+const FORMULAS: Record<number, { take: [number, number, number][]; give: [number, number, number][]; max: number }> = {
+  // 宝石探险's exchange (JewelServiceConfig.ExchangeConfig): 宝石积分 (item 1083) for its clothes
+  958: { take: [[ITEM, 1083, 150]], give: [[CLOTHES, 1056, 1]], max: 1 },
+  959: { take: [[ITEM, 1083, 100]], give: [[CLOTHES, 1058, 1]], max: 1 },
+  960: { take: [[ITEM, 1083, 200]], give: [[CLOTHES, 1057, 1]], max: 1 },
+  961: { take: [[ITEM, 1083, 150]], give: [[CLOTHES, 1059, 1]], max: 1 },
+  962: { take: [[ITEM, 1083, 100]], give: [[CLOTHES, 1061, 1]], max: 1 },
+  963: { take: [[ITEM, 1083, 200]], give: [[CLOTHES, 1060, 1]], max: 1 },
+};
+
 export function installMaterials(w: World): void {
   w.on("MaterialExtension.3_11", (s, p) => {
     s.sendBytes(S.ext({ _cmd: "3_11", ...allOf(p) }), "3_11");
+  });
+  const done = (p: PlayerState) => ((p.record.formulas as Record<string, number>) ??= {});
+  // the times each formula was used (ExchangeUtil.getExchangeInfo: { fi: [ids] } → { c: [times] })
+  w.on("MaterialExtension.3_3_6", (s, p, params) => {
+    const ids = ((params as { fi?: unknown })?.fi as unknown[]) ?? [];
+    const d = done(p);
+    s.sendBytes(S.ext({ _cmd: "3_3_6", c: (Array.isArray(ids) ? ids : []).map((i) => d[String(i)] ?? 0) }), "3_3_6");
+  });
+  // a formula used ({ fi, ci, n }: ExchangeUtil.formulaExchange): { r } and the things on ci
+  w.on("MaterialExtension.3_3_5", async (s, p, params) => {
+    const q = (params ?? {}) as { fi?: unknown; ci?: unknown; n?: unknown };
+    const fi = Number(q.fi) || 0;
+    const n = Math.max(1, Math.floor(Number(q.n) || 1));
+    const f = FORMULAS[fi];
+    const reply = (r: number) => s.sendBytes(S.ext({ _cmd: "3_3_5", r, fi }), "3_3_5");
+    if (!f) return reply(0);
+    const d = done(p);
+    if ((d[String(fi)] ?? 0) + n > f.max) return reply(14);
+    if (f.take.some(([t, i, k]) => amountOf(p, t, i) < k * n)) return reply(2);
+    change(s, p, [...f.take.map(([t, i, k]) => [t, i, -k * n] as [number, number, number]), ...f.give.map(([t, i, k]) => [t, i, k * n] as [number, number, number])], Number(q.ci) || 0);
+    d[String(fi)] = (d[String(fi)] ?? 0) + n;
+    await w.save(p);
+    reply(1);
   });
 }

@@ -15,13 +15,15 @@
 // The 精灵 are those of server/src/game/sfs2014/data/pets2014.json (tools/gen_pets2014.py: the
 // pet dictionary's 精灵 whose battle figure is a 2014 file).
 
+import { setFriendFavour } from "./npcbuddy.ts";
 import type { Session } from "../../core/emulator.ts";
+import { setVip, vipOf } from "./vip.ts";
 import pets2014 from "./data/pets2014.json" with { type: "json" };
 import wild2014 from "./data/wild2014.json" with { type: "json" };
 import { S } from "./protocol.ts";
 import type { PlayerState, World } from "./server.ts";
 import { questEvent } from "./tasks.ts";
-import { ITEM, MONEY, amountOf, change, ownedOf } from "./materials.ts";
+import { CLOTHES, ITEM, MONEY, amountOf, change, ownedOf } from "./materials.ts";
 
 export interface PetDef {
   id: number;
@@ -571,9 +573,22 @@ export function sendFormations(s: Session, p: PlayerState): void {
  * set there for the server's fights; the client's own formation (read once, at the start) is set by
  * the newbie quest's script (2_2_14, mmo.revival.newbie2012.Formation2012).
  */
+/** The 精灵 the player has had (the 精灵图鉴's 已拥有: PJXExtension 2_35_0), kept as they come. */
+export function bookOf(p: PlayerState): number[] {
+  const r = p.record as { book?: number[] };
+  if (!Array.isArray(r.book)) r.book = [];
+  return r.book;
+}
+
+function noteBook(p: PlayerState, id: number): void {
+  const book = bookOf(p);
+  if (!book.includes(id)) book.push(id);
+}
+
 export function givePet(s: Session, p: PlayerState, id: number, lvl: number): OwnedPet | undefined {
   const def = PETS.get(id);
   if (!def) return undefined;
+  noteBook(p, id);
   const bag = bagOf(p);
   const uid = bag.reduce((m, x) => Math.max(m, x.uid), 0) + 1;
   const pet: OwnedPet = { uid, id, lvl: Math.max(1, Math.min(def.maxLvl || 100, lvl)), exp: 0 };
@@ -607,6 +622,7 @@ export function gainExp(p: PlayerState, uids: number[], gain: number) {
     const to = evolvedAt(x.id, x.lvl);
     if (to !== x.id) {
       x.id = to;
+      noteBook(p, to);
       state = 2;
     }
     x.exp = exp;
@@ -685,6 +701,21 @@ export function makeToolbox(w: World) {
       }
       await w.save(p);
     },
+    /** Sets a 明星 friend's favour (2 林林奇, 3 乐乐, 52 诗诗, 174 咚咚; level = favour / 10), read at the next login. */
+    async friendFavour(id: number, favour: number): Promise<number> {
+      const p = me();
+      const f = setFriendFavour(p, w.now(), Number(id), Number(favour));
+      await w.save(p);
+      return f;
+    },
+    /** The player's VIP level (0: not a VIP). */
+    vipLevel(): number {
+      return vipOf(me(), w.now().getTime())?.l ?? 0;
+    },
+    /** Makes the player a VIP of the level for a year, or (0) no longer one (vip.ts). */
+    async vip(level: number): Promise<number> {
+      return (await setVip(w, me(), level))?.l ?? 0;
+    },
     /** Adds 钻石 (2) or 金币 (1), or n of an item, and tells the client (3_0). */
     async money(id: number, n: number): Promise<number> {
       const p = me();
@@ -703,6 +734,18 @@ export function makeToolbox(w: World) {
       else (ownedOf(p)[ITEM] ??= {})[Number(id)] = amountOf(p, ITEM, Number(id)) + add;
       await w.save(p);
       return amountOf(p, ITEM, Number(id));
+    },
+    /** Gives a piece of clothing (by its number in the clothes table) and tells the client (3_0). */
+    async clothes(id: number): Promise<boolean> {
+      const p = me();
+      const s = w.sessionOf(p);
+      const i = Math.floor(Number(id) || 0);
+      if (i <= 0) return false;
+      if (amountOf(p, CLOTHES, i) > 0) return false;
+      if (s) change(s, p, [[CLOTHES, i, 1]]);
+      else (ownedOf(p)[CLOTHES] ??= {})[i] = 1;
+      await w.save(p);
+      return true;
     },
     /** The wild 精灵 of a scene (wpconfig): sid the scene's number, f the fight's. */
     wildOf: (scene: string) =>
