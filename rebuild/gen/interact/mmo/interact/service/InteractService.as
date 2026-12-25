@@ -1,5 +1,5 @@
 // LATER: decompiled from the live interact/interactservice.swf (the 2014 copy is lost), written by tools/gen_module.py.
-// REVIVAL: patched (tools/data/module-patches.json): the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it). A script of the login's list that stops for want of a scene (a later copy that puts its object into the scene, where there is none yet at login) is started again with the first scene.
+// REVIVAL: patched (tools/data/module-patches.json): the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it). A script of the login's list that stops for want of a scene (a later copy that puts its object into the scene, where there is none yet at login) is started again with the first scene. A script left out (not ready in 8 seconds, or its init threw) is taken off the list the scene waits for at once, even while other scripts are still queued (it stayed on it, and the scene's ALL_INTERACT_INITED never came), and it is disposed with the scene's others when the scene is left (its listeners and timers piled up with every scene).
 package mmo.interact.service
 {
    import com.adobe.utils.StringUtil;
@@ -58,6 +58,10 @@ package mmo.interact.service
       private var _extLength:int;
       
       private var _waitDownloadQuene:Array = [];
+
+      // REVIVAL: the scene scripts left out (not ready in 8 s, or their init threw): disposed with the
+      // scene's others when it is left, so that their listeners and timers do not pile up.
+      private var _leftOutExts:Array = [];
       
       private var _waitInitQuene:Array = [];
       
@@ -314,14 +318,17 @@ package mmo.interact.service
             }
             trace("scene script " + file + ": not ready in 8 s; left out");
             self._initingInteract.removeEventListener(InteractEvent.INITED,self.onInteractInited);
+            self._leftOutExts.push(self._initingInteract);
             self._initingInteract = null;
+            // out of the count first, or the scene's last check (all the scripts in) never matches
+            self.forget(file);
             if(self._waitInitQuene.length > 0)
             {
                self.initNextInteract();
             }
             else
             {
-               self.leaveOut(file);
+               self.checkAllInited();
             }
          },8000);
       }
@@ -335,6 +342,13 @@ package mmo.interact.service
 
       private function leaveOut(file:String) : void
       {
+         this.forget(file);
+         this.checkAllInited();
+      }
+
+      /** Takes a script left out off the list the scene waits for. */
+      private function forget(file:String) : void
+      {
          var i:int = 0;
          while(this._waitDownloadQuene != null && i < this._waitDownloadQuene.length)
          {
@@ -345,6 +359,10 @@ package mmo.interact.service
             }
             i++;
          }
+      }
+
+      private function checkAllInited() : void
+      {
          if(this._initingInteract == null && this._waitInitQuene.length == 0 && this._waitDownloadQuene != null && this._waitDownloadQuene.length == this._curSceneExts.length)
          {
             this.onAllInteractInited();
@@ -411,14 +429,16 @@ package mmo.interact.service
             {
                return;
             }
+            this._leftOutExts.push(failed);
             this._initingInteract = null;
+            this.forget(_loc2_.file);
             if(this._waitInitQuene.length > 0)
             {
                this.initNextInteract();
             }
             else
             {
-               this.leaveOut(_loc2_.file);
+               this.checkAllInited();
             }
             return;
          }
@@ -515,6 +535,17 @@ package mmo.interact.service
             _loc1_.dispose();
          }
          this._curSceneExts = [];
+         for each(_loc1_ in this._leftOutExts)
+         {
+            try
+            {
+               _loc1_.dispose();
+            }
+            catch(e:Error)
+            {
+            }
+         }
+         this._leftOutExts = [];
       }
    }
 }

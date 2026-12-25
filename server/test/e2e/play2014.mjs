@@ -11,6 +11,9 @@
 //   goto SCENE           go to a scene through the page's travel bar (window.aoqiPlayer.aoqiRevivalGoto)
 //   eval JS              runs JS in the page; its result is written to out.txt
 //   log N                the last N lines of the console into out.txt
+//   grept TEXT           the console lines holding TEXT, each with the time it came
+//   dumpt FILE           the whole console, each line with the time it came, into DIR/FILE
+//   profile N FILE       a CPU profile of N seconds: the functions that took most time, into DIR/FILE
 //   grep TEXT            the console lines with TEXT into out.txt
 //   quit
 import { spawn } from "node:child_process";
@@ -43,8 +46,15 @@ await new Promise((r) => setTimeout(r, 800));
 const opts = { executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--autoplay-policy=no-user-gesture-required"], viewport: { width: 1000, height: 700 } };
 const ctx = a.profile ? await chromium.launchPersistentContext(a.profile, opts) : await (await chromium.launch(opts)).newContext({ viewport: opts.viewport });
 const page = ctx.pages()[0] ?? (await ctx.newPage());
-page.on("console", (m) => log.push(m.text().replace(/%c/g, "").replace(/ color: .*$/, "")));
-page.on("pageerror", (e) => log.push(`[pageerror] ${e.message}`));
+const logT = [];
+page.on("console", (m) => {
+  log.push(m.text().replace(/%c/g, "").replace(/ color: .*$/, ""));
+  logT.push(Date.now());
+});
+page.on("pageerror", (e) => {
+  log.push(`[pageerror] ${e.message}`);
+  logT.push(Date.now());
+});
 const stageClick = async (x, y) => {
   const box = await page.locator("#stage").boundingBox();
   const sx = box.width / 960, sy = box.height / 560;
@@ -98,6 +108,31 @@ try {
       else if (cmd === "eval") out(JSON.stringify(await page.evaluate(arg)));
       else if (cmd === "log") out(log.slice(-Number(rest[0] || 30)).join("\n"));
       else if (cmd === "grep") out(log.filter((l) => l.includes(arg)).slice(-60).join("\n"));
+      // the lines holding TEXT with the time they came (ms since 1970), to set against the page's
+      // resource timings (performance.timeOrigin + responseEnd)
+      // the whole console so far, each line with the time it came, into the file named
+      else if (cmd === "dumpt") writeFileSync(path.join(a.dir, rest[0] || "console-times.txt"), log.map((l, i) => `${logT[i]} ${l}`).join("\n"));
+      // a CPU profile of the page for N seconds: the functions that took the most time (self), into DIR/FILE
+      else if (cmd === "profile") {
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send("Profiler.enable");
+        await cdp.send("Profiler.setSamplingInterval", { interval: 500 });
+        await cdp.send("Profiler.start");
+        await page.waitForTimeout(Number(rest[0] || 10) * 1000);
+        const { profile } = await cdp.send("Profiler.stop");
+        const self = new Map();
+        const dt = (profile.endTime - profile.startTime) / 1000 / Math.max(1, profile.samples.length);
+        const byId = new Map(profile.nodes.map((n) => [n.id, n]));
+        for (const id of profile.samples) {
+          const n = byId.get(id);
+          const k = `${n.callFrame.functionName || "(anon)"} ${n.callFrame.url.split("/").pop()}:${n.callFrame.lineNumber}`;
+          self.set(k, (self.get(k) ?? 0) + dt);
+        }
+        const top = [...self].sort((x, y) => y[1] - x[1]).slice(0, 60).map(([k, v]) => `${v.toFixed(0).padStart(7)} ms ${k}`);
+        writeFileSync(path.join(a.dir, rest[1] || "profile.txt"), top.join("\n"));
+        await cdp.detach();
+      }
+      else if (cmd === "grept") out(log.map((l, i) => [logT[i], l]).filter(([, l]) => l.includes(arg)).slice(-60).map(([t, l]) => `${t} ${l.split("\n")[0]}`).join("\n"));
       out(`#${done} ok: ${line}`);
     } catch (e) {
       out(`#${done} failed: ${line}: ${e.message}`);

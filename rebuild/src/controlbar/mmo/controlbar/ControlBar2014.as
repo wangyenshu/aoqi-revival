@@ -142,6 +142,10 @@ package mmo.controlbar
                s.showEnergyPanel();
             }, "行动力");
          }, "行动力");
+         // The 奇奇 container: the later 奇奇 service (robot/roboticonservice) puts its online-time
+         // badge there (RobotOnlineTime), which came out at the top left corner; kept off (the
+         // player's choice).
+         this.qiqi.visible = false;
          addChild(this.qiqi);
          this.timer = new Timer(3000);
          this.timer.addEventListener(TimerEvent.TIMER, this.refresh);

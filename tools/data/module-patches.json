@@ -349,7 +349,7 @@
  {
   "module": "interact",
   "class": "mmo.interact.service.InteractService",
-  "why": "the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it). A script of the login's list that stops for want of a scene (a later copy that puts its object into the scene, where there is none yet at login) is started again with the first scene.",
+  "why": "the 2014 ConfigReader has no hasFilterActs (a later switch that held the scene scripts back while activities were filtered): the scripts load as they did in 2014; the live BootLoader's row check is ConfigCompat's (play.swf is not on a module's build path); a scene script whose file is lost, or that stops on an error, is left out instead of holding the scene back; a scene script that does not say it is ready within 8 seconds (one waiting for what the lost 2014 server sent) is left out too, instead of the 60-second timeout's 进入奥奇传说超时 dialog; a script of the login's list that is an activity (NewActivityBase) is told so (revivalFirstExt), so that it does not open its panel at once; a script that is an activity (extends NewActivityBase) and no IInteract is handed to the service through mmo.revival.ActivityInteract (the 2014 base was an IInteract; the live base is not, and later copies declare their own init on it). A script of the login's list that stops for want of a scene (a later copy that puts its object into the scene, where there is none yet at login) is started again with the first scene. A script left out (not ready in 8 seconds, or its init threw) is taken off the list the scene waits for at once, even while other scripts are still queued (it stayed on it, and the scene's ALL_INTERACT_INITED never came), and it is disposed with the scene's others when the scene is left (its listeners and timers piled up with every scene)",
   "replace": [
    [
     "         if(!ConfigReader.instance.hasFilterActs)\n",
@@ -406,6 +406,26 @@
    [
     "      private function onInteractInited(param1:InteractEvent) : void",
     "      // REVIVAL: a login script that stopped for want of a scene, started again with the first one.\n      private function startWithScene(script:IInteract, file:String) : void\n      {\n         var again:Function = function(ev:SceneManagerEvent):void\n         {\n            SceneManager.getInstance().removeEventListener(SceneManagerEvent.SCENE_INITED,again);\n            try\n            {\n               script.init();\n            }\n            catch(e2:Error)\n            {\n               trace(\"scene script \" + file + \": \" + e2.message);\n               flash.utils.setTimeout(function():void { throw e2; },1);\n            }\n         };\n         SceneManager.getInstance().addEventListener(SceneManagerEvent.SCENE_INITED,again);\n      }\n\n      private function onInteractInited(param1:InteractEvent) : void"
+   ],
+   [
+    "      private var _waitDownloadQuene:Array = [];\n",
+    "      private var _waitDownloadQuene:Array = [];\n\n      // REVIVAL: the scene scripts left out (not ready in 8 s, or their init threw): disposed with the\n      // scene's others when it is left, so that their listeners and timers do not pile up.\n      private var _leftOutExts:Array = [];\n"
+   ],
+   [
+    "            trace(\"scene script \" + file + \": not ready in 8 s; left out\");\n            self._initingInteract.removeEventListener(InteractEvent.INITED,self.onInteractInited);\n            self._initingInteract = null;\n            if(self._waitInitQuene.length > 0)\n            {\n               self.initNextInteract();\n            }\n            else\n            {\n               self.leaveOut(file);\n            }",
+    "            trace(\"scene script \" + file + \": not ready in 8 s; left out\");\n            self._initingInteract.removeEventListener(InteractEvent.INITED,self.onInteractInited);\n            self._leftOutExts.push(self._initingInteract);\n            self._initingInteract = null;\n            // out of the count first, or the scene's last check (all the scripts in) never matches\n            self.forget(file);\n            if(self._waitInitQuene.length > 0)\n            {\n               self.initNextInteract();\n            }\n            else\n            {\n               self.checkAllInited();\n            }"
+   ],
+   [
+    "      private function leaveOut(file:String) : void\n      {\n         var i:int = 0;\n         while(this._waitDownloadQuene != null && i < this._waitDownloadQuene.length)\n         {\n            if(InteractExtInfo(this._waitDownloadQuene[i]).file == file)\n            {\n               this._waitDownloadQuene.splice(i,1);\n               break;\n            }\n            i++;\n         }\n         if(this._initingInteract == null && this._waitInitQuene.length == 0 && this._waitDownloadQuene != null && this._waitDownloadQuene.length == this._curSceneExts.length)\n         {\n            this.onAllInteractInited();\n         }\n      }",
+    "      private function leaveOut(file:String) : void\n      {\n         this.forget(file);\n         this.checkAllInited();\n      }\n\n      /** Takes a script left out off the list the scene waits for. */\n      private function forget(file:String) : void\n      {\n         var i:int = 0;\n         while(this._waitDownloadQuene != null && i < this._waitDownloadQuene.length)\n         {\n            if(InteractExtInfo(this._waitDownloadQuene[i]).file == file)\n            {\n               this._waitDownloadQuene.splice(i,1);\n               break;\n            }\n            i++;\n         }\n      }\n\n      private function checkAllInited() : void\n      {\n         if(this._initingInteract == null && this._waitInitQuene.length == 0 && this._waitDownloadQuene != null && this._waitDownloadQuene.length == this._curSceneExts.length)\n         {\n            this.onAllInteractInited();\n         }\n      }"
+   ],
+   [
+    "            if(this._initingInteract !== failed)\n            {\n               return;\n            }\n            this._initingInteract = null;\n            if(this._waitInitQuene.length > 0)\n            {\n               this.initNextInteract();\n            }\n            else\n            {\n               this.leaveOut(_loc2_.file);\n            }\n            return;",
+    "            if(this._initingInteract !== failed)\n            {\n               return;\n            }\n            this._leftOutExts.push(failed);\n            this._initingInteract = null;\n            this.forget(_loc2_.file);\n            if(this._waitInitQuene.length > 0)\n            {\n               this.initNextInteract();\n            }\n            else\n            {\n               this.checkAllInited();\n            }\n            return;"
+   ],
+   [
+    "            _loc1_.dispose();\n         }\n         this._curSceneExts = [];\n      }",
+    "            _loc1_.dispose();\n         }\n         this._curSceneExts = [];\n         for each(_loc1_ in this._leftOutExts)\n         {\n            try\n            {\n               _loc1_.dispose();\n            }\n            catch(e:Error)\n            {\n            }\n         }\n         this._leftOutExts = [];\n      }"
    ]
   ],
   "import": [
@@ -537,6 +557,21 @@
    [
     "      private function setStargod(param1:String) : void\n      {\n         var _loc2_:IStarGodService = ServiceContainer.getService(IStarGodService) as IStarGodService;",
     "      private function setStargod(param1:String) : void\n      {\n         if(param1 == null || param1 == \"\")\n         {\n            return;\n         }\n         var _loc2_:IStarGodService = ServiceContainer.getService(IStarGodService) as IStarGodService;"
+   ]
+  ]
+ },
+ {
+  "module": "petcollectionv4",
+  "class": "mmo.petcollectionv4.model.Pcv4Model",
+  "why": "the 精灵图鉴 (a later module: the 2014 petcollection is lost) lists its hot 精灵 and its 超能 精灵 by race; those of later years are not in the 2012–2015 pet dictionary (getDataItemByRaceId answers null) and the panel stopped on them (#1009 in Pcv4Behalf.valueFromDicItem): they are left out",
+  "replace": [
+   [
+    "            dicItemsHotPet.unshift(this._petDicSvc.getDataItemByRaceId(hotPetRaceId));\n",
+    "            // REVIVAL: a 精灵 of later years is not in the 2012–2015 pet dictionary\n            if(this._petDicSvc.getDataItemByRaceId(hotPetRaceId) != null)\n            {\n               dicItemsHotPet.unshift(this._petDicSvc.getDataItemByRaceId(hotPetRaceId));\n            }\n"
+   ],
+   [
+    "            _psychicsBehalves.push(Pcv4Behalf.valueFromDicItem(_petDicSvc.getDataItemByRaceId(param1.raceId)).setGimmick(param1.tag));\n",
+    "            // REVIVAL: the 超能 精灵 of later years are not in the 2012–2015 pet dictionary\n            if(_petDicSvc.getDataItemByRaceId(param1.raceId) != null)\n            {\n               _psychicsBehalves.push(Pcv4Behalf.valueFromDicItem(_petDicSvc.getDataItemByRaceId(param1.raceId)).setGimmick(param1.tag));\n            }\n"
    ]
   ]
  }

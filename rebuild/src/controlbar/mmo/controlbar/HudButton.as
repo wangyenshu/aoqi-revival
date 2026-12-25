@@ -53,6 +53,16 @@ package mmo.controlbar
          addEventListener(MouseEvent.CLICK, this.click);
       }
 
+      /** Moves the button (for one inside a sprite that is not at the stage's origin). */
+      public function shift(dx:Number, dy:Number) : HudButton
+      {
+         this.sx += dx;
+         this.sy += dy;
+         this.x = this.sx;
+         this.y = this.sy;
+         return this;
+      }
+
       private function over(e:MouseEvent) : void
       {
          this.lit.visible = true;

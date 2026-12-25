@@ -64,12 +64,12 @@ export class Session {
     } catch (e) {
       if (!(e instanceof FramingError)) throw e;
       this.note(`framing error: ${e.message}; switch --framing or fix the spec`);
-      this.emu.recorder.record(frameRecord(this.id, this.port, "in", chunk, "unframed bytes"));
+      if (this.emu.recorder.keeps !== false) this.emu.recorder.record(frameRecord(this.id, this.port, "in", chunk, "unframed bytes"));
       this.close();
       return;
     }
     for (const frame of frames) {
-      this.emu.recorder.record(frameRecord(this.id, this.port, "in", frame));
+      if (this.emu.recorder.keeps !== false) this.emu.recorder.record(frameRecord(this.id, this.port, "in", frame));
       let msg: Message;
       try {
         msg = this.emu.codec.decode(frame);
@@ -87,12 +87,12 @@ export class Session {
 
   sendBytes(bytes: Uint8Array, note?: string): void {
     if (this.closed) return;
-    this.emu.recorder.record(frameRecord(this.id, this.port, "out", bytes, note));
+    if (this.emu.recorder.keeps !== false) this.emu.recorder.record(frameRecord(this.id, this.port, "out", bytes, note));
     this.link.send(bytes);
   }
 
   note(text: string): void {
-    this.emu.recorder.record(frameRecord(this.id, this.port, "event", null, text));
+    if (this.emu.recorder.keeps !== false) this.emu.recorder.record(frameRecord(this.id, this.port, "event", null, text));
   }
 
   close(): void {

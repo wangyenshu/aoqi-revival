@@ -22,6 +22,7 @@
 
 import { build } from "esbuild";
 import { inflateSync } from "node:zlib";
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, linkSync, copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -105,6 +106,7 @@ function* walk(dir, rel = "") {
 }
 const files = path.join(out, "files");
 const listed = [];
+const versions = {};
 const plainHave = new Set();
 const exactHave = new Set();
 const names = new Map();
@@ -134,16 +136,31 @@ for (const r of roots) {
         copyFileSync(full, dest);
       }
     } else copyFileSync(full, dest);
-    const size = statSync(full).size;
+    const st = statSync(full);
+    const size = st.size;
     bytes += size;
     perRoot.set(r, (perRoot.get(r) ?? 0) + 1);
     listed.push(rel);
+    // the file's own version (its size and time): the service worker keeps what it fetched by it
+    versions[rel] = size.toString(36) + "." + Math.round(st.mtimeMs / 1000).toString(36);
   }
 }
-writeFileSync(path.join(files, "index.json"), JSON.stringify(listed));
+// The list of the files with their versions, and the list's own revision (rev), which the page
+// gives the service worker (config.js): with the same rev the worker keeps using the list it has
+// (Cache Storage) instead of fetching it again, and it keeps each file it fetched by the file's
+// version, so a file is fetched once until a build changes it.
+const rev = createHash("sha1").update(JSON.stringify(versions)).digest("hex").slice(0, 12);
+writeFileSync(path.join(files, "index.json"), JSON.stringify({ rev, files: versions }));
+{
+  const cfgFile = path.join(out, "config.js");
+  const cfg = readFileSync(cfgFile, "utf8");
+  const line = '  index: "files/index.json",\n';
+  if (!cfg.includes(line)) throw new Error("config.js: no index line to put the list's revision after");
+  writeFileSync(cfgFile, cfg.replace(line, line + `  // this build's file list (scripts/build-static.mjs): the service worker keeps files by it\n  rev: "${rev}",\n`));
+}
 const scenes = sceneList(path.resolve(a.game), new Set(listed));
 writeFileSync(path.join(out, "scenes.json"), JSON.stringify(scenes));
-console.log(`${String(scenes.length).padStart(6)} scenes of the 2014 configuration in scenes.json (the page's scene list; ${scenes.filter((x) => x.off).length} it had switched off), ${scenes.filter((x) => x.have).length} with their files`);
+console.log(`${String(scenes.length).padStart(6)} scenes in scenes.json (the page's scene list: the 2014 configuration's, ${scenes.filter((x) => x.off).length} it had switched off, and ${scenes.filter((x) => x.y2015).length} of October 2014 to 2015), ${scenes.filter((x) => x.have).length} with their files`);
 
 /** The scenes of the 2014 configuration (config/config.swf?140929, its <roomMap> <r nm rm id swf desc> rows):
  *  the page lists them, to go to any scene (web/boot.js). have: its scene file is published. */
@@ -184,6 +201,17 @@ function sceneList(gameDir, published) {
       }
     }
     p += l;
+  }
+  // The scenes of October 2014 to December 2015 (tools/gen_scenes2015.py: the live configuration's
+  // rows after the 2014 ones, which the rebuilt boot adds, ConfigCompat.addScenes2015): listed after
+  // them (y2015).
+  const later = path.join(root, "tools", "data", "scenes2015.json");
+  if (existsSync(later)) {
+    for (const at of JSON.parse(readFileSync(later, "utf8"))) {
+      if (seen.has(at.nm)) continue;
+      seen.add(at.nm);
+      out.push({ nm: at.nm, desc: at.desc ?? "", swf: at.swf, have: published.has(`aoqi.100bt.com/play/${at.swf}.swf`), y2015: true });
+    }
   }
   return out;
 }

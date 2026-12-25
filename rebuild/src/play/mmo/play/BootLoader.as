@@ -5,13 +5,15 @@
 // (SceneManagerEvent.SCENE_PRERENDER), as the game's SceneInit service (baseservice/sceneinit, one of
 // <concurrentservice>) starts them: they read the scene they are in as they start (FamilyHegemony …).
 // REVIVAL: a service that does not say it is ready within WAIT_MS is passed over (its module or the
-// server's answers are not rebuilt yet), and each step is told to the page (aoqiRevivalLog).
+// server's answers are not rebuilt yet), one the table lacks or whose init() throws at once, and each
+// step is told to the page (aoqiRevivalLog).
 package mmo.play
 {
    import flash.events.Event;
    import flash.external.ExternalInterface;
    import flash.geom.Point;
    import flash.utils.getQualifiedClassName;
+   import flash.utils.getTimer;
    import flash.utils.clearTimeout;
    import flash.utils.setTimeout;
    import mmo.config.ConfigReader;
@@ -22,6 +24,7 @@ package mmo.play
    import mmo.common.GlobalVariable;
    import mmo.common.sound.SoundManager;
    import mmo.loader.LoaderContainer;
+   import mmo.interfaces.IDownloadInitService;
    import mmo.interfaces.IInitService;
    import mmo.interfaces.InitServiceEvent;
    import mmo.interfaces.ServiceContainer;
@@ -45,15 +48,13 @@ package mmo.play
       /** How long a service may take to be ready; the page may set another (aoqiRevivalBootWait). */
       public static var WAIT_MS:int = 6000;
 
+      /** How long a service's module may take to download and be made. */
+      public static var LOAD_MS:int = 30000;
+
       /** The page's ?verbose=1: each service's start is logged too. */
       public static var VERBOSE:Boolean = false;
 
       private var files:CustomLoader;
-      private var queue:Array;
-      private var total:int;
-      private var done:int;
-      private var timer:uint;
-      private var current:IInitService;
       private var skipped:Array = [];
       private var phase:String;
 
@@ -182,24 +183,16 @@ package mmo.play
             SocketClient.instance.removeEventListener(SocketClientEvent.getStartInfo, arguments.callee);
             one();
          });
-         // The player's things (MaterialExtension 3_11): the live GetMaterialDataService takes them
-         // from GlobalVariable when they came before it starts (the live boot's PreGetServerInfo asks
-         // for them; the 2014 configuration has no <serverInfo>, so the boot asks here).
-         SocketClient.instance.addEventListener("3_11", function(e:SocketClientEvent):void
+         // The answers the services wait for as they start (the player's things, VIP standing,
+         // 精灵, formations, friends, quests, titles, buffs, eggs, 奇奇, gathering, rides …): the
+         // live boot's PreGetServerInfo asks for the rows of the live configuration's
+         // <serverInfo> before the services start and keeps each answer in GlobalVariable, where
+         // each service takes it when it starts (or waits for it to come). The 2014 configuration
+         // has no <serverInfo>; its rows are PRE_FETCH. A service whose answer was never asked
+         // for waited until the boot passed it over (UserBuffService, PetHatch, TitleService …).
+         for each(var pre:Array in PRE_FETCH)
          {
-            SocketClient.instance.removeEventListener("3_11", arguments.callee);
-            GlobalVariable.instance.setVar("3_11", e);
-         });
-         // … the player's VIP standing (VipExtension 21_1: the battle screen asks the VIP service
-         // whether the player is a VIP), 精灵 (PJXExtension 2_1_10, the pet service's bag) and
-         // formations (2_2_10, the 战术 service's), friends (BuddyExtension 25_3), quests
-         // (TaskExtension 6_0, the quest service's) and the NPC friends (NpcBuddyExtension 30_1,
-         // 30_1_1: NpcBuddy, one of <service>, makes its data of them and has no request of its own):
-         // the live services wait for them there (the live configuration's <serverInfo>, which
-         // the live boot's PreGetServerInfo asks for).
-         for each(var pre:String in ["21_1", "2_1_10", "2_2_10", "25_3", "6_0", "30_1", "30_1_1"])
-         {
-            SocketClient.instance.addEventListener(pre, function(e:SocketClientEvent):void
+            SocketClient.instance.addEventListener(pre[1], function(e:SocketClientEvent):void
             {
                var c:String = String(e.params["_cmd"]);
                SocketClient.instance.removeEventListener(c, arguments.callee);
@@ -209,14 +202,10 @@ package mmo.play
          setTimeout(go, 10000);
          try
          {
-            SocketClient.instance.sendXtMessage("MaterialExtension", "3_11", {});
-            SocketClient.instance.sendXtMessage("VipExtension", "21_1", {});
-            SocketClient.instance.sendXtMessage("PJXExtension", "2_1_10", {});
-            SocketClient.instance.sendXtMessage("PJXExtension", "2_2_10", {});
-            SocketClient.instance.sendXtMessage("BuddyExtension", "25_3", {});
-            SocketClient.instance.sendXtMessage("TaskExtension", "6_0", {});
-            SocketClient.instance.sendXtMessage("NpcBuddyExtension", "30_1", {});
-            SocketClient.instance.sendXtMessage("NpcBuddyExtension", "30_1_1", {});
+            for each(var ask:Array in PRE_FETCH)
+            {
+               SocketClient.instance.sendXtMessage(ask[0], ask[1], {});
+            }
             SocketClient.instance.getTime();
             SocketClient.instance.getStartInfo("revival");
          }
@@ -226,6 +215,36 @@ package mmo.play
             go();
          }
       }
+
+      /** The live configuration's <serverInfo> (extension, command; the service that waits for
+       *  it): what the live boot asks for before the services start. */
+      private static const PRE_FETCH:Array = [
+         ["PJXExtension", "2_39_0"],          // RentPetService (a stand-in here)
+         ["BuddyExtension", "25_2_1"],        // RentPetService
+         ["MaterialExtension", "3_1_1"],      // the battle items
+         ["MaterialExtension", "3_11"],       // the player's things (GetMaterialDataService)
+         ["TaskExtension", "6_0"],            // quests (TaskService)
+         ["PJXExtension", "2_1_10"],          // 精灵 (PetDataService)
+         ["TitleExtension", "11_1"],          // titles (TitleService)
+         ["VipExtension", "21_1"],            // VIP standing (VipService)
+         ["BuddyExtension", "25_3"],          // friends
+         ["PJXExtension", "2_2_10"],          // formations (FormationService)
+         ["PJXExtension", "2_0_1"],           // the move state (PlayerMoveStateService)
+         ["UserDisplayExtension", "17_9"],    // the best battle power (UserDataService)
+         ["UserBuffExtension", "76_A"],       // buffs (UserBuffService)
+         ["PJXExtension", "2_1_K"],           // eggs hatching (PetHatch)
+         ["VipExtension", "21_0_A"],          // VIP charges (VipGiftService)
+         ["ActivityExtension", "37_177_1"],   // RobotAssistService
+         ["QiQiExtension", "27_1"],           // the player's 奇奇 (RobotDataService)
+         ["NpcBuddyExtension", "30_1"],       // the NPC friends (NpcBuddy)
+         ["NpcBuddyExtension", "30_1_1"],
+         ["MaterialExtension", "3_4_0"],      // gathering (GatherService)
+         ["RideExtension", "129_0"],          // ride cards (RideServiceV2)
+         ["TransfigurationExtension", "60_A"], // Transfiguration
+         ["AchievementExtension", "117_1"],   // AchievementService
+         ["AoQiLabelExtension", "111_2"],     // labels (PrettyImpressService)
+         ["MaterialExtension", "3_5_1"]       // nickname cards (NickNameCardService)
+      ];
 
       // REVIVAL: pictures the lost 2014 library/common held (the waiting and loading movies, the
       // chat bubbles, the tips frame, the member icon), in resource libraries of 2014 that the 2014
@@ -242,7 +261,10 @@ package mmo.play
       {
          var list:Array = [].concat(ConfigReader.instance.playFiles).concat(COMMON_RES);
          log("loading " + list.length + " play files");
-         this.files = new CustomLoader(ResPriority.NORMAL, true, null, true);
+         // Not in order (the live boot's CustomLoader(NORMAL, false)): the scheduler loads several at
+         // once. One after another, each file waited for the one before it to be made (about 0.65 s
+         // a file: 50 s for the 76).
+         this.files = new CustomLoader(ResPriority.NORMAL, true, null, false);
          this.files.addEventListener(CustomLoaderEvent.onLoadCompleted, this.onFiles);
          this.files.addEventListener(CustomLoaderEvent.onError, this.onFileError);
          this.files.load(list, LoadingSpriteType.fullScreen, false, "进入奥奇传说中，请稍等……");
@@ -262,7 +284,7 @@ package mmo.play
 
       private function afterServices() : void
       {
-         this.run("concurrentservice", ConfigReader.instance.concurrentServices, this.afterConcurrent);
+         this.run("concurrentservice", ConfigReader.instance.concurrentServices, this.afterConcurrent, true);
       }
 
       private function afterConcurrent() : void
@@ -271,132 +293,210 @@ package mmo.play
          var onFirst:Function = function(e:SceneManagerEvent):void
          {
             SceneManager.getInstance().removeEventListener(SceneManagerEvent.SCENE_PRERENDER, onFirst);
+            // As the game's SceneInit service (baseservice/sceneinit of 2014, SceneInitService) gets
+            // them when the first scene is about to be shown: all at once, and nothing waits for
+            // them (some never say they are ready: DragonSoulService's init is empty). Their init()
+            // is called (the later copies of some of them do their work there).
             self.run("sceneInitService", ConfigReader.instance.sceneInitServices, function():void
             {
-               log("sceneInitService done");
-            });
+            }, true, false);
          };
          SceneManager.getInstance().addEventListener(SceneManagerEvent.SCENE_PRERENDER, onFirst);
          this.afterAll();
       }
 
-      /** Init the services of one list one after another, then next(). */
-      private function run(phase:String, ids:Array, next:Function) : void
+      /** Starts the services of one list, then next(): <service> one after another (each may
+       *  need the ones before it, as in the live boot), <concurrentservice> and
+       *  <sceneInitService> all at once (`parallel`; the live boot starts its
+       *  <concurrentservice> together and waits for them all). */
+      private function run(phase:String, ids:Array, next:Function, parallel:Boolean = false, wait:Boolean = true) : void
       {
+         var self:BootLoader = this;
+         var list:Array = [].concat(ids || []);
+         var count:int = list.length;
+         var started:int = 0;
+         var t0:int = getTimer();
          this.phase = phase;
-         this.queue = [].concat(ids || []);
-         this.total = this.queue.length;
-         this.done = 0;
-         log(phase + ": " + this.total + " services");
-         this.nextService(next);
+         log(phase + ": " + count + " services" + (parallel ? ", started together" : ""));
+         var over:Function = function():void
+         {
+            log(phase + " done in " + (getTimer() - t0) + " ms");
+            next();
+         };
+         if(count == 0)
+         {
+            over();
+            return;
+         }
+         if(parallel)
+         {
+            var left:int = count;
+            var one:Function = function():void
+            {
+               self.progress(count - (--left), count);
+               if(left == 0)
+               {
+                  over();
+               }
+            };
+            for each(var pid:String in list)
+            {
+               this.startOne(phase, pid, one, wait);
+            }
+            return;
+         }
+         var step:Function = function():void
+         {
+            if(list.length == 0)
+            {
+               over();
+               return;
+            }
+            self.progress(++started, count);
+            self.startOne(phase, String(list.shift()), step, wait);
+         };
+         step();
       }
 
-      private function nextService(next:Function) : void
+      private function progress(n:int, of:int) : void
       {
-         var id:String;
-         var svc:IInitService;
-         while(this.queue.length > 0)
+         try
          {
-            id = String(this.queue.shift());
-            this.done++;
-            try
+            if(this.files != null && this.files.loadingSprite != null)
             {
-               if(this.files != null && this.files.loadingSprite != null)
-               {
-                  this.files.loadingSprite.setSchedule(this.done, this.total);
-               }
+               this.files.loadingSprite.setSchedule(n, of);
             }
-            catch(e1:Error)
+         }
+         catch(e:Error)
+         {
+         }
+      }
+
+      /** Gets one service (downloading its module), starts it and calls then() once it says it is
+       *  ready, or at once when it cannot be: not in the table (tryGetService would never call
+       *  back), no service, its init() threw; or after WAIT_MS when it never says so (a module
+       *  that does not load, an answer of the server that does not come). A service of
+       *  IDownloadInitService was started by the container already (its builder calls init() and
+       *  waits for onInited before it hands the service over): it is not started twice. Without
+       *  `wait` nothing waits for the service once it is started. */
+      private function startOne(phase:String, id:String, then:Function, wait:Boolean = true) : void
+      {
+         var self:BootLoader = this;
+         var finished:Boolean = false;
+         var timer:uint = 0;
+         var svc:IInitService = null;
+         var t0:int = getTimer();
+         var onReady:Function = null;
+         var end:Function = function(why:String = null):void
+         {
+            if(finished)
             {
+               return;
             }
-            this.current = null;
-            var self:BootLoader = this;
-            var waiting:Boolean = true;
-            var finish:Function = function(ev:Event = null):void
+            finished = true;
+            clearTimeout(timer);
+            if(svc != null)
             {
-               if(!waiting)
-               {
-                  return;
-               }
-               waiting = false;
-               clearTimeout(self.timer);
-               if(self.current != null)
-               {
-                  self.current.removeEventListener(InitServiceEvent.onInited, finish);
-               }
-               if(ev == null)
-               {
-                  self.skip(id, "not ready in " + WAIT_MS + " ms");
-               }
-               self.nextService(next);
-            };
-            // tryGetService: a service whose module is not loaded yet is downloaded first (the
-            // modules of <concurrentservice> and <sceneInitService> are not among the <play> files).
-            var sid:String = id;
-            var start:Function = function():void
+               svc.removeEventListener(InitServiceEvent.onInited, onReady);
+            }
+            if(why != null)
             {
+               self.skip(phase, id, why);
+            }
+            else if(VERBOSE)
+            {
+               log(phase + " " + id + " ready in " + (getTimer() - t0) + " ms");
+            }
+            then();
+         };
+         onReady = function(e:Event):void
+         {
+            end();
+         };
+         if(!ServiceContainer.instance.hasService(id))
+         {
+            end("not in the service table (a 2014 service the later code no longer has)");
+            return;
+         }
+         var begin:Function = function():void
+         {
             if(VERBOSE)
             {
-               log(self.phase + " " + sid + " starting");
+               log(phase + " " + id + " starting");
             }
-            self.timer = setTimeout(finish, WAIT_MS);
+            // the module's download and making first (all the <concurrentservice> modules load
+            // at once, one after another in the loader: the wait for being ready starts after)
+            timer = setTimeout(function():void
+            {
+               end("its module did not come in " + LOAD_MS + " ms");
+            }, LOAD_MS);
             try
             {
-               ServiceContainer.instance.tryGetService(sid, function(s:*, p:Object):void
+               ServiceContainer.instance.tryGetService(id, function(s:*, p:Object):void
                {
-                  svc = s as IInitService;
-                  if(!waiting)
+                  var got:IInitService = s as IInitService;
+                  if(!finished)
+                  {
+                     clearTimeout(timer);
+                     timer = setTimeout(function():void
+                     {
+                        end("not ready in " + WAIT_MS + " ms");
+                     }, WAIT_MS);
+                  }
+                  if(finished)
                   {
                      // Passed over already (its module came late): it is started all the same.
-                     log(sid + " came late; started");
-                     if(svc != null)
+                     log(id + " came late; started");
+                     if(got != null && !(got is IDownloadInitService))
                      {
                         try
                         {
-                           svc.init();
+                           got.init();
                         }
                         catch(e4:Error)
                         {
-                           log(sid + ".init threw: " + e4.message);
+                           log(id + ".init threw: " + e4.message);
                         }
                      }
                      return;
                   }
-                  if(svc == null)
+                  if(got == null)
                   {
-                     self.skip(sid, "no init service");
-                     waiting = false;
-                     clearTimeout(self.timer);
-                     self.nextService(next);
+                     end("no init service");
                      return;
                   }
-                  self.current = svc;
-                  svc.addEventListener(InitServiceEvent.onInited, finish);
+                  if(got is IDownloadInitService)
+                  {
+                     end();
+                     return;
+                  }
+                  svc = got;
+                  got.addEventListener(InitServiceEvent.onInited, onReady);
                   try
                   {
-                     svc.init();
+                     got.init();
                   }
                   catch(e3:Error)
                   {
-                     log(sid + ".init threw: " + e3.message);
+                     end("init threw: " + e3.message);
+                     return;
                   }
+                  if(!wait)
+                  {
+                     // started; nothing waits for it to say it is ready
+                     end();
+                  }
+
                });
             }
             catch(e2:Error)
             {
-               waiting = false;
-               clearTimeout(self.timer);
-               self.skip(sid, "getService: " + e2.message);
-               self.nextService(next);
+               end("getService: " + e2.message);
             }
-            };
-            // REVIVAL: a service whose 2014 code asks for another one while it starts (the task
-            // service asks for the activity HUD) gets that one's module first (NEEDS).
-            this.preload((NEEDS[sid] as Array) || [], start);
-            return;
-         }
-         log(this.phase + " done");
-         next();
+         };
+         // REVIVAL: a service whose 2014 code asks for another one while it starts (the task
+         // service asks for the activity HUD) gets that one's module first (NEEDS).
+         this.preload((NEEDS[id] as Array) || [], begin);
       }
 
       // The battle screen, the 精灵 park and the arena ask the pet dictionary's service (a later
@@ -436,10 +536,10 @@ package mmo.play
          }
       }
 
-      private function skip(id:String, why:String) : void
+      private function skip(phase:String, id:String, why:String) : void
       {
          this.skipped.push(id);
-         log(this.phase + " " + id + " passed over: " + why);
+         log(phase + " " + id + " passed over: " + why);
       }
 
       private function afterAll() : void
@@ -482,6 +582,7 @@ package mmo.play
       private function firstScene() : void
       {
          log("scenes the 2014 configuration had switched off, opened again: " + ConfigCompat.addSwitchedOffScenes());
+         log("scenes of October 2014 to December 2015 added: " + ConfigCompat.addScenes2015());
          log("scenes given the town's music (none, misspelt or lost in the 2014 configuration): " + ConfigCompat.fixSceneMusic());
          try
          {
@@ -559,6 +660,15 @@ package mmo.play
                   if(sm.isLoading)
                   {
                      sm.revivalEndStuckLoad();
+                  }
+                  // A mini-game's row (swf game/…: 打砖块, 晨火魔球对决 …) is no scene: it opens as its
+                  // machine in the scenes opens it (the scene manager's loadGame), without the
+                  // daily play-time check.
+                  var swf:String = ConfigReader.instance.getSceneSwf(name);
+                  if(swf != null && swf.indexOf("game/") == 0)
+                  {
+                     sm.loadGame(name, true, false);
+                     return "game";
                   }
                   sm.loadScene(name);
                   return "ok";

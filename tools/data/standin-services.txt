@@ -26,3 +26,4 @@ PetflauntService mmo.interfaces.petflaunt.IPetflauntService | showing off a new 
 DoubleIncomeService mmo.interfaces.farm.IDoubleIncome | 双倍收益 (the farm's days of double crops) came after 2014: none; the farm's bar asks for it after its first movie and stopped there
 StopTimeService mmo.interfaces.stoptime.IStopTimeService | 停止时间 (a later timer of the 机器人 icon) came after 2014: none; the robot icon service asks for it at every scene and threw
 LeagueRentService mmo.interfaces.leaguerent.ILeagueRentService | 联盟租借 (renting a league's 精灵) came after 2014: none; the 战术 (formation) service asks for it at the first scene and threw
+YearPay mmo.interfaces.yearpayx.IYearPay | 年费 (the year VIP) came after 2014: not a year VIP; the VIP service waits for it before it says it is ready (VipService.initYearVip)

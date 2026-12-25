@@ -40,7 +40,10 @@ Early. What works now:
   every scene of 2012–2014 the 2014 configuration names goes to any of them:
   its 347 active scenes and the 45 it had switched off by September 2014
   (梦之岛's islands, the zodiac temples, the winter parks …), opened again;
-  352 of the 388 that survive open in the automated visit.
+  352 of the 388 that survive open in the automated visit. The list also
+  has the 90 scenes of October 2014 to the end of 2015 (万圣乐园, 冰雪乐园,
+  五王新春园, 梵天空间, 圣诞乐园 2015 …), all of which open; a mini-game's row
+  opens the mini-game.
   The scene files survive only as exports of 2024 or later (most still with
   their 2012–2014 pictures), and the world map only as its live copy (its
   places of later years are hidden).

@@ -158,6 +158,11 @@ unset AS3C_FLAGS
 export AS3C_FLAGS="-strict=false"
 build battle        mmo.battle.DocClass             battle/battle
 unset AS3C_FLAGS
+# The 精灵图鉴 (petcollectionv4, a later module: the 2014 petcollection is lost), patched to leave out
+# the 精灵 of later years that the 2012–2015 pet dictionary does not have.
+export AS3C_FLAGS="-strict=false"
+build petcollectionv4 mmo.petcollectionv4.DocClass  petcollectionv4/petcollection
+unset AS3C_FLAGS
 SRC="$ROOT/rebuild/src"
 # Files the rebuilt client reads that the 2014 servers gave (static/: start.xml …).
 cp -R "$ROOT/rebuild/static/." "$OUT/"

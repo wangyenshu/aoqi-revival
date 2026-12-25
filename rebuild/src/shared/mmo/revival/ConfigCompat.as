@@ -33,54 +33,88 @@ package mmo.revival
                return 0;
             }
             var section:String = text.substring(from, to);
-            var maps:Object = ConfigReader.instance.getsceneMaps();
             var comment:RegExp = /<!--([\s\S]*?)-->/g;
             var c:Object;
             while((c = comment.exec(section)) != null)
             {
-               var rowRe:RegExp = /<r\s[^>]*>/g;
-               var r:Object;
-               while((r = rowRe.exec(String(c[1]))) != null)
-               {
-                  var at:Object = {};
-                  var attrRe:RegExp = /(\w+)\s*=\s*"([^"]*)"/g;
-                  var m:Object;
-                  while((m = attrRe.exec(String(r[0]))) != null)
-                  {
-                     at[m[1]] = m[2];
-                  }
-                  if(!at.nm || !at.swf || maps[at.nm] != null)
-                  {
-                     continue;
-                  }
-                  maps[at.nm] = {
-                     "swf":at.swf,
-                     "room":at.rm || at.nm,
-                     "id":int(at.id),
-                     "owner":at.owner || "",
-                     "isGame":at.game == "1",
-                     "desc":at.desc || at.nm,
-                     "mu":at.mu || "",
-                     "loadingSprite":at.ls || "",
-                     "mapscene":at.ms || "",
-                     "width":int(at.width),
-                     "height":int(at.height),
-                     "mf":at.mf || "",
-                     "mcls":at.mcls || "",
-                     "sfh":Number(at.sfh),
-                     "sfv":Number(at.sfv),
-                     "isvip":at.isvip == "1",
-                     "es":at.es != "false",
-                     "movies":{},
-                     "revivalSwitchedOff":true
-                  };
-                  added++;
-               }
+               added += addRows(String(c[1]), "revivalSwitchedOff");
             }
          }
          catch(e:Error)
          {
             Trace.log("the switched-off scenes: " + e.message);
+         }
+         return added;
+      }
+
+      /**
+       * The scenes of October 2014 to December 2015, which the configuration of September 2014 does
+       * not have yet: the rows of the live configuration's <roomMap> numbered after its own, up to
+       * 圣诞乐园 2015 (mmo.revival.Scenes2015, tools/gen_scenes2015.py), added the same way. Their
+       * scenes' code is in the scene service (scene/sceneservice, a later copy). Returns how many.
+       */
+      public static function addScenes2015() : int
+      {
+         try
+         {
+            return addRows(Scenes2015.ROWS, "revival2015");
+         }
+         catch(e:Error)
+         {
+            Trace.log("the scenes of 2015: " + e.message);
+         }
+         return 0;
+      }
+
+      /** Adds the <r> rows of `xml` that the configuration lacks, as the 2014 ConfigReader adds a
+       *  row (getConfigRooms), each marked with `mark`. */
+      private static function addRows(xml:String, mark:String) : int
+      {
+         var added:int = 0;
+         var maps:Object = ConfigReader.instance.getsceneMaps();
+         var rowRe:RegExp = /<r\s[^>]*>/g;
+         var r:Object;
+         while((r = rowRe.exec(xml)) != null)
+         {
+            var at:Object = {};
+            var attrRe:RegExp = /(\w+)\s*=\s*"([^"]*)"/g;
+            var m:Object;
+            while((m = attrRe.exec(String(r[0]))) != null)
+            {
+               at[m[1]] = m[2];
+            }
+            if(!at.nm || !at.swf || maps[at.nm] != null)
+            {
+               continue;
+            }
+            var row:Object = {
+               "swf":at.swf,
+               "room":at.rm || at.nm,
+               "id":int(at.id),
+               "owner":at.owner || "",
+               "isGame":at.game == "1",
+               "desc":at.desc || at.nm,
+               "mu":at.mu || "",
+               "loadingSprite":at.ls || "",
+               "mapscene":at.ms || "",
+               "width":int(at.width),
+               "height":int(at.height),
+               "mf":at.mf || "",
+               "mcls":at.mcls || "",
+               "sfh":Number(at.sfh),
+               "sfv":Number(at.sfv),
+               "isvip":at.isvip == "1",
+               "es":at.es != "false",
+               "movies":{}
+            };
+            if(at.rescls)
+            {
+               // the live rows name their pictures' class (getSceneResClass)
+               row["rescls"] = at.rescls;
+            }
+            row[mark] = true;
+            maps[at.nm] = row;
+            added++;
          }
          return added;
       }

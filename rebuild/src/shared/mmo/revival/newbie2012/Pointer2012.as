@@ -28,6 +28,9 @@ package mmo.revival.newbie2012
       private var bubble:Sprite;
       private var t:int = 0;
       private var below:Boolean;
+      private var side:String = "";
+      private var tip:Shape;
+      private var bubbleW:Number = 0;
 
       /** `before` + yellow `word` + `after` (e.g. "点击", "战术", "按钮"); the bubble above the ring, or
        *  below it when `below`. */
@@ -68,17 +71,46 @@ package mmo.revival.newbie2012
          this.bubble.graphics.drawRoundRect(-w / 2, -h / 2, w, h, 36, 36);
          this.bubble.graphics.endFill();
          this.bubble.graphics.lineStyle();
-         this.bubble.graphics.beginFill(0xFFC21E);
-         var tip:int = below ? -1 : 1;
-         this.bubble.graphics.moveTo(-9, tip * (h / 2));
-         this.bubble.graphics.lineTo(9, tip * (h / 2));
-         this.bubble.graphics.lineTo(0, tip * (h / 2 + 12));
-         this.bubble.graphics.endFill();
+         this.bubbleW = w;
+         this.tip = new Shape();
+         this.drawTip(below ? "below" : "above");
+         this.bubble.addChild(this.tip);
          words.x = -words.width / 2;
          words.y = -words.height / 2;
          this.bubble.addChild(words);
          this.bubble.y = below ? 70 : -70;
          this.addChild(this.bubble);
+      }
+
+      /** The bubble to the right of the ring (its tip pointing left), where above or below it
+       *  would cover what the player has to read. */
+      public function toRight() : Pointer2012
+      {
+         this.side = "right";
+         this.drawTip("right");
+         return this;
+      }
+
+      private function drawTip(where:String) : void
+      {
+         var g:* = this.tip.graphics;
+         var h:Number = 40;
+         g.clear();
+         g.beginFill(0xFFC21E);
+         if(where == "right")
+         {
+            g.moveTo(-this.bubbleW / 2, -9);
+            g.lineTo(-this.bubbleW / 2, 9);
+            g.lineTo(-this.bubbleW / 2 - 12, 0);
+         }
+         else
+         {
+            var tipDir:int = where == "below" ? -1 : 1;
+            g.moveTo(-9, tipDir * (h / 2));
+            g.lineTo(9, tipDir * (h / 2));
+            g.lineTo(0, tipDir * (h / 2 + 12));
+         }
+         g.endFill();
       }
 
       /** Shows the pointer over `target`, followed while it moves. */
@@ -165,6 +197,12 @@ package mmo.revival.newbie2012
          else
          {
             this.visible = false;
+         }
+         if(this.side == "right")
+         {
+            this.bubble.x = 44 + this.bubbleW / 2;
+            this.bubble.y = 0;
+            return;
          }
          // keep the bubble on the screen
          var half:Number = this.bubble.width / 2;

@@ -31,6 +31,18 @@ package mmo.iconservice2014
          this.init();
       }
       
+      /** REVIVAL: icons kept off the bars (the player's choice): the activities' icons of the HUD
+       *  (空皇超进化 yingxiongkonghuang, 大地主宰 dadizhuzai, 魔尊降临 mozuncome, 月夜狂欢
+       *  monthcarnival), 每日好礼 (zaixianshouhu, the online gift), 烈焰Y (simplepanelhud,
+       *  奥奇广场's), 满级龙凤 (longfenglottery), 月签到 (monthlysignin), 活跃之星 (activestar) and
+       *  钻石任务 (by its tip).
+       *  They are kept (getIconByKey still answers, for the code that adds them), not shown. */
+      public static const HIDDEN_KEYS:Array = ["yingxiongkonghuang", "dadizhuzai", "mozuncome", "monthcarnival", "zaixianshouhu", "simplepanelhud", "longfenglottery", "monthlysignin", "activestar"];
+
+      public static const HIDDEN_TIPS:Array = ["钻石任务"];
+
+      private var _hidden:Dictionary = new Dictionary();
+
       public function insert(param1:String, param2:InteractiveObject, param3:int, param4:String, param5:int = 0, param6:int = -1) : void
       {
          if(GodMode.isThat(GodMode.STATE_MASK_HUD))
@@ -40,6 +52,11 @@ package mmo.iconservice2014
          if(param1 in this._map)
          {
             throw new Error(this + "key[" + param1 + "] 已经存在!");
+         }
+         if(HIDDEN_KEYS.indexOf(param1) >= 0 || HIDDEN_TIPS.indexOf(param4) >= 0)
+         {
+            this._hidden[param1] = new IconInfo(param1,param2,param3,param4,param5,param6);
+            return;
          }
          var _loc7_:IconInfo = new IconInfo(param1,param2,param3,param4,param5,param6);
          this._map[param1] = _loc7_;
@@ -54,11 +71,20 @@ package mmo.iconservice2014
             _loc2_ = this._map[param1];
             return _loc2_.icon;
          }
+         if(param1 in this._hidden)
+         {
+            return IconInfo(this._hidden[param1]).icon;
+         }
          return null;
       }
       
       public function remove(param1:String) : Boolean
       {
+         if(param1 in this._hidden)
+         {
+            delete this._hidden[param1];
+            return true;
+         }
          var _loc2_:DisplayObject = null;
          if(param1 in this._map)
          {

@@ -188,6 +188,7 @@ package mmo.interfaces
    import mmo.interfaces.farm.IDoubleIncome;
    import mmo.interfaces.leaguerent.ILeagueRentService;
    import mmo.interfaces.game.IGameService;
+   import mmo.interfaces.yearpayx.IYearPay;
    import mmo.interfaces.petfollow.IPetFollowPanel;
    import mmo.interfaces.pethatch.IPetHatch;
    import mmo.interfaces.petmarket.IPetMarketService;
@@ -520,6 +521,7 @@ package mmo.interfaces
          new ServiceInfo("PetflauntService",IPetflauntService,"mmo.revival.standin.PetflauntService2014","",SINGLE_LOCATOR),
          new ServiceInfo("DoubleIncomeService",IDoubleIncome,"mmo.revival.standin.DoubleIncomeService2014","",SINGLE_LOCATOR),
          new ServiceInfo("LeagueRentService",ILeagueRentService,"mmo.revival.standin.LeagueRentService2014","",SINGLE_LOCATOR),
+         new ServiceInfo("YearPay",IYearPay,"mmo.revival.standin.YearPay2014","",SINGLE_LOCATOR),
          new ServiceInfo("GameService",IGameService,"mmo.game.GameService","game/gameservice",SINGLE_LOCATOR)
       ];
 

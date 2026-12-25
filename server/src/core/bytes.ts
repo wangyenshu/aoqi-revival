@@ -21,10 +21,15 @@ export function concat(...parts: Uint8Array[]): Uint8Array {
   return out;
 }
 
+const HEX = Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, "0"));
+
+/** The bytes as hex. Built in one join, not by adding to a string byte by byte: a string built so
+ *  stays a chain of pieces (a "rope") that holds many times its length while it is kept. */
 export function toHex(b: Uint8Array, max = Infinity): string {
   const n = Math.min(b.length, max);
-  let s = "";
-  for (let i = 0; i < n; i++) s += b[i].toString(16).padStart(2, "0");
+  const parts = new Array<string>(n);
+  for (let i = 0; i < n; i++) parts[i] = HEX[b[i]];
+  const s = parts.join("");
   return n < b.length ? s + "…" : s;
 }
 

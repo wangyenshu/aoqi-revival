@@ -2947,6 +2947,8 @@ package mmo.revival
    import mmo.play.commoncomponent.PetBallNew;
    import mmo.play.compatible.H5;
    import mmo.play.depth.DepthManager;
+   import mmo.play.dialog.DefaultPutPetPanel;
+   import mmo.interfaces.PutPetParams;
    import mmo.play.dialog.EasyInteractDialogBase;
    import mmo.play.dialog.EasyTipPanel;
    import mmo.play.dialog.InteractDialogBase;
@@ -6119,6 +6121,8 @@ package mmo.revival
          mmo.play.commoncomponent.PetBallNew,
          mmo.play.compatible.H5,
          mmo.play.depth.DepthManager,
+         mmo.play.dialog.DefaultPutPetPanel,
+         mmo.interfaces.PutPetParams,
          mmo.play.dialog.EasyInteractDialogBase,
          mmo.play.dialog.EasyTipPanel,
          mmo.play.dialog.InteractDialogBase,

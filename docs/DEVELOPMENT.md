@@ -136,6 +136,25 @@ dictionary. With `--until 2015` (the default) it keeps those
 of 2015 too: a figure uploaded in 2015, or a 图鉴 number of 2015's weekly releases (君焰 1525 to
 魂斗罗 1797); their figures, icons, skill effects and movies are later copies (`later.jsonl`).
 
+The automated play (`server/test/e2e/play2014.mjs`) has, besides its clicks and shots, `grept TEXT`
+(console lines with the time they came), `dumpt FILE` (the whole console with times) and
+`profile N FILE` (a CPU profile of N seconds: the functions that took most time). `?renderer=canvas`
+(or `webgl`, `wgpu-webgl`, `webgpu`) picks Ruffle's renderer. The page's file list carries each
+file's version and `config.js` its revision (`rev`): a module put into `dist/files` by hand needs
+its version changed in `files/index.json` too, or the service worker keeps serving the copy it
+kept.
+
+The scenes of October 2014 to 2015 come from the live configuration (fetch
+`config/config.swf`, export its binary data with FFDec):
+
+```bash
+python3 tools/gen_scenes2015.py --live <export>/7_mmo.config.DocClass__configXmlClass.bin \
+    --cfg14 ../dec14/cfg/binaryData/6_mmo.config.DocClass__configXmlClass.bin
+```
+
+It writes `rebuild/src/shared/mmo/revival/Scenes2015.as` and `tools/data/scenes2015.json`; their
+scene files are in `tools/data/later.jsonl` (`tools/add_missing.py --paths`).
+
 ## Later copies the game asks for
 
 The later modules ask for companion files the 2014 manifest does not name, and the service table

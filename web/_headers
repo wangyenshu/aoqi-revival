@@ -1,7 +1,8 @@
 # Netlify / Cloudflare Pages headers for the built site (copied into dist/ by npm run build).
 # Every file is checked again on use (the host answers "not modified" when it is the same): the
 # rebuilt modules, the tables and files/index.json change under the same names with each build,
-# so none may be kept unchecked. No indexing.
+# so none may be kept unchecked (the service worker keeps the game files itself, each by the version
+# files/index.json gives it, so each is fetched once until a build changes it). No indexing.
 /*
   Cache-Control: no-cache
   X-Robots-Tag: noindex, nofollow, noai, noimageai

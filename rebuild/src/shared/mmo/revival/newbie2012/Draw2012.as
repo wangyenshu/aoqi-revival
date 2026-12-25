@@ -132,8 +132,9 @@ package mmo.revival.newbie2012
       }
 
       /** The figure of a 精灵 (the 精灵 icon service's large picture), fitted into a box of `w`×`h`
-       *  centred on (x, y) once its picture has come (the icons load by themselves). */
-      public static function pet(into:Sprite, raceId:int, x:Number, y:Number, w:Number = 120, h:Number = 120) : void
+       *  centred on (x, y) once its picture has come (the icons load by themselves); with `standing`,
+       *  y is where its feet are (the bottom of the box). */
+      public static function pet(into:Sprite, raceId:int, x:Number, y:Number, w:Number = 120, h:Number = 120, standing:Boolean = false) : void
       {
          ServiceContainer.tryGetService(IPetIcon, function(svc:*, ... rest):void
          {
@@ -163,7 +164,7 @@ package mmo.revival.newbie2012
                   var k:Number = Math.min(w / b.width, h / b.height);
                   icon.scaleX = icon.scaleY = k;
                   icon.x = x - (b.x + b.width / 2) * k;
-                  icon.y = y - (b.y + b.height / 2) * k;
+                  icon.y = standing ? y - (b.y + b.height) * k : y - (b.y + b.height / 2) * k;
                   icon.visible = true;
                };
                icon.addEventListener(Event.ENTER_FRAME, fit);

@@ -13,7 +13,9 @@
 // exported mod has a build (?build=…, from config.js): the list and the files
 // are asked for with it (…?v=<build>), so a browser that kept an earlier
 // export's copies, which the host may call unchanged (the export's files all
-// carry the same date), takes the new ones.
+// carry the same date), takes the new ones. The list (files/index.json: each file with its version,
+// and the list's revision, which config.js gives as rev) and every whole file fetched are kept in
+// Cache Storage: a file is fetched once until a build changes its version.
 // Without an index (the Node server's roots), each root is tried in turn and
 // the server's emulated HTTP endpoints are the last resort.
 
@@ -47,20 +49,77 @@ const INDEX = params.get("index") ? new URL(params.get("index")!, self.location.
 const BUILD = params.get("build") ?? "";
 /** Added to what is fetched from the static files: this build's own copy. */
 const VERSION = BUILD ? `?v=${encodeURIComponent(BUILD)}` : "";
-let listed: Promise<Set<string> | null> | null = null;
+/** The revision of the build's file list (config.js rev, from scripts/build-static.mjs). */
+const REV = params.get("rev") ?? "";
+/** Cache Storage: the game files fetched (each by its version) and the file list (by its rev).
+ *  Every file used to be fetched again each time (no-cache: a round trip per file, and the 1 MB
+ *  list again whenever the browser restarted the worker). */
+const FILES_CACHE = "aoqi-files";
+const LIST_CACHE = "aoqi-list";
+const caching = () => typeof caches !== "undefined";
+
+interface Listing {
+  files: Set<string>;
+  /** relpath → the file's version (empty for a list of an older build, which has none). */
+  version: Map<string, string>;
+}
+let listed: Promise<Listing | null> | null = null;
+
+/** The list as the build wrote it: { rev, files: { relpath: version } }, or an older build's array. */
+function readListing(l: unknown): Listing | null {
+  if (Array.isArray(l)) return { files: new Set(l as string[]), version: new Map() };
+  const f = (l as { files?: Record<string, string> } | null)?.files;
+  if (!f) return null;
+  return { files: new Set(Object.keys(f)), version: new Map(Object.entries(f)) };
+}
+
+async function fetchListing(): Promise<Listing | null> {
+  const key = INDEX + (REV ? `?rev=${encodeURIComponent(REV)}` : "");
+  if (REV && caching()) {
+    try {
+      const kept = await (await caches.open(LIST_CACHE)).match(key);
+      if (kept) return readListing(await kept.json());
+    } catch {
+      // Cache Storage refused: fetched below
+    }
+  }
+  const res = await fetch(INDEX + VERSION).catch(() => null);
+  if (!res?.ok) return null;
+  const body = await res.clone().json().catch(() => null);
+  const listing = readListing(body);
+  if (listing && REV && caching()) {
+    try {
+      const c = await caches.open(LIST_CACHE);
+      for (const k of await c.keys()) await c.delete(k);
+      await c.put(key, res);
+    } catch {
+      // quota or a private window: the list is fetched again next time
+    }
+  }
+  return listing;
+}
+
 /** The files the static build put up (relpaths as the mirror names them), or null without an index. */
-function index(): Promise<Set<string> | null> {
-  listed ??= INDEX
-    ? fetch(INDEX + VERSION)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((l: string[] | null) => (l ? new Set(l) : null))
-        .catch(() => null)
-    : Promise.resolve(null);
+function index(): Promise<Listing | null> {
+  listed ??= INDEX ? fetchListing().catch(() => null) : Promise.resolve(null);
   return listed;
 }
 
+/** Takes out of the files kept those whose version is not this build's any more (a file a later
+ *  build changed or dropped), once the list is known. */
+async function pruneFiles(): Promise<void> {
+  const l = await index();
+  if (!l || !caching() || l.version.size === 0) return;
+  const c = await caches.open(FILES_CACHE);
+  for (const req of await c.keys()) {
+    const u = new URL(req.url);
+    const rel = u.searchParams.get("rel") ?? "";
+    if (l.version.get(rel) !== u.searchParams.get("c")) await c.delete(req);
+  }
+}
+
 self.addEventListener("install", () => void self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim().then(() => void pruneFiles().catch(() => undefined))));
 // A page loaded with a forced reload (Ctrl+Shift+R) is not served by the worker, which is
 // already active and does not activate again: the page asks it to take it over (boot.js).
 self.addEventListener("message", (e) => {
@@ -165,13 +224,35 @@ const missing = (url: string) => {
 
 async function fromMirror(req: Request): Promise<Response> {
   const rel = urlToRelpath(req.url);
-  const files = await index();
-  if (files) {
+  const listing = await index();
+  if (listing) {
+    const files = listing.files;
     const hit = [rel, withoutQuery(rel)].find((c) => files.has(c));
     if (hit) {
+      const range = req.headers.get("Range");
+      const v = listing.version.get(hit);
+      // Kept by its version (a whole file; a part asked for with Range is fetched as it is).
+      const key = v && !range && caching() ? `${self.location.origin}/__aoqi-file?rel=${encodeURIComponent(hit)}&c=${encodeURIComponent(v)}` : "";
+      if (key) {
+        try {
+          const kept = await (await caches.open(FILES_CACHE)).match(key);
+          if (kept) return respond(kept, hit);
+        } catch {
+          // fetched below
+        }
+      }
       // A request for part of the file (Range, as media players ask): pass that on, the static host answers 206.
-      const res = await getFile(ROOTS[0] + encodeURI(staticName(hit)) + VERSION, hit, req.headers.get("Range"));
-      if (res?.ok) return respond(res, hit);
+      const res = await getFile(ROOTS[0] + encodeURI(staticName(hit)) + VERSION, hit, range);
+      if (res?.ok) {
+        if (key && res.status === 200) {
+          const copy = res.clone();
+          void caches
+            .open(FILES_CACHE)
+            .then((c) => c.put(key, copy))
+            .catch(() => undefined);
+        }
+        return respond(res, hit);
+      }
     }
     if (withoutQuery(rel).endsWith("/crossdomain.xml")) {
       return new Response(CROSSDOMAIN, { headers: { "Content-Type": "text/xml", "Access-Control-Allow-Origin": "*" } });

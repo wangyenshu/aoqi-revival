@@ -28,7 +28,8 @@ package mmo.revival.standin
          PetflauntService2014,
          DoubleIncomeService2014,
          StopTimeService2014,
-         LeagueRentService2014
+         LeagueRentService2014,
+         YearPay2014
       ];
    }
 }

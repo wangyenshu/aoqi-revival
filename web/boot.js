@@ -22,6 +22,7 @@
     const swUrl =
       `sw.js?hosts=${encodeURIComponent(cfg.hosts.join(","))}&mirror=${encodeURIComponent(cfg.mirror)}` +
       (cfg.index ? `&index=${encodeURIComponent(cfg.index)}` : "") +
+      (cfg.rev ? `&rev=${encodeURIComponent(cfg.rev)}` : "") +
       (cfg.build ? `&build=${encodeURIComponent(cfg.build)}` : "");
     await navigator.serviceWorker.register(swUrl);
     if (!navigator.serviceWorker.controller) {
@@ -120,7 +121,7 @@
       for (const sc of scenes) {
         const o = document.createElement("option");
         o.value = sc.nm;
-        o.textContent = (sc.desc || sc.nm) + (sc.off ? "（2014年已关闭）" : "") + (sc.have ? "" : "（文件已失传）");
+        o.textContent = (sc.desc || sc.nm) + (sc.off ? "（2014年已关闭）" : "") + (sc.y2015 ? "（2014年10月后）" : "") + (sc.have ? "" : "（文件已失传）");
         o.disabled = !sc.have;
         sel.appendChild(o);
       }
@@ -130,7 +131,8 @@
       };
       document.getElementById("go").onclick = () => {
         const r = window.aoqiPlayer && window.aoqiPlayer.aoqiRevivalGoto && window.aoqiPlayer.aoqiRevivalGoto(sel.value);
-        if (r && r !== "ok") say("前往失败：" + r);
+        if (r === "game") say("正在打开小游戏：" + sel.options[sel.selectedIndex].textContent);
+        else if (r && r !== "ok") say("前往失败：" + r);
         else say("正在前往：" + sel.options[sel.selectedIndex].textContent);
       };
       // The scenes' music (the 2014 setting was in the game's options): on or off, kept.
@@ -168,6 +170,12 @@
       // The game's links to 百田's pages open nothing.
       openUrlMode: "deny",
     };
+    // ?renderer=canvas (or webgl, wgpu-webgl, webgpu): Ruffle's renderer, for a browser without a
+    // GPU (where the default draws in software and the boot spends its time drawing).
+    {
+      const m = /[?&]renderer=([a-z-]+)(&|$)/.exec(location.search);
+      if (m) window.RufflePlayer.config.preferredRenderer = m[1];
+    }
     await new Promise((resolve, reject) => {
       const s = document.createElement("script");
       s.src = "ruffle/ruffle.js";

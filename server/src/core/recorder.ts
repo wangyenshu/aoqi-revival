@@ -16,6 +16,9 @@ export interface FrameRecord {
 
 export interface Recorder {
   record(r: FrameRecord): void;
+  /** False when the recorder keeps nothing: the emulator then makes no records at all (each one
+   *  formats its bytes as hex and text, which is most of the cost). */
+  readonly keeps?: boolean;
 }
 
 export function frameRecord(
@@ -37,6 +40,7 @@ export function frameRecord(
 
 /** Keeps nothing: a shared server (its frames would pile up, the passwords of logins among them). */
 export class NullRecorder implements Recorder {
+  readonly keeps = false;
   record(): void {}
 }
 

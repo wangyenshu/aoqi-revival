@@ -132,6 +132,14 @@ package mmo.interfaces
          });
       }
       
+      /** REVIVAL: whether the table has the service (an id or an interface): the boot passes over
+       *  at once a service of the configuration the table lacks (tryGetService does not call back
+       *  for one). */
+      public function hasService(param1:*) : Boolean
+      {
+         return this.getServiceInfo(param1) != null;
+      }
+
       private function getServiceInfo(param1:*) : ServiceInfo
       {
          var _loc3_:String = null;

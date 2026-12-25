@@ -126,5 +126,35 @@ export function installAnswers(w: World): void {
       ip: { code: 0, country: "中国", province: "", city: "", ext: "" }, shl: 0, cbl: 0, lczdl: 0, islczdl: false,
     }), "17_0");
   });
-}
 
+  // The rest of the live configuration's <serverInfo>, which the boot asks for before the services
+  // start (play/BootLoader.as PRE_FETCH) and each service takes from GlobalVariable as it starts
+  // (each read from its decompiled later module); the values of a new player of 2014.
+  // UserDataService: the diamonds exchanged and the day of registering (17_13: dtec, rd ms).
+  w.on("UserDisplayExtension.17_13", (s, p) => {
+    s.sendBytes(ok("17_13", { dtec: 0, rd: Number(p.record.created) || now() }), "17_13");
+  });
+  // UserBuffService (76_A: bl, the buffs): none.
+  w.on("UserBuffExtension.76_A", (s) => s.sendBytes(ok("76_A", { bl: [] }), "76_A"));
+  // PetHatch (2_1_K: hl, the eggs hatching): none.
+  w.on("PJXExtension.2_1_K", (s) => s.sendBytes(ok("2_1_K", { hl: [] }), "2_1_K"));
+  // TitleService (11_1: n new, l lost, d had titles): none.
+  w.on("TitleExtension.11_1", (s) => s.sendBytes(ok("11_1", { n: [], l: [], d: [] }), "11_1"));
+  // PlayerMoveStateService (2_0_1: fi the flying clothes, fpid the 精灵 following, rpid the 精灵
+  // ridden): none.
+  w.on("PJXExtension.2_0_1", (s) => s.sendBytes(ok("2_0_1", { fi: 0, fpid: 0, rpid: 0 }), "2_0_1"));
+  // RobotDataService (27_1: l the 奇奇 had, if following, qqid, lgst the time to its next gift,
+  // hgs the gifts taken): none.
+  w.on("QiQiExtension.27_1", (s) => s.sendBytes(ok("27_1", { l: [], if: false, qqid: -1, lgst: 0, hgs: 0 }), "27_1"));
+  // GatherService (3_4_0: l, what is left to gather at each point): nothing gathered yet.
+  w.on("MaterialExtension.3_4_0", (s) => s.sendBytes(ok("3_4_0", { l: [] }), "3_4_0"));
+  // Transfiguration (60_A: i the form taken, t its end): none.
+  w.on("TransfigurationExtension.60_A", (s) => s.sendBytes(ok("60_A", {}), "60_A"));
+  // PrettyImpressService (111_2: rln received, sln sent, hs1… sent today, l the labels): none.
+  w.on("AoQiLabelExtension.111_2", (s) => s.sendBytes(ok("111_2", { rln: 0, sln: 0, l: [] }), "111_2"));
+  // VipGiftService: the gift bags checked together (33_3: ids, r for each: -1 not to be had).
+  w.on("GiftBagExtension.33_3", (s, _p, params) => {
+    const ids = Array.isArray((params as { ids?: unknown })?.ids) ? ((params as { ids: unknown[] }).ids) : [];
+    s.sendBytes(ok("33_3", { ids, r: ids.map(() => -1) }), "33_3");
+  });
+}
