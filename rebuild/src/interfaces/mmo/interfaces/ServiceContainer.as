@@ -5,6 +5,7 @@ package mmo.interfaces
    import mmo.revival.Trace;
    import mmo.revival.standin.StandIns;
    import mmo.revival.UiSkin2014;
+   import flash.utils.Dictionary;
    import flash.utils.getQualifiedClassName;
    import mmo.config.ConfigReader;
    import mmo.config.BuyMaterialConfig;
@@ -96,7 +97,19 @@ package mmo.interfaces
             initingServices.splice(_loc1_,1);
             if(context.service == null)
             {
-               throw new Error("tryGetService:" + serviceInfo.id + "[" + serviceInfo.serviceType + "] 失败");
+               // REVIVAL: a module that could not be loaded: the caller, and those waiting for the
+               // same service, are called back with no service at once (it threw here, and the boot
+               // waited for its LOAD_MS); a callback that cannot do without it is told to the page.
+               Trace.log("service " + serviceInfo.id + ": its module could not be loaded (" + serviceInfo.swf + ")");
+               serviceBuilder.dispose();
+               var waiters:Array = waitingMap[serviceInfo.id] || [];
+               waitingMap[serviceInfo.id] = [];
+               callBackEmpty(serviceInfo.id, callback, thisObj, params);
+               for each(var w:Object in waiters)
+               {
+                  callBackEmpty(serviceInfo.id, w["cb"], w["to"], w["ps"]);
+               }
+               return;
             }
             if(callback != null)
             {
@@ -132,6 +145,31 @@ package mmo.interfaces
          });
       }
       
+      private static function callBackEmpty(id:String, cb:Function, thisObj:*, params:Object) : void
+      {
+         if(cb == null)
+         {
+            return;
+         }
+         try
+         {
+            cb.apply(thisObj, [null, params]);
+         }
+         catch(e:Error)
+         {
+            Trace.log("service " + id + " missing: its caller stopped (" + e.message + ")");
+         }
+      }
+
+      /** REVIVAL: the services the container started itself (initOnGet, ServiceInitCommand): the
+       *  boot does not start them again (BootLoader.startOne). */
+      public static var startedOnGet:Dictionary = new Dictionary(true);
+
+      public static function wasStartedOnGet(s:*) : Boolean
+      {
+         return s != null && startedOnGet[s] === true;
+      }
+
       /** REVIVAL: set when the boot is done: a service that starts (IInitService) and is first
        *  asked for after it is started on that first use (ServiceInitCommand), as the live loader
        *  does; the boot starts its own services itself (BootLoader). */

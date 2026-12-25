@@ -49,32 +49,26 @@
   <datalist id="pet-names"></datalist>
   <div id="toolbox" class="panel" hidden>
     <h2>工具箱</h2>
-    <p class="hint">2014 年的游戏里没有工具箱：它是为了测试，或者不想收集的玩家。能领取的是 2012–2015 年的精灵：2014 年就有的（战斗形象是 2014 年的文件的那些），和 2015 年出的（君焰到魂斗罗）。</p>
     <h3>领取精灵</h3>
     <input id="give-pet" class="who" list="pet-names" placeholder="编号或名字">
     等级 <input id="give-lv" class="lv" type="number" min="1" max="100" value="10">
     <button id="give" type="button">领取</button><span id="give-note" class="note"></span>
     <h3>钻石、金币和经验果</h3>
-    <p class="hint">2014 年的钻石是用钱买的，这里没有充值：测试商城时在这里领取。</p>
     <button id="give-diamond" type="button">钻石 +1000</button>
     <button id="give-gold" type="button">金币 +10000</button>
     <button id="give-fruit" type="button">超级经验果 +10</button><span id="money-note" class="note"></span>
     <h3>衣服</h3>
-    <p class="hint">按服装表的编号领取一件衣服（2014 年的衣服在服装店、商城和活动里得到），然后在“人物 → 换装”里穿上。</p>
     衣服编号 <input id="cloth-id" class="lv" type="number" min="1" value="15">
     <button id="give-cloth" type="button">领取</button><span id="cloth-note" class="note"></span>
     <h3>VIP</h3>
-    <p class="hint">2014 年的 VIP 要在奥奇官网充值开通，这里不收钱：测试 VIP 时在这里开通（一年）：“成为 VIP”开通所选的等级（没有选时是 VIP 1），也可以选等级后按“确定”改等级或取消。</p>
     <button id="vip-become" type="button">成为 VIP</button>
     VIP 等级 <select id="vip-level"><option value="0">不是 VIP</option></select>
     <button id="vip-set" type="button">确定</button><span id="vip-note" class="note"></span>
     <h3>我的精灵</h3>
-    <p class="hint">前三只出战（野生精灵、沙盒对战）。</p>
     <ul id="bag-list"></ul>
   </div>
   <div id="sandbox" class="panel" hidden>
     <h2>沙盒</h2>
-    <p class="hint">2014 年的游戏里也没有沙盒：在这里和自选的精灵对战。沙盒对战没有奖励（不得经验，不能捕捉）。</p>
     <div class="cols">
       <div>
         <h3>我方</h3>

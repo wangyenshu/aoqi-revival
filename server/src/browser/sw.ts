@@ -152,9 +152,19 @@ function respond(res: Response, rel: string): Response {
 
 const isFlv = (rel: string) => withoutQuery(rel).toLowerCase().endsWith(".flv");
 
-/** A game file fetched from the static files or a root; an FLV with its codecs told (withVideoCodec). */
+/**
+ * A game file fetched from the static files or a root; an FLV with its codecs told (withVideoCodec).
+ * A failure that may pass (no answer, 429 too many requests, a 5xx of the static host, as a hosted
+ * copy gives when a scene asks for many files at once) is tried twice more after a pause: a file
+ * the game asks for once (a wild 精灵's figure …) would otherwise be lost until the page is reloaded.
+ */
 async function getFile(url: string, rel: string, range: string | null): Promise<Response | null> {
-  const res = await fetch(url, range ? { headers: { Range: range } } : undefined).catch(() => null);
+  let res: Response | null = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 400 * attempt * attempt + Math.random() * 300));
+    res = await fetch(url, range ? { headers: { Range: range } } : undefined).catch(() => null);
+    if (res && res.status !== 429 && res.status < 500) break;
+  }
   // A part of the file (Range) is passed on as it is: its offsets are the file's own.
   return res?.ok && res.body && res.status === 200 && isFlv(rel) ? withVideoCodec(res) : res;
 }

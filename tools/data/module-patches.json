@@ -621,5 +621,35 @@
         "   public class NewActivityService extends EventDispatcher implements INewActivityService\n   {\n      // REVIVAL: activities the 2014 configuration runs as a scene's own script.\n      private static const SCENE_SCRIPT_ACTS:Array = [\"swimmingpool\"];\n\n"
       ]
     ]
+  },
+  {
+    "module": "interacthelper",
+    "class": "mmo.interacthelper.skillicon.NewSkillIconHelper",
+    "why": "the later module preloads the skill-icon art with no callback (null), which the later loader passes over; the 2014 loader (loader.swf?20140930) calls every callback it is given, and threw a TypeError at every boot (ResScheduler/onLoadComplete): it is given one that does nothing",
+    "replace": [
+      [
+        "ResScheduler.getResource(\"interact/newskillicon_res\",null,",
+        "ResScheduler.getResource(\"interact/newskillicon_res\",function(content:*):void\n         {\n         },"
+      ]
+    ]
+  },
+  {
+    "module": "interacthelper",
+    "class": "mmo.interacthelper.InteractHelper",
+    "why": "the QR code picture of a later year (getQRCodeImg) uses the QR encoder of the later library/util (com.google.zxing), which the 2014 libraries do not have: it gives no picture, as it does when the encoder fails",
+    "replace": [
+      [
+        "   import com.google.zxing.qrcode.QRCodeWriter;\n   import com.google.zxing.qrcode.encoder.BitMatrix;\n",
+        ""
+      ],
+      [
+        "         var result:BitMatrix = null;",
+        "         var result:Object = null;"
+      ],
+      [
+        "         var myWriter:QRCodeWriter = new QRCodeWriter();\n         try\n         {\n            result = myWriter.encode(content,imgSize,imgSize) as BitMatrix;\n         }\n         catch(e:Error)\n         {\n            return null;\n         }",
+        "         return null;"
+      ]
+    ]
   }
 ]

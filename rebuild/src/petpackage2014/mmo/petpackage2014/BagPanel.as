@@ -30,6 +30,7 @@ package mmo.petpackage2014
    import mmo.common.dialog.NewDialog;
    import mmo.common.dialog.NewDialogWithCallback;
    import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.formation.IFormationService;
    import mmo.interfaces.material.UserMaterial;
    import mmo.interfaces.material.item.IItemService;
    import mmo.interfaces.materialuse.IMaterialUseService;
@@ -186,6 +187,19 @@ package mmo.petpackage2014
          catch(e2:Error)
          {
          }
+         // the 精灵 of the current formation (战术) go into battle: they wear the 出阵 tag
+         var team:Array = [];
+         try
+         {
+            var fs:IFormationService = ServiceContainer.getService(IFormationService) as IFormationService;
+            if(fs != null)
+            {
+               team = fs.getCurrentFormationPet() || [];
+            }
+         }
+         catch(e3:Error)
+         {
+         }
          var keep:PetBriefInfo = null;
          for(var i:int = 0; i < pets.length && i < 6; i++)
          {
@@ -194,7 +208,7 @@ package mmo.petpackage2014
             {
                continue;
             }
-            var b:PetBall = new PetBall(info, info.id == follow);
+            var b:PetBall = new PetBall(info, info.id == follow, team.indexOf(info.id) != -1);
             b.name = "bagBall_" + info.raceId;
             b.x = 72 + i * 102;
             b.y = ROW_Y;
@@ -443,10 +457,6 @@ package mmo.petpackage2014
          first.y = 142;
          first.addEventListener(MouseEvent.CLICK, this.onFirst);
          this.field.addChild(first);
-         var tip:TextField = Art.text("点下面的精灵看它的资料", 12, 0x9FD8F5);
-         tip.x = 196;
-         tip.y = 145;
-         this.field.addChild(tip);
       }
 
       private function myPetItems() : Array

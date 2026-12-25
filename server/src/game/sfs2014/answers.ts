@@ -144,8 +144,7 @@ export function installAnswers(w: World): void {
   // RobotDataService (27_1: l the 奇奇 had, if following, qqid, lgst the time to its next gift,
   // hgs the gifts taken): none.
   w.on("QiQiExtension.27_1", (s) => s.sendBytes(ok("27_1", { l: [], if: false, qqid: -1, lgst: 0, hgs: 0 }), "27_1"));
-  // GatherService (3_4_0: l, what is left to gather at each point): nothing gathered yet.
-  w.on("MaterialExtension.3_4_0", (s) => s.sendBytes(ok("3_4_0", { l: [] }), "3_4_0"));
+  // GatherService (3_4_0, 3_4_2): gather.ts.
   // Transfiguration (60_A: i the form taken, t its end): none.
   w.on("TransfigurationExtension.60_A", (s) => s.sendBytes(ok("60_A", {}), "60_A"));
   // PrettyImpressService (111_2: rln received, sln sent, hs1… sent today, l the labels): none.

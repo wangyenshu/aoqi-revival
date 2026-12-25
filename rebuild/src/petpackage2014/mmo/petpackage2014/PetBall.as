@@ -1,6 +1,6 @@
 // One 精灵 of the 2014 bag's row, as the 2014 奥奇指引 book shows it (aoqiguide2.swf image 320): an
 // orange ball with the 精灵's head, its level on a white badge (lv / number), the yellow 出阵 tag of
-// the team, its name and health in white with a dark edge, and a red health bar; the chosen one
+// the 精灵 in the formation (战术), its name and health in white with a dark edge, and a red health bar; the chosen one
 // has a bright yellow ring (image 93).
 package mmo.petpackage2014
 {
@@ -21,7 +21,7 @@ package mmo.petpackage2014
       private var ring:Shape = new Shape();
       private var head:Sprite = new Sprite();
 
-      public function PetBall(info:PetBriefInfo, follows:Boolean)
+      public function PetBall(info:PetBriefInfo, follows:Boolean, inTeam:Boolean)
       {
          super();
          this.info = info;
@@ -60,8 +60,9 @@ package mmo.petpackage2014
          badge.x = -R + 16;
          badge.y = -R + 22;
          addChild(badge);
-         // 出阵: the 精灵 of the bag are the team
+         // 出阵: the 精灵 is in the current formation (战术), and goes into battle
          var tag:Sprite = new Sprite();
+         tag.visible = inTeam;
          Art.box(tag.graphics, 0, 0, 18, 40, 10, 0xFFE46A, 0xF3B21E, 0xB07A10, 1.5);
          var t1:TextField = Art.centered("出", 12, 0x7A3A00, 18, true);
          t1.y = 2;

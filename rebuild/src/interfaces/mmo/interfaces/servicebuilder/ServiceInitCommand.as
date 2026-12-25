@@ -70,6 +70,7 @@ package mmo.interfaces.servicebuilder
             self.executed();
          };
          s.addEventListener(InitServiceEvent.onInited,finish);
+         ServiceContainer.startedOnGet[s] = true;
          timer = setTimeout(function():void
          {
             if(!done)

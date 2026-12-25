@@ -54,6 +54,8 @@ export interface PetSpec {
   id: number;
   lvl: number;
   uid?: number;
+  /** its cell of the 3×3 grid (0–8 row by row), else its place in the list */
+  cell?: number;
 }
 
 export interface SideSpec {
@@ -153,7 +155,7 @@ export function fight(a: SideSpec, b: SideSpec, battleType: number, scene: strin
   let fid = 1;
   sides.forEach((side, t) => {
     side.pets.slice(0, 9).forEach((spec, i) => {
-      const f = makeFighter(spec, t, side.name, i, fid, rnd);
+      const f = makeFighter(spec, t, side.name, spec.cell ?? i, fid, rnd);
       if (f) {
         teams[t].push(f);
         fid++;
@@ -283,7 +285,7 @@ function placeNew(p: PlayerState, pet: OwnedPet): void {
 }
 
 const WILD = wild2014 as unknown as Record<string, { scene: string; fights: Record<string, [number, number]> }>;
-/** At most this many of the player's 精灵 fight (the first ones of the bag). */
+/** With no 精灵 on the formation, this many of the bag's first 精灵 fight. */
 export const TEAM_SIZE = 3;
 /** A new player's 精灵 (the starting 精灵 of 2014: 小爆, the fire dragon, in the client's story). */
 const STARTER: PetSpec = { id: 1, lvl: 5 };
@@ -345,6 +347,26 @@ function normalPs(ps: string): string {
 function formationRow(x: FormationRec) {
   return { id: x.id, lv: x.lv, ps: x.ps, ct: 0, hs: 0, hr: false, pcs: 0, tsd: "", p: 0, n: "" };
 }
+/**
+ * Puts a 精灵 on the current formation, first of its 精灵 (the toolbox's 出战): at the formation's
+ * first open cell, the one there going to a free open cell, or off the formation when none is free.
+ * Told to the client at its next login (the formations come with 2_2_1).
+ */
+function putOnFormation(p: PlayerState, uid: number): void {
+  const f = formationsOf(p);
+  const cur = f.list.find((x) => x.id === f.cfid) ?? f.list[0];
+  if (!cur) return;
+  const grid = normalPs(cur.ps).split("#").map(Number).map((u) => (u === uid ? 0 : u));
+  const open = [...(FORMATION_CELLS[cur.id] ?? FORMATION_CELLS[1])].sort((a, b) => a - b);
+  const first = open[0];
+  const moved = grid[first];
+  grid[first] = uid;
+  if (moved > 0) {
+    const free = open.find((c) => grid[c] === 0);
+    if (free !== undefined) grid[free] = moved;
+  }
+  cur.ps = grid.join("#");
+}
 export function formationsOf(p: PlayerState): Formations {
   const f = p.record.formations as Formations | undefined;
   if (f && Array.isArray(f.list) && f.list.length) return f;
@@ -360,9 +382,23 @@ export function bagOf(p: PlayerState): OwnedPet[] {
   return p.record.pets as OwnedPet[];
 }
 
+/**
+ * The player's side: the 精灵 on the current formation (战术), at their cells, as the 2014 game
+ * fought (the bag's 出阵 marks them); with none placed, the first ones of the bag.
+ */
 export function sideOfPlayer(p: PlayerState): SideSpec {
   const { bag } = bagAndWarehouse(p);
-  const pets = bag.length ? bag.slice(0, TEAM_SIZE).map((x) => ({ id: x.id, lvl: x.lvl, uid: x.uid })) : [STARTER];
+  const f = formationsOf(p);
+  const cur = f.list.find((x) => x.id === f.cfid) ?? f.list[0];
+  const byUid = new Map(bag.map((x) => [x.uid, x]));
+  const placed: PetSpec[] = [];
+  if (cur) {
+    normalPs(cur.ps).split("#").forEach((u, cell) => {
+      const pet = byUid.get(Number(u));
+      if (pet && PETS.has(pet.id)) placed.push({ id: pet.id, lvl: pet.lvl, uid: pet.uid, cell });
+    });
+  }
+  const pets = placed.length ? placed : bag.length ? bag.slice(0, TEAM_SIZE).map((x) => ({ id: x.id, lvl: x.lvl, uid: x.uid })) : [STARTER];
   return { name: p.name, nick: p.name, npc: false, pets };
 }
 
@@ -750,7 +786,7 @@ export function makeToolbox(w: World) {
       pet.lvl = Math.max(1, Math.min(PETS.get(pet.id)?.maxLvl || 100, Math.floor(Number(lvl) || 1)));
       await w.save(p);
     },
-    /** Moves a 精灵 to the front of the bag (the first ones fight). */
+    /** Moves a 精灵 to the front of the bag and onto the current formation (the formation's 精灵 fight). */
     async toFront(uid: number): Promise<void> {
       const p = me();
       const bag = bagOf(p);
@@ -764,6 +800,7 @@ export function makeToolbox(w: World) {
           x.wh = false;
         }
         bag.unshift(x);
+        putOnFormation(p, x.uid);
       }
       await w.save(p);
     },

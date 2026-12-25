@@ -39,6 +39,7 @@ package mmo.play
    import mmo.revival.ConfigCompat;
    import mmo.revival.MagicSpring2014;
    import mmo.revival.SceneDoors2014;
+   import mmo.revival.WildPetClicks2014;
    import mmo.revival.FormationLevels2014;
    import mmo.interfaces.task.ITaskService;
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
@@ -343,7 +344,7 @@ package mmo.play
             };
             for each(var pid:String in list)
             {
-               this.startOne(phase, pid, one, wait);
+               this.startOne(phase, pid, one, wait && NO_WAIT.indexOf(pid) == -1);
             }
             return;
          }
@@ -449,7 +450,7 @@ package mmo.play
                   {
                      // Passed over already (its module came late): it is started all the same.
                      log(id + " came late; started");
-                     if(got != null && !(got is IDownloadInitService))
+                     if(got != null && !(got is IDownloadInitService) && !ServiceContainer.wasStartedOnGet(got))
                      {
                         try
                         {
@@ -468,6 +469,13 @@ package mmo.play
                      return;
                   }
                   if(got is IDownloadInitService)
+                  {
+                     end();
+                     return;
+                  }
+                  // started by the container already (asked for after the boot: initOnGet, which
+                  // waited for it to say it was ready): not started a second time
+                  if(ServiceContainer.wasStartedOnGet(got))
                   {
                      end();
                      return;
@@ -507,6 +515,11 @@ package mmo.play
       // Stand-ins of later classes the later modules look up by name (getDefinitionByName): kept in
       // play.swf by naming them here.
       private static const STAND_INS:Array = [PetDictionaryDataContentsUpdate, PetRecommendRedStarConfig];
+
+      // <concurrentservice> services that are started and not waited for: they miss WAIT_MS in
+      // nearly every boot (their modules ask the server for data the boot does not need, or never
+      // say they are ready), and the phase waited the full WAIT_MS for them before the first scene.
+      private static const NO_WAIT:Array = ["WildPetService", "NpcService", "RobotIconService", "TalkService", "TreasurePetFollowService", "FamilyTaskService", "FurnitureService", "ShootService"];
 
       private static const NEEDS:Object = {
          "TaskService": ["CommonHud"],
@@ -564,15 +577,30 @@ package mmo.play
             ServiceContainer.instance.tryGetService("SceneService", function(s:*, p:Object):void
             {
                var scenes:IInitService = s as IInitService;
-               if(scenes == null)
+               // the container starts it (initOnGet is on) and calls back once it is ready
+               if(scenes == null || ServiceContainer.wasStartedOnGet(scenes))
                {
                   self.firstScene();
                   return;
                }
-               scenes.addEventListener(InitServiceEvent.onInited, function(ev:Event):void
+               var went:Boolean = false;
+               var go:Function = function(ev:* = null):void
                {
-                  self.firstScene();
-               });
+                  if(!went)
+                  {
+                     went = true;
+                     self.firstScene();
+                  }
+               };
+               scenes.addEventListener(InitServiceEvent.onInited, go);
+               setTimeout(function():void
+               {
+                  if(!went)
+                  {
+                     log("SceneService not ready in " + WAIT_MS + " ms; the first scene all the same");
+                     go();
+                  }
+               }, WAIT_MS);
                scenes.init();
             });
          }
@@ -601,6 +629,7 @@ package mmo.play
          this.hookPage();
          // The doors of the 精灵副本 in their scenes (the later scene classes no longer open them).
          SceneDoors2014.install();
+         WildPetClicks2014.install();
          FormationLevels2014.install();
          // The 魔术之泉's button of the 精灵医院's copy (the newbie quest's) over its spring.
          MagicSpring2014.install();
@@ -815,6 +844,52 @@ package mmo.play
                };
                walk2(st3, "", 0);
                return found;
+            });
+            // Debug: the wild 精灵 of the scene: each one's class, place, whether the player can walk
+            // there (the scene's walk grid: CatchPetStrategy walks to it only then), whether it is
+            // shown, and the height of its picture (only its shadow: about 20).
+            ExternalInterface.addCallback("aoqiRevivalWildCheck", function():Array
+            {
+               var out:Array = [];
+               var sc:* = SceneManager.getInstance().loadedSceneInfo.scene;
+               var walk3:Function = function(o:*, depth:int):void
+               {
+                  if(o == null || depth > 12)
+                  {
+                     return;
+                  }
+                  var cls:String = getQualifiedClassName(o).split("::").pop();
+                  if(cls == "WildPetAvatar")
+                  {
+                     var h:int = -1;
+                     try
+                     {
+                        h = int(o.getBounds(o).height);
+                     }
+                     catch(e8:Error)
+                     {
+                     }
+                     var ok:* = "?";
+                     try
+                     {
+                        ok = sc.arridable(o.x, o.y);
+                     }
+                     catch(e9:Error)
+                     {
+                     }
+                     out.push(String(o.name) + " " + int(o.x) + "," + int(o.y) + " walk=" + ok + " shown=" + o.visible + " h=" + h);
+                     return;
+                  }
+                  if("numChildren" in o && "getChildAt" in o)
+                  {
+                     for(var i8:int = 0; i8 < o.numChildren; i8++)
+                     {
+                        walk3(o.getChildAt(i8), depth + 1);
+                     }
+                  }
+               };
+               walk3(LayerManager.getBaseApp().stage, 0);
+               return out;
             });
             ExternalInterface.addCallback("aoqiRevivalDumpAt", function(x:Number, y:Number):Array
             {

@@ -14,6 +14,21 @@
     status.textContent = t;
     console.log("[aoqi] " + t);
   };
+  // The saves (IndexedDB) share this origin's storage with the game files the service worker
+  // keeps (up to a few GB): a browser that needs space evicts a whole origin, saves included,
+  // unless its storage is persistent. Asked for once a visit (the browser may grant it silently,
+  // ask the player, or refuse); the 导出存档 button stays the safe copy.
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage
+        .persisted()
+        .then((p) => p || navigator.storage.persist())
+        .then((ok) => console.log("[aoqi] persistent storage: " + (ok ? "yes" : "no (export the saves now and then)")))
+        .catch(() => undefined);
+    }
+  } catch (e) {
+    // not offered by this browser
+  }
   try {
     if (!("serviceWorker" in navigator)) {
       throw new Error("Service workers are unavailable. Open this page from http://localhost or http://127.0.0.1, not file://.");

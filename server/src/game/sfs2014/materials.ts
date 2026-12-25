@@ -48,11 +48,29 @@ export function amountOf(p: PlayerState, type: number, id: number): number {
   return ownedOf(p)[type]?.[id] ?? 0;
 }
 
-/** The 3_11 answer: everything the player has, by type. */
-export function allOf(p: PlayerState): Record<string, { i: number; n: number }[]> {
+/** How many of each furniture stand in the player's house (house.ts keeps them by room). */
+function furniturePlaced(p: PlayerState): Map<number, number> {
+  const out = new Map<number, number>();
+  const rooms = (p.record.house as { rooms?: Record<string, Record<string, { f?: number }>> } | undefined)?.rooms ?? {};
+  for (const room of Object.values(rooms)) for (const x of Object.values(room ?? {})) out.set(Number(x.f), (out.get(Number(x.f)) ?? 0) + 1);
+  return out;
+}
+
+/**
+ * The 3_11 answer: everything the player has, by type, as each material service reads it: {i, n}
+ * for most; the furniture as {id, tn: how many, un: how many stand in the house} (FurnitureService
+ * .initMyFurnitures: with {i, n} it read furniture 0 and its init threw "没有家具： 0").
+ */
+export function allOf(p: PlayerState): Record<string, Record<string, number>[]> {
   const m = ownedOf(p);
+  const placed = furniturePlaced(p);
   return Object.fromEntries(
-    MATERIAL_TYPES.map((t) => [String(t), Object.entries(m[t] ?? {}).filter(([, n]) => n > 0).map(([i, n]) => ({ i: Number(i), n }))]),
+    MATERIAL_TYPES.map((t) => [
+      String(t),
+      Object.entries(m[t] ?? {})
+        .filter(([i, n]) => n > 0 && Number(i) > 0)
+        .map(([i, n]): Record<string, number> => (t === FURNITURE ? { id: Number(i), tn: n, un: Math.min(n, placed.get(Number(i)) ?? 0) } : { i: Number(i), n })),
+    ]),
   );
 }
 

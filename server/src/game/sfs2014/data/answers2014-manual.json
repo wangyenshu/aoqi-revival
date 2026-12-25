@@ -368,5 +368,13 @@
       "llq": 0,
       "ss": 0
     }
+  },
+  "77_1_1": {
+    "module": "interactext/enterjulingshen (巨灵神殿, the door to 巨灵神试炼): EnterJuLingShen.onGetInfo reads params.info.p (3: 巨灵神 already won)",
+    "shape": {
+      "info": {
+        "p": 0
+      }
+    }
   }
 }

@@ -20,6 +20,7 @@ import { installTempActs } from "./tempacts.ts";
 import { installPetFb } from "./petfb.ts";
 import { installHouse } from "./house.ts";
 import { installMaterials } from "./materials.ts";
+import { installGather } from "./gather.ts";
 import { installVip, vipVar } from "./vip.ts";
 import { installNpcBuddy } from "./npcbuddy.ts";
 import { installLegendDragon } from "./legenddragon.ts";
@@ -369,6 +370,7 @@ export function installSfs2014(emu: Emulator): World {
   const w = new World(emu);
   installAnswers(w);
   installMaterials(w);
+  installGather(w);
   installVip(w);
   installBattles(w);
   installTasks(w);

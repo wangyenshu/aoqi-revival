@@ -35,10 +35,11 @@ package mmo.revival
       private static const AT_X:Number = 150 + 12;
       private static const AT_Y:Number = 418 + 8;
 
-      // each bubble: its place and its centre in the screenshot
+      // each bubble: its place and where its hit area goes in the screenshot (the picture's centre
+      // is 4 px above that point, the name plate 10–32 px below it), measured on the bar's picture
       private static const PLACES:Array = [
-         ["vipsquare", 302, 462], ["square", 417, 453], ["academy", 530, 453], ["xingshen", 642, 457],
-         ["xinghuitemple", 240, 497], ["business", 355, 497], ["bazaar", 470, 503], ["center", 584, 505], ["familycity", 697, 500]];
+         ["vipsquare", 320, 452], ["square", 418, 452], ["academy", 528, 452], ["xingshen", 634, 454],
+         ["xinghuitemple", 270, 508], ["business", 370, 506], ["bazaar", 472, 506], ["center", 578, 506], ["familycity", 692, 508]];
 
       private static var spots:Object = {};
 

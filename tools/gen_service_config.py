@@ -41,7 +41,16 @@ SINGLE_2014 = {"FarmService", "FarmInterfaceService", "FarmPlantService"}
 
 
 MODULE_2014 = {
-    "TaskPanelService": ("mmo.taskpanel.TaskPanelService", "taskpanel/taskpanel"),
+    # the 2014 quest panel (奥奇任务: 本周热点 and 冒险推荐) on its surviving 2014 art
+    # (rebuild/src/taskpanel2014); the CDN's taskpanel/taskpanel is the later 奥奇故事 panel, whose
+    # model and page setter it uses
+    "TaskPanelService": ("mmo.taskpanel2014.TaskPanelService2014", "taskpanel/taskpanel2014"),
+    # the 2014 奇奇 of the control bar on its surviving 2014 pictures (rebuild/src/roboticon2014):
+    # the CDN's service asks for later pictures that are gone and shows nothing
+    "RobotIconService": ("mmo.roboticon2014.RobotIconService2014", "robot/roboticonservice2014"),
+    # 宝石探险 of December 2014 through the live module's controller (rebuild/src/jewel2014): the
+    # CDN's service only says the game was taken down
+    "JewelService": ("mmo.jewel2014.JewelService2014", "jewel/service/jewelservice2014"),
     # the 2014 精灵背包, rebuilt (rebuild/src/petpackage2014): the CDN's petpackage/petpackage is of 2026
     "PetPackage": ("mmo.petpackage2014.PetPackageService", "petpackage/petpackage2014"),
     # the 2014 奥奇商城 and 个人信息, rebuilt (rebuild/src/mall2014, usercard2014): the CDN's are of 2025–2026

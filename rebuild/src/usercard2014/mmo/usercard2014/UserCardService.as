@@ -5,6 +5,10 @@
 // on the card with the name under it, and the player's numbers the server keeps (UserDisplay 17_0:
 // 奥奇号, 战斗力, 精灵, the highest level, days played) with the money; buttons to the player's 精灵,
 // 小屋 and 换装 (Wardrobe). Another player's card shows what the room knows of them (their name and figure).
+// Update 17: the card's 物品栏 (a tab beside 资料): the player's things by kind, 道具 (精灵球, 精灵道具,
+// 战斗道具 …), 收集品 (what was gathered, quest items, scrolls), 家园 (seeds, crops, furniture) and
+// 精灵蛋, each a grid of pictures with the amount, the name and description on the pointer (the
+// kinds and the cells after the later card's 物品 page, materialpanel, without its later kinds).
 package mmo.usercard2014
 {
    import flash.display.DisplayObject;
@@ -20,6 +24,15 @@ package mmo.usercard2014
    import mmo.interfaces.ServiceContainer;
    import mmo.interfaces.avatar.IAvatarService;
    import mmo.interfaces.house.IHouseService;
+   import mmo.common.DisplayUtil;
+   import mmo.common.utils.tips.TipsManager;
+   import mmo.interfaces.material.IMaterialService;
+   import mmo.interfaces.material.Material;
+   import mmo.interfaces.material.MaterialServiceEvent;
+   import mmo.interfaces.material.MaterialViewContainer;
+   import mmo.interfaces.material.UserMaterial;
+   import mmo.interfaces.material.item.IItemService;
+   import mmo.interfaces.material.petegg.IPetEggService;
    import mmo.interfaces.material.money.IMoneyService;
    import mmo.interfaces.material.money.MoneyType;
    import mmo.interfaces.petpackage.IPetPackage;
@@ -32,6 +45,19 @@ package mmo.usercard2014
       private static const H:int = 330;
       private var panel:Sprite;
       private var field:Sprite;
+      private var tabs:Sprite;
+      private var info:Array;
+      private var kind:int = 0;
+      private var page:int = 0;
+
+      // the 物品栏's kinds: name and the item types (ItemTypes) and material types it lists
+      private static const KINDS:Array = [
+         ["道具", [6, 7, 8, 10], []],
+         ["收集品", [1, 2, 3, 4, 5], []],
+         ["家园", [9], [10, 2]],
+         ["精灵蛋", [11], [-1]]];
+      private static const COLS:int = 5;
+      private static const ROWS:int = 3;
 
       public function UserCardService()
       {
@@ -131,7 +157,15 @@ package mmo.usercard2014
          this.field.x = 226;
          this.field.y = 38;
          this.panel.addChild(this.field);
-         this.rows(self ? [["奥奇号", "…"], ["战斗力", "…"]] : [["昵称", name], ["", "其他奥奇的资料在单机模式里看不到哦"]]);
+         if(self)
+         {
+            this.tabs = new Sprite();
+            this.tabs.x = 226;
+            this.tabs.y = 6;
+            this.panel.addChild(this.tabs);
+            this.drawTabs(false);
+         }
+         this.rows(self ? [["奥奇号", "…"], ["战斗力", "…"]] : [["昵称", name]]);
          if(self)
          {
             SocketClient.instance.addEventListener("17_0", this.onInfo);
@@ -175,7 +209,11 @@ package mmo.usercard2014
          catch(err:Error)
          {
          }
-         this.rows([["奥奇号", String(p.uid)], ["战斗力", String(p.zdl)], ["精灵", p.pc + " 只"], ["最高等级", "Lv." + p.mpl], ["来到奥奇", p.rt + " 天"], ["VIP", int(p.vipl) > 0 ? "VIP " + p.vipl : "未开通"], ["金币", String(gold)], ["钻石", String(diamonds)]]);
+         this.info = [["奥奇号", String(p.uid)], ["战斗力", String(p.zdl)], ["精灵", p.pc + " 只"], ["最高等级", "Lv." + p.mpl], ["来到奥奇", p.rt + " 天"], ["VIP", int(p.vipl) > 0 ? "VIP " + p.vipl : "未开通"], ["金币", String(gold)], ["钻石", String(diamonds)]];
+         if(this.tabs == null || !this.showingItems)
+         {
+            this.rows(this.info);
+         }
       }
 
       private function rows(list:Array) : void
@@ -200,6 +238,180 @@ package mmo.usercard2014
             r.y = 8 + i * 25;
             this.field.addChild(r);
          }
+      }
+
+      private var showingItems:Boolean = false;
+
+      // 资料 and 物品栏, above the field
+      private function drawTabs(items:Boolean) : void
+      {
+         this.showingItems = items;
+         while(this.tabs.numChildren > 0)
+         {
+            this.tabs.removeChildAt(0);
+         }
+         var a:Sprite = UI.tab("资料", !items, 92);
+         var b:Sprite = UI.tab("物品栏", items, 92);
+         b.x = 100;
+         a.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+         {
+            drawTabs(false);
+            rows(info != null ? info : [["奥奇号", "…"]]);
+         });
+         b.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+         {
+            drawTabs(true);
+            page = 0;
+            items2();
+         });
+         this.tabs.addChild(a);
+         this.tabs.addChild(b);
+      }
+
+      private function mine(k:int) : Array
+      {
+         var list:Array = [];
+         try
+         {
+            var items:IItemService = ServiceContainer.getService(IItemService) as IItemService;
+            for each(var t:int in KINDS[k][1])
+            {
+               list = list.concat(items.getMyItemsByType(t) || []);
+            }
+            for each(var m:int in KINDS[k][2])
+            {
+               var ms:IMaterialService = m == -1 ? ServiceContainer.getService(IPetEggService) as IMaterialService : ServiceContainer.getMaterialService(m);
+               if(ms != null)
+               {
+                  list = list.concat(ms.getMyMaterials() || []);
+               }
+            }
+         }
+         catch(e:Error)
+         {
+         }
+         return list.filter(function(u:*, ... rest):Boolean
+         {
+            return u is UserMaterial && UserMaterial(u).quantity > 0;
+         });
+      }
+
+      // the 物品栏: the kinds along the top, a grid of the things of the kind chosen
+      private function items2() : void
+      {
+         while(this.field.numChildren > 0)
+         {
+            this.field.removeChildAt(0);
+         }
+         for(var k:int = 0; k < KINDS.length; k++)
+         {
+            var kb:Sprite = UI.button(KINDS[k][0], 66, 22, 12);
+            kb.alpha = k == this.kind ? 1 : 0.6;
+            kb.x = 8 + k * 71;
+            kb.y = 6;
+            kb.name = "kind" + k;
+            kb.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               kind = int(String(e.currentTarget.name).substr(4));
+               page = 0;
+               items2();
+            });
+            this.field.addChild(kb);
+         }
+         var list:Array = this.mine(this.kind);
+         var per:int = COLS * ROWS;
+         var pages:int = Math.max(1, Math.ceil(list.length / per));
+         this.page = Math.max(0, Math.min(this.page, pages - 1));
+         for(var i:int = 0; i < per; i++)
+         {
+            var cell:Sprite = new Sprite();
+            UI.box(cell.graphics, 0, 0, 50, 50, 10, 0x2D7FC0, 0x1E66A8, 0x35ABDB, 1);
+            cell.x = 13 + (i % COLS) * 55;
+            cell.y = 34 + int(i / COLS) * 54;
+            this.field.addChild(cell);
+            var u:UserMaterial = list[this.page * per + i] as UserMaterial;
+            if(u != null)
+            {
+               this.fillCell(cell, u);
+            }
+         }
+         if(list.length == 0)
+         {
+            var none:TextField = UI.centered("这里还没有东西", 13, 0xDAFAFF, 296);
+            none.y = 92;
+            this.field.addChild(none);
+         }
+         if(pages > 1)
+         {
+            var n:TextField = UI.centered((this.page + 1) + "/" + pages, 12, 0xFFFFFF, 60, true);
+            n.x = 118;
+            n.y = 196;
+            this.field.addChild(n);
+            var l:Sprite = UI.arrow(true);
+            l.scaleX = l.scaleY = 0.7;
+            l.x = 110;
+            l.y = 205;
+            l.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               if(page > 0)
+               {
+                  page--;
+                  items2();
+               }
+            });
+            this.field.addChild(l);
+            var r:Sprite = UI.arrow(false);
+            r.scaleX = r.scaleY = 0.7;
+            r.x = 186;
+            r.y = 205;
+            r.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               if(page < pages - 1)
+               {
+                  page++;
+                  items2();
+               }
+            });
+            this.field.addChild(r);
+         }
+      }
+
+      private function fillCell(cell:Sprite, u:UserMaterial) : void
+      {
+         try
+         {
+            var m:Material = u.material;
+            if(m != null)
+            {
+               TipsManager.getInstance().addComplexTips(cell, m.name, m.description);
+            }
+            var ms:IMaterialService = ServiceContainer.getMaterialService(u.materialType);
+            var view:MaterialViewContainer = ms.getView(u.materialId, 0, 0, false);
+            var pic:Sprite = new Sprite();
+            pic.mouseEnabled = false;
+            pic.mouseChildren = false;
+            cell.addChild(pic);
+            view.addEventListener(MaterialServiceEvent.onGetView, function(e:MaterialServiceEvent):void
+            {
+               var d:DisplayObject = e.view;
+               if(d == null)
+               {
+                  return;
+               }
+               DisplayUtil.scaleDisplay(d, 40, 40);
+               DisplayUtil.middleDisplay(d, 50, 50);
+               pic.addChild(d);
+            });
+            view.startLoad();
+         }
+         catch(err:Error)
+         {
+         }
+         var q:TextField = UI.text(String(u.quantity), 11, 0xFFFFFF, true, 0x0B3A62);
+         q.mouseEnabled = false;
+         q.x = 48 - q.width;
+         q.y = 33;
+         cell.addChild(q);
       }
 
       private function onPets(e:MouseEvent) : void

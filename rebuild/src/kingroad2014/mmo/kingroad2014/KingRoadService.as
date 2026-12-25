@@ -96,6 +96,22 @@ package mmo.kingroad2014
       {
       }
 
+      /** A guard's 挑战 panel, opened by the guard standing in its scene (interactext/kingroadguarder):
+       *  the guards' state is asked first; a guard after the next one says so. */
+      public function showGuardChallenge(id:int) : void
+      {
+         this.ask("2_29_0", {}, function(p:Object):void
+         {
+            info = p;
+            if(id > int(info.n) + 1)
+            {
+               NewDialog.showMessage("先打败前面的守护者吧！");
+               return;
+            }
+            showChallenge(id);
+         });
+      }
+
       public function get guardNameArray() : Array
       {
          var out:Array = [];
@@ -375,6 +391,26 @@ package mmo.kingroad2014
             number(mc, "spPowerNumCommon", int(g.pn));
             number(mc, "spPowerNumElite", int(g.pe));
             var canElite:Boolean = int(g.pg) == 1 && int(info.n) >= 7;
+            // the bubble "每天打败 <guard> 奖励王者之路精灵升1级 GO" (its words hold the art's placeholder
+            // 名字名字名字): the guard's name; GO opens the day's 升级; shown with the elite mode
+            var bubble:MovieClip = mc.getChildByName("mcBubble") as MovieClip;
+            if(bubble != null)
+            {
+               bubble.visible = canElite;
+               replaceWords(bubble, "名字", String(g.nm));
+               for(var bi:int = 0; bi < bubble.numChildren; bi++)
+               {
+                  var bb:InteractiveObject = bubble.getChildAt(bi) as InteractiveObject;
+                  if(bb != null && !(bb is TextField))
+                  {
+                     bb.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+                     {
+                        done();
+                        showLevelUp();
+                     });
+                  }
+               }
+            }
             var elite:InteractiveObject = mc.getChildByName("btnElite") as InteractiveObject;
             if(elite != null)
             {
@@ -641,6 +677,24 @@ package mmo.kingroad2014
             e.stopPropagation();
             f();
          });
+      }
+
+      /** Every text field under mc that holds the words `has` (an art's placeholder) gets s. */
+      private function replaceWords(mc:DisplayObjectContainer, has:String, s:String) : void
+      {
+         for(var i:int = 0; i < mc.numChildren; i++)
+         {
+            var d:DisplayObject = mc.getChildAt(i);
+            var t:TextField = d as TextField;
+            if(t != null && t.text.indexOf(has) != -1)
+            {
+               t.text = s;
+            }
+            else if(d is DisplayObjectContainer)
+            {
+               replaceWords(d as DisplayObjectContainer, has, s);
+            }
+         }
       }
 
       private function setText(mc:DisplayObjectContainer, name:String, s:String) : void

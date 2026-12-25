@@ -143,6 +143,9 @@ build petcollection2014 mmo.petcollection2014.DocClass petcollection/petcollecti
 build viphandbook2014 mmo.viphandbook2014.DocClass viphandbook/viphandbook2014
 build petwarehouse2014 mmo.petwarehouse2014.DocClass petwarehousev2/petwarehouse2014
 build jewel2014     mmo.jewel2014.DocClass          jewel/service/jewelservice2014
+build taskpanel2014 mmo.taskpanel2014.DocClass      taskpanel/taskpanel2014
+build roboticon2014 mmo.roboticon2014.DocClass      robot/roboticonservice2014
+build kingroadguarder2014 mmo.interact.ext.kingroad.DocClass interactext/kingroadguarder
 # Later modules rebuilt from their decompiled live copies with patches (tools/gen_module.py,
 # tools/data/module-patches.json): the world map, the 周刊, 奥奇指引, the house furniture service
 # (with the house base classes of house/housecommon, which its houses extend) and the battle module
@@ -153,6 +156,9 @@ build map           mmo.map.DocClass                map/map_service
 build weekly        mmo.weekly.DocClass             weekly/weekly
 build npc           mmo.npcservice.DocClass         npc/npcservice
 build interact      mmo.interact.service.DocClass   interact/interactservice
+# The later interact helper (interact/interacthelper, 2026): its skill-icon preload gives the 2014
+# loader a callback (tools/data/module-patches.json).
+build interacthelper mmo.interacthelper.InteractHelper interact/interacthelper
 # The quest list of 2012–2014 (tools/gen_taskdefines2014.py: the live list cut to the quests of those
 # years, with the newbie quests of before 2016).
 build taskdefines   mmo.taskdefines.DocClass        task/taskdefines

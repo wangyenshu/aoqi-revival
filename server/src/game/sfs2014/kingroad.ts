@@ -10,7 +10,7 @@
 // 2014 box tip: 首次战胜守护者可获得他的精灵) and 金币; beating the seven of 王者之路 opens their
 // elite mode (战胜全部守护者可开启精英模式), and the next page opens after the last of a page.
 import type { Session } from "../../core/emulator.ts";
-import { bagAndWarehouse, bagOf, fight, givePet, petWire } from "./battle.ts";
+import { bagOf, fight, givePet, petWire, sideOfPlayer } from "./battle.ts";
 import { MONEY, TYPE_PET, announce, change } from "./materials.ts";
 import { S } from "./protocol.ts";
 import type { PlayerState, World } from "./server.ts";
@@ -63,8 +63,7 @@ export function installKingRoad(w: World): void {
     // a normal guard: the next one; an elite guard: one of 王者之路 once its seven are beaten
     if (!elite && gi > r.n + 1) return { r: 3 };
     if (elite && (g[0] !== 1 || r.n < 7)) return { r: 4 };
-    const { bag } = bagAndWarehouse(p);
-    const me = { name: p.name, nick: p.name, npc: false, pets: (bag.length ? bag : bagOf(p)).slice(0, 3).map((x) => ({ id: x.id, lvl: x.lvl, uid: x.uid })) };
+    const me = sideOfPlayer(p);
     const foe = { name: (elite ? "精英" : "") + g[4], nick: g[4], npc: true, pets: [{ id: g[3], lvl: guardLevel(gi, elite) }] };
     const { br, win } = fight(me, foe, 1, g[2]);
     let first = false;

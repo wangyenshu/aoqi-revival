@@ -105,6 +105,25 @@ function* walk(dir, rel = "") {
   }
 }
 const files = path.join(out, "files");
+// Each file's version is its content's: the SHA-1 that game/FILES.jsonl keeps for the archive's
+// files (when the size there is the file's), else the SHA-1 of the file read here (the rebuilt
+// files). A version made of the size and the time changed for every file of a fresh checkout (CI)
+// and the service worker dropped everything it kept at each publish.
+const knownSha1 = new Map();
+try {
+  for (const line of readFileSync(path.join(path.resolve(a.game), "FILES.jsonl"), "utf8").split("\n")) {
+    if (!line.trim()) continue;
+    const d = JSON.parse(line);
+    if (d.path && d.sha1) knownSha1.set(d.path, [d.sha1, d.size]);
+  }
+} catch {
+  // no list: every file is read
+}
+const contentVersion = (rel, full, size) => {
+  const k = knownSha1.get(rel);
+  const sha1 = k && k[1] === size ? k[0] : createHash("sha1").update(readFileSync(full)).digest("hex");
+  return size.toString(36) + "." + sha1.slice(0, 12);
+};
 const listed = [];
 const versions = {};
 const plainHave = new Set();
@@ -141,8 +160,8 @@ for (const r of roots) {
     bytes += size;
     perRoot.set(r, (perRoot.get(r) ?? 0) + 1);
     listed.push(rel);
-    // the file's own version (its size and time): the service worker keeps what it fetched by it
-    versions[rel] = size.toString(36) + "." + Math.round(st.mtimeMs / 1000).toString(36);
+    // the file's own version (its size and content): the service worker keeps what it fetched by it
+    versions[rel] = contentVersion(rel, full, size);
   }
 }
 // The list of the files with their versions, and the list's own revision (rev), which the page

@@ -5,7 +5,7 @@
 // The book is the quest icon: the first icon of the top-right row (IconServiceRightTop puts its first
 // icon at the right edge), which the quest service of 2014 added there as "taskpanel" and the
 // newbie quests' scripts hide and fly in (taskext/task0, task1: getIconByKey("taskpanel"), the book
-// of TaskIconOut). It opens the quest panel (ITaskPanelService, taskpanel/taskpanel). The 奥奇周刊
+// of TaskIconOut). It opens the quest panel (ITaskPanelService: the 2014 奥奇任务, taskpanel/taskpanel2014). The 奥奇周刊
 // was an icon of the top-left row (the weekly service's own, "本周热点").
 // Left of the book, as the player remembers the 2014 row: 王者之路 (IKingRoadService.showKingRoadMap)
 // and 精灵图鉴 (IPetCollection.showPetCollectionPanel). Their icon files are lost (the 2014

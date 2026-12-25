@@ -49,13 +49,10 @@ package mmo.controlbar
       private var qiqi:Sprite = new Sprite();
       private var timer:Timer;
 
-      // RECONSTRUCTED: the mascot in the VIP badge's pot (tools/make_vip_mascot.py: cut from the
-      // official site's pictures of 2012, where it stands in the same pot at the bar's left end;
-      // the one 2014 picture shows the pot without it). MASCOT_AT: its place in the 2014 picture,
-      // with the blue opening of its 2012 pot on the 2014 pot's.
-      [Embed(source="/art/vip-mascot-2012.png")]
-      private static const Mascot:Class;
-      private static const MASCOT_AT:Point = new Point(-4, 460);
+      // The 奇奇 in the VIP badge's pot: the 2014 奇奇 service (robot/roboticonservice2014) puts its
+      // pictures in the 奇奇 container, which stands at this place of the 2014 picture (the 2012
+      // pictures of the site show it in the same pot at the bar's left end).
+      private static const QIQI_AT:Point = new Point(0, 463);
 
       public function ControlBar2014()
       {
@@ -74,15 +71,6 @@ package mmo.controlbar
          this.vipGrey.filters = [new ColorMatrixFilter([0.3, 0.59, 0.11, 0, 0, 0.3, 0.59, 0.11, 0, 0, 0.3, 0.59, 0.11, 0, 0, 0, 0, 0, 1, 0])];
          this.vipGrey.visible = false;
          addChild(this.vipGrey);
-         // the mascot takes no clicks (a container with neither mouseEnabled nor mouseChildren):
-         // the scene under its box, and the badge's button under its petals, get them
-         var mascot:Sprite = new Sprite();
-         mascot.addChild(new Mascot() as Bitmap);
-         mascot.x = MASCOT_AT.x + Hud2014.PICTURE_TO_STAGE.x;
-         mascot.y = MASCOT_AT.y + Hud2014.PICTURE_TO_STAGE.y;
-         mascot.mouseEnabled = false;
-         mascot.mouseChildren = false;
-         addChild(mascot);
          this.chatLog = new ChatLogPanel();
          this.chatLog.x = 90;
          this.chatLog.y = 330;
@@ -91,28 +79,12 @@ package mmo.controlbar
          this.addButton("vip", new Rectangle(2, 514, 82, 50), function():void
          {
             // A VIP's badge opened the VIP handbook (VIP特权); a 2014 badge sent a player without
-            // VIP to the site's page for paying (VipService.gotoBecomeVip): the single-player
-            // revival takes no payment, its page's 工具箱 makes the player a VIP for testing.
-            var vipNow:IVipService = Calls.now(IVipService) as IVipService;
-            var isVip:Boolean = false;
-            try
+            // VIP to the site's page for paying (VipService.gotoBecomeVip), which is gone: the
+            // handbook, with the privileges that page offered, opens for every player.
+            Calls.svc(IVipHandbookService, function(h:IVipHandbookService):void
             {
-               isVip = vipNow != null && vipNow.isVip();
-            }
-            catch(e:Error)
-            {
-            }
-            if(isVip)
-            {
-               Calls.svc(IVipHandbookService, function(h:IVipHandbookService):void
-               {
-                  h.show();
-               }, "VipHandbookService");
-            }
-            else
-            {
-               HudTip.note("VIP要在奥奇官网用钱开通；单机复刻版不收钱，测试时在页面的工具箱里开通。", buttons["vip"] as HudButton);
-            }
+               h.show();
+            }, "VipHandbookService");
          }, "VIP");
          this.addButton("faces", new Rectangle(98, 523, 30, 27), this.toggleFaces, "表情", "ellipse");
          this.addButton("quick", new Rectangle(291, 524, 24, 25), this.toggleChatLog, "聊天记录", "ellipse");
@@ -182,10 +154,11 @@ package mmo.controlbar
                s.showEnergyPanel();
             }, "行动力");
          }, "行动力");
-         // The 奇奇 container: the later 奇奇 service (robot/roboticonservice) puts its online-time
-         // badge there (RobotOnlineTime), which came out at the top left corner; kept off (the
-         // player's choice).
-         this.qiqi.visible = false;
+         // The 奇奇 container (IControlBarService.getQiQiContainer): the 奇奇 takes the clicks on
+         // its picture only, the rest of its box goes to the badge's button and the scene.
+         this.qiqi.x = QIQI_AT.x + Hud2014.PICTURE_TO_STAGE.x;
+         this.qiqi.y = QIQI_AT.y + Hud2014.PICTURE_TO_STAGE.y;
+         this.qiqi.mouseEnabled = false;
          addChild(this.qiqi);
          this.timer = new Timer(3000);
          this.timer.addEventListener(TimerEvent.TIMER, this.refresh);
