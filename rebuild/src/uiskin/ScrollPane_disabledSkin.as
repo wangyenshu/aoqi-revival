@@ -17,9 +17,7 @@ package
       {
          super();
          var g:Graphics = this.graphics;
-         g.lineStyle(1, LINE);
-         gradient(g, 0, 0, 40, 40, 4);
-         this.scale9Grid = new Rectangle(4, 4, 32, 32);
+         // nothing: an empty background
       }
 
       private static function gradient(g:Graphics, x:Number, y:Number, w:Number, h:Number, r:Number) : void

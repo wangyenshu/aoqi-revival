@@ -52,7 +52,7 @@ Early. What works now:
   ones need FairyGUI). The chat line talks to the room; the buttons open their
   panels (the later designs where the 2014 ones are lost): the user card, the 精灵
   bag, the friends, the mall, the energy panel, the 2014 周刊 of 29 September 2014
-  and the 2013 奥奇指引. A new player wears the red 新手 set of 2014 and has 小爆.
+  and the 2013 奥奇指引. A new player wears the red 新手 set of 2014.
 - 奥奇广场 looks as it did in 2014 again: the live scene file has a picture
   redrawn after 2014, so its backdrop is rebuilt from that same January 2014
   screenshot (`tools/restore_scene_art.py`).
@@ -64,15 +64,16 @@ Early. What works now:
   click one to fight it. The battle module is the live one rebuilt for the 2014 client, with the
   2014 loading screen, backgrounds, battle figures and skill effects; the server fights by simple
   rules of this project (the 2014 server is lost). Under the game, the 工具箱 gives any of the
-  1,884 精灵 of 2012–2014 at a level (the first three of the bag fight) and the 沙盒 sets up a
+  2,261 精灵 of 2012–2015 at a level (the first three of the bag fight) and the 沙盒 sets up a
   fight against 精灵 of your choice (both are for testing, as in aola-revival).
 
 - The login shows the 角色 kept in the browser, at most three, as the 2014 login showed the last
   three accounts: pick one, delete one, or 创建角色 as a boy or a girl (the red or pink 新手
   clothes) with a name. A new world's calendar starts on 1 October 2014.
-- A new player starts with the newbie quests: the comic, the opening fight, 乐飞 in the 精灵中心,
-  the reward and the guide (the newbie scripts that survive are the copies of 2016: where their
-  guide points at a later layout, the page's 跳过引导 ends the step). The 576 quests of 2012–2014
+- A new player starts with the newbie quests of 2012, rebuilt after the 2012 walkthrough (the
+  scripts of 2012–2014 are lost): 乐飞 in the 精灵中心 and the choice of the first 精灵 (小酷, 小爆,
+  小蓝), 林林奇's 精灵球, catching a 小土猪, 格兰特's 战术, the 魔术之泉 and 乐乐's 小迈 (the page's
+  跳过引导 ends a step). The 576 quests of 2012–2014
   are listed in the quest panel and kept by the server; NPCs stand in the scenes with their talk
   and quest marks; the activities of autumn 2014 put their things in the scenes.
 - Battles bring experience, levels and evolution, and may catch the wild 精灵; the server keeps

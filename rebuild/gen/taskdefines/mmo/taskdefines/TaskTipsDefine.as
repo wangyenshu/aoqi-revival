@@ -6,6 +6,10 @@ package mmo.taskdefines
    {
       
       public static const data:Object = {
+         "0":{
+            "f":"tasktips/tasktips0",
+            "c":"mmo.task0.TaskTipsEnd"
+         },
          "1_2toFc":{
             "f":"tasktips/tasktips1",
             "c":"mmo.task1.TaskTips1"

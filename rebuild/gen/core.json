@@ -202,7 +202,6 @@
 "com.hurlant.math.MontgomeryReduction",
 "com.hurlant.math.NullReduction",
 "com.hurlant.util.Base64",
-"com.hurlant.util.Hex",
 "com.hurlant.util.Memory",
 "fl.containers.BaseScrollPane",
 "fl.controls.BaseButton",
@@ -6917,7 +6916,6 @@
 "mmo.interfaces.shenpocall.IShenPoCallService",
 "mmo.interfaces.vipinvite.IVipInviteService",
 "mmo.interfaces.weeklydefeat.IWeeklyDefeat",
-"mmo.play.scene.DocSceneBase",
-"mmo.playermovestate.PlayerMoveStateService"
+"mmo.play.scene.DocSceneBase"
 ]
 }

@@ -38,6 +38,8 @@ test("the bag's order, the warehouse, following, healing and a 经验果", async
   s.receive(encodeClientFrame(0, clientPayload(0, Up.Login, -1).utf("aoqi").utf("小诺").utf("").body()));
   await wait();
   const tb = makeToolbox(world);
+  // a new player's first 精灵 (chosen in the newbie quest): 小爆
+  await tb.give(1, 5);
   const a = await tb.give(3, 30);
   const b = await tb.give(10, 5);
   const first = tb.bag()[0].uid;
@@ -75,7 +77,25 @@ test("the bag's order, the warehouse, following, healing and a 经验果", async
   s.receive(xt(3, "3_1_0", { t: ITEM, id: 5, n: 1, ext: [b.uid] }));
   await wait();
   const got = exts(sent);
-  assert.equal(got.find((x) => x._cmd === "3_1_0")!.r, 1);
+  const used = got.find((x) => x._cmd === "3_1_0")!;
+  assert.equal(used.r, 1);
   assert.ok(got.find((x) => x._cmd === "2_1_0")!.pl[0].lv > 5);
   assert.equal(amountOf(p, ITEM, 5), 1);
+  // the answer carries the experience report the item-use service shows (GainExpInfo)
+  assert.equal(used.p.id, b.uid);
+  assert.equal(used.p.ge, 1000);
+  assert.ok(used.p.le >= 1);
+  // a 50级经验果 (453) raises a 精灵 under 50 to 50, once
+  ownedOf(p)[ITEM] = { 453: 2 };
+  sent.length = 0;
+  s.receive(xt(3, "3_1_0", { t: ITEM, id: 453, n: 1, ext: [b.uid] }));
+  await wait();
+  const up = exts(sent).find((x) => x._cmd === "3_1_0")!;
+  assert.equal(up.r, 1);
+  assert.equal(up.p.lv, 50);
+  assert.equal(amountOf(p, ITEM, 453), 1);
+  sent.length = 0;
+  s.receive(xt(3, "3_1_0", { t: ITEM, id: 453, n: 1, ext: [b.uid] }));
+  await wait();
+  assert.equal(exts(sent).find((x) => x._cmd === "3_1_0")!.r, 0);
 });

@@ -47,6 +47,11 @@ MODULE_2014 = {
     # the 2014 奥奇商城 and 个人信息, rebuilt (rebuild/src/mall2014, usercard2014): the CDN's are of 2025–2026
     "RmbShoppingMallService": ("mmo.mall2014.RmbShoppingMallService", "rmbshoppingmall/rmbshoppingmall2014"),
     "UserCardService": ("mmo.usercard2014.UserCardService", "usercard/usercard2014"),
+    # the 2014 configuration starts arena/arenaservice (<i f="arena/arenaservice"/>); the live table
+    # names arenav3 of the 2020s. The CDN's arena/arenaservice still holds the arena of before 21 June
+    # 2019 (mmo.arena.ArenaService picks it by the server's date: in 2014, the 16_1_* arena), and does
+    # not ask for the later HUD icon "arenaicon" (gone from the CDN) as arenav3 does
+    "ArenaService": ("mmo.arena.ArenaService", "arena/arenaservice"),
     # the 2014 王者之路 on its surviving 2014 pictures (rebuild/src/kingroad2014): the CDN's kingroadnew
     # module says the feature is closed
     "KingRoadService": ("mmo.kingroad2014.KingRoadService", "kingroad/kingroadservice2014"),

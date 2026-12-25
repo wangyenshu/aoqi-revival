@@ -105,10 +105,17 @@ package mmo.npcservice.npc
          className = NPC_ICON_CLASS_PREFIX + npcIdReal.toString() + "_" + iconId.toString();
          ResScheduler.getResource(str,function(param1:DisplayObject):void
          {
-            var _loc2_:Class = domain.getDefinition(className) as Class;
+            // REVIVAL: a talk can name an expression its NPC's picture lacks (52 of the quest talks
+            // of 2012–2014 do, in the live files too): the NPC's first expression is shown
+            var cls:String = domain.hasDefinition(className) ? className : NPC_ICON_CLASS_PREFIX + npcIdReal.toString() + "_1";
+            if(!domain.hasDefinition(cls))
+            {
+               return;
+            }
+            var _loc2_:Class = domain.getDefinition(cls) as Class;
             var _loc3_:DisplayObject = new _loc2_();
             callback.apply(thisObj,[npcId,_loc3_]);
-         },className,function(param1:IOErrorEvent):*
+         },"",function(param1:IOErrorEvent):*
          {
             onIOIconError(npcIdReal,iconId,domain,callback,thisObj);
          },null,ResPriority.NORMAL,true,domain);
@@ -126,10 +133,12 @@ package mmo.npcservice.npc
          className = DEFAULT_NPC_ICON_CLASS_PREFIX + iconId.toString();
          ResScheduler.getResource(str,function(param1:DisplayObject):void
          {
-            var _loc2_:Class = domain.getDefinition(className) as Class;
+            // REVIVAL: the default figure (npcview/npc0) has expressions 1–5 only
+            var cls:String = domain.hasDefinition(className) ? className : DEFAULT_NPC_ICON_CLASS_PREFIX + "1";
+            var _loc2_:Class = domain.getDefinition(cls) as Class;
             var _loc3_:DisplayObject = new _loc2_();
             callback.apply(thisObj,[npcId,_loc3_]);
-         },className,null,null,ResPriority.NORMAL,true,domain);
+         },"",null,null,ResPriority.NORMAL,true,domain);
       }
    }
 }

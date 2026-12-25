@@ -366,7 +366,7 @@ package mmo.interfaces
          new ServiceInfo("FormationService",IFormationService,"mmo.formation.FormationService","formation/formationservice",SINGLE_LOCATOR),
          new ServiceInfo("RegisterService",IRegisterService,"mmo.login.register.RegisterService","login/registerservice",SINGLE_LOCATOR),
          new ServiceInfo("ActivateService",IActivateService,"mmo.login.activate.ActivateService","login/activateservice",SINGLE_LOCATOR),
-         new ServiceInfo("ArenaService",IArenaService,"mmo.arenav3.ArenaV3Service","arenav3/arenav3service",SINGLE_LOCATOR),
+         new ServiceInfo("ArenaService",IArenaService,"mmo.arena.ArenaService","arena/arenaservice",SINGLE_LOCATOR),
          new ServiceInfo("DragonSoulService",IDragonSoulService,"mmo.dragonsoul.DragonSoulService","dragonsoul/dragonsoulservice",null),
          new ServiceInfo("GeniusReformService",IGeniusReformService,"mmo.geniusreform.GeniusReformService","geniusreform/geniusreformservice",SINGLE_LOCATOR),
          new ServiceInfo("LearnReformService",ILearnReformService,"mmo.learnreform.LearnReformService","learnreform/learnreform_service",SINGLE_LOCATOR),

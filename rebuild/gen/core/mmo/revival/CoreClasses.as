@@ -198,7 +198,6 @@ package mmo.revival
    import com.hurlant.math.BigInteger;
    import com.hurlant.math.NullReduction;
    import com.hurlant.util.Base64;
-   import com.hurlant.util.Hex;
    import com.hurlant.util.Memory;
    import fl.containers.BaseScrollPane;
    import fl.controls.BaseButton;
@@ -3122,7 +3121,6 @@ package mmo.revival
    import mmo.play.util.TimeOutMonitor;
    import mmo.play.xpanel.XDialog;
    import mmo.play.xpanel.XPanel;
-   import mmo.playermovestate.PlayerMoveStateService;
    import mmo.region.RegionInfo;
    import mmo.region.VersionOffsetDay;
    import mmo.util.command.ISceneCommand;
@@ -3372,7 +3370,6 @@ package mmo.revival
          com.hurlant.math.BigInteger,
          com.hurlant.math.NullReduction,
          com.hurlant.util.Base64,
-         com.hurlant.util.Hex,
          com.hurlant.util.Memory,
          fl.containers.BaseScrollPane,
          fl.controls.BaseButton,
@@ -6296,7 +6293,6 @@ package mmo.revival
          mmo.play.util.TimeOutMonitor,
          mmo.play.xpanel.XDialog,
          mmo.play.xpanel.XPanel,
-         mmo.playermovestate.PlayerMoveStateService,
          mmo.region.RegionInfo,
          mmo.region.VersionOffsetDay,
          mmo.util.command.ISceneCommand,

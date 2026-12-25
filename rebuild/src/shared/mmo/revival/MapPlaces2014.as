@@ -77,6 +77,7 @@ package mmo.revival
       private static function spot(scene:String, cx:Number, cy:Number, jump:Function) : Sprite
       {
          var s:Sprite = new Sprite();
+         s.name = "map2013_" + scene;
          s.x = cx;
          s.y = cy;
          s.graphics.beginFill(0xFFFFFF, 0.01);

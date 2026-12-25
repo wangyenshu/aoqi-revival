@@ -138,5 +138,235 @@
         "ce": 0
       }
     }
+  },
+  "88_66_0": {
+    "module": "robot/robotassistservice (机器人助手, a later service the boot starts): RA25Page2Model.parseData(rd): its ebi is a list",
+    "shape": {
+      "coin": 0,
+      "days": 0,
+      "dc": 0,
+      "gvag": 0,
+      "hb": [],
+      "is": 0,
+      "itemNum": 0,
+      "rd": {
+        "ebi": [],
+        "ebos": [],
+        "ebs": [],
+        "ebt": [],
+        "ed": 0,
+        "hb": [],
+        "hglp": [],
+        "hgrp": [
+          {},
+          {},
+          {}
+        ],
+        "il": [],
+        "ld": 0,
+        "lv": 0,
+        "ps": [],
+        "t": 0
+      },
+      "rtp": 0,
+      "rtpa": 0,
+      "uri": {
+        "bgrn": 0,
+        "cvn": 0,
+        "cvpgn": 0,
+        "cvrgn": 0,
+        "dcn": 0,
+        "dcrg": 0,
+        "dcrgn": 0,
+        "sgrn": 0
+      },
+      "vb": {
+        "coin": 0,
+        "days": 0,
+        "dc": 0,
+        "gvag": 0,
+        "hb": [],
+        "is": 0,
+        "itemNum": 0,
+        "rtp": 0,
+        "rtpa": 0,
+        "uri": {
+          "bgrn": 0,
+          "cvn": 0,
+          "cvpgn": 0,
+          "cvrgn": 0,
+          "dcn": 0,
+          "dcrg": 0,
+          "dcrgn": 0,
+          "sgrn": 0
+        },
+        "wc": 0
+      },
+      "vc": {
+        "coin": 0,
+        "days": 0,
+        "dc": 0,
+        "gvag": 0,
+        "hb": [],
+        "is": 0,
+        "itemNum": 0,
+        "rtp": 0,
+        "rtpa": 0,
+        "uri": {
+          "bgrn": 0,
+          "cvn": 0,
+          "cvpgn": 0,
+          "cvrgn": 0,
+          "dcn": 0,
+          "dcrg": 0,
+          "dcrgn": 0,
+          "sgrn": 0
+        },
+        "wc": 0
+      },
+      "vm": {
+        "ebi": 0,
+        "ebos": [],
+        "ebs": [],
+        "ebt": [],
+        "ed": 0,
+        "hb": [],
+        "hglp": [],
+        "hgrp": [
+          {},
+          {},
+          {}
+        ],
+        "il": [],
+        "ld": 0,
+        "lv": 0,
+        "ps": [],
+        "t": 0
+      },
+      "vp": {
+        "ebi": 0,
+        "ebos": [],
+        "ebs": [],
+        "ebt": [],
+        "ed": 0,
+        "hb": [],
+        "hglp": [],
+        "hgrp": [
+          {},
+          {},
+          {}
+        ],
+        "il": [],
+        "ld": 0,
+        "lv": 0,
+        "ps": [],
+        "t": 0
+      },
+      "wc": 0
+    }
+  },
+  "7_10_9": {
+    "module": "familymonster (家族怪兽): FamilyMonster reads bd, a list of the bosses beaten (单机模式: no family)",
+    "shape": {
+      "bd": []
+    }
+  },
+  "109_1": {
+    "module": "golddiamondclub (金钻俱乐部): GoldDiamondClubModel reads cif (gd, wd: the days left of each kind)",
+    "shape": {
+      "cif": {
+        "gd": 0,
+        "wd": 0
+      }
+    }
+  },
+  "1008_20170623_dt_0": {
+    "module": "dailytask/dailytaskservice (a later copy: the 钻石任务 of 2017 on): NewDiamondTask.getServerRspn → DiamondTaskModel.parseInfo, whose red-dot check reads the prize states bi[i] and wbi[i] at once (the day's 5 prizes, the week's 5) and the tasks' values ti/wti/wdti by the index of each of its 14 tasks; a new player has none",
+    "shape": {
+      "av": 0,
+      "wav": 0,
+      "bi": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "wbi": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ti": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wti": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wdti": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "30_1": {
+    "module": "npcbuddy/npcbuddy (NPC friends, one of the 2014 <service>; a later copy): NpcBuddy.onGetInfo → new Model(params): i.n the player's NPC friends (none yet: the model adds every NPC of its configuration), i.g.d the gifts given (\"npc:count;…\"), nbg the bonuses taken",
+    "shape": {
+      "i": {
+        "n": [],
+        "g": {
+          "d": ""
+        }
+      },
+      "nbg": ""
+    }
+  },
+  "30_1_1": {
+    "module": "npcbuddy/npcbuddy: Model.setNpcGameData(params): llq whether the NPC game was played today, ll and ss its counts",
+    "shape": {
+      "ll": 0,
+      "llq": 0,
+      "ss": 0
+    }
   }
 }

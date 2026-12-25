@@ -4,7 +4,6 @@ round 0: com.hurlant.math.BigInteger: line 9: Unknown namespace bi_internal.
 round 0: com.hurlant.math.ClassicReduction: line 4: Unknown namespace bi_internal.
 round 0: com.hurlant.math.MontgomeryReduction: line 4: Unknown namespace bi_internal.
 round 0: com.hurlant.math.NullReduction: line 4: Unknown namespace bi_internal.
-round 0: com.hurlant.util.Hex: line 18: Implicit coercion of a value of type Boolean to an unrelated type Number.
 round 0: mmo.common.aoqi.component.tab.AQTabFrameContainer: line 246: Access of possibly undefined property Tp_Scroll_EmptyIcon.
 round 0: mmo.common.badwordsfilter.WordFilter_sensiveDict: line 7: Could not find Embed source '/_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin'. Searched '/_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin', '/home/claude/aoqi/aoqi-revival/rebuild/gen/core/mmo/common/badwordsfilter/_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin', '_assets/1_mmo.common.badwordsfilter.WordFilter_sensiveDict.bin' on the source path
 round 0: mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict: line 7: Could not find Embed source '/_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin'. Searched '/_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin', '/home/claude/aoqi/aoqi-revival/rebuild/gen/core/mmo/common/badwordsfilter/spliter/_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin', '_assets/2_mmo.common.badwordsfilter.spliter.WordSpliter_wordspliterDict.bin' on the source path

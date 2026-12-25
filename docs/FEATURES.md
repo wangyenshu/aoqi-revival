@@ -28,14 +28,14 @@ Status words: **works**, **starts** (loads and runs, but waits for or lacks what
 | Activity HUD (`CommonHud`) and the HUD icons | works | REBUILT on the surviving 2014 HUD activities (`commonhud/hudres/<key>/`: the icon, its panel and the panel's extra pages; 30 more of 2014 fetched from the CDN). The 2014 HUD's own list is lost: the newest four whose icon and panel survive as of the configuration of 2014-09-29 are shown (空皇超进化, 大地主宰, 魔尊降临, 月夜狂欢: RECONSTRUCTED choice) in the four top-left slots of the January 2014 screenshot; their panels open, and their buttons work as in 2014 (guide arrows to the activities, opening an activity, other panels). The activities that add their own icon (活跃之星, 满级龙凤签到送 …) stand in the three top-right slots, left of the 周刊 book (`baseservice/iconservice` REBUILT with the 2014 places: the CDN's copy of 2023 put them on the book) |
 | Battles | works | the live battle module, rebuilt from its decompiled copy for the 2014 client (its 2014 copy is lost): the 2014 loading screen, battle backgrounds, battle figures and skill effects; the battle fought by the server by simple rules of this project (RECONSTRUCTED: the 2014 server and its rules are lost); the result panel, then back to the scene. Wild 精灵 stand in the scenes of the 2014 configuration (`wpconfig`, 81 scenes); clicking one fights it. A win gives the fighting 精灵 experience (levels, and evolution along the pet dictionary's line: 小爆 → 爆爆 at 20 → 爆爆龙 at 50) and may catch the wild one (the battle's catch panel; it joins the bag, or the warehouse past six) (RECONSTRUCTED rules). Quest opponents fight too. Not yet: items |
 | Game calendar | works | a new world starts on 1 October 2014 (10:00, China time), the day after the 2014 configuration's, and runs on with the real clock (kept in the browser): the activities, the newbie quest's version, the rare wild 精灵 go by the 2014 dates; `?date=` sets another day |
-| 任务 (quests) | works for the newbie quests | the 576 quests of 2012–2014 (the live quest list cut to them, with the newbie quests of before 2016: `task/taskdefines` REBUILT), their 254 scripts (`taskext/`: 130 of 2014 from the CDN, 24 later copies), the quest panel of before 2018 (`taskpanel/taskpanel`). The server keeps each player's quests: opening (the ones that open by themselves too), steps, finishing with a reward (RECONSTRUCTED: 金币; the newbie quest's partner 小元), the steps the server checks (beating, catching 精灵, a quest's opponents). The newbie quests (the copies of 2016: the 2014 ones are lost) play: the comic, the opening fight, 乐飞's talk, the reward, the control bar with its locked buttons, the guide (its holes were placed for the bar of 2015: the 2014 bar follows them) |
+| 任务 (quests) | works for the newbie quests | the 576 quests of 2012–2014 (the live quest list cut to them, with the newbie quests 0 and 1 of 2012: `task/taskdefines` REBUILT), their 254 scripts (`taskext/`: 130 of 2014 from the CDN, 22 later copies, 2 REBUILT), the quest panel of before 2018 (`taskpanel/taskpanel`). The server keeps each player's quests: opening (the ones that open by themselves too), steps, finishing with a reward (RECONSTRUCTED: 金币; the newbie quests' 精灵), the steps the server checks (beating, catching 精灵, a quest's opponents). The newbie quests are those of 2012, REBUILT after the 2012 walkthrough (aoqi.100bt.com/gonglue/22580.html: its flow, its pictures and the first lines of its talks; the scripts of 2012–2014 are lost, the CDN keeps only the rewrite of 2016), with the quest's own tip panels that survive (`tasktips/tasktips0` of 2014, `tasktips1` a copy of May 2015 of the tips of before 2016): a new player starts with no 精灵 in the 精灵中心's copy; 乐飞 welcomes them and they choose 小酷, 小爆 or 小蓝 ("选择属于你的精灵吧!", the 2012 picture: rings of their colours, a card with the dictionary's words, 就选它啦); 乐飞 sends them to buy 精灵球 (林林奇's tip, GO to the 道具店's copy); 林林奇's counter (初级精灵球 200 金币, 高级 500, "购买一个 精灵球"); 乐飞's tip; the catching lesson: a fight with a 小土猪 in the 精灵中心, caught for the ball; 格兰特's tip; his 战术 lesson (the 战术 button, the 小土猪 and a free cell of the grid, the close button) and a practice fight; 乐乐's tip; the 魔术之泉 of the 精灵医院's copy ("点击进行 补血"); 乐乐 gives 小迈 ("我们一起去冒险吧!"), and the player goes on in the 精灵医院. The pointers are drawn in the look of the 2012 pictures (`mmo.revival.newbie2012`). The other lines of the talks are written for this game. A player who had begun the 2016 copies has them ended where they were |
 | NPCs | starts | the scene NPCs stand in their scenes with their pictures and quest marks; clicking one shows its talk (the NPC panel's pictures: a later copy); menus to test |
 | 家园: 小屋 | works | the server's house (the house, the furniture placed in each room, saving changes, another house); a new player has the 奥奇小屋 with its fixed things, wallpaper and floor; the house bar lists the four NPC houses (林林奇, 诗诗, 乐乐, 咚咚), which open |
 | 家园: 农场 | works | the server's farm (lands, planting, growing by the game's clock, picking into the bag, weeding, opening land for 金币; RECONSTRUCTED rules, the seeds of the client's table) with its 2014 seed and crop pictures; the first visit's lesson and its present of seeds; the bar's friends' ranking (the player alone). Checked in update 06: the 16 fields drawn (6 open, the others to open), a seed planted from the 口袋 and its sprout there after going away and back, the farm's experience; the farm interface and fields are later copies (the 2014 ones are lost), so their parts of later years show (农作物种植时间减半, 成熟提速, VIP 一键收获); their two notices of later years are hidden |
 | Activities | works for most | the activity service rebuilt for the 2014 configuration's 72 activities (the later lists it looked for are absent: none): their things stand in the scenes (`newactivitysceneobjectconfig`: 兑钻送火神米修斯 and 1钻经验步步高 on 奥奇广场, 战斗力狂飙仪 …) and open their panels; the activities of every scene (活跃之星, 强化之星, 圣灵系列精灵, 满级龙凤签到送 …) put their icons in the HUD; the login's activity scripts no longer open their panels at once (their later copies are purchase promotions). The server: 满级龙凤签到送's seven days of sign-in (RECONSTRUCTED rewards: 1,000 金币 a day, the 精灵 picked on the third and seventh); 1钻经验步步高 (three chances a day: 10,000 experience for 1 钻石, five rounds of ×1–×3 at the code's prices, given to a 精灵); the requests of the others get the empty answer of the shape their code reads (`data/answers2014.json`, worked out from the decompiled code of 625 requests: 232 shapes), so their panels open on their first state (rewards not yet given). Update 06: 圣灵系列精灵's 卡之灵 (the boss's card, the fight or 28 钻石 for the 精灵 卡之灵, then one of the three gifts: 2000 金币, 16 超级经验果, 3 小学习力药水; RECONSTRUCTED odds and boss); the counters and marks of `TempActivityExtension` (1005) that scene scripts read; answers worked out by hand where the inferred ones made a script stop (`data/answers2014-manual.json`: 圣灵系列精灵's other spirits, 满级五王, 在线守护, 小空, the later 五天礼包 hidden) |
 | 王者之路 | works | REBUILT on its 2014 pictures (`kingroad/kingroadservice_res.swf`, 2014-08: the map of 王者之路, 七宝神殿 and 飞龙圣殿 with the guards in their states, the 挑战 panel with the guard's page of the pet dictionary, the box, 每日升级): the 21 guards of 2012–2014 one after another (the first win gives the guard's 精灵 and 金币), the elite mode after the seven of 王者之路, the day's 升级 (RECONSTRUCTED rules; the 2014 module is lost and the later one is closed). Opened as in 2014 from 乐天's 冒险大全 (乐天庄园) → 精灵冒险 → 王者之路 (`interactext/adventure`, its 2014 panel fetched), from 奥奇指引 and the scene scripts that name it; the 道 scenes wait for its data (功夫道's own fight, `2_9_*`, is the eighth guard's) |
 | Mini-games | works | the game service of the later game files (`game/gameservice`, whose code the later copies of the games use) starts with the game; the 游戏王 files of 2014 (`gameking/`: the start panel, each game's start picture and icon; 21 fetched) — a game's machine in its scene (精灵连连看 in 精灵中心 …) shows the 2014 start panel, the game loads and plays, and its end is paid by the server (金币 by the score: 精灵连连看 by its own panel's rule, score ÷ 9; the best scores kept) |
-| 工具箱, 沙盒 (under the game) | works | not of 2014, for testing (as in aola-revival): the 工具箱 gives any of the 1,884 精灵 of 2012–2014 (section below) at a level into the player's bag (the first three fight; the game's own bag shows them from the next login); the 沙盒 fights 精灵 of one's choice, or the wild 精灵 of the scene, with no reward |
+| 工具箱, 沙盒 (under the game) | works | not of 2014, for testing (as in aola-revival): the 工具箱 gives any of the 2,261 精灵 of 2012–2015 (section below) at a level into the player's bag (the first three fight; the game's own bag shows them from the next login); the 沙盒 fights 精灵 of one's choice, or the wild 精灵 of the scene, with no reward |
 
 ## The scenes of 2014
 
@@ -63,7 +63,7 @@ the page's travel bar; `tools/scene_report.py` writes this table) found 352 that
 | 威震号战舰 | `bossroom_weizheng` | does not open |
 | 星龙秘境 | `xinglanlongjinhua` | does not open |
 | 经验碰碰碰 | `exphit` | does not open |
-| 蓝龙湾副本 | `fbbluedragonbay` | not open after its wait: Error: mmo.playermovestate.PlayerMoveStateService不是IService的实现类！ |
+| 蓝龙湾副本 | `fbbluedragonbay` | not open after its wait (the sweep of this table was before the fix of the move-state service: an empty stand-in class of the libraries hid the module's own) |
 | 童年幻境 | `fbchildhood` | not open after its wait: Error: Error #1009: Cannot access a property or method of a null object reference. |
 | 草原迷宫 | `fbgrassmaze` | not open after its wait: Error: Error #1009: Cannot access a property or method of a null object reference. |
 | 草原迷宫 | `fbaoyuntraing` | not open after its wait: Error: Error #1009: Cannot access a property or method of a null object reference. |
@@ -110,7 +110,8 @@ survives as image 98 of `interactext/spshieldfrog/frogcollectchipgame_res.swf` (
 | 动作 | lost: says so. The 2014 action panel is lost, and the clothes of 2012–2014 (`skin/a0000xx` …) hold only standing and walking frames (40 a part: 8 directions × 5), so the sitting and dancing of later figures cannot be drawn with them |
 | 地图, compass of the plate | works: the world map (see below) |
 | 人物 | works: REBUILT, the 个人信息 card (no copy and no picture of the 2014 card was found, so it is drawn in the look of the 2014 bag): the player's figure and name, 奥奇号, 战斗力, the 精灵 and the highest level, the days played, VIP, 金币 and 钻石; buttons to 我的精灵, 我的小屋, 换装 |
-| 精灵 | works: REBUILT, the 2014 精灵背包 (no copy and no screenshot of the whole bag survives; the 2014 奥奇指引 book shows its parts, and its buttons are the book's own pictures): the row of the bag's 精灵 as orange balls (head, level, 出阵, name, health), 全体恢复, the card of the chosen 精灵 (figure, gender, name, 系别 tag) with 锻炼 / 入库 / 跟随 / 坐骑 / 道具, its numbers (详细资料: the later info panel; 设为首发), and the grid of items for 精灵 (经验果 give experience) |
+| 精灵副本 (pet dungeons) | works | the dungeon panel (`petfb/petfbservice`, with its later resource files) opens from the doors of the six 2014 dungeon scenes' hosts (风铃路口 童年幻境, 蓝龙湾 蓝龙神庙, 流星草原 草原迷宫, 末日山 炽焰溶洞, 落泪崖 闪电遗迹, 天地一半 镜花水月: `mmo.revival.SceneDoors2014`, round places to click at the 2014 configuration's arrow points). The server (`petfb.ts`, the 31 levels of `data/petfb2014.json` from the client's FBPetConfig) answers the panel, joining (3 fights a day, 5 钻石 for more), the fights (levels by the dungeon's recommended power), the reward and the sweeps. Played through in the browser: 童年幻境1's three 精灵 one after another in its scene (the scene widens for each, as the module sets it), the 战斗胜利 panel (score and stars), the chest and its 小经验果, the level's three stars and 扫荡 (战利品). The dungeons' 精灵 wear their scene figures (`skin/a020<race>`, files of January 2014: 40 of them were not in the game files, and those 精灵 stood unseen; the wild 精灵 of the scenes that use them show again too) |
+| 精灵 | works: REBUILT, the 2014 精灵背包 (no copy and no screenshot of the whole bag survives; the 2014 奥奇指引 book shows its parts, and its buttons are the book's own pictures): the row of the bag's 精灵 as orange balls (head, level, 出阵, name, health), 全体恢复, the card of the chosen 精灵 (figure, gender, name, 系别 tag) with 锻炼 / 入库 / 跟随 / 坐骑 / 道具, its numbers (详细资料: the later info panel; 设为首发), and the grid of items for 精灵: an item is used after the item-use table's question (确定 / 取消), and the item-use service shows what it did (experience, level up, evolution; the 50级经验果 raises a 精灵 under 50 to 50). The bag is a window of the dialog manager, as the game's panels are |
 | 战术 | works, in the later panel (the 2014 one is lost): 竞技战术 / BOSS战术, the 2014 formations (格挡阵 learned, 智慧阵 and 奇迹阵 not yet), the 精灵 on the 3×3 grid and the bag beside it, 全员战力; the server keeps the formations. The later panel's parts of later years (英雄技, 灵骑) show empty. It needed the signals of the Ash framework (a small stand-in, `ash.signals`) |
 | 好友 | works: the friend panel (empty: 单机模式 has no other players) |
 | 小屋 | works: the player's house (its 2014 furniture placed, 家具摆设, rooms), the house bar of the four NPC houses (林林奇, 诗诗, 乐乐, 咚咚), visiting them; the 农场 (farm) with its first-visit lesson, its present of seeds, planting, picking, weeding, the friends' ranking (the player alone) |
@@ -186,7 +187,7 @@ stops on a call: steps 3 and 7 of the world's plan; a family service of later ye
 | RobotDataService | `robot/robotdataservice` | later 2026-04 | started late (its module came after the boot went on) |
 | BuddyService | `buddy/buddy` | later 2026-11 | started late (its module came after the boot went on) |
 | TitleService | `title/titleservice` | later 2025-11 | started late (its module came after the boot went on) |
-| NpcBuddy | `npcbuddy/npcbuddy` | later 2024-08 | started late (its module came after the boot went on) |
+| NpcBuddy | `npcbuddy/npcbuddy` | later 2024-08 | ready (its data, 30_1 and 30_1_1, asked at the boot as the live configuration's `<serverInfo>` says) |
 | GatherService | `gather/gather` | later 2024-04 | waits (no answer it reads yet) |
 | TreasurePetFollowService | `—` | not in the live table | waits (no answer it reads yet) |
 | PlayerMoveStateService | `playermovestate/playermovestate` | 2014 2014-01 | waits (no answer it reads yet) |
@@ -207,7 +208,7 @@ stops on a call: steps 3 and 7 of the world's plan; a family service of later ye
 | BattleService | `battle/battle` | later 2026-12 | started late (its module came after the boot went on) |
 | ControlBarService | `controlbar/controlbar` | later 2026-12 | started late (its module came after the boot went on) |
 | SceneTalkService | `baseservice/scenetalk` | 2014 2014-01 | started late (its module came after the boot went on) |
-| ArenaService | `arenav3/arenav3service` | later 2026-11 | started late (its module came after the boot went on) |
+| ArenaService | `arena/arenaservice` | later 2025-07 | started late (its module came after the boot went on); the module the 2014 configuration names, which still holds the arena of before June 2019 and picks it by the date |
 | UserNameManager | `user/usernamemanager` | later 2017-07 | ready |
 | NpcService | `npc/npcservice` | later 2025-09 | started late (its module came after the boot went on) |
 | TaskExtManager | `task/taskextmanager` | later 2019-12 | init threw: Error #1065: Variable TaskDefines is not defined. |
@@ -267,7 +268,7 @@ stops on a call: steps 3 and 7 of the world's plan; a family service of later ye
 | PrettyImpressService | `prettyimpress/prettyimpressservice` | later 2026-06 | started late (its module came after the boot went on) |
 | CampFightService | `campfight/campfightservice` | 2014 2014-09 | ready |
 
-### `<sceneInitService>` (before the first room)
+### `<sceneInitService>` (when the first room is about to be shown, as the game's SceneInit starts them)
 
 | Service | Module | Its file | Boot now |
 | --- | --- | --- | --- |
@@ -279,7 +280,7 @@ stops on a call: steps 3 and 7 of the world's plan; a family service of later ye
 | MarqueeService | `baseservice/marquee` | later 2026-02 | started late (its module came after the boot went on) |
 | SecretStore | `secretstore/secretstore` | later 2023-06 | started late (its module came after the boot went on) |
 | VipInviteService | `—` | not in the live table | waits (no answer it reads yet) |
-| FamilyHegemony | `familyhegemony/familyhegemony` | later 2024-04 | init threw: Error #1009: Cannot access a property or method of a null object reference. |
+| FamilyHegemony | `familyhegemony/familyhegemony` | later 2024-04 | ready (it reads the room it starts in: started before the first room, it threw) |
 | ClothesEffectService | `clotheseffect/clotheseffect` | 2014 2014-07 | started late (its module came after the boot went on) |
 | DragonSoulService | `dragonsoul/dragonsoulservice` | later 2024-08 | started late (its module came after the boot went on) |
 | PetFBService | `petfb/petfbservice` | later 2024-04 | started late (its module came after the boot went on) |
@@ -295,10 +296,10 @@ stops on a call: steps 3 and 7 of the world's plan; a family service of later ye
 | WarGodTest | `wargodtest/wargodtest_service` | later 2023-08 | started late (its module came after the boot went on) |
 | DreamTeam | `dreamteam/dreamteam` | later 2025-04 | ready |
 
-## 精灵 of 2012–2014
+## 精灵 of 2012–2015
 
-Every 精灵 that the 2014 game could show is in the battles and the 工具箱: 1,884 of the 9,459 of
-the live pet dictionary (`pet/petdictionarydata.swf`, which lists every 精灵 up to 2026). Which of
+Every 精灵 that the 2014 game could show is in the battles and the 工具箱, and those of 2015: 2,261 of
+the 9,459 of the live pet dictionary (1,884 of 2012–2014, 377 of 2015) (`pet/petdictionarydata.swf`, which lists every 精灵 up to 2026). Which of
 them were in the game by the end of 2014 is read from the files (`tools/gen_pets2014.py`): the
 date of every one of the 9,459 battle figures was asked of the CDN (`battleaction/action<id>.swf`,
 `tools/live_archive.py head`), and a 精灵 counts when
@@ -318,6 +319,14 @@ skill effects (`battleeffect/effect<skill>.swf` of its normal and unique skill) 
 its unique skill's movie (`battlemovie/`) are fetched where they survive, and a battle goes on
 without one that is lost.
 
+The 精灵 of 2015 (377, the battles' `year: 2015`) are those whose battle figure was uploaded in
+2015, or whose 图鉴 number is one of 2015's weekly releases: 君焰 (1525, 8 January 2015) to
+魂斗罗 (1797, 30 December 2015); 梵星 (1798) came on 7 January 2016. Four of these have only a
+figure uploaded again later (日炎·炽朱雀, 星芒·玉麒麟, 神灵玄皇, 小太子). Their figures, 精灵
+icons, skill effects and the unique skills' movies that survive are later copies in `game/` (1,420
+files; `tools/gen_pets2014.py --until 2015`). They fight in the battles and the 沙盒 and come from
+the 工具箱; the 2014 configuration's scenes have no wild ones of them.
+
 ## The 2014 content that survives
 
 Files uploaded before 2015 that the CDN still serves (18,533, 1,665 MB, `docs/ARCHIVE.md`), by
@@ -326,7 +335,7 @@ what they are. They need the services above (and the server's answers) before th
 | Content | 2014 files | Needs |
 | --- | --: | --- |
 | 交互 scripts of NPCs and activities and their resources (`interactext/`) | 1,631 | InteractService, InteractHelper, NpcService; the scenes |
-| Battle effects, actions, buffs, movies and backgrounds (`battleeffect/`, `battleaction/`, `battlebuffer/`, `battlemovie/`, `battlebg/`) | 7,044 | used by the battles (above): the battle figures and skill effects of the 1,884 精灵 of 2012–2014 |
+| Battle effects, actions, buffs, movies and backgrounds (`battleeffect/`, `battleaction/`, `battlebuffer/`, `battlemovie/`, `battlebg/`) | 7,044 | used by the battles (above): the battle figures and skill effects of the 1,884 精灵 of 2012–2014 (those of the 精灵 of 2015 are later copies) |
 | Activities of 2014 (`newactivityext/`, `commonhud/hudres/`, `chargeactivity/`, `zodiacchalleng/` …) | 306 | NewActivityService, CommonHud, each activity's server side |
 | 精灵 (`fairy/`, `fairyicon/`, `fairyfb/`) | 202 | the fairy service of 2014 survives whole (`fairy/fairyservice`) |
 | Items, clothes, pets' pictures (`item/`, `skin*/`, `suitview/`, `peticon/`, `petegg/`) | 6,305 | the material services (rebuilt), the user's bag on the server |
@@ -351,8 +360,8 @@ are regenerated from them (`tools/boot_report.py`, `tools/scene_report.py`).
    survive); 战术 opens in the later panel since update 06.
 3. **The scenes that stop half way** (table above): each needs a later service whose module
    does not load yet or an answer of the server.
-4. **精灵 of 2012–2014** (section below): every 精灵 of those years in the battles and the
-   工具箱, with its figure, skills and effects.
+4. **精灵 of 2012–2015** (section below): every 精灵 of those years in the battles and the
+   工具箱, with its figure, skills and effects (those of 2015 added in update 10).
 5. **The world's life**: NPCs, wild 精灵, 任务, 家园 and NPC houses, activities, mini-games (next
    section, in its order).
 6. **Saves**: export and import, as in aola-revival.
@@ -391,7 +400,7 @@ still throw (会员俱乐部 109_1, 机器人助手 88_66_0, 家族怪兽 7_10_9
 | NPCs: what they say | `NpcConfig` `<defaulttalk>` (lines by NPC, with the face to show) and `<npcmenu>` (an NPC's menu: 阵型学习, 选购服装, 物品回收 …) | 86 talks (128 lines), 19 menus (48 choices) |
 | NPCs: their pictures | `npcview/npc<id>.swf` | 414 files of 2014 |
 | Wild 精灵 | `DocClass__wpconfigXml` `<locations>` (where they stand), `<wildinfos>` (scene, how many at once, each fight's 精灵, level, chance), `<rareinfos>` (rare ones at set dates and hours) | 73 scenes of places, 83 scenes of 精灵, 3 rare ones |
-| 任务 (quests) | the quest modules `taskext/` (122 of 2014), their panels `taskpanelres/` (152), backgrounds `taskpanelbg/`, tips `tasktips/`; the quest list `task/taskdefines.swf` survives only as the live copy (2026), which also lists the quests of later years | the quests whose `taskext` file is of 2014 |
+| 任务 (quests) | works for the newbie quests | the 576 quests of 2012–2014 (the live quest list cut to them, with the newbie quests 0 and 1 of 2012: `task/taskdefines` REBUILT), their 254 scripts (`taskext/`: 130 of 2014 from the CDN, 22 later copies, 2 REBUILT), the quest panel of before 2018 (`taskpanel/taskpanel`). The server keeps each player's quests: opening (the ones that open by themselves too), steps, finishing with a reward (RECONSTRUCTED: 金币; the newbie quests' 精灵), the steps the server checks (beating, catching 精灵, a quest's opponents). The newbie quests are those of 2012, REBUILT after the 2012 walkthrough (aoqi.100bt.com/gonglue/22580.html: its flow, its pictures and the first lines of its talks; the scripts of 2012–2014 are lost, the CDN keeps only the rewrite of 2016), with the quest's own tip panels that survive (`tasktips/tasktips0` of 2014, `tasktips1` a copy of May 2015 of the tips of before 2016): a new player starts with no 精灵 in the 精灵中心's copy; 乐飞 welcomes them and they choose 小酷, 小爆 or 小蓝 ("选择属于你的精灵吧!", the 2012 picture: rings of their colours, a card with the dictionary's words, 就选它啦); 乐飞 sends them to buy 精灵球 (林林奇's tip, GO to the 道具店's copy); 林林奇's counter (初级精灵球 200 金币, 高级 500, "购买一个 精灵球"); 乐飞's tip; the catching lesson: a fight with a 小土猪 in the 精灵中心, caught for the ball; 格兰特's tip; his 战术 lesson (the 战术 button, the 小土猪 and a free cell of the grid, the close button) and a practice fight; 乐乐's tip; the 魔术之泉 of the 精灵医院's copy ("点击进行 补血"); 乐乐 gives 小迈 ("我们一起去冒险吧!"), and the player goes on in the 精灵医院. The pointers are drawn in the look of the 2012 pictures (`mmo.revival.newbie2012`). The other lines of the talks are written for this game. A player who had begun the 2016 copies has them ended where they were |
 | 家园: the player's 小屋 (house) | the 2014 table's house services (`house/houseservice`, `furnituredecorator`, `houseinterfaceservice`, `cleanrubbishservice`, `pettrainingservice`: live copies), the houses `furniture/b<n>.swf` (live copies), furniture (`material` type 2) and the furniture shops (家具店 and its three floors, 家具山: scenes of 2014) | the `home` scene |
 | 家园: the 农场 (farm) | `farm/` modules of 2014 (`farmservice`, `farminterface`, `farmplant`, `farmvisit`, `farmshop_res`, `farmbulletin_res` …, files of 2014 in the manifest; live copies), seeds and crops in the 2014 `bconfig` (`farm_*_seeds`, `farmguard`) | the `farm` scene |
 | NPC houses | the four NPC houses of the 2014 configuration: `npchouse2` 林林奇的小屋, `npchouse3` 乐乐的小屋, `npchouse52` 诗诗的小屋, `npchouse174` 咚咚的小屋 (`scene/npchouse/`, files in `game/`) | 4 scenes |
@@ -422,8 +431,8 @@ Each step names what the client asks (read from the later module that does it, d
    魔法泉水). Shown by: server tests per rule, an e2e run catching a 精灵 and seeing it in 精灵.
 3. **任务.** `TaskService` and `TaskExtManager` (live modules, boot). The quest list: take from
    the live `task/taskdefines` the quests that the 2014 files have (their `taskext` module or
-   panel of 2014), in their 2014 order; the newbie quest chain first (it introduces 小爆, the
-   formations, the map). Server: the player's quests (accepted, step, done), their rewards
+   panel of 2014), in their 2014 order; the newbie quest chain first (it introduces the first
+   精灵, catching, the formations, the hospital; since update 10 the quests of 2012, rebuilt). Server: the player's quests (accepted, step, done), their rewards
    (items, 奥币, experience, 精灵). Each quest's script is its `taskext` module of 2014 (or the
    live copy when the 2014 one is lost). Shown by: tests of the quest state, an e2e run doing
    the newbie chain.
@@ -454,4 +463,4 @@ Each step names what the client asks (read from the later module that does it, d
    单机模式); rewards by score. Shown by: an e2e run opening each game.
 
 Parts the control bar still lacks (`动作`) are in "The 2014 interface"; the 精灵
-of 2012–2014 that are not yet in the battles are counted in "精灵 of 2012–2014".
+of 2012–2015 that are not yet in the battles are counted in "精灵 of 2012–2015".

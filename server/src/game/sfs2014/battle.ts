@@ -333,7 +333,7 @@ export function bagOf(p: PlayerState): OwnedPet[] {
   return p.record.pets as OwnedPet[];
 }
 
-function sideOfPlayer(p: PlayerState): SideSpec {
+export function sideOfPlayer(p: PlayerState): SideSpec {
   const { bag } = bagAndWarehouse(p);
   const pets = bag.length ? bag.slice(0, TEAM_SIZE).map((x) => ({ id: x.id, lvl: x.lvl, uid: x.uid })) : [STARTER];
   return { name: p.name, nick: p.name, npc: false, pets };
@@ -350,9 +350,21 @@ function sideOf(spec: unknown, p: PlayerState, fallbackName: string): SideSpec {
   return { name: fallbackName, nick: fallbackName, npc: true, pets };
 }
 
-function sceneOf(p: PlayerState): string {
+export function sceneOf(p: PlayerState): string {
   return p.room?.name ?? "square";
 }
+
+/**
+ * The newbie quest's fights (taskext/task1 of this game: the 2012 quest, REBUILT). 101 the catching
+ * lesson in the 精灵中心: a 小土猪 (28) at level 2, caught when beaten (the walkthrough of 2012 shows
+ * the ball thrown there), for one 初级精灵球 (item 1) if the player has one. 102 格兰特's practice
+ * after the 战术 lesson: two weak 精灵 of 2012 (蟹小星, 小豌豆) at level 2. RECONSTRUCTED: the line-ups.
+ */
+const NEWBIE_FIGHTS: Record<number, { foes: PetSpec[]; catches?: boolean }> = {
+  101: { foes: [{ id: 28, lvl: 2 }], catches: true },
+  102: { foes: [{ id: 13, lvl: 2 }, { id: 16, lvl: 2 }] },
+};
+const BALL = 1;
 
 export function installBattles(w: World): void {
   // A wild 精灵 of the scene (BattleService.fightWithWildPet: sid the scene's number in the 2014
@@ -387,19 +399,27 @@ export function installBattles(w: World): void {
   });
   // A quest's opponent (BattleService.fightTaskMonster: tmid its number, fp the place). RECONSTRUCTED:
   // the opponents' line-ups were the 2014 server's; here each number is a team of three 精灵 of
-  // 2014 chosen by the number, at the level of the player's strongest 精灵.
+  // 2014 chosen by the number, at the level of the player's strongest 精灵, but for the newbie
+  // quest's own fights (NEWBIE_FIGHTS).
   w.on("PJXExtension.2_3_2", async (s, p, params) => {
     const q = (params ?? {}) as { tmid?: unknown };
     const tmid = Number(q.tmid) || 0;
     const me = sideOfPlayer(p);
+    const newbie = NEWBIE_FIGHTS[tmid];
     const lvl = Math.max(...me.pets.map((x) => x.lvl), 5);
     const pool = allPets().filter((x) => (x.rare || 1) <= 2);
-    const foe = [0, 1, 2].map((i) => ({ id: pool[(tmid * 7 + i * 131) % pool.length].id, lvl }));
-    const { br, win } = fight(me, { name: "任务对手", nick: "任务对手", npc: true, pets: foe }, 2, sceneOf(p));
+    const foe = newbie ? newbie.foes.map((x) => ({ ...x })) : Array.from({ length: 3 }, (_, i) => ({ id: pool[(tmid * 7 + i * 131) % pool.length].id, lvl }));
+    const foeName = newbie?.catches ? PETS.get(foe[0].id)?.name ?? "野生精灵" : "任务对手";
+    const { br, win } = fight(me, { name: foeName, nick: foeName, npc: true, pets: foe }, 2, sceneOf(p));
     s.note(`battle: ${p.name} against quest opponent ${tmid}: ${win === 0 ? "won" : "lost"}`);
     if (win === 0) {
       const fought = me.pets.map((x) => x.uid ?? 0).filter(Boolean);
       br["1er"] = gainExp(p, fought, expFor(foe));
+      if (newbie?.catches) {
+        const caught = tryCatch(p, String(br.bi), foe[0], () => 0);
+        if (caught) br["1cr"] = caught;
+        if (amountOf(p, ITEM, BALL) > 0) change(s, p, [[ITEM, BALL, -1]]);
+      }
       questEvent(w, s, p, "task", tmid);
       s.sendBytes(S.ext({ _cmd: "2_3_2", br }), "2_3_2 battle");
       s.sendBytes(S.ext({ _cmd: "2_1_0", pl: bagOf(p).filter((x) => fought.includes(x.uid) && PETS.has(x.id)).map(petWire) }), "2_1_0 experience");
@@ -435,10 +455,7 @@ export function installBattles(w: World): void {
   // 战术 (FormationService, FormationData.setFormationInfos): fis.cfid the formation in use, fis.fl
   // those learned (id, lv, ps the 3×3 grid's 精灵 ids "a#b#…", p the plan …), cbi the battle items,
   // utp, tag (0: the later V3 panel), bl the team buffs. A new player has learned 格挡阵 (1).
-  w.on("PJXExtension.2_2_10", (s, p) => {
-    const f = formationsOf(p);
-    s.sendBytes(S.ext({ _cmd: "2_2_10", fis: { cfid: f.cfid, fl: f.list.map(formationRow) }, cbi: [], utp: "", tag: 1, bl: [] }), "2_2_10");
-  });
+  w.on("PJXExtension.2_2_10", (s, p) => sendFormations(s, p));
   // The 精灵 placed on formations (FormationData.onChangeFormPositionSeq: ids, plans, pss).
   w.on("PJXExtension.2_2_14", async (s, p, params) => {
     const q = (params ?? {}) as { ids?: number[]; pss?: string[] };
@@ -542,7 +559,18 @@ export function bagMessage(p: PlayerState) {
   return { ppc: 6, pps: [bag.map((x) => x.uid).join("#"), rest.map((x) => x.uid).join("#"), ""], pl: all.map(petWire), plo: [], fpid: Number(p.record.followPet ?? 0) };
 }
 
-/** Puts a 精灵 into the player's bag (the warehouse past six) and tells the client (2_1_2). */
+/** The player's formations (the 2_2_10 answer; also pushed when the server changes them). */
+export function sendFormations(s: Session, p: PlayerState): void {
+  const f = formationsOf(p);
+  s.sendBytes(S.ext({ _cmd: "2_2_10", fis: { cfid: f.cfid, fl: f.list.map(formationRow) }, cbi: [], utp: "", tag: 1, bl: [] }), "2_2_10");
+}
+
+/**
+ * Puts a 精灵 into the player's bag (the warehouse past six) and tells the client (2_1_2). A player
+ * whose formation in use holds no 精灵 (a new player's first 精灵, the newbie quest's choice) gets it
+ * set there for the server's fights; the client's own formation (read once, at the start) is set by
+ * the newbie quest's script (2_2_14, mmo.revival.newbie2012.Formation2012).
+ */
 export function givePet(s: Session, p: PlayerState, id: number, lvl: number): OwnedPet | undefined {
   const def = PETS.get(id);
   if (!def) return undefined;
@@ -551,6 +579,11 @@ export function givePet(s: Session, p: PlayerState, id: number, lvl: number): Ow
   const pet: OwnedPet = { uid, id, lvl: Math.max(1, Math.min(def.maxLvl || 100, lvl)), exp: 0 };
   placeNew(p, pet);
   s.sendBytes(S.ext({ _cmd: "2_1_2", ...bagMessage(p) }), "2_1_2 bag");
+  const f = formationsOf(p);
+  const cur = f.list.find((x) => x.id === f.cfid);
+  if (cur && !cur.ps.split("#").some((x) => Number(x) > 0) && bagAndWarehouse(p).bag.some((x) => x.uid === uid)) {
+    cur.ps = placeOn(cur.id, [uid]);
+  }
   return pet;
 }
 
@@ -614,7 +647,7 @@ export function makeToolbox(w: World) {
     bag: () => bagOf(me()).map((x) => ({ ...x, name: PETS.get(x.id)?.name ?? String(x.id) })),
     async give(id: number, lvl = 1): Promise<OwnedPet> {
       const def = PETS.get(Number(id));
-      if (!def) throw new Error("2014年没有这个精灵：" + id);
+      if (!def) throw new Error("2012–2015年没有这个精灵：" + id);
       const p = me();
       const bag = bagOf(p);
       const uid = bag.reduce((m, x) => Math.max(m, x.uid), 0) + 1;

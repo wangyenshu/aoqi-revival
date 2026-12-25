@@ -77,8 +77,10 @@ test("a wild 精灵 of 风铃路口 (PJXExtension 2_3_0), with the toolbox's 精
   await wait();
   const tb = makeToolbox(world);
   assert.ok(tb.pets().some((p) => p.id === 1 && p.name === "小爆"));
-  // A new player's bag holds the starting 精灵 (小爆, level 5); the 工具箱's comes after it, and is
-  // put first.
+  // A new player starts with no 精灵: the 2012 newbie quest (0_1) has them choose one. Here 小爆
+  // (level 5) is given first; the 工具箱's comes after it, and is put first.
+  assert.deepEqual(tb.bag(), []);
+  await tb.give(1, 5);
   assert.deepEqual(tb.bag().map((p) => [p.id, p.lvl]), [[1, 5]]);
   const given = await tb.give(3, 60);
   assert.deepEqual(tb.bag().map((p) => [p.id, p.lvl]), [[1, 5], [3, 60]]);

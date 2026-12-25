@@ -30,7 +30,7 @@ interface TempActs {
   vars: Record<string, unknown>;
 }
 
-function chinaDay(now: Date): string {
+export function chinaDay(now: Date): string {
   return new Date(now.getTime() + 8 * 3600000).toISOString().slice(0, 10);
 }
 

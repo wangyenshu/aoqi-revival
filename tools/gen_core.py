@@ -290,10 +290,22 @@ def shell_class(name: str, statics: dict[str, bool] | None = None) -> str:
     return head + f"   public dynamic class {cls}\n   {{\n" + "\n".join(members) + "\n   }\n}\n"
 
 
+# The packages whose classes the 2014 modules name but the live libraries lost are written empty.
+# With the dot: a module's own package that only begins the same way (mmo.playermovestate, a later
+# module's) is not one of them; an empty class of its name in library/interfaces came first and
+# stood in the module's place ("PlayerMoveStateService不是IService的实现类" when the 精灵副本 asked for
+# it). mmo.commonhudv2 (the HUD's, rebuilt in rebuild/src/commonhud) stays as it was.
+EMPTY_PREFIXES = ("mmo.interfaces.", "mmo.common.", "mmo.play.", "mmo.util.", "mmo.framework.", "mmo.commonhudv2.")
+
+
 def empty_class(name: str) -> str:
     pkg, cls = name.rsplit(".", 1)
     kind = "interface" if re.match(r"I[A-Z]", cls) else "class"
-    return f"// REBUILT: named by the 2014 modules, gone from the live libraries; empty until rebuilt.\npackage {pkg}\n{{\n   public {kind} {cls}\n   {{\n   }}\n}}\n"
+    # A service's interface stays one: the container checks that a service is an IService.
+    service = kind == "interface" and cls.endswith("Service")
+    imp = "   import mmo.interfaces.IService;\n\n" if service and pkg != "mmo.interfaces" else ""
+    ext = " extends IService" if service else ""
+    return f"// REBUILT: named by the 2014 modules, gone from the live libraries; empty until rebuilt.\npackage {pkg}\n{{\n{imp}   public {kind} {cls}{ext}\n   {{\n   }}\n}}\n"
 
 
 # ───────────────────────── main ─────────────────────────
@@ -346,7 +358,7 @@ def main() -> int:
             continue
         if takeable(n):
             todo.append(n)
-        elif n.startswith(("mmo.interfaces", "mmo.common", "mmo.play", "mmo.util", "mmo.framework")) and n not in avail:
+        elif n.startswith(EMPTY_PREFIXES) and n not in avail:
             empty.add(n)
     while todo:
         n = todo.pop()

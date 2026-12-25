@@ -129,6 +129,10 @@ build mall2014      mmo.mall2014.DocClass           rmbshoppingmall/rmbshoppingm
 build usercard2014  mmo.usercard2014.DocClass       usercard/usercard2014
 # The 2014 王者之路 on its surviving 2014 pictures (kingroad/kingroadservice_res.swf).
 build kingroad2014  mmo.kingroad2014.DocClass       kingroad/kingroadservice2014
+# The newbie quests of 2012 (their 2012–2014 scripts are lost; the CDN keeps the rewrite of 2016):
+# rebuilt after the 2012 walkthrough, with the quest's surviving tip panels (tasktips0, tasktips1).
+build task0of2012   mmo.task0.DocClass              taskext/task0
+build task1of2012   mmo.task1.DocClass              taskext/task1
 # The HUD icon places of 2014 (the slots of the January 2014 game screenshot).
 build iconservice2014 mmo.iconservice2014.DocClass  baseservice/iconservice
 # Later modules rebuilt from their decompiled live copies with patches (tools/gen_module.py,

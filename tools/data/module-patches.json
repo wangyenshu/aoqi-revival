@@ -513,5 +513,31 @@
     "// (the export to a spreadsheet is left out)"
    ]
   ]
+ },
+ {
+  "module": "npc",
+  "class": "mmo.npcservice.npc.NpcViewLoader",
+  "why": "a talk can name an expression its NPC's talk picture does not have (52 of the 2012–2014 quest talks do, in the live files too: the live game threw resourceReflectError and showed no picture): the NPC's first expression is shown; the default figure's (npcview/npc0, for an NPC without a picture) has expressions 1–5 only",
+  "replace": [
+   [
+    "         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            var _loc2_:Class = domain.getDefinition(className) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },className,function(param1:IOErrorEvent):*\n         {\n            onIOIconError(npcIdReal,iconId,domain,callback,thisObj);\n         },null,ResPriority.NORMAL,true,domain);",
+    "         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            // REVIVAL: a talk can name an expression its NPC's picture lacks (52 of the quest talks\n            // of 2012–2014 do, in the live files too): the NPC's first expression is shown\n            var cls:String = domain.hasDefinition(className) ? className : NPC_ICON_CLASS_PREFIX + npcIdReal.toString() + \"_1\";\n            if(!domain.hasDefinition(cls))\n            {\n               return;\n            }\n            var _loc2_:Class = domain.getDefinition(cls) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },\"\",function(param1:IOErrorEvent):*\n         {\n            onIOIconError(npcIdReal,iconId,domain,callback,thisObj);\n         },null,ResPriority.NORMAL,true,domain);"
+   ],
+   [
+    "         className = DEFAULT_NPC_ICON_CLASS_PREFIX + iconId.toString();\n         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            var _loc2_:Class = domain.getDefinition(className) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },className,null,null,ResPriority.NORMAL,true,domain);",
+    "         className = DEFAULT_NPC_ICON_CLASS_PREFIX + iconId.toString();\n         ResScheduler.getResource(str,function(param1:DisplayObject):void\n         {\n            // REVIVAL: the default figure (npcview/npc0) has expressions 1–5 only\n            var cls:String = domain.hasDefinition(className) ? className : DEFAULT_NPC_ICON_CLASS_PREFIX + \"1\";\n            var _loc2_:Class = domain.getDefinition(cls) as Class;\n            var _loc3_:DisplayObject = new _loc2_();\n            callback.apply(thisObj,[npcId,_loc3_]);\n         },\"\",null,null,ResPriority.NORMAL,true,domain);"
+   ]
+  ]
+ },
+ {
+  "module": "battle",
+  "class": "mmo.battle.catchpanel.CatchCard",
+  "why": "the catch panel's card draws the caught 精灵's 星神 slots (a system of 2017 and later) through the 星神 service, whose pictures were never loaded: it stopped the panel (LoadResUtil: domain 不能为 null), and the battle with it. A 精灵 caught in 2012–2014 has no 星神 slots (the server sends none, an empty sgs): the card leaves that part empty",
+  "replace": [
+   [
+    "      private function setStargod(param1:String) : void\n      {\n         var _loc2_:IStarGodService = ServiceContainer.getService(IStarGodService) as IStarGodService;",
+    "      private function setStargod(param1:String) : void\n      {\n         if(param1 == null || param1 == \"\")\n         {\n            return;\n         }\n         var _loc2_:IStarGodService = ServiceContainer.getService(IStarGodService) as IStarGodService;"
+   ]
+  ]
  }
 ]

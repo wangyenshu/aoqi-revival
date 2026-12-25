@@ -16,7 +16,7 @@
 | `server/test/` | tests; `e2e/boot2014.mjs` boots the site in headless Chrome (screenshots, console, every request with its time); `e2e/scenes2014.mjs` visits every scene of the 2014 configuration (the switched-off ones too) and opens the world map; `e2e/hud2014.mjs` tries the rebuilt 2014 control bar (each button, with a picture; `--at x,y` names what is drawn at a point); `e2e/battle2014.mjs` gives 精灵 with the 工具箱, fights with the 沙盒 and, with `--wild --wildclick`, clicks a wild 精灵 of 风铃路口 (pictures of the battle, `--every`, `--lead`; `--bag` opens the page again and presses the game's 精灵 button) |
 | `web/` | the page (`index.html`, `boot.js`, `config.js`, `tools.js`: the 工具箱 and the 沙盒) |
 | `scripts/` | `build-static.mjs` (dist/), `serve.mjs` |
-| `tools/` | `live_archive.py` (dates and downloads the CDN's files), `make_game_root.py` (assembles `game/`), `restore_scene_art.py` (puts 2014 backdrops back into redrawn scenes, list in `data/scene-art-2014.json`), `pack_game.py` (tar files of `game/` for a release), `gen_hud_mask.py` (the shapes of the 2014 control bar in the January 2014 screenshot), `make_map_bar2013.py` (the world map's 2013 bar of common places, cut at build time; `--make-mask` once), `fetch_game.py`, `swfinfo.py`, `add_missing.py` (adds the later copies a boot asked for, or the service table needs), `boot_report.py` and `scene_report.py` (the tables of FEATURES.md), `gen_pets2014.py` and `gen_wild2014.py` (the server's 精灵 of 2014 and the scenes' wild 精灵, `server/src/game/sfs2014/data/`), `gen_standins.py` (the stand-ins of later services, `rebuild/src/interfaces/mmo/revival/standin/`), `cut_bag2014.py` (the 2014 精灵背包's buttons, cut at build time from the 2014 奥奇指引 book), `gen_mall2014.py` (the goods of the 2014 商城 and their prices: `rebuild/src/mall2014/mmo/mall2014/Goods2014.as`, `server/src/game/sfs2014/data/mall2014.json`), `script_report.py` (what the scenes' scripts asked the server and where they failed, from a scene visit's console), `infer_answers.py` (the shapes of the answers those scripts read, guessed from their decompiled code: `server/src/game/sfs2014/data/answers2014.json`, the server's answer to a request it has no rules for); `data/`: the Wayback captures, the later copies used (`later.jsonl`), the later services kept (`later-services.txt`) and stood in for (`standin-services.txt`), the patches (`core-patches.json`, `module-patches.json`), the source list |
+| `tools/` | `live_archive.py` (dates and downloads the CDN's files), `make_game_root.py` (assembles `game/`), `restore_scene_art.py` (puts 2014 backdrops back into redrawn scenes, list in `data/scene-art-2014.json`), `pack_game.py` (tar files of `game/` for a release), `gen_hud_mask.py` (the shapes of the 2014 control bar in the January 2014 screenshot), `make_map_bar2013.py` (the world map's 2013 bar of common places, cut at build time; `--make-mask` once), `fetch_game.py`, `swfinfo.py`, `add_missing.py` (adds the later copies a boot asked for, or the service table needs), `boot_report.py` and `scene_report.py` (the tables of FEATURES.md), `gen_pets2014.py` and `gen_wild2014.py` (the server's 精灵 of 2012–2015 and the scenes' wild 精灵, `server/src/game/sfs2014/data/`), `gen_standins.py` (the stand-ins of later services, `rebuild/src/interfaces/mmo/revival/standin/`), `cut_bag2014.py` (the 2014 精灵背包's buttons, cut at build time from the 2014 奥奇指引 book), `gen_mall2014.py` (the goods of the 2014 商城 and their prices: `rebuild/src/mall2014/mmo/mall2014/Goods2014.as`, `server/src/game/sfs2014/data/mall2014.json`), `script_report.py` (what the scenes' scripts asked the server and where they failed, from a scene visit's console), `infer_answers.py` (the shapes of the answers those scripts read, guessed from their decompiled code: `server/src/game/sfs2014/data/answers2014.json`, the server's answer to a request it has no rules for); `data/`: the Wayback captures, the later copies used (`later.jsonl`), the later services kept (`later-services.txt`) and stood in for (`standin-services.txt`), the patches (`core-patches.json`, `module-patches.json`), the source list |
 
 ## Building
 
@@ -105,20 +105,26 @@ python3 tools/gen_module.py --name housefurniture --src <decompiled house/housef
 python3 tools/gen_module.py --name battle --src <decompiled battle>/scripts --lib battle/battle.swf
 ```
 
-The drawn skins of the Flash components (`rebuild/src/uiskin`) come from `tools/gen_fl_skins.py`.
+The drawn skins of the Flash components (`rebuild/src/uiskin`) come from `tools/gen_fl_skins.py`. A
+scroll pane's own background (`ScrollPane_upSkin`) is empty: the game's scroll panes lie on their
+panels' art (the NPC talk box's choices on its own panel; the later 奥奇指引 drop lists, the NPC
+buddy list and the common tab frames set every part of their scroll bars but never the pane's
+skin), so a drawn box there covered the talk box.
 
 The stand-ins of later services and the server's 精灵 tables:
 
 ```bash
 python3 tools/gen_standins.py            # from tools/data/standin-services.txt; then gen_service_config.py (above)
 python3 tools/gen_wild2014.py --cfg <decompiled 2014 config.swf>/binaryData
-python3 tools/gen_pets2014.py --contents <decompiled pet/petdictionarydata.swf>/scripts/mmo/pet/petdictionarydata/PetDictionaryDataContents.as
+python3 tools/gen_pets2014.py --contents <decompiled pet/petdictionarydata.swf>/scripts/mmo/pet/petdictionarydata/PetDictionaryDataContents.as   # [--until 2014]
 python3 tools/gen_taskdefines2014.py --src <decompiled task/taskdefines.swf>   # the quest list module and data/tasks2014.json
 python3 tools/gen_seeds2014.py --src <decompiled library/materialdata.swf>/scripts/mmo/materialdata/PlantSeedData.as
 ```
 
 `gen_taskdefines2014.py` writes `rebuild/gen/taskdefines/` (the quest list of 2012–2014, built as
-`task/taskdefines`) and the server's quest table. The activity service (`rebuild/gen/newactivity`)
+`task/taskdefines`) and the server's quest table, with the steps and scenes of the rebuilt 2012
+newbie quests (`OLD_NEWBIE_DEFINES`, `OLD_NEWBIE_TE`) and the tip that ends quest 0 (`NEWBIE_TIPS`);
+their scripts are `rebuild/src/task0of2012` and `task1of2012` (built as `taskext/task0`, `task1`). The activity service (`rebuild/gen/newactivity`)
 is regenerated like the other later modules (`gen_module.py --name newactivity --src <decompiled
 newactivity/newactivityservice>/scripts --lib newactivity/newactivityservice.swf`; its patches leave
 out the libraries its own code does not use, with `"drop": true`).
@@ -126,7 +132,9 @@ out the libraries its own code does not use, with `"drop": true`).
 `gen_pets2014.py` keeps the 精灵 whose battle figure (`battleaction/action<race>`) is a 2014 file of
 `game/`, or a later copy when its 精灵 icon (`peticon/peticon<race>`) is a 2014 file: run it after
 `make_game_root.py`. The figures' dates come from `tools/live_archive.py head` over every 精灵 of the
-dictionary.
+dictionary. With `--until 2015` (the default) it keeps those
+of 2015 too: a figure uploaded in 2015, or a 图鉴 number of 2015's weekly releases (君焰 1525 to
+魂斗罗 1797); their figures, icons, skill effects and movies are later copies (`later.jsonl`).
 
 ## Later copies the game asks for
 

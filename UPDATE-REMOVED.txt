@@ -1,2 +1,3 @@
-scripts/build-part.mjs
-tools/pages-part.yml
+game/aoqi.100bt.com/play/taskext/task0.swf
+game/aoqi.100bt.com/play/taskext/task1.swf
+rebuild/src/shared/mmo/revival/NewbieGuide2014.as

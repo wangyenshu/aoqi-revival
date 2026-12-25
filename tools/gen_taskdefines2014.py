@@ -5,10 +5,15 @@ The 2014 quest list is lost; the live one (task/taskdefines.swf, 2026) lists eve
 numbered in the order they came out. The quests of 2012–2014 are those up to 599 (火火的英雄师父 and
 危机！魔兽解封！ of December 2014; 600, 沉睡的伙伴辰辰, brought 辰辰, a 精灵 of January 2015), and
 their 2014 files survive up to that number (taskpanelres/tp599, taskpanelbg/…599). This keeps those,
-with the newbie quests 0 and 1 of before their 2016 rewrite: the live list has the rewrites
-(taskext/task0ver20160527 …), the CDN still has the old scripts (taskext/task0.swf, task1.swf: 0
-has steps 1–2 in petcentercopy, 1 has steps 1–8 in petcentercopy, formationcentercopy, hospital
-and heropalace, read from the scripts' step keys).
+with the newbie quests 0 and 1 of 2012: the live list has their rewrites of 2016 (taskext/
+task0ver20160527 …), and the scripts of 2012–2014 are lost (the CDN's taskext/task0.swf, task1.swf are
+copies of 2016). This game's own scripts (REBUILT, rebuild/src/task0of2012, task1of2012) play the
+quest of the 2012 walkthrough (aoqi.100bt.com/gonglue/22580.html): quest 0 (新手任务（前）) has steps
+1–2 in petcentercopy (乐飞, the first 精灵), its end shows its tip of 2014 (tasktips/tasktips0:
+林林奇, to itemshopcopy); quest 1 (新手任务) has steps 1–7: 1 itemshopcopy (林林奇's 精灵球), 2
+petcentercopy (乐飞's catching lesson), 3–4 formationcentercopy (格兰特's 战术 and practice fight), 5–7
+hospitalcopy (to the 精灵医院, the 魔术之泉, 小迈). The 2014 configuration places these NPCs in those
+copies of the scenes (乐飞 4, 林林奇 2, 格兰特 5, 乐乐 3).
 
 Writes rebuild/gen/taskdefines/ (the module's sources, built by build-swf.sh as task/taskdefines)
 and server/src/game/sfs2014/data/tasks2014.json ({id: {name, auto, pre, steps, end, types}}).
@@ -26,20 +31,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LAST_2014 = 599
 
-# The old newbie quests (taskext/task0.swf, task1.swf): their steps and the scenes their scripts run in.
+# The newbie quests of 2012 (this game's taskext/task0.swf, task1.swf): their steps (all the client's,
+# type 11) and the scenes their scripts run in.
 OLD_NEWBIE_DEFINES = {
     0: [(1, 11, 0), (2, 11, 1)],
-    1: [(1, 11, 0), (2, 11, 0), (3, 11, 0), (4, 11, 0), (5, 11, 0), (6, 11, 0), (7, 11, 0), (8, 11, 1)],
+    1: [(1, 11, 0), (2, 11, 0), (3, 11, 0), (4, 11, 0), (5, 11, 0), (6, 11, 0), (7, 11, 1)],
 }
-# Their scene entries: (script id, quests it runs for, whether it also opens them). The script of
-# quest 1 runs in petcentercopy during quest 0 too (its first step's script shows 乐飞's talk that
-# opens quest 1 when quest 0 ends), as the live entries of the rewrite do.
+# Their scene entries: (script id, quests it runs for, whether it also opens them).
 OLD_NEWBIE_TE = {
-    "petcentercopy": [(0, "0", True), (1, "0,1", True)],
+    "petcentercopy": [(0, "0", True), (1, "1", False)],
+    "itemshopcopy": [(1, "1", False)],
     "formationcentercopy": [(1, "1", False)],
-    "hospital": [(1, "1", False)],
-    "heropalace": [(1, "1", False)],
+    "hospitalcopy": [(1, "1", False)],
 }
+# The tip the quest service shows when quest 0 ends (its key: the quest's number): its own of 2014.
+NEWBIE_TIPS = {"0": ("tasktips/tasktips0", "mmo.task0.TaskTipsEnd")}
 
 
 def task_of(key: str) -> int:
@@ -127,6 +133,9 @@ def main() -> int:
             names.setdefault(k, v)
     for name in ("TaskPanelResDefine.as", "TaskTipsDefine.as"):
         src = open(os.path.join(pkg, name), encoding="utf-8").read()
+        if name == "TaskTipsDefine.as":
+            add = "".join(f'\n         "{k}":{{\n            "f":"{f}",\n            "c":"{c}"\n         }},' for k, (f, c) in NEWBIE_TIPS.items())
+            src = src.replace("public static const data:Object = {", "public static const data:Object = {" + add, 1)
         if name == "TaskPanelResDefine.as":
             src = re.sub(r'^\s*"(\d+)(?:_\d+)?":\{[^\n]*\},?\n', lambda m: m.group(0) if int(m.group(1)) <= LAST_2014 else "", src, flags=re.M)
             src = re.sub(r'(\{[^\n]*\})\n(\s*\};)', r"\1\n\2", src)

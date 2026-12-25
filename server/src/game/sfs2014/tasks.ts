@@ -15,10 +15,14 @@
 // RECONSTRUCTED: what a quest gives. The quests' rewards were the 2014 server's; the client only
 // shows the change set the server sent with the last step (TaskBonusManager: -(quest × 100 + step)).
 // Here a finished quest gives 金币, more for longer quests.
+//
+// The newbie quests are those of 2012 (REBUILT, taskext/task0 and task1 of this game; see
+// tools/gen_taskdefines2014.py): 0_1 ends with the first 精灵 the player chose (the step's data: 小酷
+// 4, 小爆 1 or 小蓝 7), and quest 1 ends with 小迈 (22), the 2012 walkthrough's reward.
 
 import type { Session } from "../../core/emulator.ts";
 import tasksData from "./data/tasks2014.json" with { type: "json" };
-import { givePet } from "./battle.ts";
+import { bagOf, givePet } from "./battle.ts";
 import { JIN_BI, MONEY, TYPE_PET, announce, change } from "./materials.ts";
 import { S } from "./protocol.ts";
 import type { PlayerState, World } from "./server.ts";
@@ -87,18 +91,28 @@ function reward(id: string): [number, number, number][] {
   return [[MONEY, JIN_BI, Math.min(1000, 100 + 50 * n)]];
 }
 
-/**
- * 精灵 a quest gives: the newbie quest's partner. The newbie quests are the copies of January and
- * May 2016 (taskext/task0, task1: the 2014 ones are lost), whose talk at the end of quest 0 gives
- * 小元 (1284) as the player's partner, and whose guide in quest 1 points at it in the bag.
- */
-const PET_REWARDS: Record<string, [number, number]> = { "0": [1284, 5] };
+/** 精灵 a quest gives: the 2012 newbie quest's 小迈 (乐乐: "我们一起去冒险吧！"). */
+const PET_REWARDS: Record<string, [number, number]> = { "1": [22, 5] };
+
+/** Items a quest gives besides its 金币. */
+const ITEM_REWARDS: Record<string, [number, number, number][]> = {};
+
+/** The first 精灵 of the 2012 newbie quest (0_1): 小酷, 小爆, 小蓝 at level 5; 小爆 if none was named. */
+const STARTERS = [4, 1, 7];
+export const NEWBIE_VERSION = 2012;
+
+function giveStarter(s: Session, p: PlayerState, data: string | undefined): void {
+  if (bagOf(p).some((x) => STARTERS.includes(x.id))) return;
+  const race = STARTERS.includes(Number(data)) ? Number(data) : 1;
+  if (givePet(s, p, race, 5)) announce(s, [[TYPE_PET, race, 1]], -1);
+}
 
 /** Moves quest `id` past its current step (the step must be `step`); finishes it after the last. */
 function advance(w: World, s: Session, p: PlayerState, id: string, step: number, data?: string): boolean {
   const q = questsOf(p)[id];
   const def = QUESTS[id];
   if (!q || !def || q.s !== DOING || q.step !== step) return false;
+  if (id === "0" && step === 1) giveStarter(s, p, data);
   const at = def.steps.indexOf(step);
   if (def.end.includes(step) || at < 0 || at === def.steps.length - 1) {
     q.s = FINISH;
@@ -108,7 +122,7 @@ function advance(w: World, s: Session, p: PlayerState, id: string, step: number,
     const set = -(Number(id) * 100 + step);
     const pet = PET_REWARDS[id];
     if (pet && givePet(s, p, pet[0], pet[1])) announce(s, [[TYPE_PET, pet[0], 1]], set);
-    change(s, p, reward(id), set);
+    change(s, p, [...reward(id), ...(ITEM_REWARDS[id] ?? [])], set);
     push(s, id, q, 3);
     openAuto(w, s, p);
   } else {
@@ -155,7 +169,23 @@ export function questEvent(w: World, s: Session, p: PlayerState, kind: "beat" | 
 }
 
 export function installTasks(w: World): void {
-  w.on("TaskExtension.6_0", (s, p) => {
+  w.on("TaskExtension.6_0", async (s, p) => {
+    // A player who began the newbie quests of the 2016 copies (before this game had the 2012 ones)
+    // has them ended where they were: their steps and 精灵 are not those of the 2012 quests.
+    if (p.record.newbie !== NEWBIE_VERSION) {
+      let ended = false;
+      for (const id of ["0", "1"]) {
+        const q = questsOf(p)[id];
+        if (q && q.s === DOING) {
+          q.s = FINISH;
+          q.t += 1;
+          q.ft = Math.floor(w.now().getTime() / 1000);
+          ended = true;
+        }
+      }
+      if (questsOf(p)["0"] || questsOf(p)["1"] || bagOf(p).length) p.record.newbie = NEWBIE_VERSION;
+      if (ended) await w.save(p);
+    }
     s.sendBytes(S.ext({ _cmd: "6_0", tl: Object.entries(questsOf(p)).map(([id, q]) => wire(id, q)) }), "6_0");
   });
   w.on("TaskExtension.6_1", async (s, p, params) => {

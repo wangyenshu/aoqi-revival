@@ -20,7 +20,6 @@ package mmo.controlbar
    import flash.text.TextFormatAlign;
    import flash.ui.Keyboard;
    import flash.utils.Timer;
-   import flash.utils.getQualifiedClassName;
    import mmo.common.user.UserInfo;
    import mmo.interfaces.buddy.IBuddyListService;
    import mmo.interfaces.energy.IEnergyService;
@@ -89,14 +88,6 @@ package mmo.controlbar
          }, "地图");
          this.addButton("btnUsercard", new Rectangle(493, 519, 69, 46), function():void
          {
-            if(guide() == "map")
-            {
-               Calls.svc(IMapService, function(s:IMapService):void
-               {
-                  s.show();
-               }, "地图");
-               return;
-            }
             Calls.svc(IUserCardService, function(s:IUserCardService):void
             {
                s.showUserCardByUsername(UserInfo.userName);
@@ -111,14 +102,6 @@ package mmo.controlbar
          }, "精灵");
          this.addButton("btnFormation", new Rectangle(631, 519, 59, 46), function():void
          {
-            if(guide() == "pet")
-            {
-               Calls.svc(IPetPackage, function(s:IPetPackage):void
-               {
-                  s.show();
-               }, "精灵");
-               return;
-            }
             Calls.svc(IFormationService, function(s:IFormationService):void
             {
                // The first 战术 panel (formation/mainpanel_res, of the 2014 manifest): the live
@@ -172,39 +155,12 @@ package mmo.controlbar
          return this.qiqi;
       }
 
-      /**
-       * REVIVAL: the newbie quest's guide (taskext/task1, a copy of January 2016: the 2014 one is lost)
-       * dims the screen but for a hole over the bar button to press, placed for the bar of 2015,
-       * whose buttons sat further right: 精灵 where this bar has 战术, 地图 where it has 人物. While
-       * such a guide is up, the button under its hole does what the guide asks.
-       */
-      private static function guide() : String
-      {
-         try
-         {
-            var stage:* = LayerManager.stage;
-            for(var i:int = 0; stage != null && i < stage.numChildren; i++)
-            {
-               var name:String = getQualifiedClassName(stage.getChildAt(i));
-               if(name == "mmo.task1::Task1UseMaterialMask" && Object(stage.getChildAt(i)).currentFrame == 1)
-               {
-                  return "pet";
-               }
-               if(name == "mmo.task1::Task1UseMapMask")
-               {
-                  return "map";
-               }
-            }
-         }
-         catch(e:Error)
-         {
-         }
-         return "";
-      }
-
       private function addButton(name:String, r:Rectangle, fn:Function, tip:String, shape:String = "rect") : void
       {
          var b:HudButton = new HudButton(r, fn, tip, shape);
+         // named as the live bar's buttons; the newbie quest's pointer finds 战术 by its name
+         // (btnFormation: mmo.revival.newbie2012.Pointer2012)
+         b.name = name;
          this.buttons[name] = b;
          addChild(b);
       }

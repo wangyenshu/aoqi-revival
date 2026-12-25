@@ -222,7 +222,9 @@ package mmo.revival
       /** The first room after the login: the 2014 configuration's <defaultRoom> for a player of
        *  level 1–30 (config.swf?140929: square, 31–60 heropalace, 61–100 guoqing2014). */
       /** The scene a player on the newbie quests starts in, or "" (the 2014 SceneManager
-       *  .loadDefaultScene; the steps of quest 1 by the scenes of its scripts, taskext/task1). */
+       *  .loadDefaultScene). The newbie quests are those of 2012 (this game's taskext/task0, task1):
+       *  quest 0 in the 精灵中心's copy; quest 1 by its step, in the copies of the scenes its script
+       *  runs in (tools/gen_taskdefines2014.py). */
       public static function newbieScene() : String
       {
          try
@@ -238,8 +240,8 @@ package mmo.revival
             }
             if(tasks.isUserTaskDoing(1))
             {
-               var scenes:Array = ["petcentercopy", "petcentercopy", "petcentercopy", "formationcentercopy",
-                  "formationcentercopy", "formationcentercopy", "hospital", "hospital", "heropalace"];
+               var scenes:Array = ["", "itemshopcopy", "petcentercopy", "formationcentercopy", "formationcentercopy",
+                  "hospitalcopy", "hospitalcopy", "hospitalcopy"];
                var step:int = tasks.getUserTask(1).curStepId;
                return step >= 1 && step < scenes.length ? String(scenes[step]) : "petcentercopy";
             }

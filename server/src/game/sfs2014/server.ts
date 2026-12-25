@@ -17,17 +17,19 @@ import { installGames } from "./games.ts";
 import { installKingRoad } from "./kingroad.ts";
 import { installActs2014 } from "./acts2014.ts";
 import { installTempActs } from "./tempacts.ts";
+import { installPetFb } from "./petfb.ts";
 import { installHouse } from "./house.ts";
 import { installMaterials } from "./materials.ts";
-import { installTasks } from "./tasks.ts";
+import { NEWBIE_VERSION, installTasks } from "./tasks.ts";
 import inferredShapes from "./data/answers2014.json" with { type: "json" };
 import manualShapes from "./data/answers2014-manual.json" with { type: "json" };
 
 // The inferred shapes (data/answers2014.json, tools/infer_answers.py), with the ones worked out by hand
 // in their place (data/answers2014-manual.json).
-const INFERRED: Record<string, { shape?: Record<string, unknown> }> = {
-  ...(inferredShapes as Record<string, { shape?: Record<string, unknown> }>),
-  ...(Object.fromEntries(Object.entries(manualShapes).filter(([k]) => !k.startsWith("_"))) as Record<string, { shape?: Record<string, unknown> }>),
+type Shape = { shape?: Record<string, unknown> };
+const INFERRED: Record<string, Shape> = {
+  ...(inferredShapes as Record<string, Shape>),
+  ...(Object.fromEntries(Object.entries(manualShapes).filter(([k]) => !k.startsWith("_"))) as Record<string, Shape>),
 };
 
 /** int32 length counting the bytes after it. */
@@ -324,7 +326,9 @@ export class World {
       }
       const gender = /(^|&)g=1(&|$)/.test(pass) ? 1 : 0;
       const next = ((await this.emu.store.get("meta/nextId")) as number | undefined) ?? 10001;
-      record = { id: next, name, created: this.now().getTime(), gender, avatar: starterAvatar(gender) };
+      // The newbie quest of 2012 (taskext/task0) has the player choose the first 精灵: a new player
+      // starts with none.
+      record = { id: next, name, created: this.now().getTime(), gender, avatar: starterAvatar(gender), pets: [], starterGiven: true, newbie: NEWBIE_VERSION };
       await this.emu.store.set("meta/nextId", next + 1);
       await this.emu.store.set(key, record);
       s.note(`sfs2014: new player ${name} (#${record.id}, ${gender ? "girl" : "boy"})`);
@@ -363,6 +367,7 @@ export function installSfs2014(emu: Emulator): World {
   installKingRoad(w);
   installActs2014(w);
   installTempActs(w);
+  installPetFb(w);
   installActivities(w);
   return w;
 }

@@ -1,7 +1,9 @@
 // REBUILT: the boot of the game after the login, as the live play.swf's BootLoader does it (the
 // 2014 one is lost): the socket client, the files of <play> (config.swf?140929) behind the full-screen
-// loading picture, then the services of <service> one by one, <concurrentservice> together and
-// <sceneInitService>, then the first scene.
+// loading picture, then the services of <service> one by one and <concurrentservice> together, then
+// the first scene; the services of <sceneInitService> start when the first scene is about to be shown
+// (SceneManagerEvent.SCENE_PRERENDER), as the game's SceneInit service (baseservice/sceneinit, one of
+// <concurrentservice>) starts them: they read the scene they are in as they start (FamilyHegemony …).
 // REVIVAL: a service that does not say it is ready within WAIT_MS is passed over (its module or the
 // server's answers are not rebuilt yet), and each step is told to the page (aoqiRevivalLog).
 package mmo.play
@@ -31,6 +33,8 @@ package mmo.play
    import mmo.play.scene.SceneManager;
    import mmo.play.scene.SceneManagerEvent;
    import mmo.revival.ConfigCompat;
+   import mmo.revival.MagicSpring2014;
+   import mmo.revival.SceneDoors2014;
    import mmo.interfaces.task.ITaskService;
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
    import mmo.pet.petdictionarydata.PetDictionaryDataContentsUpdate;
@@ -188,9 +192,12 @@ package mmo.play
          });
          // … the player's VIP standing (VipExtension 21_1: the battle screen asks the VIP service
          // whether the player is a VIP), 精灵 (PJXExtension 2_1_10, the pet service's bag) and
-         // formations (2_2_10, the 战术 service's), friends (BuddyExtension 25_3) and quests
-         // (TaskExtension 6_0, the quest service's): the live services wait for them there.
-         for each(var pre:String in ["21_1", "2_1_10", "2_2_10", "25_3", "6_0"])
+         // formations (2_2_10, the 战术 service's), friends (BuddyExtension 25_3), quests
+         // (TaskExtension 6_0, the quest service's) and the NPC friends (NpcBuddyExtension 30_1,
+         // 30_1_1: NpcBuddy, one of <service>, makes its data of them and has no request of its own):
+         // the live services wait for them there (the live configuration's <serverInfo>, which
+         // the live boot's PreGetServerInfo asks for).
+         for each(var pre:String in ["21_1", "2_1_10", "2_2_10", "25_3", "6_0", "30_1", "30_1_1"])
          {
             SocketClient.instance.addEventListener(pre, function(e:SocketClientEvent):void
             {
@@ -208,6 +215,8 @@ package mmo.play
             SocketClient.instance.sendXtMessage("PJXExtension", "2_2_10", {});
             SocketClient.instance.sendXtMessage("BuddyExtension", "25_3", {});
             SocketClient.instance.sendXtMessage("TaskExtension", "6_0", {});
+            SocketClient.instance.sendXtMessage("NpcBuddyExtension", "30_1", {});
+            SocketClient.instance.sendXtMessage("NpcBuddyExtension", "30_1_1", {});
             SocketClient.instance.getTime();
             SocketClient.instance.getStartInfo("revival");
          }
@@ -223,7 +232,10 @@ package mmo.play
       // configuration does not load (later client code asks for these classes by name).
       private static const COMMON_RES:Array = [
          "library_res/common_res_progress", "library_res/common_res_tips",
-         "library_res/common_res_bubble", "library_res/common_res_membericon"
+         "library_res/common_res_bubble", "library_res/common_res_membericon",
+         // the game's constants of later years (mmo.gameconst: RedPointConfig …), a later copy:
+         // later modules the 2014 boot starts name them (the 钻石任务 of dailytask/dailytaskservice)
+         "library/gameconst"
       ];
 
       private function loadFiles() : void
@@ -255,7 +267,17 @@ package mmo.play
 
       private function afterConcurrent() : void
       {
-         this.run("sceneInitService", ConfigReader.instance.sceneInitServices, this.afterAll);
+         var self:BootLoader = this;
+         var onFirst:Function = function(e:SceneManagerEvent):void
+         {
+            SceneManager.getInstance().removeEventListener(SceneManagerEvent.SCENE_PRERENDER, onFirst);
+            self.run("sceneInitService", ConfigReader.instance.sceneInitServices, function():void
+            {
+               log("sceneInitService done");
+            });
+         };
+         SceneManager.getInstance().addEventListener(SceneManagerEvent.SCENE_PRERENDER, onFirst);
+         this.afterAll();
       }
 
       /** Init the services of one list one after another, then next(). */
@@ -472,6 +494,10 @@ package mmo.play
          {
          }
          this.hookPage();
+         // The doors of the 精灵副本 in their scenes (the later scene classes no longer open them).
+         SceneDoors2014.install();
+         // The 魔术之泉's button of the 精灵医院's copy (the newbie quest's) over its spring.
+         MagicSpring2014.install();
          try
          {
             // The 2014 first room (config.swf?140929 <defaultRoom>); the live loadDefaultScene's
@@ -543,10 +569,10 @@ package mmo.play
                }
                return "";
             });
-            // The page's 跳过引导: the newbie quest's guide (taskext/task1, a copy of January 2016: the
-            // 2014 one is lost) points at buttons of the bars and panels of 2016; where this game's
-            // do not match it, the player can end the step: the guide's masks are taken away, the
-            // open panels closed and the step finished (the quest goes on to its next step).
+            // The page's 跳过引导: ends the newbie quest's step going on (taskext/task0, task1 of
+            // this game: the 2012 quest, REBUILT) for a player who wants to go on without doing it:
+            // its pointers and panels are taken away and the step finished (the quest goes on to its
+            // next step; the server gives 小爆 for a first 精灵 not chosen).
             ExternalInterface.addCallback("aoqiRevivalSkipGuide", function():String
             {
                var removed:int = 0;
@@ -556,7 +582,7 @@ package mmo.play
                   for(var i:int = st.numChildren - 1; i >= 0; i--)
                   {
                      var cn:String = getQualifiedClassName(st.getChildAt(i));
-                     if(cn.indexOf("mmo.task1::") == 0 || cn.indexOf("mmo.task0::") == 0)
+                     if(cn.indexOf("mmo.task1::") == 0 || cn.indexOf("mmo.task0::") == 0 || cn.indexOf("mmo.revival.newbie2012::") == 0)
                      {
                         var mc:* = st.getChildAt(i);
                         try

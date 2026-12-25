@@ -41,8 +41,12 @@ for state, col in (("up", THUMB_UP), ("over", THUMB_OVER), ("down", THUMB_DOWN))
     SKINS[f"ScrollThumb_{state}Skin"] = ("thumb", col)
 SKINS["ScrollTrack_skin"] = ("track", TRACK)
 SKINS["ScrollBar_thumbIcon"] = ("grip", THUMB_DOWN)
-SKINS["ScrollPane_upSkin"] = ("panel", PANEL)
-SKINS["ScrollPane_disabledSkin"] = ("panel", DIS)
+# A scroll pane's own background is empty: the game's scroll panes lie on the art of their panels
+# (the talk box's choices on its parchment; the later 奥奇指引 drop lists, the NPC buddy list and the
+# common tab frames set every part of their scroll bars but never the pane's "skin"), so the
+# library's ScrollPane_upSkin drew nothing; a box there covers the panel under it.
+SKINS["ScrollPane_upSkin"] = ("none", PANEL)
+SKINS["ScrollPane_disabledSkin"] = ("none", DIS)
 SKINS["TextArea_upSkin"] = ("panel", PANEL)
 SKINS["TextArea_disabledSkin"] = ("panel", DIS)
 SKINS["TextInput_upSkin"] = ("panel", PANEL)
@@ -73,6 +77,7 @@ for state, col in (("up", UP), ("over", OVER), ("down", DOWN), ("disabled", DIS)
     SKINS[f"ComboBox_{state}Skin"] = ("combo", col)
 
 DRAW = {
+    "none": """         // nothing: an empty background""",
     "box": """         g.lineStyle(1, LINE);
          gradient(g, 0, 0, 40, 22, 6);""",
     "panel": """         g.lineStyle(1, LINE);
@@ -109,7 +114,7 @@ DRAW = {
          g.moveTo(44, 9); g.lineTo(54, 9); g.lineTo(49, 15); g.lineTo(44, 9);
          g.endFill();""",
 }
-GRID = {"box": "4, 4, 32, 14", "panel": "4, 4, 32, 32", "cell": "2, 2, 36, 16", "track": "3, 6, 9, 28",
+GRID = {"none": None, "box": "4, 4, 32, 14", "panel": "4, 4, 32, 32", "cell": "2, 2, 36, 16", "track": "3, 6, 9, 28",
         "thumb": "3, 6, 9, 18", "grip": None, "arrowUp": None, "arrowDown": None, "focus": "5, 5, 30, 12",
         "combo": "6, 5, 30, 12"}
 

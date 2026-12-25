@@ -73,6 +73,8 @@ test("1钻经验步步高: three chances a day, 10,000 experience for 1 钻石, 
   s.receive(encodeClientFrame(0, clientPayload(0, Up.Login, -1).utf("aoqi").utf("小诺").utf("").body()));
   await wait();
   const p = world.onlinePlayers()[0];
+  // a new player's first 精灵 (chosen in the newbie quest): 小爆
+  await makeToolbox(world).give(1, 5);
   const ask = async (cmd: string, params: Obj) => {
     sent.length = 0;
     s.receive(xt(90, cmd, params));

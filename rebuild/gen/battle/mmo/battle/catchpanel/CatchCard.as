@@ -85,6 +85,10 @@ package mmo.battle.catchpanel
       
       private function setStargod(param1:String) : void
       {
+         if(param1 == null || param1 == "")
+         {
+            return;
+         }
          var _loc2_:IStarGodService = ServiceContainer.getService(IStarGodService) as IStarGodService;
          this._mcStargod.addChild(_loc2_.getStarGod(param1.split("#")[0],0,false));
       }

@@ -63,7 +63,7 @@
     const msg = $("give-note");
     if (!petsLoaded()) return note(msg, "游戏还没载入完。", true);
     const p = findPet($("give-pet").value);
-    if (!p) return note(msg, "2014 年没有这个精灵。", true);
+    if (!p) return note(msg, "2012–2015 年没有这个精灵。", true);
     try {
       const got = await tb().give(p.id, level($("give-lv").value));
       note(msg, `领取了 ${p.name}（${p.id}），等级 ${got.lvl}。`);
@@ -95,7 +95,7 @@
     const row = el("div", { className: "row" }, pet, " 等级 ", lv, " ", del, who);
     const name = () => {
       const p = petsLoaded() && findPet(pet.value);
-      note(who, pet.value.trim() ? (p ? p.name : "2014 年没有这个精灵") : "", pet.value.trim() && !p);
+      note(who, pet.value.trim() ? (p ? p.name : "2012–2015 年没有这个精灵") : "", pet.value.trim() && !p);
     };
     del.onclick = () => { row.remove(); keep(); };
     pet.oninput = name;

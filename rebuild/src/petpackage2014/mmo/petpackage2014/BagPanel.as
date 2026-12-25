@@ -9,6 +9,12 @@
 //   - right of the card a dark blue field (image 316): the chosen 精灵's numbers, or, after 道具,
 //     the grid of the items that can be used on it (经验果 …), used by a click.
 // RECONSTRUCTED: the layout of the parts, the numbers field and the words of the messages.
+//
+// The bag tells the game what the player does in it as the later bag (petpackage, a copy of 2016)
+// did, for the quest scripts that wait for it: a click on a 精灵 sends NewbieEvent "pet_ball_click"
+// {info}, the 道具 button "item_info_switch_click"; an item is used after a confirm dialog (the later
+// bag's UseableItemModule: the item-use table's confirm message, or "你确定要使用1个…吗？"). Its parts
+// are named (bagBall_<race>, bagItems, bagItem_<item>, bagHeal), so that a pointer can find them.
 package mmo.petpackage2014
 {
    import flash.display.DisplayObject;
@@ -26,6 +32,11 @@ package mmo.petpackage2014
    import mmo.interfaces.ServiceContainer;
    import mmo.interfaces.material.UserMaterial;
    import mmo.interfaces.material.item.IItemService;
+   import mmo.interfaces.materialuse.IMaterialUseService;
+   import mmo.interfaces.materialuse.MaterialUseDefine;
+   import mmo.interfaces.newbie.NewbieEvent;
+   import mmo.interfaces.newbie.NewbieEventDispatcher;
+   import mmo.common.utils.panel.modaldialog.ModalDialogManager;
    import mmo.interfaces.pet.data.IPetDataService;
    import mmo.interfaces.pet.data.PetBriefInfo;
    import mmo.interfaces.pet.data.PetDataEvent;
@@ -78,6 +89,7 @@ package mmo.petpackage2014
          heal.y = ROW_Y - 60;
          heal.buttonMode = true;
          heal.mouseChildren = false;
+         heal.name = "bagHeal";
          heal.addEventListener(MouseEvent.CLICK, this.onHeal);
          addChild(heal);
          var close:Sprite = Art.closeButton();
@@ -144,7 +156,7 @@ package mmo.petpackage2014
 
       public function hide() : void
       {
-         if(parent != null)
+         if(!ModalDialogManager.getInstance().removeModalDialog(this) && parent != null)
          {
             parent.removeChild(this);
          }
@@ -183,6 +195,7 @@ package mmo.petpackage2014
                continue;
             }
             var b:PetBall = new PetBall(info, info.id == follow);
+            b.name = "bagBall_" + info.raceId;
             b.x = 72 + i * 102;
             b.y = ROW_Y;
             b.addEventListener(MouseEvent.CLICK, this.onBall);
@@ -210,6 +223,7 @@ package mmo.petpackage2014
          {
             this.showingItems = false;
             this.choose(b.info);
+            NewbieEventDispatcher.getInstance().dispatchEvent(new NewbieEvent("pet_ball_click", {"info": b.info, "index": this.balls.indexOf(b), "page": 0}));
          }
       }
 
@@ -290,7 +304,7 @@ package mmo.petpackage2014
          this.cardButton(Art.Ruku, 4, 140, "入库", this.onStore);
          this.cardButton(Art.Gensui, 35, 140, "跟随", this.onFollow);
          this.cardButton(Art.Zuoqi, 69, 140, "坐骑", this.onRide);
-         this.cardButton(Art.Daoju, 104, 140, "道具", this.onItems);
+         this.cardButton(Art.Daoju, 104, 140, "道具", this.onItems).name = "bagItems";
          // a click on the figure shows all of the 精灵 (the pet data service's own panel)
          var hit:Sprite = new Sprite();
          hit.graphics.beginFill(0, 0);
@@ -314,7 +328,7 @@ package mmo.petpackage2014
          return "";
       }
 
-      private function cardButton(art:Class, x:int, y:int, tip:String, onClick:Function) : void
+      private function cardButton(art:Class, x:int, y:int, tip:String, onClick:Function) : Sprite
       {
          var b:Sprite = new Sprite();
          b.addChild(Art.bitmap(art));
@@ -332,6 +346,7 @@ package mmo.petpackage2014
             b.y = y;
          });
          this.card.addChild(b);
+         return b;
       }
 
       // ───────────── the field right of the card ─────────────
@@ -493,7 +508,7 @@ package mmo.petpackage2014
                cell.addChild(n);
                cell.buttonMode = true;
                cell.mouseChildren = false;
-               cell.name = String(u.materialId);
+               cell.name = "bagItem_" + u.materialId;
                cell.addEventListener(MouseEvent.CLICK, this.onUseItem);
             }
             this.field.addChild(cell);
@@ -610,11 +625,12 @@ package mmo.petpackage2014
          this.showingItems = true;
          this.itemPage = 0;
          this.drawField();
+         NewbieEventDispatcher.getInstance().dispatchEvent(new NewbieEvent("item_info_switch_click", {"type": "item"}));
       }
 
       private function onUseItem(e:MouseEvent) : void
       {
-         var id:int = int((e.currentTarget as Sprite).name);
+         var id:int = int(String((e.currentTarget as Sprite).name).split("_")[1]);
          if(this.chosen == null)
          {
             return;
@@ -624,14 +640,57 @@ package mmo.petpackage2014
             NewDialog.showMessage("这个道具不能在这里使用哦！");
             return;
          }
+         var petId:int = this.chosen.id;
+         var self:BagPanel = this;
+         var useIt:Function = function():void
+         {
+            try
+            {
+               (ServiceContainer.getService(IItemService) as IItemService).useMaterial(id, 1, [petId]);
+            }
+            catch(err:Error)
+            {
+            }
+            setTimeout(self.refresh, 800);
+         };
+         var ask:String = this.confirmText(id);
+         if(ask == null)
+         {
+            useIt();
+            return;
+         }
+         NewDialogWithCallback.showComfirmDialog(ask, function(... rest):void
+         {
+            useIt();
+         });
+      }
+
+      /** The question before an item is used (the item-use table's confirm; null: none). */
+      private function confirmText(id:int) : String
+      {
+         var name:String = "";
+         var msg:String = "";
          try
          {
-            (ServiceContainer.getService(IItemService) as IItemService).useMaterial(id, 1, [this.chosen.id]);
+            var d:MaterialUseDefine = (ServiceContainer.getService(IMaterialUseService) as IMaterialUseService).getUseDefine(4, id);
+            if(d != null)
+            {
+               name = d.name;
+               msg = d.confirmMessage;
+            }
          }
-         catch(err:Error)
+         catch(e:Error)
          {
          }
-         setTimeout(this.refresh, 800);
+         if(msg == "null")
+         {
+            return null;
+         }
+         if(msg == null || msg == "")
+         {
+            return "你确定要使用1个<font color=\'#FF0000\'><b>" + name + "</b></font>吗？";
+         }
+         return msg.split("#petname#").join(this.chosen.nameAuto);
       }
 
       private function onDetail(e:MouseEvent) : void

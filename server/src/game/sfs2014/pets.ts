@@ -3,12 +3,15 @@
 //                                         whole bag list (as 2_1_10) with r = 1
 //   2_1_12 {id}                          the 精灵 that follows the player (0: none)
 //   2_1_16 {id} / 2_1_17 / 2_1_18        heal one / all (for 金币) / all (free)
-//   3_1_0  {t, id, n, ext: [pet]}        use n of an item (MaterialClient.useMaterial) on a 精灵
+//   3_1_0  {t, id, n, ext: [pet]}        use n of an item (MaterialClient.useMaterial) on a 精灵; the
+//                                         answer {r, t, id, n, p} carries in p the 精灵's experience
+//                                         report (GainExpInfo.parseServerResponce), which the item-use
+//                                         service (materialuse/materialuse_service) shows
 // RECONSTRUCTED: the 2014 server is lost. The 精灵 of this revival are always at full health (a
 // battle starts them so), so healing only answers. Of the items, those that give experience (the
 // later bag's table of them, ItemConfig.ItemSwitchExp, for the item numbers of 2014) work.
 import type { Session } from "../../core/emulator.ts";
-import { bagAndWarehouse, bagMessage, bagOf, gainExp, petWire } from "./battle.ts";
+import { bagAndWarehouse, bagMessage, bagOf, expToNext, gainExp, petWire } from "./battle.ts";
 import { ITEM, amountOf, change } from "./materials.ts";
 import { S } from "./protocol.ts";
 import type { PlayerState, World } from "./server.ts";
@@ -21,8 +24,21 @@ const EXP_ITEMS: Record<number, number> = {
   556: 241527, 586: 10000, 593: 1000000, 731: 1000000, 739: 20000, 974: 100000, 975: 2361903,
 };
 
+/**
+ * The items that raise a 精灵 to a level (the item-use table of materialuse_service, useType 15:
+ * 453 50级经验果, 511 秘宝50级经验果, "可让低于50级的精灵立即升到50级").
+ */
+const LEVEL_ITEMS: Record<number, number> = { 453: 50, 511: 50 };
+
 export function expOfItem(id: number): number {
   return EXP_ITEMS[id] ?? 0;
+}
+
+/** The experience a 精灵 at `lvl` with `exp` needs to reach `to`. */
+function expToLevel(lvl: number, exp: number, to: number): number {
+  let need = -exp;
+  for (let l = lvl; l < to; l++) need += expToNext(l);
+  return Math.max(0, need);
 }
 
 export function installPets(w: World): void {
@@ -67,19 +83,23 @@ export function installPets(w: World): void {
     const id = Number(q.id);
     const n = Math.max(1, Number(q.n) || 1);
     const pet = Number(Array.isArray(q.ext) ? q.ext[0] : 0);
-    const gain = expOfItem(id);
-    if (type !== ITEM || !gain || !pet || amountOf(p, ITEM, id) < n || !bagOf(p).some((x) => x.uid === pet)) {
+    const x = bagOf(p).find((y) => y.uid === pet);
+    const to = LEVEL_ITEMS[id];
+    const gain = to ? (x && x.lvl < to ? expToLevel(x.lvl, x.exp ?? 0, to) : 0) : expOfItem(id) * n;
+    if (type !== ITEM || !gain || !x || amountOf(p, ITEM, id) < n) {
       return send(s, "3_1_0", { r: 0, t: type, id, n: 0 });
     }
-    useExpItem(s, p, id, n, pet, gain);
-    send(s, "3_1_0", { r: 1, t: type, id, n });
+    const report = useExpItem(s, p, id, to ? 1 : n, pet, gain);
+    send(s, "3_1_0", { r: 1, t: type, id, n: to ? 1 : n, p: report });
     await w.save(p);
   });
 }
 
-function useExpItem(s: Session, p: PlayerState, id: number, n: number, pet: number, gain: number): void {
+/** Takes the items, gives the experience; returns the 精灵's experience report. */
+function useExpItem(s: Session, p: PlayerState, id: number, n: number, pet: number, gain: number): Record<string, unknown> | undefined {
   change(s, p, [[ITEM, id, -n]]);
-  gainExp(p, [pet], gain * n);
+  const [report] = gainExp(p, [pet], gain);
   const x = bagOf(p).find((y) => y.uid === pet);
   if (x) s.sendBytes(S.ext({ _cmd: "2_1_0", pl: [petWire(x)] }), "2_1_0 experience");
+  return report;
 }
