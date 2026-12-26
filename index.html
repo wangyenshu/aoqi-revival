@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<title>奥奇传说 2014 · aoqi-revival</title>
+<style>
+  html, body { margin: 0; background: #0f2a4a; color: #e8f1ff; font: 13px/1.6 "Microsoft YaHei", SimSun, sans-serif; }
+  #wrap { width: 960px; margin: 16px auto; }
+  #stage { width: 960px; height: 560px; background: #000; }
+  #status { margin-top: 8px; color: #9fc3ec; min-height: 1.6em; }
+  footer { margin-top: 12px; color: #6f8fb5; font-size: 12px; }
+  footer a { color: #9fc3ec; }
+  #travel { margin-top: 8px; }
+  #saves { margin-top: 8px; color: #9fc3ec; }
+  #saves button { font: inherit; background: #17375e; color: #e8f1ff; border: 1px solid #3d6ea5; border-radius: 3px; padding: 2px 8px; }
+  #travel select, #travel button { font: inherit; background: #17375e; color: #e8f1ff; border: 1px solid #3d6ea5; border-radius: 3px; padding: 2px 8px; }
+  #travel select { max-width: 420px; }
+  .panel { margin-top: 8px; padding: 8px 12px; background: #13355c; border: 1px solid #3d6ea5; border-radius: 4px; }
+  .panel h2 { margin: 0 0 4px; font-size: 14px; color: #ffd76a; }
+  .panel h3 { margin: 8px 0 2px; font-size: 13px; color: #cfe3ff; }
+  .panel p.hint { margin: 2px 0 6px; color: #9fc3ec; font-size: 12px; }
+  .panel input, .panel button { font: inherit; background: #17375e; color: #e8f1ff; border: 1px solid #3d6ea5; border-radius: 3px; padding: 1px 6px; }
+  .panel input.who { width: 150px; }
+  .panel input.lv { width: 52px; }
+  .panel ul { margin: 2px 0; padding-left: 18px; }
+  .panel li.fights .pet { color: #ffd76a; }
+  .panel .tag { margin-left: 6px; color: #8fe08f; font-size: 12px; }
+  .panel .row { margin: 2px 0; }
+  .panel .cols { display: flex; gap: 24px; }
+  .panel .cols > div { flex: 1; }
+  .note { margin-left: 8px; color: #8fe08f; }
+  .note.bad { color: #ff9a8a; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage"></div>
+  <div id="status">正在载入……</div>
+  <div id="travel" hidden>
+    <button id="map" type="button">世界地图</button>
+    <label>去别的场景：<select id="scene"></select></label>
+    <button id="go" type="button">前往</button>
+    <button id="music" type="button">音乐：开</button>
+    <button id="open-toolbox" type="button">工具箱</button>
+    <button id="open-sandbox" type="button">沙盒</button>
+    <button id="skip-guide" type="button" title="新手任务的引导是 2016 年的版本，指向的按钮和这里的界面对不上时，用它结束这一步">跳过引导</button>
+  </div>
+  <datalist id="pet-names"></datalist>
+  <div id="toolbox" class="panel" hidden>
+    <h2>工具箱</h2>
+    <h3>领取精灵</h3>
+    <input id="give-pet" class="who" list="pet-names" placeholder="编号或名字">
+    等级 <input id="give-lv" class="lv" type="number" min="1" max="100" value="10">
+    <button id="give" type="button">领取</button><span id="give-note" class="note"></span>
+    <h3>钻石、金币和经验果</h3>
+    <button id="give-diamond" type="button">钻石 +1000</button>
+    <button id="give-gold" type="button">金币 +10000</button>
+    <button id="give-fruit" type="button">超级经验果 +10</button><span id="money-note" class="note"></span>
+    <h3>衣服</h3>
+    衣服编号 <input id="cloth-id" class="lv" type="number" min="1" value="15">
+    <button id="give-cloth" type="button">领取</button><span id="cloth-note" class="note"></span>
+    <h3>VIP</h3>
+    <button id="vip-become" type="button">成为 VIP</button>
+    VIP 等级 <select id="vip-level"><option value="0">不是 VIP</option></select>
+    <button id="vip-set" type="button">确定</button><span id="vip-note" class="note"></span>
+    <h3>我的精灵</h3>
+    <ul id="bag-list"></ul>
+  </div>
+  <div id="sandbox" class="panel" hidden>
+    <h2>沙盒</h2>
+    <div class="cols">
+      <div>
+        <h3>我方</h3>
+        <p class="hint">不填：工具箱里背包的前三只。</p>
+        <div id="side-a"></div>
+        <button id="add-a" type="button">添加精灵</button> <button id="clear-a" type="button">清空</button>
+      </div>
+      <div>
+        <h3>对手</h3>
+        <p class="hint">最多六只。</p>
+        <div id="side-b"></div>
+        <button id="add-b" type="button">添加对手</button> <button id="clear-b" type="button">清空</button>
+      </div>
+    </div>
+    <p><button id="fight" type="button">开始对战</button><span id="fight-note" class="note"></span></p>
+    <h3>本场景的野生精灵（<span id="wild-scene"></span>）</h3>
+    <ul id="wild-list"></ul>
+  </div>
+  <div id="saves">
+    存档（保存在本浏览器）：
+    <button id="save-export" type="button" title="把这个浏览器里的全部存档（三个角色）存成一个文件">导出存档</button>
+    <button id="save-import" type="button" title="用导出的存档文件换掉这个浏览器里的存档，然后重新载入页面">导入存档</button>
+    <input id="save-file" type="file" accept=".json,application/json" hidden>
+    <span id="save-note" class="note"></span>
+  </div>
+  <footer>
+    aoqi-revival：2014 年秋天的奥奇传说，在浏览器里运行（单机模式，进度保存在本浏览器）。游戏美术与原代码属于广州百田信息科技有限公司。
+  </footer>
+</div>
+<script>
+  // The settings are read fresh on every visit (a cached config.js would name the last build's
+  // revision, and its service worker would serve the last build's files); the page's scripts are
+  // asked for by that revision, so that a new build's are not taken from a cache either.
+  document.write('<script src="config.js?t=' + Date.now() + '"><\/script>');
+</script>
+<script>
+  ["emulator.js", "boot.js", "tools.js"].forEach(function (s) {
+    var rev = (window.AOQI_CONFIG && window.AOQI_CONFIG.rev) || String(Date.now());
+    document.write('<script src="' + s + '?rev=' + encodeURIComponent(rev) + '"><\/script>');
+  });
+</script>
+</body>
+</html>

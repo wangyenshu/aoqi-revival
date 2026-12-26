@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>奥奇传说-多精灵,多精彩</title>
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="bookmark" href="favicon.ico" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="Keywords" content="奥奇传说,奥奇,精灵,多精灵,儿童网站,冒险游戏,9aoqi,aoqi,小游戏,休闲社区,儿童网游,奇奇" />
+    <meta name="Description" content="奥奇传说（www.9aoqi.com）是广州百田信息科技有限公司为中国7-14岁的儿童设计的集休闲、社交、娱乐为一体的，充满冒险、精灵养成与角色扮演的儿童社区。奥奇传说以多精灵战斗与收集为核心系统，融合儿童游戏主流玩法，是新一代的多精灵战斗游戏！" />
+    <style type="text/css">
+        .vcbtnDiv{
+	        position: absolute;
+	        width: 42px;
+	        height: 42px;
+	        z-index: 2;
+	        right: 0;
+	        top: 0;
+        }
+        .vcbtnA {
+            background-image: url(vbox_close.png?20121207);
+	        background-repeat: no-repeat;
+	        background-position: -42px 0px;
+	        display: block;
+	        width: 42px;
+	        height: 42px;
+	        position: absolute;
+	        top: 0;
+	        right: 0;
+        }
+        .vcbtnA:hover {
+            background-position: 0px 0px;
+        }
+		.vcbtnDiv{position:absolute;width:44px;height:43px;z-index:2; left:916px;top:0px;}
+		.vcbtnA {background-image: url(vbox_close.png);background-repeat: no-repeat;background-position:-44px 0px;display: block;width: 44px;height: 43px;position:absolute;top:0;right:0;}
+		.vcbtnA:hover {background-position: 0px 0px;}
+		
+		.sharebtnDiv{position:absolute;width:44px;height:43px;z-index:2; left:916px;top:0px;}
+		.sharebtn {background-image: url(share_close.gif);background-repeat: no-repeat;background-position:-44px 0px;display: block;width: 44px;height: 43px;position:absolute;top:0;right:0;}
+		.sharebtn:hover {background-position: 0px 0px;}
+	</style>
+    <script src="qs.js?20120709" language="javascript" type="text/javascript"></script>
+    <script src="js/aoqi.js?20141230" language="javascript" type="text/javascript"></script>
+	<script type="text/javascript" language="javascript">
+		//function getDomainPrefix() { return "login,service"; }
+	    function startSite() { return "http://login.9aoqi.com/"; }
+		
+		function hideIFrame(){
+		document.getElementById("myFrame").style.visibility="hidden";
+		}
+
+		function showIFrame(){
+		document.getElementById("myFrame").style.visibility="visible";
+		}
+
+		function loadIFrame(url){
+		document.getElementById("myFrame").innerHTML = "<div class='sharebtnDiv'><a class='sharebtn' style='background-color:transparent;border:0px;' href='javascript:;' onclick='hideIFrame();'></a></div>"
+		+ "<iframe id='myIFrame' src='" + url + "'frameborder='0'></iframe>";
+		}
+		
+		function moveIFrame() {
+		var frameRef=document.getElementById("myFrame");
+		frameRef.style.left=0;
+		frameRef.style.top=0;
+		var iFrameRef=document.getElementById("myIFrame");	
+		iFrameRef.width=960;
+		iFrameRef.height=560;
+	}
+	</script>
+</head>
+<body style="background-color: #ffffff; margin: 0px 0px;">
+	 <div id="swfContainer" style="overflow: hidden; text-align: center;position:absolute;">
+        <object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://www.9aoqi.com/swflash.cab#version=10,1,85,3"
+            width="960" height="560" id="myFlash">
+            <param name="movie" value="start.swf?140324" />
+            <param name="bgcolor" value="#FFFFFF" />
+            <param name="scale" value="noborder" />
+            <embed src="start.swf?140324" name="myFlash" swliveconnect="true" width="960"
+                height="560" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer"
+                type="application/x-shockwave-flash" bgcolor="#FFFFFF" scale="noborder"></embed>
+        </object>
+    </div>
+    <object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=10,1,85,3"
+        width="0" height="0">
+        <param name="movie" value="version.txt" />
+    </object>    
+	<script type="text/javascript" src="http://dc.100bt.com/js/dc.js"></script>
+	
+	<div id="myFrame" style="position:absolute;background-color:transparent;border:0px;visibility:hidden;"></div>  
+</body>
+</html>
