@@ -1,2 +1,0 @@
-rebuild/src/controlbar/art/vip-mascot-2012.png
-tools/make_vip_mascot.py

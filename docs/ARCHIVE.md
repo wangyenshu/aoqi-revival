@@ -134,6 +134,66 @@ more files on the CDN (1,825 of them copies of 2012–2015; listed in
   number 1–8 and `_res` or nothing after it: `formation/cartoon1_res` …
   `aoqiguide/panelpageres/page1` …, 200).
 
+## Update 20: every 周刊, and the files of 英雄岛
+
+The CDN was asked again for two families in full, and for the gaps of every numbered series
+(`tools/gen_update20_candidates.py`: 14,797 names; asked with `tools/fasthead.py`, downloaded with
+`tools/fastfetch.py`). 96 files were found that `game/` lacked (7.6 MB); they are later copies of
+`tools/data/later.jsonl`, each with its reason, like the files of update 16.
+
+### The 周刊
+
+The 2014 configuration lists 128 issues of 奥奇快报 (`bconfig` catalogs `weekly0`–`weekly127`:
+`weekly/weekly1` … `weekly127`, with `weekly4ex`), 663 pages, and all of them were in `game/`. Every
+issue number 1–1500 was asked (pages 1–3 and `aoqiweeklyexchange`; then pages 4–15 of each issue
+found), and the `ex` issues 1–300:
+
+- issues 128–136 survive, three pages each (27 files, 10 October to 30 December 2014, one a week
+  to 27 November); no issue after 136 has a file under this name;
+- pages the 2014 page lists leave out: `weekly19/aoqiweekly19_4` (the list skips 4),
+  `weekly28/aoqiweekly28_11`, `weekly102/aoqiweekly102_5`, `weekly103/aoqiweekly103_5`; and the
+  exchange page of `weekly74` (`weekly73`'s is in the 2014 manifest);
+- the later configuration (`config/config_predev.swf`, of late December 2014) replaces the numbered
+  issues with one rolling 奥奇周刊 (catalog `weekly`: `weekly/weeklyres/aoqiweekly_res<n>` in
+  `aoqiweekly_container`), whose files were replaced every week. The CDN keeps its last issue:
+  the container (30 November 2017) and four pages (2017); and `weekly/weekly_hud` (14 March 2024),
+  which the later `weekly/weekly.swf` loads.
+
+The Wayback Machine has no capture under `play/weekly/`, so the rolling issues of 2015–2017 are
+lost.
+
+### 英雄岛 and its 副本
+
+英雄岛 (January 2014) is the client's `fairy` system: `library/interfaces` names `FairyService`
+英雄岛系统 and `FairyBattleService` 英雄岛战斗系统. Its heroes are `fairyicon/fairyicon<n>`, its
+副本 are the table of `fairyconfig/fairyconfig` (26 June 2014: 124 副本 from 英雄教本 to W地带,
+with the event 副本 of 2014 — 暗冥飞龙, 光羽飞鹰, 百田英雄 奥拉星/奥比岛/奥奇战记/奥雅之光, 沧海霸王,
+the fruit and firework dragons, 光翼大天使, 夜月龙王, 元宵派对 … — 522 sub-副本, 3,825 stages),
+fought on the battle backgrounds `fairyfb/fairyfb<fightBgId>` (1–11) and drawn on the backgrounds
+`mmo.fairy.fbentrance.BG<fbBgId>` (1–42; the table uses 41 of them) of `fairy/fbentrance/entrancebg`.
+The heroes and the monsters are tables compiled into `fairyconfig` (`FairysData`,
+`FairyMonsterData`): 145 heroes, every one with its icon in `game/`, and 2,723 monsters, of which
+the 副本 spawn 2,668, drawn as 141 of the heroes (`FairyMonster`'s `fairyId`); one stage names a
+monster the table lacks (10026). Every file the 2014 manifest and
+`fairy/fairyservice` name was in `game/` already (the modules of `fairy/`, the battle modules of
+`fairybattle/`, `fairyconfig`, `fairyfb1`–`11`, `fairyicon1`–`145`). Asked: `fairyfb0`–`120`,
+`fairyicon0`–`2500`, `petexchange_res0`–`60`, `petexchangeinfo0`–`120` and the module names of
+`fairyservice` that `game/` lacks (`fairy/teach/fairyteach` …): only
+`fairy/petexchange/petexchange_res9` (15 May 2014) is new. No 副本 background after `fairyfb11`
+and no hero after `fairyicon145` exists, and the Wayback Machine has nothing under `play/fairy*`.
+
+### The gaps of the numbered series
+
+Every numbered series of `game/` with three files or more (485 of 1,029: `npcview/npc<n>`,
+`taskpanelres/tp<n>`, `item/view<n>` …): the numbers missing inside it when it is at least a fifth
+full, and 5 to 50 after its last, 5,770 names. 1,403 exist; 57 of them were uploaded in 2014–2015
+and are added (VIP服装册 pages `catalog/vipclothescatalog/`, faces `faceview/`, the 奥奇指引's
+pages `aoqiguide/panelpageres/`, the 金钻俱乐部's clothes, suits, gathering resources, activity
+panels …); the others are later replacements and stay out. The strings of the 96 new files name
+no file that `game/` lacks.
+
+`game/` now holds 29,342 files.
+
 ## game/FILES.jsonl
 
 One line per file of `game/`: `path`, `size`, `sha1`, `origin` (`capture`,

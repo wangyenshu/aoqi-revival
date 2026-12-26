@@ -60,6 +60,17 @@ python3 tools/make_game_root.py --archive archive --wayback wayback
 python3 tools/restore_scene_art.py           # after every make_game_root: it puts the later copies back
 ```
 
+`tools/fasthead.py` and `tools/fastfetch.py` do the same as `head` and `fetch` (the same log and
+index lines) over kept-alive connections, and connect only to the CDN's addresses that answer:
+the CDN answers a new connection slowly and drops some of many at once, and its resolver can hand
+out nodes that stopped answering. Update 20's names (`docs/ARCHIVE.md`):
+
+```bash
+python3 tools/gen_update20_candidates.py --out work/live/update20.txt
+python3 tools/fasthead.py --candidates work/live/update20.txt --log work/live/head20.jsonl
+python3 tools/fastfetch.py --log work/live/head20.jsonl --out archive20
+```
+
 The candidates were the paths of `versiondata.swf?20140930` and of the XML in
 `config/config.swf?140929`, then every name the 2014-dated modules' code and the live modules'
 code write (19,085 more names; 10,481 of them answer with a file uploaded before 2015). The Wayback captures (`tools/data/wayback-2014.jsonl`)
