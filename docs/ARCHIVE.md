@@ -138,8 +138,9 @@ more files on the CDN (1,825 of them copies of 2012–2015; listed in
 
 The CDN was asked again for two families in full, and for the gaps of every numbered series
 (`tools/gen_update20_candidates.py`: 14,797 names; asked with `tools/fasthead.py`, downloaded with
-`tools/fastfetch.py`). 96 files were found that `game/` lacked (7.6 MB); they are later copies of
-`tools/data/later.jsonl`, each with its reason, like the files of update 16.
+`tools/fastfetch.py`). 96 files were found that `game/` lacked (7.6 MB), and the check of the 2014
+folders below found 301 more (39.7 MB): 397 in all, 375 of them uploaded in 2013–2015. They are
+later copies of `tools/data/later.jsonl`, each with its reason, like the files of update 16.
 
 ### The 周刊
 
@@ -192,7 +193,59 @@ pages `aoqiguide/panelpageres/`, the 金钻俱乐部's clothes, suits, gathering
 panels …); the others are later replacements and stay out. The strings of the 96 new files name
 no file that `game/` lacks.
 
-`game/` now holds 29,342 files.
+### The folders of 2014
+
+Then every name the 2014 client writes was checked against the folders of `game/`
+(`tools/audit_folders2014.py`): the paths of the 2014 manifest, and the strings of every file of
+`game/` uploaded before 2015 (each SWF's ActionScript constants and the XML it embeds, the
+configuration's included): 7,219 names. 514 of them were not in `game/`, 92 of those in 79
+folders it did not have. 250 of the 514 are on the CDN, 235 of them uploaded before 2016 (228 of
+2014). The strings of those 235 named 48 more, and 44 of them exist (all of 2014); the files so
+found name nothing further. The catalogs of the 2014 configuration were checked page by page too
+(146 catalogs, 852 files with their containers): one lacked its pages, VIP指引 (`catalog/vipguide/`,
+6 pages of 9 January 2014). Added: 301 files, 285 of 2013–2015 and 16 later copies, 39 folders of
+them new to `game/`:
+
+- modules of 2014 that neither the manifest nor the configuration lists, named by a table of
+  module paths compiled into eight files of 2014 (`aoqiguide/pay/limitlvup_res`,
+  `interactext/bluedragonwing` …), with the resources their code names (`<module>_res`, panels,
+  movies): `alchemy/`, `challenge/`, `crystaltower/`, `dragoncitypanel/`, `dragontownfight/`,
+  `fishing/`, `helixtower/`, `hundredleveldream/`, `olympicteam/`, `teacherstudent/`,
+  `trainprimarypet/`, `newbieseriallandgift/`, `messagesend/`, `useravatar/`, `vipinvite/`,
+  `viplottery/` …, and `lottery/petlottery` (named by `interactext/starparty/starpartyhud`); they
+  are in `game/`, but the revival does not start them yet;
+- the movies, comics, panels and games of the 交互 scripts and activities of 2013–2014
+  (`interactext/`, 189 files: `superstarparty`, `trainingofcourage`, `trainingofxiaoxin`, the
+  activities of April–July 2014 …) and the pet games (`pet_game_*`) of `misteriousevolution/petgame/`;
+- the vote pages of the 周刊 issues 45–49, `weekly51/gopanel_res` and `weekly/weekly_riddle`;
+- later copies where the 2014 client names a file whose 2014 copy is lost: `flowerview/view12`–`15`
+  (2024; the 2014 manifest names them), `petwarehouse/petwarehouse` and `petwarehouse_resource`,
+  `weeklydefeat/` (two), `robtobuy/`, `dragoncity/dragoncityservice`, three activity modules of
+  the 2014 configuration (`qinglongchallenge`, `trainarea_sceneres`, `millionexplottery`;
+  2016–2018) and two activity resources; and the scene 雷霆塔. The 2014 configuration names that
+  scene `scene/towerr` (id 78), a name the CDN lacks; the scene itself (`mmo.scene.tower`) is on
+  the CDN as `scene/tower.swf`, the export of 28 March 2024 like every scene, and is now in
+  `game/`. The configuration still points at `scene/towerr`.
+
+Still missing: 268 names, none of them on the CDN, and the Wayback Machine has nothing of the
+client but the boot chain. 189 are stems that the code completes with a number
+(`weekly/weekly<N>/aoqiweekly<N>_` and the page, `catalog/vipguide/vipguide` and the page,
+`fairyicon/fairyicon` and the hero …), and 29 are strings run together or misspelt
+(`effect_201327_temp…`, `action_1327_frame0_…`, `mussic/ms_home`). The other 50 name files that
+are lost: the scenes 家族领地 (`familyarea`), 精灵道 (`fairydao2`, and `interactext/fairydao2`),
+萌地盘 (`mengspace`) and `scene/towerr` (see above); `extmonitor/`, `pet/bosspetservice` and
+`pet/petskillmesservice`, two daily tasks (`dailytask20130906/NewDiamondTask`,
+`dailytask20140424/Anniversary2ndTask`, asked in lower case too),
+`newactivityext/newact20140711/shouduipack`, `music/ms_zuma`, and movies and panels of 2014
+activities. Two of them are slips in the code itself: `newactivityext/act20140905/exchange4angel/exchange4angel_petInfo`
+(the file is in `game/` under `newact20140905`) and a doubled `interactext/dreamteambackhud` path.
+
+Three files of `game/` (`battleaction/action1085`, `battleeffect/effect200843`,
+`newactivityext/newact20141205/godattrstaraward/godattrstaraward`, all of 2014) begin with `CWS` and
+a size of 0, but what follows is not compressed; the CDN serves the same bytes today. The check
+reads them as they are.
+
+`game/` now holds 29,643 files.
 
 ## game/FILES.jsonl
 

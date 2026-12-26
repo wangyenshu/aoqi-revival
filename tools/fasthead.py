@@ -60,7 +60,7 @@ def main():
     ap.add_argument("--ip", action="append", default=[], help="a CDN address to try first")
     a = ap.parse_args()
     ips = working_ips(HOST, 80, a.ip)
-    paths = [l.split("\t", 1)[0] for l in open(a.candidates, encoding="utf-8") if l.strip()]
+    paths = [l.split("\t", 1)[0].strip() for l in open(a.candidates, encoding="utf-8") if l.strip()]
     done = set()
     if os.path.exists(a.log):
         for l in open(a.log, encoding="utf-8"):

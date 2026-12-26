@@ -71,6 +71,17 @@ python3 tools/fasthead.py --candidates work/live/update20.txt --log work/live/he
 python3 tools/fastfetch.py --log work/live/head20.jsonl --out archive20
 ```
 
+The check of the 2014 folders lists every name the 2014 manifest and the 2014-dated files of
+`game/` write that `game/` lacks; ask for them, keep the files uploaded before 2016 (and later
+copies only where the 2014 copy is lost), add them to `game/`, and run it again until it finds
+nothing new (update 20 took three runs):
+
+```bash
+python3 tools/audit_folders2014.py --out work/live/audit2014.txt
+python3 tools/fasthead.py --candidates work/live/audit2014.txt --log work/live/head-audit.jsonl
+python3 tools/fastfetch.py --log work/live/head-audit.jsonl --paths work/live/keep.txt --out archive-audit
+```
+
 The candidates were the paths of `versiondata.swf?20140930` and of the XML in
 `config/config.swf?140929`, then every name the 2014-dated modules' code and the live modules'
 code write (19,085 more names; 10,481 of them answer with a file uploaded before 2015). The Wayback captures (`tools/data/wayback-2014.jsonl`)
