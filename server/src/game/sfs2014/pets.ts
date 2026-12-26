@@ -107,9 +107,26 @@ export function installPets(w: World): void {
       await w.save(p);
     });
   }
-  w.on("PJXExtension.2_1_16", (s, p, params) => send(s, "2_1_16", { r: 1, id: Number((params as { id?: unknown }).id) || 0, c: 0 }));
-  w.on("PJXExtension.2_1_17", (s) => send(s, "2_1_17", { r: 1, c: 0 }));
-  w.on("PJXExtension.2_1_18", (s) => send(s, "2_1_18", { r: 1 }));
+  // The client keeps the hp a battle left its 精灵 with (the battle module sets it when the battle
+  // ends); healing tells it their full hp again (2_1_0: the pet data service's property change,
+  // which the bag shows), then answers.
+  const healed = (s: Session, p: PlayerState, uids?: number[]) => {
+    const pl = bagAndWarehouse(p).bag.filter((x) => !uids || uids.includes(x.uid)).map(petWire);
+    if (pl.length) s.sendBytes(S.ext({ _cmd: "2_1_0", pl }), "2_1_0 healed");
+  };
+  w.on("PJXExtension.2_1_16", (s, p, params) => {
+    const id = Number((params as { id?: unknown })?.id) || 0;
+    healed(s, p, [id]);
+    send(s, "2_1_16", { r: 1, id, c: 0 });
+  });
+  w.on("PJXExtension.2_1_17", (s, p) => {
+    healed(s, p);
+    send(s, "2_1_17", { r: 1, c: 0 });
+  });
+  w.on("PJXExtension.2_1_18", (s, p) => {
+    healed(s, p);
+    send(s, "2_1_18", { r: 1 });
+  });
   w.on("MaterialExtension.3_1_0", async (s, p, params) => {
     const q = (params ?? {}) as { t?: unknown; id?: unknown; n?: unknown; ext?: unknown };
     const type = Number(q.t);

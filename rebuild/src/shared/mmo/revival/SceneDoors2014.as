@@ -17,6 +17,14 @@
 // their icons (mmo.scene.furnitureshop.FurnitureCatalogIcon, VipFurnitureCatalogIcon), but nothing
 // puts them in the room any more: they are put back at their places and open the catalogs
 // (IBookService.showCatalog: 家具手册-小美优品 and 家具手册-钻石精品), where the furniture is bought.
+//
+// And 七宝神殿 (seventemple): its script (interactext/seventemple, a later copy of 2019) answers its
+// init at once and never puts its map into the scene, so the six doors to the 道 and the door to 飞龙
+// 圣殿 took no clicks. The script's own map (mmo.interact.ext.seventemple.Map_res: temple1–6, their
+// tips, icon1–6, dragonDoor) is put into the scene as the script would have: each temple opens its
+// 道 (goSceneArray: renzhedao, kungfudao, fairydao, superdao, skydao, ghostdao), the dragon door
+// 飞龙圣殿; a 道's icon is grey until its guard (8–13 of 王者之路) is beaten (the script greyed those
+// after the next guard; the 道 are open in any order in 2014).
 package mmo.revival
 {
    import flash.display.DisplayObjectContainer;
@@ -34,6 +42,9 @@ package mmo.revival
    import flash.display.DisplayObject;
    import mmo.play.scene.SceneManager;
    import mmo.play.scene.SceneManagerEvent;
+   import mmo.loader.scheduler.ResScheduler;
+   import mmo.interfaces.kingroad.IKingRoadService;
+   import flash.filters.ColorMatrixFilter;
 
    public class SceneDoors2014
    {
@@ -79,6 +90,11 @@ package mmo.revival
             if(name == "furnitureshop")
             {
                furnitureCatalogs();
+               return;
+            }
+            if(name == "seventemple")
+            {
+               sevenTemple();
                return;
             }
             var door:Array = DOORS[name] as Array;
@@ -184,6 +200,77 @@ package mmo.revival
       /** MallPanel's pages (rebuild/src/mall2014): 推荐, 礼包, 服装, 精灵, 道具. */
       private static const MALL_PETS:int = 3;
       private static const MALL_ITEMS:int = 4;
+
+      private static const DAO_SCENES:Array = ["renzhedao", "kungfudao", "fairydao", "superdao", "skydao", "ghostdao"];
+      private static const DAO_NAMES:Array = ["忍者道", "功夫道", "精灵道", "超级道", "天空道", "幽冥道"];
+
+      private static function sevenTemple() : void
+      {
+         var scene:Object = SceneManager.getInstance().loadedSceneInfo.scene;
+         var bg:DisplayObjectContainer = scene == null ? null : scene.backGround as DisplayObjectContainer;
+         if(bg == null || bg.getChildByName("revivalSevenTemple") != null)
+         {
+            return;
+         }
+         ResScheduler.getResource("interactext/seventemple/seventemple", function(map:Sprite):void
+         {
+            if(map == null || SceneManager.getInstance().loadedSceneInfo.sceneName != "seventemple")
+            {
+               return;
+            }
+            map.name = "revivalSevenTemple";
+            bg.addChild(map);
+            for(var i:int = 1; i <= 6; i++)
+            {
+               var temple:Sprite = map.getChildByName("temple" + i) as Sprite;
+               if(temple != null)
+               {
+                  TipsManager.getInstance().addTips(temple, DAO_NAMES[i - 1]);
+                  temple.buttonMode = true;
+                  temple.addEventListener(MouseEvent.CLICK, goDao(DAO_SCENES[i - 1]));
+               }
+               var tips:Sprite = map.getChildByName("templeTips" + i) as Sprite;
+               if(tips != null)
+               {
+                  tips.mouseEnabled = false;
+                  tips.mouseChildren = false;
+               }
+            }
+            var door:Sprite = map.getChildByName("dragonDoor") as Sprite;
+            if(door != null)
+            {
+               door.buttonMode = true;
+               door.mouseChildren = false;
+               TipsManager.getInstance().addTips(door, "飞龙圣殿");
+               door.addEventListener(MouseEvent.CLICK, goDao("dragonsquare"));
+            }
+            ServiceContainer.tryGetService(IKingRoadService, function(k:IKingRoadService, p:Object):void
+            {
+               var grey:Function = function(... rest):void
+               {
+                  for(var j:int = 1; j <= 6; j++)
+                  {
+                     var icon:DisplayObject = map.getChildByName("icon" + j);
+                     if(icon != null)
+                     {
+                        icon.filters = k.isChallenge(7 + j) ? [] : [new ColorMatrixFilter([0.3086, 0.6094, 0.082, 0, 0, 0.3086, 0.6094, 0.082, 0, 0, 0.3086, 0.6094, 0.082, 0, 0, 0, 0, 0, 1, 0])];
+                     }
+                  }
+               };
+               grey();
+            });
+            Trace.log("七宝神殿: the six doors to the 道 and the door to 飞龙圣殿");
+         }, "mmo.interact.ext.seventemple.Map_res");
+      }
+
+      private static function goDao(scene:String) : Function
+      {
+         return function(e:MouseEvent):void
+         {
+            e.stopImmediatePropagation();
+            SceneManager.getInstance().loadScene(scene);
+         };
+      }
 
       private static function shopCounters() : void
       {

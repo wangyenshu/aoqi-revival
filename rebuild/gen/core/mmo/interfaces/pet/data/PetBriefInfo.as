@@ -1,4 +1,5 @@
 // LATER: decompiled from the live library_interfaces.swf (the 2014 copy is lost), taken by tools/gen_core.py.
+// REVIVAL: patched (tools/data/core-patches.json): the hp of a 精灵 at full health: the revival's server keeps 精灵 at full health and sends an hp above any 精灵's (its battle numbers are its own, not the client's), which is shown as the client's own maximum.
 package mmo.interfaces.pet.data
 {
    import com.adobe.utils.StringUtil;
@@ -279,7 +280,10 @@ package mmo.interfaces.pet.data
       
       public function get curHp() : Number
       {
-         return this._curHp;
+         // REVIVAL: the server keeps every 精灵 at full health and says so with an hp above any
+         // 精灵's (its own numbers are not the client's): shown as the client's own full hp.
+         var _max:Number = this.maxHp;
+         return _max > 0 && this._curHp > _max ? _max : this._curHp;
       }
       
       public function get maxHp() : Number

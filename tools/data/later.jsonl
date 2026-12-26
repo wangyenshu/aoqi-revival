@@ -5305,3 +5305,9 @@
 {"path": "robot/qiqichange/qiqichange5.swf", "why": "a numbered file the client builds the name of, of a series whose other files are of 2014; a copy of 07 Nov 2019, the one of 2015 or before is lost"}
 {"path": "skin/a020117.swf", "why": "a wild 精灵's figure in its scene (白铃 of 巨石阵, wpconfig): the game showed only its shadow; a copy of 09 Jan 2014"}
 {"path": "interactext/sixspiritlegend/panel/mainpanel_res.swf", "why": "六灵传说 (龙城之门's sixspiritlegend): its main panel, which the script builds the name of; a copy of 09 Jan 2014"}
+{"path": "interactext/entergetspacecreater/entergetspacecreater_res.swf", "why": "the 空间 activities' panels (圣光羽, 冰封盾, 疾雷刃, 空间创造者)"}
+{"path": "interactext/fightspacecreater/fightspacecreater_res.swf", "why": "the 空间 activities' panels (圣光羽, 冰封盾, 疾雷刃, 空间创造者)"}
+{"path": "interactext/iceshield/iceshield_res.swf", "why": "the 空间 activities' panels (圣光羽, 冰封盾, 疾雷刃, 空间创造者)"}
+{"path": "interactext/jileiren/jileiren_res.swf", "why": "the 空间 activities' panels (圣光羽, 冰封盾, 疾雷刃, 空间创造者)"}
+{"path": "interactext/shengguangyu/shengguangyu_training.swf", "why": "the 空间 activities' panels (圣光羽, 冰封盾, 疾雷刃, 空间创造者)"}
+{"path": "catalog/petcatalog/petcatalogcontainer.swf", "why": "the 精灵手册's frame (close, page turns): the later pages of the handbook (petcatalog2… of 2015 on) have none of their own"}

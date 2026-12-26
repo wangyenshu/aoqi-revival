@@ -112,6 +112,12 @@ const FORMULAS: Record<number, { take: [number, number, number][]; give: [number
   961: { take: [[ITEM, 1083, 150]], give: [[CLOTHES, 1059, 1]], max: 1 },
   962: { take: [[ITEM, 1083, 100]], give: [[CLOTHES, 1061, 1]], max: 1 },
   963: { take: [[ITEM, 1083, 200]], give: [[CLOTHES, 1060, 1]], max: 1 },
+  // the 空间 activities (spaces.ts): 圣光羽's three items, 3 for 1 钻石 (ShengGuangYuConfig.FORMULA_ID,
+  // BuySGYItemPanel), and 空间之石 for the 空间创造者 challenge, 1 for 1 钻石 ("1钻石=1空间之石")
+  234: { take: [[MONEY, 2, 1]], give: [[ITEM, 389, 3]], max: Infinity },
+  235: { take: [[MONEY, 2, 1]], give: [[ITEM, 390, 3]], max: Infinity },
+  236: { take: [[MONEY, 2, 1]], give: [[ITEM, 388, 3]], max: Infinity },
+  239: { take: [[MONEY, 2, 1]], give: [[ITEM, 400, 1]], max: Infinity },
 };
 
 export function installMaterials(w: World): void {
@@ -135,7 +141,9 @@ export function installMaterials(w: World): void {
     if (!f) return reply(0);
     const d = done(p);
     if ((d[String(fi)] ?? 0) + n > f.max) return reply(14);
-    if (f.take.some(([t, i, k]) => amountOf(p, t, i) < k * n)) return reply(2);
+    // (ResultConst: 32 不够钻石购买, 23 数量不足)
+    const short = f.take.find(([t, i, k]) => amountOf(p, t, i) < k * n);
+    if (short) return reply(short[0] === MONEY && short[1] === 2 ? 32 : 23);
     change(s, p, [...f.take.map(([t, i, k]) => [t, i, -k * n] as [number, number, number]), ...f.give.map(([t, i, k]) => [t, i, k * n] as [number, number, number])], Number(q.ci) || 0);
     d[String(fi)] = (d[String(fi)] ?? 0) + n;
     await w.save(p);

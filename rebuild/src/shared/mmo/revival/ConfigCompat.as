@@ -48,6 +48,36 @@ package mmo.revival
       }
 
       /**
+       * The 精灵手册 (catalog 120627): of its pages, only the cover (petcatalog1) and the last
+       * (petcatalog9, of 2014) still carry their own book, close button and page turns; the others
+       * survive as the later handbook's pages, made for its frame (catalog/petcatalog/
+       * petcatalogcontainer: PetCatalogContainer). Without it a player who turned the first page
+       * could not close the book nor turn on. The frame is given to the catalog, the cover and the
+       * last page shown without it as before (the catalog's cc, cf and hc, as the later
+       * configuration has them). Returns whether the catalog was found.
+       */
+      public static function fixCatalogs() : Boolean
+      {
+         try
+         {
+            var c:Object = ConfigReader.instance.getCatalog("120627");
+            if(c == null)
+            {
+               return false;
+            }
+            c.containerClass = "mmo.catalog.petcatalog.PetCatalogContainer";
+            c.containerFile = "catalog/petcatalog/petcatalogcontainer";
+            c.hasCover = 1;
+            return true;
+         }
+         catch(e:Error)
+         {
+            Trace.log("the 精灵手册's frame: " + e.message);
+         }
+         return false;
+      }
+
+      /**
        * The scenes of October 2014 to December 2015, which the configuration of September 2014 does
        * not have yet: the rows of the live configuration's <roomMap> numbered after its own, up to
        * 圣诞乐园 2015 (mmo.revival.Scenes2015, tools/gen_scenes2015.py), added the same way. Their

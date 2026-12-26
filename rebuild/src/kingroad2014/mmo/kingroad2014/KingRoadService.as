@@ -2,10 +2,16 @@
 // kingroadservice_res.swf, uploaded 2014-08-07): the map of three pages (王者之路, 七宝神殿, 飞龙圣殿)
 // with the guards in their states (shadow, waiting, WIN, elite in flames, elite WIN), the 挑战 panel
 // (普通挑战 / 精英挑战), the treasure box and its tip, the 每日升级 panel and its confirmation, the
-// panels that send the player on to 七宝神殿 and 圣光宝剑. This service shows them and plays them as
+// panels that send the player on to 七宝神殿 and 飞龙圣殿. This service shows them and plays them as
 // their parts' names say (guard1–7, mcBoss_0–5, btnOrdinary, btnElite, spKo_0–6 …); the progress and
-// the fights are the server's (2_29_*, server/src/game/sfs2014/kingroad.ts). RECONSTRUCTED: what each
-// part does, from its name and its pictures.
+// the fights are the server's (2_29_*, server/src/game/sfs2014/kingroad.ts). The pages of 七宝神殿 and
+// 飞龙圣殿 work as the 2015 module of the same pictures does (kingroad/kingroadservice.swf of 2015-05:
+// SevenTreasure, PterosaurPalace, TempleGuardPanel, PterosaurGuardPanel): their six guards (8–13: 千鸟丸,
+// 功夫熊猫, 芙拉洛, 雷克萨, 光明狮王, 幽冥灵主 by mcBoss_0–5, the order of GuarderConfig.SEVEN_TREASURE_BOSS_DATAS;
+// 14–19 the seals' guards) show their GuardPanel_res when the mouse is on them, with GO to their 道 (七宝
+// 神殿 at its door, "fromdao<n>") or to 飞龙圣殿; they are fought there, in any order, and the crystals
+// light as they fall (mcCrystal_0–5, mcNumCur). RECONSTRUCTED: the rest, from the parts' names and
+// pictures.
 package mmo.kingroad2014
 {
    import flash.display.DisplayObject;
@@ -40,6 +46,8 @@ package mmo.kingroad2014
    import mmo.loader.layer.LayerManager;
    import mmo.loader.scheduler.ResScheduler;
    import mmo.play.scene.SceneManager;
+   import mmo.util.component.artnumber.ArtNumberManager;
+   import flash.geom.Point;
 
    public class KingRoadService extends EventDispatcher implements IKingRoadService
    {
@@ -127,22 +135,59 @@ package mmo.kingroad2014
          return this.info != null && int(this.info.n) >= 7;
       }
 
+      /** 1–7 the guards of 王者之路 (beaten in order), 8–13 the 道 of 七宝神殿, 14–19 飞龙圣殿's seals. */
       public function isChallenge(param1:int) : Boolean
       {
-         return this.info != null && int(this.info.n) >= param1;
+         if(this.info == null)
+         {
+            return false;
+         }
+         return param1 <= 7 ? int(this.info.n) >= param1 : this.beaten().indexOf(param1) != -1;
       }
 
       public function setChallengeSuc(param1:int) : void
       {
-         if(this.info != null && int(this.info.n) < param1)
+         if(this.info == null)
          {
-            this.info.n = param1;
+            return;
+         }
+         if(param1 <= 7)
+         {
+            if(int(this.info.n) < param1)
+            {
+               this.info.n = param1;
+            }
+         }
+         else if(this.beaten().indexOf(param1) == -1)
+         {
+            this.beaten().push(param1);
          }
       }
 
       public function checkIsPassAllDao(param1:Boolean = false) : Boolean
       {
-         return this.info != null && int(this.info.n) >= 14;
+         return this.allBeaten(8, 13);
+      }
+
+      private function beaten() : Array
+      {
+         if(this.info.b == null)
+         {
+            this.info.b = [];
+         }
+         return this.info.b as Array;
+      }
+
+      private function allBeaten(from:int, to:int) : Boolean
+      {
+         for(var id:int = from; id <= to; id++)
+         {
+            if(!this.isChallenge(id))
+            {
+               return false;
+            }
+         }
+         return this.info != null;
       }
 
       public function getCurGuarderId() : int
@@ -157,7 +202,7 @@ package mmo.kingroad2014
 
       public function isPassAllFight(param1:int) : Boolean
       {
-         return this.info != null && int(this.info.n) >= [0, 7, 14, 21][Math.max(0, Math.min(3, param1))];
+         return param1 <= 1 ? this.isFinish7boss() : (param1 == 2 ? this.allBeaten(8, 13) : this.allBeaten(14, 19));
       }
 
       public function getGuarderRaceId(param1:int) : int
@@ -192,7 +237,7 @@ package mmo.kingroad2014
 
       private function pageOf(id:int) : int
       {
-         var g:Object = this.guard(Math.min(21, Math.max(1, id)));
+         var g:Object = this.guard(Math.min(19, Math.max(1, id)));
          return g == null ? 1 : int(g.pg);
       }
 
@@ -231,10 +276,9 @@ package mmo.kingroad2014
       {
          return function():void
          {
-            var last:int = int(info.n);
-            if(p > 1 && last < [0, 0, 7, 14][p])
+            if(p > 1 && int(info.n) < 7)
             {
-               NewDialog.showMessage(p == 2 ? "打败王者之路的7位守护者，才能去七宝神殿哦！" : "打败七宝神殿的守护者，才能去飞龙圣殿哦！");
+               NewDialog.showMessage("通关王者之路即可开启" + (p == 2 ? "七宝神殿" : "飞龙圣殿") + "！");
                return;
             }
             page = p;
@@ -267,7 +311,7 @@ package mmo.kingroad2014
             for(var c:int = 0; c < holder.numChildren; c++)
             {
                var d:InteractiveObject = holder.getChildAt(c) as InteractiveObject;
-               if(d != null && d.name.indexOf("sp") == 0)
+               if(d != null && d.name.indexOf("sp") == 0 && d.name != "spSword")
                {
                   d.mouseEnabled = false;
                   if(d is DisplayObjectContainer)
@@ -285,8 +329,14 @@ package mmo.kingroad2014
                ed.visible = this.page == 1 && n >= 7;
             }
          }
-         var first:int = [0, 1, 8, 15][this.page];
-         var count:int = this.page == 1 ? 7 : 6;
+         this.hideGuardTip();
+         if(this.page > 1)
+         {
+            this.drawTemplePage(box, n);
+            return;
+         }
+         var first:int = 1;
+         var count:int = 7;
          for(i = 0; i < count; i++)
          {
             var id:int = first + i;
@@ -304,15 +354,6 @@ package mmo.kingroad2014
             mc.mouseChildren = false;
             mc.removeEventListener(MouseEvent.CLICK, this.onGuard);
             mc.addEventListener(MouseEvent.CLICK, this.onGuard);
-         }
-         // the page's last guard (圣光宝剑 of 七宝神殿, 圣翼飞龙 of 飞龙圣殿): the main light
-         var light:MovieClip = box.getChildByName("mcMainLight") as MovieClip;
-         if(light != null)
-         {
-            light.gotoAndStop(n >= first + count ? 2 : 1);
-            light.buttonMode = n >= first + count - 1;
-            light.removeEventListener(MouseEvent.CLICK, this.onLight);
-            light.addEventListener(MouseEvent.CLICK, this.onLight);
          }
          var chest:MovieClip = box.getChildByName("mcBox") as MovieClip;
          if(chest != null)
@@ -338,7 +379,7 @@ package mmo.kingroad2014
       private function onGuard(e:MouseEvent) : void
       {
          var nm:String = (e.currentTarget as DisplayObject).name;
-         var id:int = nm.indexOf("guard") == 0 ? int(nm.substr(5)) : [0, 1, 8, 15][this.page] + int(nm.substr(7));
+         var id:int = int(nm.substr(5));
          if(id > int(this.info.n) + 1)
          {
             NewDialog.showMessage("先打败前面的守护者吧！");
@@ -347,15 +388,216 @@ package mmo.kingroad2014
          this.showChallenge(id);
       }
 
-      private function onLight(e:MouseEvent) : void
+      // ───────────── 七宝神殿 and 飞龙圣殿: the six guards, their crystals, GO ─────────────
+
+      private var guardTip:Sprite;
+      private var guardTipId:int;
+
+      /** Page 2 or 3 (SevenTreasure / PterosaurPalace of 2015): mcBoss_i frame 3 beaten, 2 not;
+       *  mcCrystal_i lit (2) for a guard beaten; mcNumCur the count (frame count + 1) of mcNumTotal 6. */
+      private function drawTemplePage(box:MovieClip, n:int) : void
       {
-         var id:int = this.page == 2 ? 14 : 21;
-         if(id > int(this.info.n) + 1)
+         var first:int = this.page == 2 ? 8 : 14;
+         var light:MovieClip = box.getChildByName("mcMainLight") as MovieClip;
+         if(light != null)
          {
-            NewDialog.showMessage("先打败这里的六位守护者吧！");
+            light.gotoAndStop(1);
+            light.mouseEnabled = false;
+            light.mouseChildren = false;
+         }
+         var won:int = 0;
+         for(var i:int = 0; i < 6; i++)
+         {
+            var beat:Boolean = this.isChallenge(first + i);
+            won += beat ? 1 : 0;
+            var mc:MovieClip = box.getChildByName("mcBoss_" + i) as MovieClip;
+            if(mc != null)
+            {
+               mc.gotoAndStop(beat ? 3 : 2);
+               mc.buttonMode = true;
+               mc.mouseChildren = false;
+               mc.removeEventListener(MouseEvent.ROLL_OVER, this.onTempleGuard);
+               mc.removeEventListener(MouseEvent.CLICK, this.onTempleGuard);
+               mc.removeEventListener(MouseEvent.ROLL_OUT, this.onTempleGuardOut);
+               mc.addEventListener(MouseEvent.ROLL_OVER, this.onTempleGuard);
+               mc.addEventListener(MouseEvent.CLICK, this.onTempleGuard);
+               mc.addEventListener(MouseEvent.ROLL_OUT, this.onTempleGuardOut);
+            }
+            var crystalBox:DisplayObjectContainer = this.page == 2 || light == null ? box : light;
+            var crystal:MovieClip = crystalBox.getChildByName("mcCrystal_" + i) as MovieClip;
+            if(crystal != null)
+            {
+               crystal.gotoAndStop(beat ? 2 : 1);
+            }
+         }
+         var cur:MovieClip = box.getChildByName("mcNumCur") as MovieClip;
+         if(cur != null)
+         {
+            cur.gotoAndStop(won + 1);
+         }
+         var total:MovieClip = box.getChildByName("mcNumTotal") as MovieClip;
+         if(total != null)
+         {
+            total.gotoAndStop(7);
+         }
+         for each(var tipName:String in ["spSevenTip", "spPterosaurTip"])
+         {
+            var tip:DisplayObject = box.getChildByName(tipName);
+            if(tip != null)
+            {
+               tip.visible = n < 7;
+            }
+         }
+         // 七宝神殿's sword: on to 飞龙圣殿 (GoPterosaur_res)
+         var sword:Sprite = box.getChildByName("spSword") as Sprite;
+         if(sword != null && this.page == 2)
+         {
+            sword.buttonMode = true;
+            sword.mouseEnabled = true;
+            sword.removeEventListener(MouseEvent.CLICK, this.onSword);
+            sword.addEventListener(MouseEvent.CLICK, this.onSword);
+         }
+      }
+
+      private function onSword(e:MouseEvent) : void
+      {
+         this.popup("GoPterosaur_res", function(mc:MovieClip, done:Function):void
+         {
+            hook(mc, "btnOk", function():void
+            {
+               done();
+               close();
+               SceneManager.getInstance().loadScene("dragonsquare");
+            });
+         });
+      }
+
+      private function onTempleGuard(e:MouseEvent) : void
+      {
+         var nm:String = (e.currentTarget as DisplayObject).name;
+         var id:int = (this.page == 2 ? 8 : 14) + int(nm.substr(7));
+         var at:Point = this.panel.globalToLocal(new Point(e.stageX, e.stageY));
+         this.showGuardTip(id, at.x, at.y);
+      }
+
+      private function onTempleGuardOut(e:MouseEvent) : void
+      {
+         // kept while the mouse goes onto the panel itself (its GO)
+         if(this.guardTip != null && this.guardTip.stage != null && this.guardTip.hitTestPoint(e.stageX, e.stageY, true))
+         {
             return;
          }
-         this.showChallenge(id);
+         this.hideGuardTip();
+      }
+
+      private function hideGuardTip() : void
+      {
+         if(this.guardTip != null)
+         {
+            this.guardTip.visible = false;
+         }
+      }
+
+      /** GuardPanel_res (GuardPanel / TempleGuardPanel / PterosaurGuardPanel of 2015): the guard's name,
+       *  picture and page of the dictionary (mcTip frame 1), its power (mc0–mc4), KO when beaten, GO
+       *  once 王者之路 is passed. */
+      private function showGuardTip(id:int, x:Number, y:Number) : void
+      {
+         var g:Object = this.guard(id);
+         if(g == null || this.panel == null)
+         {
+            return;
+         }
+         var self:KingRoadService = this;
+         var place:Function = function():void
+         {
+            guardTip.x = x - 11 > 570 ? x - 325 : x - 11;
+            guardTip.y = Math.min(y - 23, 230);
+            guardTip.visible = true;
+            if(guardTip.parent != panel)
+            {
+               panel.addChild(guardTip);
+            }
+         };
+         if(this.guardTip != null && this.guardTipId == id)
+         {
+            place();
+            return;
+         }
+         ResScheduler.getResource(RES, function(mc:MovieClip):void
+         {
+            if(mc == null || self.panel == null)
+            {
+               return;
+            }
+            if(self.guardTip != null && self.guardTip.parent != null)
+            {
+               self.guardTip.parent.removeChild(self.guardTip);
+            }
+            self.guardTip = new Sprite();
+            self.guardTip.addChild(mc);
+            self.guardTipId = id;
+            self.guardTip.addEventListener(MouseEvent.ROLL_OUT, function(e:MouseEvent):void
+            {
+               hideGuardTip();
+            });
+            setText(mc, "txtName", g.nm);
+            var holder:Sprite = mc.getChildByName("petContainer") as Sprite;
+            if(holder != null)
+            {
+               petIcon(holder, int(g.ri), PetIconType.LARGE);
+            }
+            var tip:MovieClip = mc.getChildByName("mcTip") as MovieClip;
+            if(tip != null)
+            {
+               tip.gotoAndStop(1);
+               showDictionary(tip, int(g.ri));
+            }
+            var digits:Array = [];
+            for(var k:int = 0; k < 5; k++)
+            {
+               var dm:MovieClip = mc.getChildByName("mc" + k) as MovieClip;
+               if(dm != null)
+               {
+                  digits.push(dm);
+               }
+            }
+            try
+            {
+               ArtNumberManager.setNumber(digits, int(g.pn));
+            }
+            catch(err:Error)
+            {
+            }
+            var ko:DisplayObject = mc.getChildByName("spKo");
+            if(ko != null)
+            {
+               ko.visible = isChallenge(id);
+            }
+            var go:InteractiveObject = mc.getChildByName("btnGo") as InteractiveObject;
+            if(go != null)
+            {
+               go.visible = isFinish7boss();
+            }
+            var ubp:DisplayObject = mc.getChildByName("ubp");
+            if(ubp != null)
+            {
+               ubp.visible = false;
+            }
+            hook(mc, "btnGo", function():void
+            {
+               close();
+               if(id <= 13)
+               {
+                  SceneManager.getInstance().loadScene("seventemple", "fromdao" + (id - 7));
+               }
+               else
+               {
+                  SceneManager.getInstance().loadScene("dragonsquare");
+               }
+            });
+            place();
+         }, CLS + "GuardPanel_res");
       }
 
       private function onBox(e:MouseEvent) : void
@@ -512,10 +754,6 @@ package mmo.kingroad2014
                if(Boolean(p.first) && int(info.n) == 7)
                {
                   popup("GoTemple_res", null);
-               }
-               else if(Boolean(p.first) && int(info.n) == 14)
-               {
-                  popup("GoPterosaur_res", null);
                }
             };
             if(battle != null)
@@ -781,6 +1019,7 @@ package mmo.kingroad2014
 
       private function close() : void
       {
+         this.guardTip = null;
          if(this.panel != null && this.panel.parent != null)
          {
             this.panel.parent.removeChild(this.panel);

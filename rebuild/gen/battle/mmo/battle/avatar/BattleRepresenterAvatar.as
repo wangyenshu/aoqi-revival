@@ -1,4 +1,5 @@
 // LATER: decompiled from the live battle/battle.swf (the 2014 copy is lost), written by tools/gen_module.py.
+// REVIVAL: patched (tools/data/module-patches.json): the battle's representer (a later fighter standing for the player at the edge of each side's grid) showed its bars, a star with hp, shield and power bars, beside the player's card in every battle; 2014 battles had no representer.
 package mmo.battle.avatar
 {
    import flash.display.MovieClip;
@@ -217,6 +218,15 @@ package mmo.battle.avatar
       override protected function initBloodBar() : void
       {
          super.initBloodBar();
+         // REVIVAL: the representer is a fighter of later battles that stands for the player (the
+         // player's own buffs); 2014 battles had none, and its bars (a star, hp, shield and power)
+         // showed beside the player's card as one more 精灵: kept, unseen.
+         this.visible = false;
+      }
+      
+      override public function set visible(param1:Boolean) : void
+      {
+         super.visible = false;
       }
       
       override protected function initLayers() : void

@@ -40,6 +40,7 @@ package mmo.play
    import mmo.revival.MagicSpring2014;
    import mmo.revival.SceneDoors2014;
    import mmo.revival.WildPetClicks2014;
+   import mmo.revival.BattleItems2014;
    import mmo.revival.FormationLevels2014;
    import mmo.interfaces.task.ITaskService;
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
@@ -614,6 +615,7 @@ package mmo.play
       private function firstScene() : void
       {
          log("scenes the 2014 configuration had switched off, opened again: " + ConfigCompat.addSwitchedOffScenes());
+         log("the 精灵手册's frame: " + ConfigCompat.fixCatalogs());
          log("scenes of October 2014 to December 2015 added: " + ConfigCompat.addScenes2015());
          log("scenes given the town's music (none, misspelt or lost in the 2014 configuration): " + ConfigCompat.fixSceneMusic());
          try
@@ -630,6 +632,7 @@ package mmo.play
          // The doors of the 精灵副本 in their scenes (the later scene classes no longer open them).
          SceneDoors2014.install();
          WildPetClicks2014.install();
+            BattleItems2014.install();
          FormationLevels2014.install();
          // The 魔术之泉's button of the 精灵医院's copy (the newbie quest's) over its spring.
          MagicSpring2014.install();

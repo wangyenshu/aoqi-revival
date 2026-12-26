@@ -43,10 +43,10 @@ Status words: **works**, **starts** (loads and runs, but waits for or lacks what
 | 宝石山港口 | works | the scene, its NPCs and exits; its 伟大航路 ship shows the later notice that 伟大航道 is offline: the 2014 module (`onepiece/onepiece`) survives only as an empty copy of 2025 (lost) |
 | 传奇真龙 (商业街) | works | the five trials of the dragon (金 木 水 火 土; 12 fights a day, 一键通关 and 一键获得 for their 钻石 prices, the 水 trial's damage range drawn again for 12 钻石), then the 精灵 传奇真龙: the 2014 script survives only as a copy of 2016, which opens its panel at once; the scene shows the dragon of its 2014 picture (`interactext/legenddragon/et_res`) and opens it on a click; its panels (`legenddragon_res`, `fightpanel`, `tips_res`) fetched. RECONSTRUCTED: the dragon's levels, the fights (the server's simple battle; the trials' special rules are not played), the 水 ranges' upper ends |
 | Activities | works for most | the activity service rebuilt for the 2014 configuration's 72 activities (the later lists it looked for are absent: none): their things stand in the scenes (`newactivitysceneobjectconfig`) and open their panels (update 16: 兑钻送海神波塞冬 / 火神普罗米修斯 on 奥奇广场 and VIP殿堂, 1钻经验步步高, and the scene scripts 修炼兑换 and 战斗力狂飙仪 on 奥奇广场 are left out at the player's request: `ConfigCompat.LEFT_OUT_OBJECTS`, `LEFT_OUT_SCRIPTS`); the activities of every scene (活跃之星, 强化之星, 圣灵系列精灵, 满级龙凤签到送 …) put their icons in the HUD; the login's activity scripts no longer open their panels at once (their later copies are purchase promotions). The server: 满级龙凤签到送's seven days of sign-in (RECONSTRUCTED rewards: 1,000 金币 a day, the 精灵 picked on the third and seventh); 1钻经验步步高 (three chances a day: 10,000 experience for 1 钻石, five rounds of ×1–×3 at the code's prices, given to a 精灵); the requests of the others get the empty answer of the shape their code reads (`data/answers2014.json`, worked out from the decompiled code of 625 requests: 232 shapes), so their panels open on their first state (rewards not yet given). Update 06: 圣灵系列精灵's 卡之灵 (the boss's card, the fight or 28 钻石 for the 精灵 卡之灵, then one of the three gifts: 2000 金币, 16 超级经验果, 3 小学习力药水; RECONSTRUCTED odds and boss); the counters and marks of `TempActivityExtension` (1005) that scene scripts read; answers worked out by hand where the inferred ones made a script stop (`data/answers2014-manual.json`: 圣灵系列精灵's other spirits, 满级五王, 在线守护, 小空, the later 五天礼包 hidden). Update 14: 32 files the 2014 activity configuration names that were not yet fetched are fetched (later copies: 宝藏之旅 on 宝石山, 百吉福's 神奇密码兑换 on 商业街, 挑战魔尊, 战斗力狂飙仪's 金球大战, 学习实验室, 超级天空霸王 …); a scene script whose file came after the player had left its scene no longer stops the next scene's scripts (they were left unstarted: no HUD icons, no scene things); the 年费倒数·次元圣使 icon (the year VIP of 2015, which a later login script put at the top left for a VIP) is kept off the bar |
-| 王者之路 | works | REBUILT on its 2014 pictures (`kingroad/kingroadservice_res.swf`, 2014-08: the map of 王者之路, 七宝神殿 and 飞龙圣殿 with the guards in their states, the 挑战 panel with the guard's page of the pet dictionary, the box, 每日升级): the 21 guards of 2012–2014 one after another (the first win gives the guard's 精灵 and 金币), the elite mode after the seven of 王者之路, the day's 升级 (RECONSTRUCTED rules; the 2014 module is lost and the later one is closed). Opened as in 2014 from 乐天's 冒险大全 (乐天庄园) → 精灵冒险 → 王者之路 (`interactext/adventure`, its 2014 panel fetched), from 奥奇指引 and the scene scripts that name it; the 道 scenes wait for its data (功夫道's own fight, `2_9_*`, is the eighth guard's); update 17: the seven guards of 王者之路 stand in their scenes (森林, 末日山, 蓝龙湾, 沙之城, 卡雅, 冰雪方舟, 落星草原: the 2014 configuration's scene script `interactext/kingroadguarder`, REBUILT, its CDN copy is an empty one of 2019), their big picture on a pedestal with "守护者 <name>"; a click opens their 挑战 panel; the panel's bubble names the guard (the art's placeholder 名字名字名字 was shown) and its GO opens the day's 升级; the fights are those of the current formation's 精灵 |
+| 王者之路 | works | REBUILT on its 2014 pictures (`kingroad/kingroadservice_res.swf`, 2014-08: the map of 王者之路, 七宝神殿 and 飞龙圣殿 with the guards in their states, the 挑战 panel with the guard's page of the pet dictionary, the box, 每日升级): the seven guards of 王者之路 one after another, each with four 精灵 of its scene (the first win gives the guard's 精灵 and 金币), the elite mode after the seven; 七宝神殿's six (8–13) fought in their 道 in any order (update 19, `daos.ts`), 飞龙圣殿's six (14–19) in their seals, the day's 升级 (RECONSTRUCTED rules; the 2014 module is lost and the later one is closed). Opened as in 2014 from 乐天's 冒险大全 (乐天庄园) → 精灵冒险 → 王者之路 (`interactext/adventure`, its 2014 panel fetched), from 奥奇指引 and the scene scripts that name it; the 道 scenes wait for its data (功夫道's own fight, `2_9_*`, is the eighth guard's); update 17: the seven guards of 王者之路 stand in their scenes (森林, 末日山, 蓝龙湾, 沙之城, 卡雅, 冰雪方舟, 落星草原: the 2014 configuration's scene script `interactext/kingroadguarder`, REBUILT, its CDN copy is an empty one of 2019), their big picture on a pedestal with "守护者 <name>"; a click opens their 挑战 panel; the panel's bubble names the guard (the art's placeholder 名字名字名字 was shown) and its GO opens the day's 升级; the fights are those of the current formation's 精灵; update 19: the order and numbers of 2014 (the 2015 module of the same pictures), the 七宝神殿 and 飞龙圣殿 pages' hover panels with GO |
 | Mini-games | works | the game service of the later game files (`game/gameservice`, whose code the later copies of the games use) starts with the game; the 游戏王 files of 2014 (`gameking/`: the start panel, each game's start picture and icon; 21 fetched) — a game's machine in its scene (精灵连连看 in 精灵中心 …) shows the 2014 start panel, the game loads and plays, and its end is paid by the server (金币 by the score: 精灵连连看 by its own panel's rule, score ÷ 9; the best scores kept) |
 | 工具箱, 沙盒 (under the game) | works | not of 2014, for testing (as in aola-revival): the 工具箱 gives any of the 2,261 精灵 of 2012–2015 (section below) at a level into the player's bag (the game's own bag shows them from the next login; its 出战 puts one on the current formation, first), 钻石, 金币 and 经验果, a piece of clothing by its number, and makes the player a VIP (成为 VIP: the level chosen, VIP 1 if none; or a level, or none, by 确定; for a year; see VIP below); the 沙盒 fights 精灵 of one's choice, or the wild 精灵 of the scene, with no reward |
-| 战术: 阵型 | works | update 16: the formations have their 2014 levels again (the later classes keep every formation at level 10: 格挡阵【10】级 格挡率+20%): learned at level 1, 阵型升级 to 10 for 金币 (1000 × the level), the bonus growing with the level (格挡率+2% at level 1 … +20% at 10) (RECONSTRUCTED: costs and steps; tools/data/core-patches.json, `mmo.revival.FormationLevels2014`, the server's `2_2_13`); 智慧阵 and 奇迹阵 open for 20000 金币 from their panels (`2_2_18`); 阵型学习 in 战术空间, 大地空间 and 天空空间: the 九宫精灵 (弹弹, 问问, 当当, 绝绝, 双双, 魔魔, 闪闪, 准准) open the 2014 学习/挑战 panel again (REBUILT scene script `interactext/formationstudy`: the CDN keeps the rewrite of 2016, which only gave their eggs), with its story cartoons and pictures of 2014 (`formation/cartoon1–8_res`, `studysuc2–8_res`) and the 阵型升级 panel (`formation/upgradepanel_res`, a copy of 2022), and its quest teaches the formation when it ends. The formations stay 高阶 (the later class makes them so; their 升阶 is refused) |
+| 战术: 阵型 | works | update 16: the formations have their 2014 levels again (the later classes keep every formation at level 10: 格挡阵【10】级 格挡率+20%): learned at level 1, 阵型升级 to 10 for 金币 (1000 × the level), the bonus growing with the level (格挡率+2% at level 1 … +20% at 10) (RECONSTRUCTED: costs and steps; tools/data/core-patches.json, `mmo.revival.FormationLevels2014`, the server's `2_2_13`); 智慧阵 and 奇迹阵 are had like the others (update 18: every player has all eleven from level 1); 阵型学习 in 战术空间, 大地空间 and 天空空间: the 九宫精灵 (弹弹, 问问, 当当, 绝绝, 双双, 魔魔, 闪闪, 准准) open the 2014 学习/挑战 panel again (REBUILT scene script `interactext/formationstudy`: the CDN keeps the rewrite of 2016, which only gave their eggs), with its story cartoons and pictures of 2014 (`formation/cartoon1–8_res`, `studysuc2–8_res`) and the 阵型升级 panel (`formation/upgradepanel_res`, a copy of 2022), and its quest teaches the formation when it ends. The formations stay 高阶 (the later class makes them so; their 升阶 is refused) |
 | Shops: 道具店, 服装店, 家具店 | works | update 16: the catalogs of the 2014 configuration have their pages (722 files: 小美优品, 钻石服装册, VIP服装册, 家具手册 …, mostly copies of January 2014) and buy through the 2014 buy panel; a VIP pays the goods table's VIP price as the panel shows ("VIP或者特价为你节省了"); the 道具店's counter, 精灵 egg machine and 材料手册, which the later scene class no longer wires, open the 商城's 道具 and 精灵 pages and the 材料手册 again, its 精灵球 machine has its panel (`shoppingpanelres/buyball`, a copy of 2025); the 家具店's two catalogs (优品家具, 精品家具) are put back on its wall from its scene file (`mmo.revival.SceneDoors2014`) |
 
 ## What is still missing (survey of update 15)
@@ -84,6 +84,67 @@ What a player of 2012–2014 would find missing or not as it was, by why.
   numbered series: `formation/cartoon1`…, `aoqiguide/panelpageres/page1`…) and names in the code of
   later copies of 2014 files. Update 16 scanned the game's files for the names they load: 2,261 found on
   the CDN (1,825 of them copies of 2012–2015), see ARCHIVE.md.
+
+## Findings of update 19
+
+- **七宝神殿**: the page's six guards were not those of their pictures (千鸟丸's place gave 功夫熊猫's
+  fight) and fought alone. The 2015 kingroad module of the same 2014 pictures (`kingroad/
+  kingroadservice.swf` of 2015-05) gives their order and numbers (8 千鸟丸, 9 功夫熊猫, 10 芙拉洛, 11
+  雷克萨, 12 光明狮王, 13 幽冥灵主; 14–19 the seals of 飞龙圣殿), which the 2014 scripts of the 道 and the
+  seals use too. On the map they now show their panel (`GuardPanel_res`) when the mouse is on them,
+  with GO to their 道 (or to 飞龙圣殿); the crystals light as they fall. They are fought in their 道,
+  as in 2012–2014: the six 道 scripts of 2014 survive and asked the server for commands it had no
+  rules for (`2_8`, `2_10`, `2_11`, `2_15`, `2_16`; `2_9` gave the panda alone). The server now plays
+  them (`daos.ts`): 忍者道 (find the real 千鸟丸 among five 影分身; the real one fights with four
+  影千鸟丸, the others are 忍者木桩, as in the 2012 video "威震天下VS忍者道"; 10 钻石 show the real
+  one), 功夫道 (七步梅花桩: five 梅花怪 at each step, 不良状态 that weaken the panda's fight, then
+  功夫熊猫), 精灵道 (芙拉洛 calls five of the ten 召唤精灵, each making her stronger; three fights to
+  weaken her), 超级道 (雷克萨 with 4–8 雷兽: five wins, a 雷兽 more each win and less each loss),
+  天空道 (光明狮王 flying with four 小飞兽, five rounds, the binding magic) and 幽冥道 (幽冥灵主
+  training in the dark for ten rounds, the 幽冥兽's 增益, the 圣灵石). Each boss gives its 之魂; one
+  之魂 calls the 道's 精灵 (飞鸟, 熊猫小宝, 芙拉, 雷克, 小飞狮, 小幽冥), and catching it (a 精灵球
+  armed) marks the guard. 七宝神殿's own script (a later copy) never put its map in the scene: its six
+  doors and the door to 飞龙圣殿 are put back (`SceneDoors2014`). RECONSTRUCTED: levels, the strengths
+  (see `daos.ts`), 5 之魂 a day.
+- **王者之路**: the seven guards fight with four 精灵 of their scene beside their boss form (60061
+  撒古特 …: the 2012 video "怎样打败撒古特" shows 撒古特 with four forest 精灵); the powers shown are
+  2014's (2500–5500, elite 6000–18000; they were later years'). The fights of 圣光宝剑 and 圣翼飞龙 on
+  the map were later years' and are gone (the pages' main lights hold the crystals, as in 2015).
+- **捕捉**: the 2014 rule (the later handbook's 精灵捕捉 page): a 精灵球 is armed in 战术 ("战斗前，点击
+  装备": the 装备 badge over 战术, and 战术's 战斗道具 tab: the armed ball, the balls owned, how many to
+  arm); a beaten wild 精灵 is caught by the armed ball, one used each time (高级 twice as sure, 100%
+  sure). A pet clicked runs: the player follows it until the fight starts.
+- **家园**: the 小屋 has the 2014 room's 精灵仓库 machine and 精灵图鉴 book; the 仓库 panel is REBUILT
+  on the 2014 picture (the capsule machine: the chosen 精灵's card and page, 精灵仓库 · 精英仓库 · 放生
+  仓库, sorting, 设为精英, 放生 and 取回). The 精灵手册 has its frame and close button (the 2015 pages lack
+  their own).
+- **World map**: VIP殿堂's bubble is the crystal spire of a player's screenshot of 2015 (the 2013
+  picture has the player's head over it).
+- **Videos**: every video of the official site (66, May 2012 – April 2013; the site's lists end
+  there) was fetched and looked through for this round: the 道 fights, 王者之路.
+
+## Findings of update 18
+
+- **空间 activities** (失落之地's 光之空间, 暗夜空间, 过去空间, 未来空间, 合体空间): their 2014 scripts
+  asked the server for commands it had no rules for (`37_75`–`37_82`), so their panels showed
+  "undefined". The server now plays them (`spaces.ts`): 圣光羽 (calling 光羽 with 光明之星/晶/魂, its
+  fight, 5 levels twice a day, 天赋, the collecting game), 暗影翼 (five trials of the cannon game for
+  the 暗影翼精灵蛋, the follower's training), 疾雷刃 (the 记忆空间 game's 过去碎片, the seal: 2 大经验果,
+  200 金币 or 雷刃, 1 碎片 a level), 冰封盾 (时之印记, the catching clock and 冰甲's fight, the level
+  clock, 天赋) and 空间创造者 (the four 精灵 of 50 or more put in and gone in 创世合体, the 攻击, 防御
+  and 全能 challenges a day apart, 创世剑/盾, 空间之石 weakening it, 胖噜噜 leaving 空间之石).
+  Twelve panel and film files were missing (7 of 2014 fetched, 5 later copies). RECONSTRUCTED: the
+  odds, the games' item counts, the challenges' strengths (see `spaces.ts`).
+- **Battles**: beside each side's card stood a star with hp, shield and power bars: the later
+  battle's "representer" (a fighter standing for the player, of later years); it is kept unseen.
+  Clicking a wild 精灵 that walked on still often failed: the click that ended the press cancelled
+  the chase (the walk stopped where the 精灵 had been); it is kept from the scene now.
+- **精灵背包**: every 精灵 showed less than full hp (the server's own battle numbers were sent as its
+  hp); a 精灵 at full health now shows the client's own maximum, and 全体恢复 tells the client so.
+- **战术**: every player has all eleven 阵型 of 2014 from level 1 (the ways of learning them do not all
+  work here); levels raised are kept. The battle-item slot (精灵球) has server support (`3_1_1`–`3_1_4`)
+  but no place in the later 战术 panel yet: the later battle-item panel holds battle looks only.
+- **精灵 eggs** in 礼包 now hatch like eggs bought (圣光羽, 暗影翼, 疾雷刃, 冰封盾 礼包 …).
 
 ## Findings of update 17
 

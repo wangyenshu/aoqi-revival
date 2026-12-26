@@ -7,6 +7,9 @@
 package mmo.controlbar
 {
    import flash.display.Bitmap;
+   import flash.display.GradientType;
+   import flash.events.MouseEvent;
+   import flash.geom.Matrix;
    import flash.display.Sprite;
    import flash.events.Event;
    import flash.events.KeyboardEvent;
@@ -121,6 +124,7 @@ package mmo.controlbar
                s.showMainPanel(true, true, null, 0);
             }, "战术");
          }, "战术");
+         this.addEquip();
          this.addButton("btnFriend", new Rectangle(691, 519, 61, 46), function():void
          {
             Calls.svc(IBuddyListService, function(s:IBuddyListService):void
@@ -170,6 +174,60 @@ package mmo.controlbar
       public function get qiqiContainer() : Sprite
       {
          return this.qiqi;
+      }
+
+      /**
+       * The 装备 badge on the 战术 button (RECONSTRUCTED from the later 精灵手册's page 精灵捕捉: "战斗前，
+       * 点击装备", a helmet over the 战 button): it opens the 战斗道具 panel, where a 精灵球 is armed
+       * (mmo.revival.BattleItems2014, in play.swf).
+       */
+      private function addEquip() : void
+      {
+         var b:Sprite = new Sprite();
+         var m:Matrix = new Matrix();
+         m.createGradientBox(30, 30, Math.PI / 2, -15, -15);
+         b.graphics.lineStyle(2, 0xFFFFFF);
+         b.graphics.beginGradientFill(GradientType.LINEAR, [0xBFE6FF, 0x2F6EB5], [1, 1], [0, 255], m);
+         b.graphics.drawCircle(0, 0, 15);
+         b.graphics.endFill();
+         // a helmet: its dome and visor
+         b.graphics.lineStyle(1.5, 0x22406E);
+         b.graphics.beginFill(0xE8EEF6);
+         b.graphics.moveTo(-9, 5);
+         b.graphics.curveTo(-9, -10, 0, -10);
+         b.graphics.curveTo(9, -10, 9, 5);
+         b.graphics.lineTo(-9, 5);
+         b.graphics.endFill();
+         b.graphics.beginFill(0x3A8FE0);
+         b.graphics.drawRect(-6, -3, 12, 4);
+         b.graphics.endFill();
+         var tag:TextField = new TextField();
+         tag.defaultTextFormat = new TextFormat("宋体", 11, 0xFFFFFF, true, null, null, null, null, TextFormatAlign.CENTER);
+         tag.width = 34;
+         tag.height = 16;
+         tag.text = "装备";
+         tag.selectable = false;
+         tag.mouseEnabled = false;
+         tag.filters = [new GlowFilter(0x8A3A00, 1, 3, 3, 8)];
+         tag.x = -17;
+         tag.y = 6;
+         b.addChild(tag);
+         b.x = 646 + Hud2014.PICTURE_TO_STAGE.x;
+         b.y = 506 + Hud2014.PICTURE_TO_STAGE.y;
+         b.buttonMode = true;
+         b.mouseChildren = false;
+         b.name = "btnBattleItem";
+         b.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+         {
+            try
+            {
+               Object(getDefinitionByName("mmo.revival.BattleItems2014")).show();
+            }
+            catch(err:Error)
+            {
+            }
+         });
+         addChild(b);
       }
 
       private function addButton(name:String, r:Rectangle, fn:Function, tip:String, shape:String = "rect") : void

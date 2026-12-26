@@ -18,7 +18,10 @@ work, 百田's pixels stay in game/). In the picture the player stood in VIP殿�
 drawn again (draw_vip_hall: the crystal spire whose top shows above the head, carried down to a
 white hall with a gold rim and a door; the inpainting alone left a pale blot that looked broken) and
 the name plate under it is cleared to its gold, for MapPlaces2014 to write VIP殿堂 on it
-(RECONSTRUCTED).
+(RECONSTRUCTED). With a player's screenshot of the world map of 2015 (rebuild/src/shared/art/
+worldmap-2015-shot.png, from the project's owner), whose bar has the same VIP殿堂 bubble uncovered: the crystal spire on its
+gold base between two winged statues), the bubble is taken from it instead, scaled to the 2013
+picture (by the spire's tip and the two statues) and blended into the glass dome.
 Needs opencv-python (opencv-contrib-python-headless for the shift-map inpainting).
 """
 from __future__ import annotations
@@ -31,6 +34,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MASK = os.path.join(os.path.dirname(HERE), "rebuild", "src", "shared", "art", "map2013-bar-mask.png")
+VIP_SHOT = os.path.join(os.path.dirname(MASK), "worldmap-2015-shot.png")
 BOX = (150, 418, 800, 558)                     # the bar in the 964×558 picture (x0, y0, x1, y1)
 BUBBLES = [(302, 462), (417, 453), (530, 453), (642, 457), (240, 497), (355, 497), (470, 503), (584, 505), (697, 500)]
 HEAD = ((319, 458), (19, 20))                  # the "you are here" head over VIP殿堂 (centre, radii)
@@ -114,11 +118,45 @@ def draw_vip_hall(img: np.ndarray, hole: np.ndarray) -> np.ndarray:
     return (img.astype(np.float32) * (1 - a) + small * a).astype(np.uint8)
 
 
+# VIP殿堂's bubble in the 2015 screenshot (640×374): the spire's tip, and the part above the plate
+VIP15_TIP = (384.0, 287.8)
+VIP15_BOX = (360, 282, 408, 311)
+VIP13_TIP = (317.5, 426.7)        # the spire's tip in the 2013 picture
+VIP15_SCALE = 1.63                # from the statues' distance and the tip's height above them
+VIP13_DOME = ((318, 446), 27)     # inside the glass dome's rim (centre, radius)
+PLATE_TOP = 461                   # the brown outline on top of VIP殿堂's plate
+
+
+def paste_vip_bubble(img: np.ndarray, pic: np.ndarray) -> np.ndarray:
+    """The 2015 screenshot's VIP殿堂 bubble, scaled and blended over the 2013 one (under the head)."""
+    x0, y0, _, _ = BOX
+    bx0, by0, bx1, by1 = VIP15_BOX
+    part = pic[by0:by1, bx0:bx1]
+    k = VIP15_SCALE
+    big = cv2.resize(part, (round((bx1 - bx0) * k), round((by1 - by0) * k)), interpolation=cv2.INTER_CUBIC)
+    # where the part's corner lands in the bar picture
+    ox = VIP13_TIP[0] + (bx0 - VIP15_TIP[0]) * k - x0
+    oy = VIP13_TIP[1] + (by0 - VIP15_TIP[1]) * k - y0
+    m = np.float32([[1, 0, ox], [0, 1, oy]])
+    h, w = img.shape[:2]
+    moved = cv2.warpAffine(big, m, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    inside = np.zeros((h, w), np.uint8)
+    cv2.warpAffine(np.full(big.shape[:2], 255, np.uint8), m, (w, h), dst=inside)
+    mask = np.zeros((h, w), np.float32)
+    (cx, cy), r = VIP13_DOME
+    cv2.circle(mask, (cx - x0, cy - y0), r, 1.0, -1, cv2.LINE_AA)
+    mask[PLATE_TOP - y0:, :] = 0                        # the plate stays the 2013 one
+    mask = cv2.GaussianBlur(mask, (0, 0), 2.0) * (inside.astype(np.float32) / 255)
+    out = img.astype(np.float32) * (1 - mask[..., None]) + moved.astype(np.float32) * mask[..., None]
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shot", required=True)
     ap.add_argument("--out", help="folder for map2013-bar.png")
     ap.add_argument("--make-mask", action="store_true")
+    ap.add_argument("--vip", default=VIP_SHOT, help="the 2015 screenshot of the world map, for VIP殿堂's bubble")
     a = ap.parse_args()
     shot = cv2.imread(a.shot, cv2.IMREAD_COLOR)
     if shot is None or shot.shape[:2] != (558, 964):
@@ -136,7 +174,15 @@ def main() -> None:
     px0, py0, px1, py1 = VIP_PLATE
     hole[py0 - y0:py1 - y0, px0 - x0:px1 - x0] = 0     # the plate is done below
     img = inpaint(img, hole)
-    img = draw_vip_hall(img, hole)
+    pic = cv2.imread(a.vip, cv2.IMREAD_COLOR) if a.vip else None
+    if pic is not None and pic.shape[:2] == (374, 640):
+        img = paste_vip_bubble(img, pic)
+        # the plate's top edge under the head: its outline and gold, column by column from the plate's
+        # left part (straight there)
+        for y in range(PLATE_TOP - 1, py0 + 2):
+            img[y - y0, px0 + 8 - x0:px1 - 2 - x0] = shot[y, px0 + 10]
+    else:
+        img = draw_vip_hall(img, hole)
     # VIP殿堂's plate: its gold, row by row, from the end of the plate before the text
     for y in range(py0 + 2, py1 - 2):
         row = shot[y, px0 + 2:px0 + 6].astype(np.float32).mean(axis=0)

@@ -1,7 +1,13 @@
 // REVIVAL: a click on a wild 精灵 that is walking. The wild 精灵 wander all the time, and a click
 // (the press and the release on the same thing) often ends on the scene behind it, so the player only
 // walked to the spot; most fights could not be started. The wild 精灵's own handler (ScenePetBase
-// .addClick: the player walks to it and the fight begins when they meet) is called on the press.
+// .addClick: the player walks to it and the fight begins when they meet) is called on the press. The
+// click that ends that press is then kept from the scene: the chase (CatchPetStrategy) gives up on any
+// click on the stage (its own capture listener), and the scene walks to the clicked spot instead, so
+// the player stopped where the 精灵 had been while it walked on. And the chase itself ends when the
+// player reaches the spot it walked to (CatchPetStrategy follows the 精灵 only when it stops), so a
+// 精灵 that wandered on was never met: for a few seconds after the press the 精灵 is held where it
+// stands and the player walks on to it until they meet (the fight then begins as before).
 // Also, the later scene files' bits of later years that stand on 2014 things are taken off
 // (星辉圣殿's 13年费回顾 plate on its 黄金圣龙), and the house interface's right column (精灵手册,
 // 精灵, 仓库, 访客: the later art is laid out for a wider stage, its edge on the stage's) is moved in,
@@ -12,7 +18,11 @@ package mmo.revival
    import flash.display.DisplayObjectContainer;
    import flash.display.Sprite;
    import flash.events.MouseEvent;
+   import flash.events.TimerEvent;
    import flash.utils.Dictionary;
+   import flash.utils.Timer;
+   import flash.utils.getTimer;
+   import mmo.play.player.PlayerManager;
    import flash.utils.getQualifiedClassName;
    import flash.utils.setTimeout;
    import mmo.common.eventdispatcher.CommonEventDispatcher;
@@ -44,6 +54,7 @@ package mmo.revival
          try
          {
             LayerManager.getBaseApp().stage.addEventListener(MouseEvent.MOUSE_DOWN, onDown, true, 100);
+            LayerManager.getBaseApp().stage.addEventListener(MouseEvent.CLICK, onClick, true, int.MAX_VALUE);
          }
          catch(e:Error)
          {
@@ -51,8 +62,80 @@ package mmo.revival
          SceneManager.getInstance().addEventListener(SceneManagerEvent.SCENE_INITED, onScene);
       }
 
+      // the press was on a wild 精灵: the click that ends it is not the scene's
+      private static var pressOnPet:Boolean = false;
+
+      private static function onClick(e:MouseEvent) : void
+      {
+         if(pressOnPet)
+         {
+            pressOnPet = false;
+            e.stopImmediatePropagation();
+         }
+      }
+
+      // the 精灵 being chased, until when, and the player's place at the last look
+      private static var chasePet:Object;
+      private static var chaseEnd:int;
+      private static var chaseTimer:Timer;
+      private static var lastX:Number = NaN;
+      private static var lastY:Number = NaN;
+
+      private static function startChase(pet:Object) : void
+      {
+         chasePet = pet;
+         chaseEnd = getTimer() + 8000;
+         lastX = lastY = NaN;
+         if(chaseTimer == null)
+         {
+            chaseTimer = new Timer(250);
+            chaseTimer.addEventListener(TimerEvent.TIMER, onChase);
+         }
+         chaseTimer.start();
+      }
+
+      private static function stopChase() : void
+      {
+         chasePet = null;
+         if(chaseTimer != null)
+         {
+            chaseTimer.stop();
+         }
+      }
+
+      private static function onChase(e:TimerEvent) : void
+      {
+         try
+         {
+            if(chasePet == null || chasePet.stage == null || getTimer() > chaseEnd)
+            {
+               stopChase();
+               return;
+            }
+            chasePet.stop();
+            var me:Object = PlayerManager.getInstance().myPlayer;
+            if(me == null)
+            {
+               return;
+            }
+            var near:Boolean = Math.abs(me.x - chasePet.x) < 18 && Math.abs(me.y - chasePet.y) < 14;
+            if(!near && me.x == lastX && me.y == lastY)
+            {
+               me.walkTo(int(chasePet.x), int(chasePet.y));
+            }
+            lastX = me.x;
+            lastY = me.y;
+         }
+         catch(err:Error)
+         {
+            stopChase();
+         }
+      }
+
       private static function onDown(e:MouseEvent) : void
       {
+         pressOnPet = false;
+         stopChase();
          var o:DisplayObject = e.target as DisplayObject;
          for(var i:int = 0; o != null && i < 8; i++)
          {
@@ -61,6 +144,8 @@ package mmo.revival
                try
                {
                   Object(o).addClick(e);
+                  pressOnPet = true;
+                  startChase(o);
                }
                catch(err:Error)
                {

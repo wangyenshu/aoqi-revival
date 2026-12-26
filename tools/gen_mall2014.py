@@ -53,7 +53,9 @@ def main() -> None:
         if ids and all((1, c) in mall for c in ids):
             suits.append(int(sid))
     packs = {int(p): content for p, _, content in PACK.findall(read("PackData.as")) if (109, int(p)) in goods}
-    eggs = {int(e): int(race) for e, _, _, race in EGG.findall(read("PetEggData.as")) if (9, int(e)) in goods}
+    # every 精灵 egg and its 精灵 (PetEggData): the server hatches an egg it gives at once, whether
+    # bought, in a 礼包 or an activity's reward (the 2014 精灵医院's hatching is not rebuilt)
+    eggs = {int(e): int(race) for e, _, _, race in EGG.findall(read("PetEggData.as"))}
     items = sorted(i for t, i in mall if t == 4)
     mall_packs = sorted(p for p in packs if (109, p) in mall)
     mall_eggs = sorted(e for e in eggs if (9, e) in mall)

@@ -14,7 +14,10 @@
 // A player has the things of furniture type (material type 2) the materials hold; a house is one of
 // them (1 奥奇小屋, 3 奥奇VIP小屋). RECONSTRUCTED: what a new player's 小屋 held in 2014 (the 2014
 // server's figure is not known): the 奥奇小屋 with its fixed things (精灵锻炼仪 4, 精灵仓库 5,
-// 精灵图鉴 6, 邮箱 7) and its glass wallpaper (8) and floor (9) put up.
+// 精灵图鉴 6, 邮箱 7) and its glass wallpaper (8) and floor (9) put up, and the 精灵仓库 and the
+// 精灵图鉴 standing in the room (as a 2014 picture of a 小屋 shows them: the 仓库's capsule in the middle,
+// the 图鉴's book on its glowing stand to the right; a click on the 仓库 opens the warehouse). A house
+// made before update 19 gets the two put in once (h.placed2014).
 
 import type { Session } from "../../core/emulator.ts";
 import { FURNITURE, ownedOf } from "./materials.ts";
@@ -33,12 +36,19 @@ interface Placed {
 interface HouseRec {
   h: number;
   rooms: Record<string, Record<string, Placed>>;
+  /** The 精灵仓库 and 精灵图鉴 were put in the room (a house made before they were). */
+  placed2014?: boolean;
 }
 
 const STARTING_FURNITURE = [1, 4, 5, 6, 7, 8, 9];
 const STARTING_PLACED: Placed[] = [
   { f: 8, fi: 1, x: 0, y: 0, a: 0, ed: "" },
   { f: 9, fi: 1, x: 0, y: 0, a: 0, ed: "" },
+];
+/** The things standing in a new 小屋 (RECONSTRUCTED places, after the 2014 picture). */
+const STARTING_STANDING: Placed[] = [
+  { f: 5, fi: 1, x: 600, y: 262, a: 0, ed: "" },
+  { f: 6, fi: 1, x: 790, y: 262, a: 0, ed: "" },
 ];
 
 export function houseOf(p: PlayerState): HouseRec {
@@ -50,6 +60,12 @@ export function houseOf(p: PlayerState): HouseRec {
     owned[FURNITURE] ??= {};
     for (const f of STARTING_FURNITURE) owned[FURNITURE][f] = Math.max(owned[FURNITURE][f] ?? 0, 1);
     p.record.house = h;
+  }
+  if (!h.placed2014) {
+    h.placed2014 = true;
+    const room = (h.rooms["1"] ??= {});
+    const placedAnywhere = (f: number) => Object.values(h.rooms).some((r) => Object.values(r).some((x) => x.f === f));
+    for (const x of STARTING_STANDING) if (!placedAnywhere(x.f)) room[`${x.f}_${x.fi}`] = { ...x };
   }
   return h;
 }

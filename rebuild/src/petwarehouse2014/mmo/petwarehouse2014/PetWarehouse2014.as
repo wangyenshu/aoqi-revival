@@ -38,15 +38,20 @@ package mmo.petwarehouse2014
       public function show() : void
       {
          var self:PetWarehouse2014 = this;
-         this.viewAllPetInWarehouse(function(list:Array):void
+         this.loadLists(function(ns:Array, es:Array, rb:Array):void
          {
             if(self.panel == null)
             {
                self.panel = new WarehousePanel(self);
             }
-            self.panel.setList(list);
-            if(self.panel.parent == null)
+            self.panel.setLists(ns, es, rb);
+            if(self.panel.stage == null)
             {
+               // (a panel taken off with the dialog that held it still has that parent)
+               if(self.panel.parent != null)
+               {
+                  self.panel.parent.removeChild(self.panel);
+               }
                ModalDialogManager.getInstance().addModalDialog(self.panel, AlignType.NONE, PanelEffect.NONE, true, int((960 - WarehousePanel.W) / 2), int((560 - WarehousePanel.H) / 2));
             }
          });
@@ -58,6 +63,28 @@ package mmo.petwarehouse2014
          {
             this.panel.hide();
          }
+      }
+
+      /** The warehouse's three lists (PetWarehouseInfo): its 精灵, the 精英 ones, those to let go, to fn(ns, es, rb). */
+      public function loadLists(fn:Function) : void
+      {
+         var got:Function = function(e:SocketClientEvent):void
+         {
+            SocketClient.instance.removeEventListener(CMD_LIST, got);
+            var out:Array = [];
+            for each(var k:String in ["ns", "es", "rb"])
+            {
+               var l:Array = [];
+               for each(var o:Object in (e.params[k] as Array) || [])
+               {
+                  l.push(PetWarehouseInfo.parseInfo(o));
+               }
+               out.push(l);
+            }
+            fn(out[0], out[1], out[2]);
+         };
+         SocketClient.instance.addEventListener(CMD_LIST, got);
+         SocketClient.instance.sendXtMessage("PJXExtension", CMD_LIST, {});
       }
 
       /** The warehouse's 精灵 (PetWarehouseInfo), to fn(list). */

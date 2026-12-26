@@ -71,6 +71,7 @@ async function buy(w: World, s: Session, p: PlayerState, params: unknown): Promi
     if (t === PACK) {
       for (const [ct, cid, cn] of parse(PACKS[String(i)] ?? "")) {
         if (ct === TYPE_PET) pets.push([cid, cn]);
+        else if (ct === EGG && EGGS[String(cid)]) for (let k = 0; k < cn * n; k++) pets.push([EGGS[String(cid)], 1]);
         else gets.push([ct, cid, cn * n]);
       }
     } else if (t === EGG && EGGS[String(i)]) {
@@ -92,3 +93,8 @@ async function buy(w: World, s: Session, p: PlayerState, params: unknown): Promi
 // The clothes and items bought keep their usual types (CLOTHES 1, ITEM 4); referenced for the reader.
 void CLOTHES;
 void ITEM;
+
+/** The 精灵 an egg hatches into (PetEggData), if the egg is known. */
+export function eggPet(egg: number): number | undefined {
+  return EGGS[String(egg)];
+}

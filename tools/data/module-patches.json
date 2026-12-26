@@ -651,5 +651,16 @@
         "         return null;"
       ]
     ]
+  },
+  {
+    "module": "battle",
+    "class": "mmo.battle.avatar.BattleRepresenterAvatar",
+    "why": "the battle's representer (a later fighter standing for the player at the edge of each side's grid) showed its bars, a star with hp, shield and power bars, beside the player's card in every battle; 2014 battles had no representer",
+    "replace": [
+      [
+        "      override protected function initBloodBar() : void\n      {\n         super.initBloodBar();\n      }",
+        "      override protected function initBloodBar() : void\n      {\n         super.initBloodBar();\n         // REVIVAL: the representer is a fighter of later battles that stands for the player (the\n         // player's own buffs); 2014 battles had none, and its bars (a star, hp, shield and power)\n         // showed beside the player's card as one more 精灵: kept, unseen.\n         this.visible = false;\n      }\n      \n      override public function set visible(param1:Boolean) : void\n      {\n         super.visible = false;\n      }"
+      ]
+    ]
   }
 ]

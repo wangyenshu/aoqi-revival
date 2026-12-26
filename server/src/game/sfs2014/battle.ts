@@ -56,6 +56,10 @@ export interface PetSpec {
   uid?: number;
   /** its cell of the 3×3 grid (0–8 row by row), else its place in the list */
   cell?: number;
+  /** Multipliers of its attack, defence and hp (an activity's buffs and weakenings; 1 when left out). */
+  atkPct?: number;
+  dfnPct?: number;
+  hpPct?: number;
 }
 
 export interface SideSpec {
@@ -100,11 +104,11 @@ function makeFighter(spec: PetSpec, team: number, player: string, cell: number, 
   const lvl = Math.max(1, Math.min(def.maxLvl || 100, Math.floor(spec.lvl || 1)));
   const [fh, fa, fd, fs] = JOB[String(def.job).split(/[-,]/)[0]] ?? [1, 1, 1, 1];
   const rare = 1 + Math.max(0, (def.rare || 1) - 1) * 0.08;
-  const maxHp = Math.round((120 + lvl * 28) * fh * rare);
+  const maxHp = Math.round((120 + lvl * 28) * fh * rare * (spec.hpPct ?? 1));
   return {
     def, fid, team, player, cell, lvl, maxHp, hp: maxHp,
-    atk: Math.round((22 + lvl * 5.2) * fa * rare),
-    dfn: Math.round((12 + lvl * 2.6) * fd * rare),
+    atk: Math.round((22 + lvl * 5.2) * fa * rare * (spec.atkPct ?? 1)),
+    dfn: Math.round((12 + lvl * 2.6) * fd * rare * (spec.dfnPct ?? 1)),
     spd: Math.round((30 + lvl * 1.5) * fs * rare + rnd() * 10),
     vig: 0,
   };
@@ -148,7 +152,14 @@ function fighterInfo(f: Fighter): Record<string, unknown> {
  * Fights side a (team 0) against side b (team 1); answers the battle result the client plays and
  * the winner (0 or 1). battleType: mmo.interfaces.battle.consts.BattleType (100 a wild 精灵).
  */
-export function fight(a: SideSpec, b: SideSpec, battleType: number, scene: string, seed = Date.now()): { br: Record<string, unknown>; win: number } {
+export interface FightRules {
+  /** The rounds fought at most (30 when left out). */
+  maxRounds?: number;
+  /** Who wins when the rounds run out with both sides standing (else the larger share of hp left). */
+  timeoutWinner?: 0 | 1;
+}
+
+export function fight(a: SideSpec, b: SideSpec, battleType: number, scene: string, seed = Date.now(), rules: FightRules = {}): { br: Record<string, unknown>; win: number } {
   const rnd = rng(seed);
   const sides = [a, b];
   const teams: Fighter[][] = [[], []];
@@ -167,7 +178,8 @@ export function fight(a: SideSpec, b: SideSpec, battleType: number, scene: strin
   const rounds: Record<string, unknown>[] = [];
   const alive = (t: number) => teams[t].filter((f) => f.hp > 0);
   let csn = 0;
-  for (let round = 1; round <= MAX_ROUNDS && alive(0).length && alive(1).length; round++) {
+  const maxRounds = rules.maxRounds ?? MAX_ROUNDS;
+  for (let round = 1; round <= maxRounds && alive(0).length && alive(1).length; round++) {
     const order = all.filter((f) => f.hp > 0).sort((x, y) => y.spd - x.spd || x.fid - y.fid);
     for (const src of order) {
       if (src.hp <= 0) continue;
@@ -220,6 +232,7 @@ export function fight(a: SideSpec, b: SideSpec, battleType: number, scene: strin
   let win: number;
   if (!alive(1).length) win = 0;
   else if (!alive(0).length) win = 1;
+  else if (rules.timeoutWinner !== undefined) win = rules.timeoutWinner;
   else {
     const share = (t: number) => teams[t].reduce((s, f) => s + f.hp, 0) / teams[t].reduce((s, f) => s + f.maxHp, 0);
     win = share(0) >= share(1) ? 0 : 1;
@@ -269,6 +282,8 @@ export interface OwnedPet {
   exp?: number;
   /** In the warehouse (仓库) rather than the bag. */
   wh?: boolean;
+  /** Its 天赋 level (PetBriefInfo.gift: 0–4, the client's "gt"); 0 when left out. */
+  gt?: number;
 }
 
 /** The bag: the first six 精灵 not in the warehouse; the rest are the warehouse. */
@@ -367,12 +382,27 @@ function putOnFormation(p: PlayerState, uid: number): void {
   }
   cur.ps = grid.join("#");
 }
+/**
+ * The formations of 2014 (FormationImageConfig: 1–11, 智慧阵 and 奇迹阵 the last two). Every player
+ * has them all, from level 1 (RECONSTRUCTED: the 2014 ways of learning them, the 阵型学习 lessons and
+ * quests, do not all work in this revival, so none is held back); levels raised are kept.
+ */
+export const ALL_FORMATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+
 export function formationsOf(p: PlayerState): Formations {
-  const f = p.record.formations as Formations | undefined;
-  if (f && Array.isArray(f.list) && f.list.length) return f;
-  const made = { cfid: 1, list: [{ id: 1, lv: 1, ps: placeOn(1, bagOf(p).map((x) => x.uid)) }] };
-  p.record.formations = made;
-  return made;
+  let f = p.record.formations as Formations | undefined;
+  if (!f || !Array.isArray(f.list) || !f.list.length) {
+    f = { cfid: 1, list: [{ id: 1, lv: 1, ps: placeOn(1, bagOf(p).map((x) => x.uid)) }] };
+    p.record.formations = f;
+  }
+  const missing = ALL_FORMATIONS.filter((id) => !f.list.some((x) => x.id === id));
+  if (missing.length) {
+    const cur = f.list.find((x) => x.id === f.cfid) ?? f.list[0];
+    const uids = normalPs(cur.ps).split("#").map(Number).filter((x) => x > 0);
+    for (const id of missing) f.list.push({ id, lv: 1, ps: placeOn(id, uids) });
+    f.list.sort((x, y) => x.id - y.id);
+  }
+  return f;
 }
 
 /** The player's 精灵; a new player starts with the starting 精灵 in the bag. */
@@ -402,6 +432,15 @@ export function sideOfPlayer(p: PlayerState): SideSpec {
   return { name: p.name, nick: p.name, npc: false, pets };
 }
 
+/** The battle power (战斗力) of the player's fighting 精灵: the sum of their zdl as the bag shows it. */
+export function battlePowerOf(p: PlayerState): number {
+  const byUid = new Map(bagOf(p).map((x) => [x.uid, x]));
+  return sideOfPlayer(p).pets.reduce((n, x) => {
+    const own = x.uid ? byUid.get(x.uid) : undefined;
+    return n + (own ? petWire(own).zdl : 0);
+  }, 0);
+}
+
 /** A side given by the page (the sandbox): a list of {id, lvl}, or nothing for the player's own team. */
 function sideOf(spec: unknown, p: PlayerState, fallbackName: string): SideSpec {
   if (!Array.isArray(spec) || !spec.length) return sideOfPlayer(p);
@@ -429,11 +468,116 @@ const NEWBIE_FIGHTS: Record<number, { foes: PetSpec[]; catches?: boolean }> = {
 };
 const BALL = 1;
 
+/**
+ * The items a beaten wild 精灵 leaves (the answer's mi/mn, which the client adds to the battle
+ * result: BattleService.onFightWildPetReturn): [item, fewest, most]. 胖噜噜 (776) leaves 空间之石
+ * (400) for the 空间创造者 challenge (its panels: "打败胖噜噜可获得空间之石"). RECONSTRUCTED: the numbers.
+ */
+const WILD_DROPS: Record<number, [number, number, number]> = { 776: [400, 1, 2] };
+
+/** The 精灵 that live wild in a scene (its wpconfig's fights), each once. */
+export function wildRacesOf(scene: string): number[] {
+  const out: number[] = [];
+  for (const r of Object.values(WILD)) {
+    if (r.scene !== scene) continue;
+    for (const [id] of Object.values(r.fights)) if (PETS.has(id) && !out.includes(id)) out.push(id);
+  }
+  return out;
+}
+
+/** A wild fight an activity's script asks for by its own number (not in the scene's wpconfig). */
+type SpecialWild = (s: Session, p: PlayerState) => Promise<void> | void;
+const SPECIAL_WILD = new Map<string, SpecialWild>();
+/** Lets an activity answer the wild fight `cmid` of scene `sid` (BattleService.fightWithWildPet). */
+export function onWildFight(sid: number, cmid: number, h: SpecialWild): void {
+  SPECIAL_WILD.set(`${sid}:${cmid}`, h);
+}
+
+// ───────────────────────── battle items: the 精灵球 armed in 战术 ─────────────────────────
+// The 战术 panel's 道具 (mmo.formation.mainpanel.itempanel: ItemPanel, ItemNumPanel, ItemClient)
+// arms a number of one battle item, a 精灵球 (MaterialExtension 3_1_2 {id, n}; 3_1_3 takes it off;
+// 3_1_1 asks what is armed; 3_1_4 tells a change), and the formation's own message carries it
+// (2_2_10 cbi). The list's entries are {type, id, num}: the client's ActUtil.getBattleItemOfMaterialInCbi
+// keeps those of a type below 4 (the others are a battle's look: BattleLoadingStyleService); here
+// type 0. The activities that catch their 精灵 (圣光羽, 疾雷刃, 冰封盾) ask for an armed ball
+// ("点击战术，装备精灵球才能捕捉"), and one is used up by each of their catches (useBall). Arming
+// keeps the balls in the bag (RECONSTRUCTED): the number armed is at most the number owned.
+
+interface ArmedItem {
+  id: number;
+  n: number;
+}
+
+/** What is armed, as the client lists it (cbi). */
+export function battleItemsOf(p: PlayerState): { type: number; id: number; num: number }[] {
+  const b = p.record.battleItem as ArmedItem | undefined;
+  if (!b || !(b.n > 0)) return [];
+  const num = Math.min(b.n, amountOf(p, ITEM, b.id));
+  return num > 0 ? [{ type: 0, id: b.id, num }] : [];
+}
+
+/** Uses one armed ball (a catch): false when none is armed. */
+export function useBall(s: Session, p: PlayerState): boolean {
+  const cbi = battleItemsOf(p);
+  if (!cbi.length) return false;
+  const b = p.record.battleItem as ArmedItem;
+  b.n = cbi[0].num - 1;
+  change(s, p, [[ITEM, b.id, -1]]);
+  if (b.n <= 0) delete p.record.battleItem;
+  s.sendBytes(S.ext({ _cmd: "3_1_4", cbi: battleItemsOf(p) }), "3_1_4 battle item");
+  return true;
+}
+
+/**
+ * Raises the player's 精灵 `uid` by `levels` levels (no higher than `cap`), as experience (so it
+ * evolves on the way like any 精灵), tells the client the 精灵's new numbers (2_1_0) and answers
+ * the gain as a battle result's 1er entry (GainExpInfo.parseServerResponce), or undefined when the
+ * player has no such 精灵 or it is at the cap already.
+ */
+export function raiseLevels(s: Session, p: PlayerState, uid: number, levels: number, cap = 100): Record<string, unknown> | undefined {
+  const pet = bagOf(p).find((x) => x.uid === uid);
+  if (!pet || !PETS.has(pet.id)) return undefined;
+  const to = Math.min(cap, pet.lvl + Math.max(0, Math.floor(levels)));
+  if (to <= pet.lvl) return undefined;
+  let need = -(pet.exp ?? 0);
+  for (let l = pet.lvl; l < to; l++) need += expToNext(l);
+  const result = gainExp(p, [uid], Math.max(1, need))[0];
+  s.sendBytes(S.ext({ _cmd: "2_1_0", pl: [petWire(pet)] }), "2_1_0 level");
+  return result;
+}
+
+/** A beaten activity 精灵 caught for sure (the battle result's 1cr; the player keeps it: 2_1_13). */
+export function sureCatch(p: PlayerState, br: Record<string, unknown>, wild: PetSpec): void {
+  const c = tryCatch(p, String(br.bi), wild, () => 0);
+  if (c) br["1cr"] = c;
+}
+
 export function installBattles(w: World): void {
+  w.on("MaterialExtension.3_1_1", (s, p) => {
+    s.sendBytes(S.ext({ _cmd: "3_1_1", cbi: battleItemsOf(p) }), "3_1_1");
+  });
+  w.on("MaterialExtension.3_1_2", async (s, p, params) => {
+    const q = (params ?? {}) as { id?: unknown; n?: unknown };
+    const id = Number(q.id) || 0;
+    const n = Math.min(Math.floor(Number(q.n) || 0), amountOf(p, ITEM, id));
+    // (the codes are the client's ResultConst: 23 数量不足)
+    if (!id || n <= 0) return void s.sendBytes(S.ext({ _cmd: "3_1_2", r: 23 }), "3_1_2");
+    p.record.battleItem = { id, n } satisfies ArmedItem;
+    await w.save(p);
+    s.sendBytes(S.ext({ _cmd: "3_1_2", r: 1, cbi: battleItemsOf(p) }), "3_1_2");
+  });
+  w.on("MaterialExtension.3_1_3", async (s, p) => {
+    delete p.record.battleItem;
+    await w.save(p);
+    s.sendBytes(S.ext({ _cmd: "3_1_3", r: 1, cbi: [] }), "3_1_3");
+  });
   // A wild 精灵 of the scene (BattleService.fightWithWildPet: sid the scene's number in the 2014
-  // configuration, cmid the wild 精灵's fight number, wpconfig): mi/mn an item won (none).
+  // configuration, cmid the wild 精灵's fight number, wpconfig): mi/mn an item won (none). A fight an
+  // activity answers itself (onWildFight) goes there.
   w.on("PJXExtension.2_3_0", async (s, p, params) => {
     const q = (params ?? {}) as { sid?: number; cmid?: number };
+    const special = SPECIAL_WILD.get(`${Number(q.sid)}:${Number(q.cmid)}`);
+    if (special) return void (await special(s, p));
     const wf = WILD[String(q.sid)]?.fights[String(q.cmid)];
     if (!wf || !PETS.has(wf[0])) {
       s.note(`battle: no wild 精灵 ${q.cmid} in scene ${q.sid}`);
@@ -447,14 +591,25 @@ export function installBattles(w: World): void {
     s.note(`battle: ${p.name} against the wild ${def.name} (lv ${wf[1]}): ${win === 0 ? "won" : "lost"}`);
     const fought = me.pets.map((x) => x.uid ?? 0).filter(Boolean);
     let changed = false;
+    let mi = 0;
+    let mn = 0;
     if (win === 0) {
       br["1er"] = gainExp(p, fought, expFor([wild]));
-      const caught = tryCatch(p, String(br.bi), wild);
-      if (caught) br["1cr"] = caught;
+      // a 精灵球 armed in 战术 is thrown at the beaten 精灵 (one used each time; none armed, no catch)
+      const ball = battleItemsOf(p)[0];
+      if (ball && useBall(s, p)) {
+        const caught = tryCatch(p, String(br.bi), wild, Math.random, BALL_POWER[ball.id] ?? 1);
+        if (caught) br["1cr"] = caught;
+      }
       questEvent(w, s, p, "beat", wild.id);
+      const drop = WILD_DROPS[wild.id];
+      if (drop) {
+        [mi, mn] = [drop[0], drop[1] + Math.floor(Math.random() * (drop[2] - drop[1] + 1))];
+        change(s, p, [[ITEM, mi, mn]]);
+      }
       changed = true;
     }
-    s.sendBytes(S.ext({ _cmd: "2_3_0", mi: 0, br }), "2_3_0 battle");
+    s.sendBytes(S.ext({ _cmd: "2_3_0", mi, mn, br }), "2_3_0 battle");
     if (changed) {
       s.sendBytes(S.ext({ _cmd: "2_1_0", pl: bagOf(p).filter((x) => fought.includes(x.uid) && PETS.has(x.id)).map(petWire) }), "2_1_0 experience");
       await w.save(p);
@@ -608,6 +763,7 @@ export function installBattles(w: World): void {
       for (const c of pending.pets.filter((x) => picked.includes(x.id))) {
         const uid = bag.reduce((m, x) => Math.max(m, x.uid), 0) + 1;
         placeNew(p, { uid, id: c.r, lvl: c.lv, exp: 0 });
+        noteBook(p, c.r);
         s.note(`catch: ${p.name} keeps ${PETS.get(c.r)?.name ?? c.r} (lv ${c.lv})`);
       }
       delete p.record.caught;
@@ -649,11 +805,19 @@ function propsOf(id: number, lvl: number): { s: string; zdl: number; hp: number 
   return { s: [f.maxHp, f.atk, f.dfn, f.atk, f.dfn, f.atk, f.dfn, f.spd, 0, 0, 0, 0].join("#"), zdl, hp: f.maxHp };
 }
 
+/**
+ * A 精灵's hp as the server sends it: the server keeps every 精灵 at full health (a battle starts
+ * them so), and its own battle numbers are not the client's (PetBriefInfo.maxHp, from the pet
+ * dictionary), so it sends an hp above any 精灵's, which the client shows as its own full hp
+ * (PetBriefInfo.curHp, patched: tools/data/core-patches.json).
+ */
+export const FULL_HP = 99999999;
+
 /** One 精灵 of the bag as the client lists it (PetBriefInfo.parse). */
 export function petWire(x: OwnedPet) {
   const def = PETS.get(x.id)!;
   const pr = propsOf(x.id, x.lvl);
-  return { id: x.uid, n: def.name, r: def.id, fr: def.face, g: 1, lv: x.lvl, ce: x.exp ?? 0, cte: 0, ne: expToNext(x.lvl), chp: pr.hp, us: def.uskill, cc: 0, pr: 1, p: 0, zdl: pr.zdl };
+  return { id: x.uid, n: def.name, r: def.id, fr: def.face, g: 1, gt: x.gt ?? 0, lv: x.lvl, ce: x.exp ?? 0, cte: 0, ne: expToNext(x.lvl), chp: FULL_HP, us: def.uskill, cc: 0, pr: 1, p: 0, zdl: pr.zdl };
 }
 
 /** The bag message (2_1_10, and 2_1_2 when it changes): the first six in the bag, the rest in the warehouse. */
@@ -666,7 +830,7 @@ export function bagMessage(p: PlayerState) {
 /** The player's formations (the 2_2_10 answer; also pushed when the server changes them). */
 export function sendFormations(s: Session, p: PlayerState): void {
   const f = formationsOf(p);
-  s.sendBytes(S.ext({ _cmd: "2_2_10", fis: { cfid: f.cfid, fl: f.list.map(formationRow) }, cbi: [], utp: "", tag: 1, bl: [] }), "2_2_10");
+  s.sendBytes(S.ext({ _cmd: "2_2_10", fis: { cfid: f.cfid, fl: f.list.map(formationRow) }, cbi: battleItemsOf(p), utp: "", tag: 1, bl: [] }), "2_2_10");
 }
 
 /**
@@ -743,11 +907,17 @@ export function expFor(beaten: PetSpec[]): number {
   return beaten.reduce((n, b) => n + 10 + 12 * b.lvl, 0);
 }
 
+/**
+ * How much more surely each 精灵球 catches (ItemData: 1 初级精灵球, 2 高级精灵球, 3 100%精灵球 "可以100%捕捉精灵",
+ * 4 VIP精灵球). RECONSTRUCTED but for the 100% one.
+ */
+export const BALL_POWER: Record<number, number> = { 1: 1, 2: 2, 3: 1000, 4: 3 };
+
 /** The catch of a beaten wild 精灵 (the battle result's 1cr), kept until the player picks. */
-export function tryCatch(p: PlayerState, bid: string, wild: PetSpec, rnd = Math.random): Record<string, unknown> | undefined {
+export function tryCatch(p: PlayerState, bid: string, wild: PetSpec, rnd = Math.random, power = 1): Record<string, unknown> | undefined {
   const def = PETS.get(wild.id);
   if (!def) return undefined;
-  if (rnd() >= 0.5 / Math.max(1, def.rare || 1)) return undefined;
+  if (rnd() >= Math.min(1, (0.5 * power) / Math.max(1, def.rare || 1))) return undefined;
   const c = { id: 1, r: def.id, lv: wild.lvl };
   p.record.caught = { bid, pets: [c] };
   return { bid: Number(bid), cl: [{ id: c.id, r: c.r, n: def.name, lv: c.lv, gt: 0, g: 1 + Math.floor(rnd() * 2), sgp: 0, sgs: "" }] };

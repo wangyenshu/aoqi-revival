@@ -1,390 +1,400 @@
 [
- {
-  "class": "mmo.play.scene.SceneManager",
-  "why": "the 2014 ConfigReader has no getSceneOffline, getSceneResClass, setHistoryScene, loginDefault; the steps of a scene load are told to the page (mmo.revival.Trace); a load that stopped half way can be ended (the page's travel bar); the live check whether an activity of later years (dreamislanddestroying) forbids a scene is skipped (it shut the 2014 islands)",
-  "replace": [
-   [
-    "ConfigReader.instance.loginDefault.sceneName",
-    "ConfigCompat.loginDefaultScene()"
-   ],
-   [
-    "ConfigReader.instance.getSceneOffline(",
-    "ConfigCompat.getSceneOffline("
-   ],
-   [
-    "ConfigReader.instance.getSceneResClass(",
-    "ConfigCompat.getSceneResClass("
-   ],
-   [
-    "ConfigReader.instance.setHistoryScene(",
-    "ConfigCompat.setHistoryScene("
-   ],
-   [
-    "executeCommand(LoadSceneCommand,params,null,loadFail);",
-    "Trace.log(\"load \" + sceneName + \" in room \" + roomName);\n            executeCommand(LoadSceneCommand,params,null,loadFail);"
-   ],
-   [
-    "         if(this._loadingCommand != null)\n         {\n            return;",
-    "         if(this._loadingCommand != null)\n         {\n            Trace.step(this._loadingCommand, \"busy with\");\n            return;"
-   ],
-   [
-    "      public function get isLoading() : Boolean\n      {\n         return this._loadingCommand != null ? true : false;\n      }",
-    "      public function get isLoading() : Boolean\n      {\n         return this._loadingCommand != null ? true : false;\n      }\n\n      /** REVIVAL: a scene load that stopped half way (a step that threw) keeps the manager busy, and no\n       *  scene opens after it; the page's travel bar ends it as failed before going elsewhere. */\n      public function revivalEndStuckLoad() : Boolean\n      {\n         if(this._loadingCommand == null)\n         {\n            return false;\n         }\n         Trace.step(this._loadingCommand, \"ended the stuck\");\n         var stuck:ISceneCommand = this._loadingCommand;\n         try\n         {\n            stuck.cancel();\n         }\n         catch(e:Error)\n         {\n         }\n         if(this._loadingCommand == stuck)\n         {\n            stuck.dispatchEvent(new SceneCommandEvent(SceneCommandEvent.FAILED,stuck));\n         }\n         this._loadingCommand = null;\n         return true;\n      }"
-   ],
-   [
-    "if(param1.hasActivityConfig(\"dreamislanddestroying\"))",
-    "if(false && param1.hasActivityConfig(\"dreamislanddestroying\"))"
-   ],
-   [
-    "         var isEt:Boolean = param4;\n",
-    "         var isEt:Boolean = param4;\n         Trace.log(\"asked for \" + sceneName);\n"
-   ],
-   [
-    "               NewDialogWithCallback.showFailMessage(\"没有该场景哦!\" + suffix,",
-    "               Trace.log(\"not in the configuration: \" + sceneName);\n               NewDialogWithCallback.showFailMessage(\"没有该场景哦!\" + suffix,"
-   ],
-   [
-    "SceneManager.getInstance().dispatchEvent(new SceneManagerEvent(SceneManagerEvent.ALREADY_IN_SCENE));",
-    "Trace.log(\"already in \" + sceneName);\n               SceneManager.getInstance().dispatchEvent(new SceneManagerEvent(SceneManagerEvent.ALREADY_IN_SCENE));"
-   ]
-  ],
-  "import": [
-   "mmo.revival.ConfigCompat",
-   "mmo.revival.Trace"
-  ]
- },
- {
-  "class": "mmo.util.command.SceneMacroCommand",
-  "why": "the steps of a scene load are told to the page (mmo.revival.Trace)",
-  "replace": [
-   [
-    "               _loc6_.execute(param1);",
-    "               Trace.step(_loc6_);\n               _loc6_.execute(param1);"
-   ]
-  ],
-  "import": [
-   "mmo.revival.Trace"
-  ]
- },
- {
-  "class": "mmo.play.scene.command.loadscene.InitDataCommand",
-  "why": "the furniture service of the later houses is asked for only in a house or farm (its module is not on the CDN); a scene whose class throws when it is made (it asks for a later service whose module does not load) fails the load, which the page shows, instead of leaving it half way; in a house or farm the furniture service is fetched first (tryGetService) when it is not yet loaded (going to the farm straight from a scene left it unloaded and stopped the load)",
-  "replace": [
-   [
-    "var _loc4_:IHouseFurnitureService = ServiceContainer.getService(IHouseFurnitureService);",
-    "if((_loc2_.inFarm || _loc2_.inHouse) && param1[\"revivalFurniture\"] == null)\n         {\n            var self:InitDataCommand = this;\n            ServiceContainer.tryGetService(IHouseFurnitureService,function(s:*, ... rest):void\n            {\n               param1[\"revivalFurniture\"] = s;\n               self.execute(param1);\n            });\n            return;\n         }\n         var _loc4_:IHouseFurnitureService = _loc2_.inFarm || _loc2_.inHouse ? param1[\"revivalFurniture\"] as IHouseFurnitureService : null;"
-   ],
-   [
-    "var _loc6_:SceneBase = new _loc5_() as SceneBase;",
-    "var _loc6_:SceneBase = null;\n         try\n         {\n            _loc6_ = new _loc5_() as SceneBase;\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"the scene \" + _loc2_.sceneName + \" could not be made: \" + e.message);\n            fail(param1);\n            return;\n         }"
-   ]
-  ],
-  "import": [
-   "mmo.revival.Trace"
-  ]
- },
- {
-  "class": "mmo.play.scene.AbstractScene",
-  "why": "a scene's own setup and leaving (onJoinRoom, onInitedRoom, onLeaveRoom) that throws, because a later service it calls is not ready, is told to the page and the scene opens or closes without that part; a scene whose 2014 picture was put back walks on that picture's areas (mmo.revival.WalkAreas2014), not on the later file's walk mask",
-  "replace": [
-   [
-    "      final public function handleJoinRoom() : void\n      {\n         this.initRoom();\n         this.onJoinRoom();\n      }\n      \n      final public function handleInited() : void\n      {\n         this.onInitedRoom();\n      }",
-    "      final public function handleJoinRoom() : void\n      {\n         this.initRoom();\n         try\n         {\n            this.onJoinRoom();\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"onJoinRoom of \" + getQualifiedClassName(this) + \" threw: \" + e.message);\n         }\n      }\n      \n      final public function handleInited() : void\n      {\n         try\n         {\n            this.onInitedRoom();\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"onInitedRoom of \" + getQualifiedClassName(this) + \" threw: \" + e.message);\n         }\n      }"
-   ],
-   [
-    "      final public function handleDispose() : void\n      {\n         this.onLeaveRoom();\n         this.disposeRoom();\n      }",
-    "      final public function handleDispose() : void\n      {\n         try\n         {\n            this.onLeaveRoom();\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"onLeaveRoom of \" + getQualifiedClassName(this) + \" threw: \" + e.message);\n         }\n         this.disposeRoom();\n      }"
-   ],
-   [
-    "         _loc9_.draw(this.obStruction,null,null,null,new Rectangle(0,0,this._configHelper.getSceneWidth(),this._configHelper.getSceneHeight()));\n",
-    "         _loc9_.draw(this.obStruction,null,null,null,new Rectangle(0,0,this._configHelper.getSceneWidth(),this._configHelper.getSceneHeight()));\n         WalkAreas2014.apply(this,_loc9_);\n"
-   ]
-  ],
-  "import": [
-   "mmo.revival.Trace",
-   "flash.utils.getQualifiedClassName",
-   "mmo.revival.WalkAreas2014"
-  ]
- },
- {
-  "class": "mmo.play.scene.SceneBase",
-  "why": "an exit of a scene to a place of later years (a door of the 2024 scene file to a scene the 2014 configuration does not know: the 超级 islands of 梦之岛 …) is left shut instead of leading to a scene that cannot load",
-  "replace": [
-   [
-    "         var _loc6_:IBumpHandler = new SceneEntranceHandler(param2,param3,param5);\n         this._addEntranceHandler(_loc6_,param1,param4);\n         var _loc7_:String = ConfigReader.instance.getSceneDescription(param2);",
-    "         var _loc7_:String = ConfigReader.instance.getSceneDescription(param2);\n         if(_loc7_ == null && param5 == null)\n         {\n            Trace.log(\"scene: an exit to \" + param2 + \", a place the 2014 configuration does not know, is left shut\");\n            return;\n         }\n         var _loc6_:IBumpHandler = new SceneEntranceHandler(param2,param3,param5);\n         this._addEntranceHandler(_loc6_,param1,param4);"
-   ]
-  ],
-  "import": [
-   "mmo.revival.Trace"
-  ]
- },
- {
-  "class": "mmo.common.aoqi.core.AQGPanel",
-  "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560)",
-  "replace": [
-   [
-    "LoaderContainer.designHeight",
-    "LoaderContainer.stageHeight"
-   ],
-   [
-    "LoaderContainer.designWidth",
-    "LoaderContainer.stageWidth"
-   ]
-  ]
- },
- {
-  "class": "mmo.common.aoqi.core.AQGComponent",
-  "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560)",
-  "replace": [
-   [
-    "LoaderContainer.designHeight",
-    "LoaderContainer.stageHeight"
-   ],
-   [
-    "LoaderContainer.designWidth",
-    "LoaderContainer.stageWidth"
-   ]
-  ]
- },
- {
-  "class": "mmo.common.helper.ActMovieHelper",
-  "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560)",
-  "replace": [
-   [
-    "LoaderContainer.designHeight",
-    "LoaderContainer.stageHeight"
-   ],
-   [
-    "LoaderContainer.designWidth",
-    "LoaderContainer.stageWidth"
-   ]
-  ]
- },
- {
-  "class": "mmo.common.helper.InnerActPartOther",
-  "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560); the later 农场 activity (farmv2, which the later 小屋's door opens) is the farm of 2014 (mmo.revival.Revival2014Farm)",
-  "replace": [
-   [
-    "LoaderContainer.designHeight",
-    "LoaderContainer.stageHeight"
-   ],
-   [
-    "LoaderContainer.designWidth",
-    "LoaderContainer.stageWidth"
-   ],
-   [
-    "      public static function toShowNewAct(param1:String, param2:Object = \"showMainPanel\") : void\n      {\n         var _loc3_:INewActivityService = ServiceContainer.getService(INewActivityService);\n         if(!actIsOnline(param1))",
-    "      public static function toShowNewAct(param1:String, param2:Object = \"showMainPanel\") : void\n      {\n         var _loc3_:INewActivityService = ServiceContainer.getService(INewActivityService);\n         if(param1 == \"farmv2\")\n         {\n            // REVIVAL: the later 农场 activity is the farm of 2014 (farm/farmservice): the 小屋's door\n            Revival2014Farm.enter();\n            return;\n         }\n         if(!actIsOnline(param1))"
-   ]
-  ],
-  "import": [
-   "mmo.revival.Revival2014Farm"
-  ]
- },
- {
-  "class": "mmo.common.aoqi.packer.SetResPacker",
-  "why": "ConfigReader.isTesting is later (the live test switch): off",
-  "replace": [
-   [
-    "Boolean(ConfigReader.isTesting)",
-    "false"
-   ]
-  ]
- },
- {
-  "class": "mmo.common.aoqi.component.tab.NewTabHost",
-  "why": "the decompiler wrote a computed key of an object literal as ActionScript does not allow",
-  "replace": [
-   [
-    "this._setRes.setByObj({(\"tab\" + _loc3_ + \"?\"):(_loc3_ == param1 ? 2 : 1)});",
-    "var _revivalTab:Object = {};\n            _revivalTab[\"tab\" + _loc3_ + \"?\"] = _loc3_ == param1 ? 2 : 1;\n            this._setRes.setByObj(_revivalTab);"
-   ]
-  ]
- },
- {
-  "class": "mmo.interfaces.formation.FormationBase",
-  "why": "its closures inside static methods call the class's own static getPetFromArray through the class name, which Ruffle finds no function at (\"value is not a function\" when the 战术 panel fixes a formation): they call it directly",
-  "replace": [
-   [
-    "FormationBase.getPetFromArray(",
-    "getPetFromArray("
-   ]
-  ]
- },
- {
-  "class": "mmo.interfaces.material.plantseed.PlantSeed",
-  "why": "the 2014 ConfigReader has no farm_double_produce_seeds (a later list of seeds that gave twice): none do; without this the class, and the farm's Plant, UserPlant and PlantSeedService that use it, were stubbed",
-  "replace": [
-   [
-    "StringUtil.split2IntegerArray(ConfigReader.instance.farm_double_produce_seeds,\"#\")",
-    "StringUtil.split2IntegerArray(\"farm_double_produce_seeds\" in ConfigReader.instance ? ConfigReader.instance[\"farm_double_produce_seeds\"] : \"\",\"#\")"
-   ]
-  ]
- },
- {
-  "class": "mmo.material.plant.PlantService",
-  "why": "the 2014 PlantService made the player's farm info only from a 42_1 it no longer asks for at start; the farm module (a later copy) reads getMyFarmInfo() and fills it in, so it is made empty when first asked for",
-  "replace": [
-   [
-    "public function getMyFarmInfo() : UserFarmInfo\n      {\n         return this.userFarmInfo;",
-    "public function getMyFarmInfo() : UserFarmInfo\n      {\n         if(this.userFarmInfo == null)\n         {\n            this.userFarmInfo = new UserFarmInfo(UserInfo.userName);\n         }\n         return this.userFarmInfo;"
-   ]
-  ]
- },
- {
-  "class": "mmo.interfaces.pet.peticon.PetIconContainer",
-  "why": "the later container shows a waiting movie of a later mmo.common.Loading (a Sprite there, a Bitmap in the 2014 library) while a 精灵's picture loads; without it the class compiles, and the pictures of 精灵 (bag, choosers, cards) show instead of a stub that showed nothing",
-  "replace": [
-   [
-    "this.waitMovie = Loading.getBMCInstance();",
-    "return;"
-   ]
-  ]
- },
- {
-  "class": "mmo.play.scene.command.loadgame.InitGameDataCommand",
-  "why": "the game service (game/gameservice, a later module: the later copies of the mini-games keep their code in it) is fetched first (tryGetService) when it is not loaded yet; getService does not fetch, and the game's load stopped; its init (which makes its list of games) is called once it is fetched (it had not run, and the game's container was null)",
-  "replace": [
-   [
-    "var _loc5_:IGameService = ServiceContainer.getService(IGameService);",
-    "if(param1[\"revivalGameService\"] == null)\n         {\n            var self:InitGameDataCommand = this;\n            ServiceContainer.tryGetService(IGameService,function(s:*, ... rest):void\n            {\n               // its init (the game list GameConfig) had not run when the container handed it over\n               if(s != null)\n               {\n                  try\n                  {\n                     s.init();\n                  }\n                  catch(e:Error)\n                  {\n                  }\n               }\n               param1[\"revivalGameService\"] = s == null ? false : s;\n               self.execute(param1);\n            });\n            return;\n         }\n         var _loc5_:IGameService = param1[\"revivalGameService\"] as IGameService;\n         var _loc6_:Sprite = _loc5_ == null ? null : _loc5_.getGameContainer(_loc3_.sceneName);"
-   ],
-   [
-    "var _loc6_:Sprite = _loc5_.getGameContainer(_loc3_.sceneName);\n",
-    ""
-   ]
-  ]
- },
- {
-  "class": "mmo.material.money.MoneyService",
-  "why": "the 钻石 of 2014 are money 2 (MoneyType.DIAMOND) itself: the live service counts them as the later two kinds (25 bought, 26 given) only, so the panels said the player had none (the 2014 server's money 2 is counted too)",
-  "replace": [
-   [
-    "            return this.getMoneyByMoneytpye(MoneyType.RECHARGE_DIAMOND) + this.getMoneyByMoneytpye(MoneyType.GIVEN_DIAMOND);",
-    "            var own:UserMoney = getMyMaterialById(MoneyType.DIAMOND) as UserMoney;\n            return (own == null ? 0 : own.quantity) + this.getMoneyByMoneytpye(MoneyType.RECHARGE_DIAMOND) + this.getMoneyByMoneytpye(MoneyType.GIVEN_DIAMOND);"
-   ]
-  ]
- },
- {
-  "class": "mmo.common.shareobject.OnceKeyUtil",
-  "why": "the later farm interface (farm/farminterface, a later copy: the 2014 one is lost) opens two notices of later years on the first visit (农场更新公告 of the farm's change on a 5.22, 农场更新福利公告 of 2022-10-21); their once-only keys are taken as already seen",
-  "replace": [
-   [
-    "      public static function getKey(param1:String, param2:Boolean = true) : Boolean\n      {\n         var _loc3_:Boolean = false;",
-    "      public static function getKey(param1:String, param2:Boolean = true) : Boolean\n      {\n         var _loc3_:Boolean = false;\n         if(param1 == \"farminterface_updatenotice_0\" || param1 == \"farminterface_offlinenotice\")\n         {\n            return true;\n         }"
-   ]
-  ]
- },
- {
-  "class": "mmo.interfaces.formation.FormationDefine",
-  "why": "the scene scripts of 2014 (aoyixingge's 超级阵 …) make formations with the 2014 arguments (id, name, level, positions, attribute, the power it needs): the live class takes (id, name, positions, attribute, pet limit, summonee) and threw (\"cannot convert 10 to Array\"); both are taken, the 2014 level kept; and the 2014 levels of the formations (1–10, learned at level 1; the live classes keep every formation at level 10): the level is the player's (FormationDefine.playerLevels), the bonus grows with it, a level-up costs 金币",
-  "replace": [
-   [
-    "      private var _summoneeOccupied:Boolean;\n      \n      public function FormationDefine(param1:int, param2:String, param3:Array, param4:String, param5:int = 0, param6:Boolean = false)\n      {\n         super();\n         this.id = param1;\n         this.name = Translator.translate(param2);\n         this.data = param3;\n         this._attribute = param4;\n         this._normalPetLimit = param5 == 0 ? int(this.data.length) : param5;\n         this._summoneeOccupied = param6;\n      }",
-    "      private var _summoneeOccupied:Boolean;\n      \n      private var _level:int = 10;\n      \n      public function FormationDefine(param1:int, param2:String, param3:*, param4:* = null, param5:* = 0, param6:* = false)\n      {\n         super();\n         this.id = param1;\n         this.name = Translator.translate(param2);\n         if(!(param3 is Array))\n         {\n            // the 2014 arguments: (id, name, level, positions, attribute, power needed)\n            this._level = int(param3);\n            this.data = param4 as Array;\n            this._attribute = param5 is String ? String(param5) : \"\";\n            this._normalPetLimit = this.data == null ? 0 : int(this.data.length);\n            this._summoneeOccupied = false;\n            return;\n         }\n         this.data = param3;\n         this._attribute = param4;\n         this._normalPetLimit = int(param5) == 0 ? int(this.data.length) : int(param5);\n         this._summoneeOccupied = Boolean(param6);\n      }"
-   ],
-   [
-    "      public function get level() : int\n      {\n         return 10;\n      }",
-    "      /** The level of each formation the player has learned (Formation.create, and the panel's level-ups: play/BootLoader). */\n      public static var playerLevels:Object = {};\n\n      public function get level() : int\n      {\n         return playerLevels[this.id] != null ? int(playerLevels[this.id]) : this._level;\n      }"
-   ],
-   [
-    "      public function get attribute() : String\n      {\n         return this._attribute;\n      }",
-    "      public function get attribute() : String\n      {\n         return scaled(this._attribute, this.level);\n      }\n\n      /** RECONSTRUCTED: a formation's bonus grows with its level, the table's (level 10) value a tenth a level (格挡阵: 格挡率+2% at level 1 … +20% at level 10). */\n      public static function scaled(text:String, level:int) : String\n      {\n         if(text == null || level >= 10 || level <= 0)\n         {\n            return text;\n         }\n         return text.replace(/(\\d+(?:\\.\\d+)?)%/g, function(... m):String\n         {\n            var v:Number = Math.round(Number(m[1]) * level) / 10;\n            return String(v) + \"%\";\n         });\n      }"
-   ],
-   [
-    "      public function get levelUpMoney() : int\n      {\n         return 0;\n      }",
-    "      /** RECONSTRUCTED: 金币 for the next level, 1000 for each level the formation has (none at level 10). */\n      public function get levelUpMoney() : int\n      {\n         return this.level < 10 ? 1000 * this.level : 0;\n      }"
-   ]
-  ]
- },
- {
-  "class": "mmo.common.utils.tips.TipsInfo",
-  "why": "the frame of a tip is the 2014 one (library_res/common_res_tips: mmo.common.utils.tips.TipsView, with its code): the live name (TipsView_Res, of the live boot's tips/common_res_tips) is not there, and every tip of the scene scripts threw on it",
-  "replace": [
-   [
-    "         return \"mmo.common.utils.tips.TipsView_Res\";",
-    "         return \"mmo.common.utils.tips.TipsView\";"
-   ]
-  ]
- },
- {
-  "class": "mmo.loader.SceneDomain",
-  "stub": true,
-  "why": "a shell of the live loader's domains, filled in where the later panels need it: SceneDomain.domain is the game's own domain and getActAutoDomain a new child of it (AQPanel, AQGComponent, the warehouse, threw on the shell's null)",
-  "replace": [
-   [
-    "      private static var __revival_one:SceneDomain;",
-    "      private static var __revival_one:SceneDomain;\n      private static var __revival_domain:CompactDomain;"
-   ],
-   [
-    "      public static function get domain() : CompactDomain\n      {\n         return null;\n      }",
-    "      public static function get domain() : CompactDomain\n      {\n         if(__revival_domain == null)\n         {\n            __revival_domain = new CompactDomain(ApplicationDomain.currentDomain);\n         }\n         return __revival_domain;\n      }"
-   ],
-   [
-    "      public function getActAutoDomain(param1:String, param2:Array = null, param3:Boolean = true, param4:Boolean = false, param5:String = \"\") : CompactDomain\n      {\n         return null;\n      }",
-    "      public function getActAutoDomain(param1:String, param2:Array = null, param3:Boolean = true, param4:Boolean = false, param5:String = \"\") : CompactDomain\n      {\n         return new CompactDomain(new ApplicationDomain(ApplicationDomain.currentDomain));\n      }"
-   ],
-   [
-    "      public function getActMovieDomain() : CompactDomain\n      {\n         return null;\n      }",
-    "      public function getActMovieDomain() : CompactDomain\n      {\n         return new CompactDomain(new ApplicationDomain(ApplicationDomain.currentDomain));\n      }"
-   ]
-  ]
- },
- {
-  "class": "mmo.loader.CompactDomain",
-  "stub": true,
-  "why": "a shell of the live loader's domain wrapper, filled in: it holds an ApplicationDomain (a new child of the game's own if none is given) and answers app(), inner(), hasDefinition, getDefinition, newObj from it",
-  "replace": [
-   [
-    "      public static var currentDomain:CompactDomain;",
-    "      public static var currentDomain:CompactDomain;\n      private var __revival_app:ApplicationDomain;"
-   ],
-   [
-    "      public function CompactDomain(param1:ApplicationDomain = null, param2:Boolean = false)\n      {\n         \n      }",
-    "      public function CompactDomain(param1:ApplicationDomain = null, param2:Boolean = false)\n      {\n         this.__revival_app = param1 != null ? param1 : new ApplicationDomain(ApplicationDomain.currentDomain);\n      }"
-   ],
-   [
-    "      public function app() : ApplicationDomain\n      {\n         return null;\n      }",
-    "      public function app() : ApplicationDomain\n      {\n         return this.__revival_app;\n      }"
-   ],
-   [
-    "      public function inner() : ApplicationDomain\n      {\n         return null;\n      }",
-    "      public function inner() : ApplicationDomain\n      {\n         return this.__revival_app;\n      }"
-   ],
-   [
-    "      public function newObj(param1:*, param2:String = \"\") : *\n      {\n         return null;\n      }",
-    "      public function newObj(param1:*, param2:String = \"\") : *\n      {\n         var c:Class = param1 as Class;\n         if(c == null && param1 is String && this.__revival_app.hasDefinition(param1))\n         {\n            c = this.__revival_app.getDefinition(param1) as Class;\n         }\n         return c != null ? new c() : null;\n      }"
-   ],
-   [
-    "      public function checkHasDefinition(param1:String, param2:Array = null) : Boolean\n      {\n         return false;\n      }",
-    "      public function checkHasDefinition(param1:String, param2:Array = null) : Boolean\n      {\n         return this.__revival_app.hasDefinition(param1);\n      }"
-   ],
-   [
-    "      public function hasDefinition(param1:String, param2:String = \"\") : Boolean\n      {\n         return false;\n      }",
-    "      public function hasDefinition(param1:String, param2:String = \"\") : Boolean\n      {\n         return this.__revival_app.hasDefinition(param1);\n      }"
-   ],
-   [
-    "      public function getDefinition(param1:String, param2:String = \"\") : Object\n      {\n         return null;\n      }",
-    "      public function getDefinition(param1:String, param2:String = \"\") : Object\n      {\n         return this.__revival_app.hasDefinition(param1) ? this.__revival_app.getDefinition(param1) : null;\n      }"
-   ]
-  ]
- },
- {
-  "class": "mmo.interfaces.formation.Formation",
-  "why": "the 2014 levels of the formations: a formation is made at the level the server gives (lv), and the player's level is kept for FormationDefine (the live class makes every one at level 10)",
-  "replace": [
-   [
-    "         this.fill(param1,10,param3,param4,param5,true,param7,param8);",
-    "         this.fill(param1,param2 > 0 ? param2 : 10,param3,param4,param5,true,param7,param8);\n         if(param2 > 0 && getQualifiedClassName(this).indexOf(\"MyFormation\") >= 0)\n         {\n            FormationDefine.playerLevels[param1] = param2;\n         }"
-   ],
-   [
-    "         var _loc5_:Formation = new Formation(_loc2_,10,_loc4_);",
-    "         var _loc0_:int = param1[\"lv\"] != null && int(param1[\"lv\"]) > 0 ? int(param1[\"lv\"]) : 10;\n         FormationDefine.playerLevels[_loc2_] = _loc0_;\n         var _loc5_:Formation = new Formation(_loc2_,_loc0_,_loc4_);"
-   ]
-  ],
-  "import": [
-   "flash.utils.getQualifiedClassName"
-  ]
- }
+  {
+    "class": "mmo.play.scene.SceneManager",
+    "why": "the 2014 ConfigReader has no getSceneOffline, getSceneResClass, setHistoryScene, loginDefault; the steps of a scene load are told to the page (mmo.revival.Trace); a load that stopped half way can be ended (the page's travel bar); the live check whether an activity of later years (dreamislanddestroying) forbids a scene is skipped (it shut the 2014 islands)",
+    "replace": [
+      [
+        "ConfigReader.instance.loginDefault.sceneName",
+        "ConfigCompat.loginDefaultScene()"
+      ],
+      [
+        "ConfigReader.instance.getSceneOffline(",
+        "ConfigCompat.getSceneOffline("
+      ],
+      [
+        "ConfigReader.instance.getSceneResClass(",
+        "ConfigCompat.getSceneResClass("
+      ],
+      [
+        "ConfigReader.instance.setHistoryScene(",
+        "ConfigCompat.setHistoryScene("
+      ],
+      [
+        "executeCommand(LoadSceneCommand,params,null,loadFail);",
+        "Trace.log(\"load \" + sceneName + \" in room \" + roomName);\n            executeCommand(LoadSceneCommand,params,null,loadFail);"
+      ],
+      [
+        "         if(this._loadingCommand != null)\n         {\n            return;",
+        "         if(this._loadingCommand != null)\n         {\n            Trace.step(this._loadingCommand, \"busy with\");\n            return;"
+      ],
+      [
+        "      public function get isLoading() : Boolean\n      {\n         return this._loadingCommand != null ? true : false;\n      }",
+        "      public function get isLoading() : Boolean\n      {\n         return this._loadingCommand != null ? true : false;\n      }\n\n      /** REVIVAL: a scene load that stopped half way (a step that threw) keeps the manager busy, and no\n       *  scene opens after it; the page's travel bar ends it as failed before going elsewhere. */\n      public function revivalEndStuckLoad() : Boolean\n      {\n         if(this._loadingCommand == null)\n         {\n            return false;\n         }\n         Trace.step(this._loadingCommand, \"ended the stuck\");\n         var stuck:ISceneCommand = this._loadingCommand;\n         try\n         {\n            stuck.cancel();\n         }\n         catch(e:Error)\n         {\n         }\n         if(this._loadingCommand == stuck)\n         {\n            stuck.dispatchEvent(new SceneCommandEvent(SceneCommandEvent.FAILED,stuck));\n         }\n         this._loadingCommand = null;\n         return true;\n      }"
+      ],
+      [
+        "if(param1.hasActivityConfig(\"dreamislanddestroying\"))",
+        "if(false && param1.hasActivityConfig(\"dreamislanddestroying\"))"
+      ],
+      [
+        "         var isEt:Boolean = param4;\n",
+        "         var isEt:Boolean = param4;\n         Trace.log(\"asked for \" + sceneName);\n"
+      ],
+      [
+        "               NewDialogWithCallback.showFailMessage(\"没有该场景哦!\" + suffix,",
+        "               Trace.log(\"not in the configuration: \" + sceneName);\n               NewDialogWithCallback.showFailMessage(\"没有该场景哦!\" + suffix,"
+      ],
+      [
+        "SceneManager.getInstance().dispatchEvent(new SceneManagerEvent(SceneManagerEvent.ALREADY_IN_SCENE));",
+        "Trace.log(\"already in \" + sceneName);\n               SceneManager.getInstance().dispatchEvent(new SceneManagerEvent(SceneManagerEvent.ALREADY_IN_SCENE));"
+      ]
+    ],
+    "import": [
+      "mmo.revival.ConfigCompat",
+      "mmo.revival.Trace"
+    ]
+  },
+  {
+    "class": "mmo.util.command.SceneMacroCommand",
+    "why": "the steps of a scene load are told to the page (mmo.revival.Trace)",
+    "replace": [
+      [
+        "               _loc6_.execute(param1);",
+        "               Trace.step(_loc6_);\n               _loc6_.execute(param1);"
+      ]
+    ],
+    "import": [
+      "mmo.revival.Trace"
+    ]
+  },
+  {
+    "class": "mmo.play.scene.command.loadscene.InitDataCommand",
+    "why": "the furniture service of the later houses is asked for only in a house or farm (its module is not on the CDN); a scene whose class throws when it is made (it asks for a later service whose module does not load) fails the load, which the page shows, instead of leaving it half way; in a house or farm the furniture service is fetched first (tryGetService) when it is not yet loaded (going to the farm straight from a scene left it unloaded and stopped the load)",
+    "replace": [
+      [
+        "var _loc4_:IHouseFurnitureService = ServiceContainer.getService(IHouseFurnitureService);",
+        "if((_loc2_.inFarm || _loc2_.inHouse) && param1[\"revivalFurniture\"] == null)\n         {\n            var self:InitDataCommand = this;\n            ServiceContainer.tryGetService(IHouseFurnitureService,function(s:*, ... rest):void\n            {\n               param1[\"revivalFurniture\"] = s;\n               self.execute(param1);\n            });\n            return;\n         }\n         var _loc4_:IHouseFurnitureService = _loc2_.inFarm || _loc2_.inHouse ? param1[\"revivalFurniture\"] as IHouseFurnitureService : null;"
+      ],
+      [
+        "var _loc6_:SceneBase = new _loc5_() as SceneBase;",
+        "var _loc6_:SceneBase = null;\n         try\n         {\n            _loc6_ = new _loc5_() as SceneBase;\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"the scene \" + _loc2_.sceneName + \" could not be made: \" + e.message);\n            fail(param1);\n            return;\n         }"
+      ]
+    ],
+    "import": [
+      "mmo.revival.Trace"
+    ]
+  },
+  {
+    "class": "mmo.play.scene.AbstractScene",
+    "why": "a scene's own setup and leaving (onJoinRoom, onInitedRoom, onLeaveRoom) that throws, because a later service it calls is not ready, is told to the page and the scene opens or closes without that part; a scene whose 2014 picture was put back walks on that picture's areas (mmo.revival.WalkAreas2014), not on the later file's walk mask",
+    "replace": [
+      [
+        "      final public function handleJoinRoom() : void\n      {\n         this.initRoom();\n         this.onJoinRoom();\n      }\n      \n      final public function handleInited() : void\n      {\n         this.onInitedRoom();\n      }",
+        "      final public function handleJoinRoom() : void\n      {\n         this.initRoom();\n         try\n         {\n            this.onJoinRoom();\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"onJoinRoom of \" + getQualifiedClassName(this) + \" threw: \" + e.message);\n         }\n      }\n      \n      final public function handleInited() : void\n      {\n         try\n         {\n            this.onInitedRoom();\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"onInitedRoom of \" + getQualifiedClassName(this) + \" threw: \" + e.message);\n         }\n      }"
+      ],
+      [
+        "      final public function handleDispose() : void\n      {\n         this.onLeaveRoom();\n         this.disposeRoom();\n      }",
+        "      final public function handleDispose() : void\n      {\n         try\n         {\n            this.onLeaveRoom();\n         }\n         catch(e:Error)\n         {\n            Trace.log(\"onLeaveRoom of \" + getQualifiedClassName(this) + \" threw: \" + e.message);\n         }\n         this.disposeRoom();\n      }"
+      ],
+      [
+        "         _loc9_.draw(this.obStruction,null,null,null,new Rectangle(0,0,this._configHelper.getSceneWidth(),this._configHelper.getSceneHeight()));\n",
+        "         _loc9_.draw(this.obStruction,null,null,null,new Rectangle(0,0,this._configHelper.getSceneWidth(),this._configHelper.getSceneHeight()));\n         WalkAreas2014.apply(this,_loc9_);\n"
+      ]
+    ],
+    "import": [
+      "mmo.revival.Trace",
+      "flash.utils.getQualifiedClassName",
+      "mmo.revival.WalkAreas2014"
+    ]
+  },
+  {
+    "class": "mmo.play.scene.SceneBase",
+    "why": "an exit of a scene to a place of later years (a door of the 2024 scene file to a scene the 2014 configuration does not know: the 超级 islands of 梦之岛 …) is left shut instead of leading to a scene that cannot load",
+    "replace": [
+      [
+        "         var _loc6_:IBumpHandler = new SceneEntranceHandler(param2,param3,param5);\n         this._addEntranceHandler(_loc6_,param1,param4);\n         var _loc7_:String = ConfigReader.instance.getSceneDescription(param2);",
+        "         var _loc7_:String = ConfigReader.instance.getSceneDescription(param2);\n         if(_loc7_ == null && param5 == null)\n         {\n            Trace.log(\"scene: an exit to \" + param2 + \", a place the 2014 configuration does not know, is left shut\");\n            return;\n         }\n         var _loc6_:IBumpHandler = new SceneEntranceHandler(param2,param3,param5);\n         this._addEntranceHandler(_loc6_,param1,param4);"
+      ]
+    ],
+    "import": [
+      "mmo.revival.Trace"
+    ]
+  },
+  {
+    "class": "mmo.common.aoqi.core.AQGPanel",
+    "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560)",
+    "replace": [
+      [
+        "LoaderContainer.designHeight",
+        "LoaderContainer.stageHeight"
+      ],
+      [
+        "LoaderContainer.designWidth",
+        "LoaderContainer.stageWidth"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.common.aoqi.core.AQGComponent",
+    "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560)",
+    "replace": [
+      [
+        "LoaderContainer.designHeight",
+        "LoaderContainer.stageHeight"
+      ],
+      [
+        "LoaderContainer.designWidth",
+        "LoaderContainer.stageWidth"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.common.helper.ActMovieHelper",
+    "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560)",
+    "replace": [
+      [
+        "LoaderContainer.designHeight",
+        "LoaderContainer.stageHeight"
+      ],
+      [
+        "LoaderContainer.designWidth",
+        "LoaderContainer.stageWidth"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.common.helper.InnerActPartOther",
+    "why": "the live panels scale themselves from the live design size (LoaderContainer.designWidth, designHeight: 1136×640) to the stage; the 2014 loader has neither, and its stage is the design (960×560); the later 农场 activity (farmv2, which the later 小屋's door opens) is the farm of 2014 (mmo.revival.Revival2014Farm)",
+    "replace": [
+      [
+        "LoaderContainer.designHeight",
+        "LoaderContainer.stageHeight"
+      ],
+      [
+        "LoaderContainer.designWidth",
+        "LoaderContainer.stageWidth"
+      ],
+      [
+        "      public static function toShowNewAct(param1:String, param2:Object = \"showMainPanel\") : void\n      {\n         var _loc3_:INewActivityService = ServiceContainer.getService(INewActivityService);\n         if(!actIsOnline(param1))",
+        "      public static function toShowNewAct(param1:String, param2:Object = \"showMainPanel\") : void\n      {\n         var _loc3_:INewActivityService = ServiceContainer.getService(INewActivityService);\n         if(param1 == \"farmv2\")\n         {\n            // REVIVAL: the later 农场 activity is the farm of 2014 (farm/farmservice): the 小屋's door\n            Revival2014Farm.enter();\n            return;\n         }\n         if(!actIsOnline(param1))"
+      ]
+    ],
+    "import": [
+      "mmo.revival.Revival2014Farm"
+    ]
+  },
+  {
+    "class": "mmo.common.aoqi.packer.SetResPacker",
+    "why": "ConfigReader.isTesting is later (the live test switch): off",
+    "replace": [
+      [
+        "Boolean(ConfigReader.isTesting)",
+        "false"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.common.aoqi.component.tab.NewTabHost",
+    "why": "the decompiler wrote a computed key of an object literal as ActionScript does not allow",
+    "replace": [
+      [
+        "this._setRes.setByObj({(\"tab\" + _loc3_ + \"?\"):(_loc3_ == param1 ? 2 : 1)});",
+        "var _revivalTab:Object = {};\n            _revivalTab[\"tab\" + _loc3_ + \"?\"] = _loc3_ == param1 ? 2 : 1;\n            this._setRes.setByObj(_revivalTab);"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.interfaces.formation.FormationBase",
+    "why": "its closures inside static methods call the class's own static getPetFromArray through the class name, which Ruffle finds no function at (\"value is not a function\" when the 战术 panel fixes a formation): they call it directly",
+    "replace": [
+      [
+        "FormationBase.getPetFromArray(",
+        "getPetFromArray("
+      ]
+    ]
+  },
+  {
+    "class": "mmo.interfaces.material.plantseed.PlantSeed",
+    "why": "the 2014 ConfigReader has no farm_double_produce_seeds (a later list of seeds that gave twice): none do; without this the class, and the farm's Plant, UserPlant and PlantSeedService that use it, were stubbed",
+    "replace": [
+      [
+        "StringUtil.split2IntegerArray(ConfigReader.instance.farm_double_produce_seeds,\"#\")",
+        "StringUtil.split2IntegerArray(\"farm_double_produce_seeds\" in ConfigReader.instance ? ConfigReader.instance[\"farm_double_produce_seeds\"] : \"\",\"#\")"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.material.plant.PlantService",
+    "why": "the 2014 PlantService made the player's farm info only from a 42_1 it no longer asks for at start; the farm module (a later copy) reads getMyFarmInfo() and fills it in, so it is made empty when first asked for",
+    "replace": [
+      [
+        "public function getMyFarmInfo() : UserFarmInfo\n      {\n         return this.userFarmInfo;",
+        "public function getMyFarmInfo() : UserFarmInfo\n      {\n         if(this.userFarmInfo == null)\n         {\n            this.userFarmInfo = new UserFarmInfo(UserInfo.userName);\n         }\n         return this.userFarmInfo;"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.interfaces.pet.peticon.PetIconContainer",
+    "why": "the later container shows a waiting movie of a later mmo.common.Loading (a Sprite there, a Bitmap in the 2014 library) while a 精灵's picture loads; without it the class compiles, and the pictures of 精灵 (bag, choosers, cards) show instead of a stub that showed nothing",
+    "replace": [
+      [
+        "this.waitMovie = Loading.getBMCInstance();",
+        "return;"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.play.scene.command.loadgame.InitGameDataCommand",
+    "why": "the game service (game/gameservice, a later module: the later copies of the mini-games keep their code in it) is fetched first (tryGetService) when it is not loaded yet; getService does not fetch, and the game's load stopped; its init (which makes its list of games) is called once it is fetched (it had not run, and the game's container was null)",
+    "replace": [
+      [
+        "var _loc5_:IGameService = ServiceContainer.getService(IGameService);",
+        "if(param1[\"revivalGameService\"] == null)\n         {\n            var self:InitGameDataCommand = this;\n            ServiceContainer.tryGetService(IGameService,function(s:*, ... rest):void\n            {\n               // its init (the game list GameConfig) had not run when the container handed it over\n               if(s != null)\n               {\n                  try\n                  {\n                     s.init();\n                  }\n                  catch(e:Error)\n                  {\n                  }\n               }\n               param1[\"revivalGameService\"] = s == null ? false : s;\n               self.execute(param1);\n            });\n            return;\n         }\n         var _loc5_:IGameService = param1[\"revivalGameService\"] as IGameService;\n         var _loc6_:Sprite = _loc5_ == null ? null : _loc5_.getGameContainer(_loc3_.sceneName);"
+      ],
+      [
+        "var _loc6_:Sprite = _loc5_.getGameContainer(_loc3_.sceneName);\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "class": "mmo.material.money.MoneyService",
+    "why": "the 钻石 of 2014 are money 2 (MoneyType.DIAMOND) itself: the live service counts them as the later two kinds (25 bought, 26 given) only, so the panels said the player had none (the 2014 server's money 2 is counted too)",
+    "replace": [
+      [
+        "            return this.getMoneyByMoneytpye(MoneyType.RECHARGE_DIAMOND) + this.getMoneyByMoneytpye(MoneyType.GIVEN_DIAMOND);",
+        "            var own:UserMoney = getMyMaterialById(MoneyType.DIAMOND) as UserMoney;\n            return (own == null ? 0 : own.quantity) + this.getMoneyByMoneytpye(MoneyType.RECHARGE_DIAMOND) + this.getMoneyByMoneytpye(MoneyType.GIVEN_DIAMOND);"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.common.shareobject.OnceKeyUtil",
+    "why": "the later farm interface (farm/farminterface, a later copy: the 2014 one is lost) opens two notices of later years on the first visit (农场更新公告 of the farm's change on a 5.22, 农场更新福利公告 of 2022-10-21); their once-only keys are taken as already seen",
+    "replace": [
+      [
+        "      public static function getKey(param1:String, param2:Boolean = true) : Boolean\n      {\n         var _loc3_:Boolean = false;",
+        "      public static function getKey(param1:String, param2:Boolean = true) : Boolean\n      {\n         var _loc3_:Boolean = false;\n         if(param1 == \"farminterface_updatenotice_0\" || param1 == \"farminterface_offlinenotice\")\n         {\n            return true;\n         }"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.interfaces.formation.FormationDefine",
+    "why": "the scene scripts of 2014 (aoyixingge's 超级阵 …) make formations with the 2014 arguments (id, name, level, positions, attribute, the power it needs): the live class takes (id, name, positions, attribute, pet limit, summonee) and threw (\"cannot convert 10 to Array\"); both are taken, the 2014 level kept; and the 2014 levels of the formations (1–10, learned at level 1; the live classes keep every formation at level 10): the level is the player's (FormationDefine.playerLevels), the bonus grows with it, a level-up costs 金币",
+    "replace": [
+      [
+        "      private var _summoneeOccupied:Boolean;\n      \n      public function FormationDefine(param1:int, param2:String, param3:Array, param4:String, param5:int = 0, param6:Boolean = false)\n      {\n         super();\n         this.id = param1;\n         this.name = Translator.translate(param2);\n         this.data = param3;\n         this._attribute = param4;\n         this._normalPetLimit = param5 == 0 ? int(this.data.length) : param5;\n         this._summoneeOccupied = param6;\n      }",
+        "      private var _summoneeOccupied:Boolean;\n      \n      private var _level:int = 10;\n      \n      public function FormationDefine(param1:int, param2:String, param3:*, param4:* = null, param5:* = 0, param6:* = false)\n      {\n         super();\n         this.id = param1;\n         this.name = Translator.translate(param2);\n         if(!(param3 is Array))\n         {\n            // the 2014 arguments: (id, name, level, positions, attribute, power needed)\n            this._level = int(param3);\n            this.data = param4 as Array;\n            this._attribute = param5 is String ? String(param5) : \"\";\n            this._normalPetLimit = this.data == null ? 0 : int(this.data.length);\n            this._summoneeOccupied = false;\n            return;\n         }\n         this.data = param3;\n         this._attribute = param4;\n         this._normalPetLimit = int(param5) == 0 ? int(this.data.length) : int(param5);\n         this._summoneeOccupied = Boolean(param6);\n      }"
+      ],
+      [
+        "      public function get level() : int\n      {\n         return 10;\n      }",
+        "      /** The level of each formation the player has learned (Formation.create, and the panel's level-ups: play/BootLoader). */\n      public static var playerLevels:Object = {};\n\n      public function get level() : int\n      {\n         return playerLevels[this.id] != null ? int(playerLevels[this.id]) : this._level;\n      }"
+      ],
+      [
+        "      public function get attribute() : String\n      {\n         return this._attribute;\n      }",
+        "      public function get attribute() : String\n      {\n         return scaled(this._attribute, this.level);\n      }\n\n      /** RECONSTRUCTED: a formation's bonus grows with its level, the table's (level 10) value a tenth a level (格挡阵: 格挡率+2% at level 1 … +20% at level 10). */\n      public static function scaled(text:String, level:int) : String\n      {\n         if(text == null || level >= 10 || level <= 0)\n         {\n            return text;\n         }\n         return text.replace(/(\\d+(?:\\.\\d+)?)%/g, function(... m):String\n         {\n            var v:Number = Math.round(Number(m[1]) * level) / 10;\n            return String(v) + \"%\";\n         });\n      }"
+      ],
+      [
+        "      public function get levelUpMoney() : int\n      {\n         return 0;\n      }",
+        "      /** RECONSTRUCTED: 金币 for the next level, 1000 for each level the formation has (none at level 10). */\n      public function get levelUpMoney() : int\n      {\n         return this.level < 10 ? 1000 * this.level : 0;\n      }"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.common.utils.tips.TipsInfo",
+    "why": "the frame of a tip is the 2014 one (library_res/common_res_tips: mmo.common.utils.tips.TipsView, with its code): the live name (TipsView_Res, of the live boot's tips/common_res_tips) is not there, and every tip of the scene scripts threw on it",
+    "replace": [
+      [
+        "         return \"mmo.common.utils.tips.TipsView_Res\";",
+        "         return \"mmo.common.utils.tips.TipsView\";"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.loader.SceneDomain",
+    "stub": true,
+    "why": "a shell of the live loader's domains, filled in where the later panels need it: SceneDomain.domain is the game's own domain and getActAutoDomain a new child of it (AQPanel, AQGComponent, the warehouse, threw on the shell's null)",
+    "replace": [
+      [
+        "      private static var __revival_one:SceneDomain;",
+        "      private static var __revival_one:SceneDomain;\n      private static var __revival_domain:CompactDomain;"
+      ],
+      [
+        "      public static function get domain() : CompactDomain\n      {\n         return null;\n      }",
+        "      public static function get domain() : CompactDomain\n      {\n         if(__revival_domain == null)\n         {\n            __revival_domain = new CompactDomain(ApplicationDomain.currentDomain);\n         }\n         return __revival_domain;\n      }"
+      ],
+      [
+        "      public function getActAutoDomain(param1:String, param2:Array = null, param3:Boolean = true, param4:Boolean = false, param5:String = \"\") : CompactDomain\n      {\n         return null;\n      }",
+        "      public function getActAutoDomain(param1:String, param2:Array = null, param3:Boolean = true, param4:Boolean = false, param5:String = \"\") : CompactDomain\n      {\n         return new CompactDomain(new ApplicationDomain(ApplicationDomain.currentDomain));\n      }"
+      ],
+      [
+        "      public function getActMovieDomain() : CompactDomain\n      {\n         return null;\n      }",
+        "      public function getActMovieDomain() : CompactDomain\n      {\n         return new CompactDomain(new ApplicationDomain(ApplicationDomain.currentDomain));\n      }"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.loader.CompactDomain",
+    "stub": true,
+    "why": "a shell of the live loader's domain wrapper, filled in: it holds an ApplicationDomain (a new child of the game's own if none is given) and answers app(), inner(), hasDefinition, getDefinition, newObj from it",
+    "replace": [
+      [
+        "      public static var currentDomain:CompactDomain;",
+        "      public static var currentDomain:CompactDomain;\n      private var __revival_app:ApplicationDomain;"
+      ],
+      [
+        "      public function CompactDomain(param1:ApplicationDomain = null, param2:Boolean = false)\n      {\n         \n      }",
+        "      public function CompactDomain(param1:ApplicationDomain = null, param2:Boolean = false)\n      {\n         this.__revival_app = param1 != null ? param1 : new ApplicationDomain(ApplicationDomain.currentDomain);\n      }"
+      ],
+      [
+        "      public function app() : ApplicationDomain\n      {\n         return null;\n      }",
+        "      public function app() : ApplicationDomain\n      {\n         return this.__revival_app;\n      }"
+      ],
+      [
+        "      public function inner() : ApplicationDomain\n      {\n         return null;\n      }",
+        "      public function inner() : ApplicationDomain\n      {\n         return this.__revival_app;\n      }"
+      ],
+      [
+        "      public function newObj(param1:*, param2:String = \"\") : *\n      {\n         return null;\n      }",
+        "      public function newObj(param1:*, param2:String = \"\") : *\n      {\n         var c:Class = param1 as Class;\n         if(c == null && param1 is String && this.__revival_app.hasDefinition(param1))\n         {\n            c = this.__revival_app.getDefinition(param1) as Class;\n         }\n         return c != null ? new c() : null;\n      }"
+      ],
+      [
+        "      public function checkHasDefinition(param1:String, param2:Array = null) : Boolean\n      {\n         return false;\n      }",
+        "      public function checkHasDefinition(param1:String, param2:Array = null) : Boolean\n      {\n         return this.__revival_app.hasDefinition(param1);\n      }"
+      ],
+      [
+        "      public function hasDefinition(param1:String, param2:String = \"\") : Boolean\n      {\n         return false;\n      }",
+        "      public function hasDefinition(param1:String, param2:String = \"\") : Boolean\n      {\n         return this.__revival_app.hasDefinition(param1);\n      }"
+      ],
+      [
+        "      public function getDefinition(param1:String, param2:String = \"\") : Object\n      {\n         return null;\n      }",
+        "      public function getDefinition(param1:String, param2:String = \"\") : Object\n      {\n         return this.__revival_app.hasDefinition(param1) ? this.__revival_app.getDefinition(param1) : null;\n      }"
+      ]
+    ]
+  },
+  {
+    "class": "mmo.interfaces.formation.Formation",
+    "why": "the 2014 levels of the formations: a formation is made at the level the server gives (lv), and the player's level is kept for FormationDefine (the live class makes every one at level 10)",
+    "replace": [
+      [
+        "         this.fill(param1,10,param3,param4,param5,true,param7,param8);",
+        "         this.fill(param1,param2 > 0 ? param2 : 10,param3,param4,param5,true,param7,param8);\n         if(param2 > 0 && getQualifiedClassName(this).indexOf(\"MyFormation\") >= 0)\n         {\n            FormationDefine.playerLevels[param1] = param2;\n         }"
+      ],
+      [
+        "         var _loc5_:Formation = new Formation(_loc2_,10,_loc4_);",
+        "         var _loc0_:int = param1[\"lv\"] != null && int(param1[\"lv\"]) > 0 ? int(param1[\"lv\"]) : 10;\n         FormationDefine.playerLevels[_loc2_] = _loc0_;\n         var _loc5_:Formation = new Formation(_loc2_,_loc0_,_loc4_);"
+      ]
+    ],
+    "import": [
+      "flash.utils.getQualifiedClassName"
+    ]
+  },
+  {
+    "class": "mmo.interfaces.pet.data.PetBriefInfo",
+    "why": "the hp of a 精灵 at full health: the revival's server keeps 精灵 at full health and sends an hp above any 精灵's (its battle numbers are its own, not the client's), which is shown as the client's own maximum",
+    "replace": [
+      [
+        "      public function get curHp() : Number\n      {\n         return this._curHp;\n      }",
+        "      public function get curHp() : Number\n      {\n         // REVIVAL: the server keeps every 精灵 at full health and says so with an hp above any\n         // 精灵's (its own numbers are not the client's): shown as the client's own full hp.\n         var _max:Number = this.maxHp;\n         return _max > 0 && this._curHp > _max ? _max : this._curHp;\n      }"
+      ]
+    ]
+  }
 ]

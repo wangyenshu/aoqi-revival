@@ -89,7 +89,7 @@ test("a VIP pays the goods table's VIP price (the buy panel's 节省)", async ()
   assert.equal(before - amountOf(p, MONEY, 1), 360);
 });
 
-test("阵型: a level-up for 金币 up to 10, 智慧阵 opened for 20000 金币", async () => {
+test("阵型: all eleven from level 1, a level-up for 金币 up to 10", async () => {
   const { s, sent, world } = setup();
   s.receive(encodeClientFrame(0, clientPayload(0, Up.Login, -1).utf("aoqi").utf("小林").utf("").body()));
   await wait();
@@ -110,9 +110,11 @@ test("阵型: a level-up for 金币 up to 10, 智慧阵 opened for 20000 金币"
   if (gold < 1000) assert.equal((await ask("2_2_13", { id: 1 })).find((m) => m._cmd === "2_2_13")!.lv, 2);
   for (let lv = 3; lv <= 10; lv++) assert.equal((await ask("2_2_13", { id: 1 })).find((m) => m._cmd === "2_2_13")!.lv, lv);
   assert.equal((await ask("2_2_13", { id: 1 })).find((m) => m._cmd === "2_2_13")!.r, 0);
+  // every formation of 2014 is had from level 1 (智慧阵 and 奇迹阵 too: nothing to open)
+  const fl = (await ask("2_2_10", {})).find((m) => m._cmd === "2_2_10")!.fis.fl as { id: number; lv: number }[];
+  assert.deepEqual(fl.map((x) => x.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual(fl.map((x) => x.lv), [10, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
   const left = amountOf(p, MONEY, 1);
-  const got = await ask("2_2_18", { id: 10 });
-  assert.equal(got.find((m) => m._cmd === "2_2_1")!.fs.id, 10);
-  assert.deepEqual([got.find((m) => m._cmd === "2_2_18")!.r, left - amountOf(p, MONEY, 1)], [1, 20000]);
   assert.equal((await ask("2_2_18", { id: 10 })).find((m) => m._cmd === "2_2_18")!.r, 0);
+  assert.equal(amountOf(p, MONEY, 1), left);
 });
