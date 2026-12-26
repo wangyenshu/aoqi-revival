@@ -9,7 +9,7 @@
 # without a token: only scripts/build-part.mjs and the folders it publishes are fetched.
 #
 # Repository variables (optional): SOURCE_REPO (owner/name of the main repository, default
-# wangyenshu/aoqi-revival), PART_DIRS (the folders of play/, default battleaction,battleeffect:
+# <this repository's owner>/aoqi-revival), PART_DIRS (the folders of play/, default battleaction,battleeffect:
 # they must be the folders of the main site's GAME_PART).
 name: Publish the game files part
 
@@ -29,7 +29,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      SOURCE_REPO: ${{ vars.SOURCE_REPO || 'wangyenshu/aoqi-revival' }}
+      SOURCE_REPO: ${{ vars.SOURCE_REPO || format('{0}/aoqi-revival', github.repository_owner) }}
       PART_DIRS: ${{ vars.PART_DIRS || 'battleaction,battleeffect' }}
     steps:
       - name: Fetch the folders from the main repository

@@ -1,6 +1,6 @@
 // Splits a TCP byte stream into frames using a length field in the header.
-// The 2012 奥拉星 header layout is unknown until the client is decompiled, so
-// the layout is data, not code: pick a preset or pass a JSON spec on the CLI.
+// The layout is data, not code: a preset below or a JSON spec. The 2014 game's is
+// SFS2014_FRAMING (server/src/game/sfs2014/server.ts).
 
 export interface FramingSpec {
   /** Byte offset of the length field inside the header. */
@@ -26,8 +26,6 @@ export const FRAMING_PRESETS: Record<string, FramingSpec | null> = {
   "u32le-total": { lengthOffset: 0, lengthBytes: 4, littleEndian: true, lengthIncludesHeader: true, headerBytes: 4 },
   "u16be-total": { lengthOffset: 0, lengthBytes: 2, littleEndian: false, lengthIncludesHeader: true, headerBytes: 2 },
   "u16be-body": { lengthOffset: 0, lengthBytes: 2, littleEndian: false, lengthIncludesHeader: false, headerBytes: 2 },
-  /** Taomee web games (摩尔庄园 online): len u32 | ver u8 | cmd u32 | uid u32 | ret u32. Reference only. */
-  taomee: { lengthOffset: 0, lengthBytes: 4, littleEndian: false, lengthIncludesHeader: true, headerBytes: 17 },
 };
 
 export function parseFraming(arg: string): FramingSpec | null {

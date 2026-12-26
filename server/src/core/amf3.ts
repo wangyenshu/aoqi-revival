@@ -1,5 +1,5 @@
 // AMF3 (Action Message Format 3), as written by flash.utils.ByteArray.writeObject.
-// The 2013 client sends every extension request's params this way and expects
+// The client sends every extension request's params this way and expects
 // every extension response as an AMF3 object.
 //
 // Supported: undefined, null, booleans, int (U29), double, string, date, array

@@ -1,31 +1,34 @@
 #!/usr/bin/env python3
-"""Archive what is left of the 2012-2014 game on the live CDN.
+"""Archive what is left of the 2012-2015 game on the live CDN.
 
-The live server (aola.100bt.com/play/) still serves many files exactly as
-they were uploaded in 2010-2013, and its Last-Modified header keeps the
-original upload date (skin/a000002.swf: 27 Dec 2011, the same day as the
-SWF's own XMP date). Nothing lists those files: the live manifest names only
-files changed since its baseline, so an old unchanged scene such as
-scene/restaurant appears nowhere. This tool therefore:
+The live server (aoqi.100bt.com/play/) still serves many files exactly as
+they were uploaded in 2012-2015, and its Last-Modified header keeps the
+original upload date (many carry 9 January 2014, when 百田 uploaded files
+again unchanged). Nothing lists those files: the live
+manifest names only files changed since its baseline, so an old unchanged file
+appears nowhere. This tool therefore:
 
   candidates  gathers every path that may exist, from manifests (live and
               captured), config files, Wayback URLs, string literals in
-              decompiled code, raw strings inside SWFs, the 2013 material
-              data (clothes, furniture, items, cards, eggs by id) and numbered
-              name patterns (petcard/view{n}) enumerated over the 2013 range;
+              decompiled code, raw strings inside SWFs, the material data
+              (clothes, furniture, items, cards, eggs by id) and numbered
+              name patterns (petcard/view{n}) enumerated over the era's range;
   head        asks the CDN for each one (HEAD: status, Last-Modified, size,
               ETag) and logs it, resumably;
   fetch       downloads every file last modified before the cutoff
-              (default 2014-01-01) to <out>/<host>/<path>, checks the size,
+              (default 2016-01-01) to <out>/<host>/<path>, checks the size,
               and records the SWF's own XMP date beside the header date;
   report      counts and sizes per folder and year.
 
   python tools/live_archive.py candidates --out work/live/candidates.txt \\
-      --manifest-swf mirror/aola.100bt.com/play/versiondata.swf%3F20140523 … \\
-      --config work/live/config.xml --decompiled ../aola-work/src --swf-root mirror --material ../aola-work/src/materialdata
+      --manifest-swf game/aoqi.100bt.com/play/versiondata.swf%3F20140930 \\
+      --config work/live/config.xml --decompiled <FFDec exports> --swf-root game --material <decompiled materialdata>
   python tools/live_archive.py head --candidates work/live/candidates.txt --log work/live/head.jsonl
   python tools/live_archive.py fetch --log work/live/head.jsonl --out archive
   python tools/live_archive.py report --log work/live/head.jsonl --index archive/index.jsonl
+
+tools/fasthead.py and tools/fastfetch.py do head and fetch over kept-alive
+connections, with the same log and index lines.
 """
 
 from __future__ import annotations
@@ -95,7 +98,7 @@ def stamp_year(v: str) -> int | None:
 
 def cmd_candidates(a) -> None:
     names: dict[str, set[str]] = collections.defaultdict(set)  # path -> sources
-    era_names: set[str] = set()  # names seen in a 2013-or-earlier source
+    era_names: set[str] = set()  # names seen in a source of the era (--era-year or earlier)
 
     def add(path: str, src: str, era: bool = False) -> None:
         p = with_ext(path)
@@ -199,7 +202,7 @@ def cmd_candidates(a) -> None:
             print(f"    ClothesParts files: {len(files)}")
         print(f"  material: +{len(names) - n0}")
 
-    # Numbered name patterns, enumerated over the range the 2013-era names use.
+    # Numbered name patterns, enumerated over the range the era's names use.
     tmpl: dict[tuple, list[int]] = collections.defaultdict(list)
     for p in list(era_names):
         runs = list(re.finditer(r"\d+", p.rsplit(".", 1)[0]))
@@ -401,9 +404,9 @@ def main(argv=None) -> None:
     s.add_argument("--cdx", action="append")
     s.add_argument("--decompiled", action="append", help="dirs of FFDec script exports (livesrc/livecode count as non-era)")
     s.add_argument("--swf-root", action="append", help="dirs of SWFs whose raw strings are scanned")
-    s.add_argument("--material", help="decompiled 2013 materialdata dir")
-    s.add_argument("--era-year", type=int, default=2013)
-    s.add_argument("--era-config", action="append", help="a 2013-or-earlier config (its paths seed numbered patterns)")
+    s.add_argument("--material", help="decompiled materialdata dir")
+    s.add_argument("--era-year", type=int, default=2014)
+    s.add_argument("--era-config", action="append", help="a config of the era (its paths seed numbered patterns)")
     s.add_argument("--era-swf-root", action="append", help="dir of era SWFs whose strings seed numbered patterns")
     s.add_argument("--min-density", type=float, default=0.01, help="share of a long numbered range the era names must cover")
     s.add_argument("--min-pattern", type=int, default=3, help="numbered pattern needs this many era names")
@@ -420,7 +423,7 @@ def main(argv=None) -> None:
     s.add_argument("--log", required=True)
     s.add_argument("--out", required=True)
     s.add_argument("--base", default=BASE)
-    s.add_argument("--before", default="2014-01-01")
+    s.add_argument("--before", default="2016-01-01")
     s.add_argument("--paths", help="file of paths: fetch only these")
     s.add_argument("--all-dates", action="store_true", help="ignore --before (e.g. era-referenced files re-uploaded later; their XMP date is recorded)")
     s.add_argument("--workers", type=int, default=8)
@@ -429,7 +432,7 @@ def main(argv=None) -> None:
     s = sub.add_parser("report")
     s.add_argument("--log", required=True)
     s.add_argument("--index")
-    s.add_argument("--before", default="2014-01-01")
+    s.add_argument("--before", default="2016-01-01")
     s.add_argument("--out")
     s.set_defaults(fn=cmd_report)
     a = p.parse_args(argv)

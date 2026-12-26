@@ -210,13 +210,13 @@ package mmo.revival
 
       /**
        * Scene objects of the 2014 configuration (newactivitysceneobjectconfig: the row's name and its
-       * scene) left out at the player's request: 兑钻送海神波塞冬 (exchange4angel, shown as 兑钻送火神
+       * scene) left out by choice: 兑钻送海神波塞冬 (exchange4angel, shown as 兑钻送火神
        * 普罗米修斯 after its turn) on 奥奇广场 and VIP广场, and 1钻经验步步高 (onediamondexp) on 奥奇广场.
        */
       private static const LEFT_OUT_OBJECTS:Array = ["square/exchange4angel", "vipsquare/exchange4angel", "square/onediamondexp"];
 
       /**
-       * Scene scripts left out at the player's request (iconfig rows by their file): 修炼兑换
+       * Scene scripts left out by choice (iconfig rows by their file): 修炼兑换
        * (interactext/xiulianexchange, its figure on 奥奇广场) and 战斗力狂飙仪
        * (interactext/powerupengine, its sign on 奥奇广场). Each puts its figure on 奥奇广场 only.
        */

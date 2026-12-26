@@ -1,5 +1,5 @@
-// Save data. Node uses JSON files (src/node/fileStore.ts); the in-page build
-// uses IndexedDB (src/browser/idbStore.ts). Game code only sees this interface.
+// Save data. The in-page build uses IndexedDB (src/browser/idbStore.ts), the tests a
+// MemoryStore. Game code only sees this interface.
 
 export interface Store {
   get<T>(key: string): Promise<T | undefined>;

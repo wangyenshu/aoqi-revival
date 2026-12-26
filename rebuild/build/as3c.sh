@@ -1,7 +1,7 @@
 #!/bin/sh
-# Compile one rebuilt module against the original 2013 libraries.
+# Compile one rebuilt module against the 2014 loader and the rebuilt libraries.
 #   build/as3c.sh <src-dir> <main.as> <out.swf>
-# Env: ROYALE (royale-asjs dir), PLAYERGLOBAL (swc), LIBSWC (dir of 2013 lib SWCs),
+# Env: ROYALE (royale-asjs dir), PLAYERGLOBAL (swc), LIBSWC (dir of the library SWCs),
 #      EXTRA_SWC (more SWCs, e.g. the rebuilt control), SHARED (extra source dir),
 #      GEN, GEN2 (generated source dirs), AS3C_FLAGS (more compiler options, e.g. -strict=false)
 set -e

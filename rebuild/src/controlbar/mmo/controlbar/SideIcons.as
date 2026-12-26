@@ -7,7 +7,7 @@
 // newbie quests' scripts hide and fly in (taskext/task0, task1: getIconByKey("taskpanel"), the book
 // of TaskIconOut). It opens the quest panel (ITaskPanelService: the 2014 奥奇任务, taskpanel/taskpanel2014). The 奥奇周刊
 // was an icon of the top-left row (the weekly service's own, "本周热点").
-// Left of the book, as the player remembers the 2014 row: 王者之路 (IKingRoadService.showKingRoadMap)
+// Left of the book, as videos of the game of 2012–2014 show the row: 王者之路 (IKingRoadService.showKingRoadMap)
 // and 精灵图鉴 (IPetCollection.showPetCollectionPanel). Their icon files are lost (the 2014
 // kingroad and petcollection files hold none). 王者之路's picture is cut from a video of the game of
 // 28 September 2014 (aoqi.100bt.com/shipin/194757.html, its HUD at 27 s: the dark horned warrior

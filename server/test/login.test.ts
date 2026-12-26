@@ -46,7 +46,7 @@ test("same name, same player; another zone is refused", async () => {
   await wait();
   assert.equal(ext(sent[1]).id, 10001);
   const other = setup();
-  other.s.receive(login("aola", "小诺"));
+  other.s.receive(login("other", "小诺"));
   await wait();
   assert.equal(other.sent[1][4], 0); // a system answer: logKO
 });

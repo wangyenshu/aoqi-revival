@@ -7,8 +7,8 @@
 // AvatarMotion keeps three), and a new account was made (激活) by choosing a boy or a girl and a
 // name (the activation panel: two people, clothID 0 the boy and 1 the girl, and a random name). Here
 // the 角色 are the players kept in this browser (at most three): click one to play, 删除 to remove it,
-// 创建角色 to make one: the 新手 in the red clothes and a name (no 男孩/女孩 choice: the player's
-// request, as they remember the 2014 activation). The page's
+// 创建角色 to make one: the 新手 in the red clothes and a name (no 男孩/女孩 choice, by the
+// project's choice; the 2014 activation offered both). The page's
 // ?autologin=<name> logs in at once (the automated tests).
 // RECONSTRUCTED: the panel's layout and drawings, and the random names.
 package mmo.login
@@ -395,8 +395,8 @@ package mmo.login
          this.clear("创建角色");
          this.genderMarks = [];
          var self:LoginScreen = this;
-         // the 新手 in the red clothes, as the 2014 activation showed (the player's request: one
-         // character, no 男孩/女孩 choice); a new player is a boy (clothID 0)
+         // the 新手 in the red clothes (the project's choice: one character, no 男孩/女孩
+         // choice); a new player is a boy (clothID 0)
          this.gender = 0;
          var pick:Sprite = new Sprite();
          pick.graphics.beginFill(0x4a2626, 0.9);

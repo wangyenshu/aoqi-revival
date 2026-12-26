@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture 2012-era 奥拉星 files from the Wayback Machine into a frozen mirror.
+"""Capture 2012–2014 奥奇传说 files from the Wayback Machine into a frozen mirror.
 
 Run on your own machine (archive.org must be reachable). Standard library only.
 
@@ -7,9 +7,9 @@ Run on your own machine (archive.org must be reachable). Standard library only.
   2. histogram  count SWF captures per month and suggest an anchor month
   3. plan       pick, for each URL, the capture closest to the anchor date
   4. fetch      download original bytes (Wayback "id_" mode) into mirror/
-  5. coverage   compare a wanted-URL list (from manifest.py) with the mirror
+  5. coverage   compare a wanted-URL list (one URL a line) with the mirror
   6. fill-live  optional: fetch still-missing files from the live CDN,
-                tagged as non-2012 provenance
+                tagged as later provenance
   7. fill-manifest  fetch every file of a client manifest from the live CDN and
                 keep it in mirror/ only when its Flash XMP modify date equals
                 the manifest's version stamp; everything else goes to
@@ -18,8 +18,8 @@ Run on your own machine (archive.org must be reachable). Standard library only.
 Typical run (work/ holds indexes, mirror/ holds files):
 
   python tools/wayback.py scan --out work/cdx.jsonl
-  python tools/wayback.py histogram --cdx work/cdx.jsonl --year 2012
-  python tools/wayback.py plan --cdx work/cdx.jsonl --anchor 2012-08-15 --out work/plan.jsonl
+  python tools/wayback.py histogram --cdx work/cdx.jsonl --year 2014
+  python tools/wayback.py plan --cdx work/cdx.jsonl --anchor 2014-09-30 --out work/plan.jsonl
   python tools/wayback.py fetch --plan work/plan.jsonl --mirror mirror --index work/index.jsonl
   python tools/wayback.py coverage --wanted work/wanted.txt --index work/index.jsonl --cdx work/cdx.jsonl
 
@@ -49,17 +49,14 @@ from mirrorpath import normalize_url, url_to_relpath  # noqa: E402
 from swfinfo import inspect, stamp_yymmdd  # noqa: E402
 
 WAYBACK = "https://web.archive.org"
-USER_AGENT = "aola-revival/0.1 (personal game preservation; polite crawler)"
-# Until mid-2013 the game ran on 9aola.com (play page, client SWFs, login and
-# service hosts); aola.100bt.com was the news/guide site. Both are scanned.
+USER_AGENT = "aoqi-revival/0.1 (game preservation; polite crawler)"
+# The 2014 client is served from aoqi.100bt.com/play/ and logs in through login.9aoqi.com
+# (start.xml); www.9aoqi.com and service.9aoqi.com are the game's other hosts.
 DEFAULT_PATTERNS = [
-    "www.9aola.com/*",
-    "web.9aola.com/*",
-    "login.9aola.com/*",
-    "service.9aola.com/*",
-    "aola.100bt.com/*",
-    "www.100bt.com/aola*",
-    "service-aola.100bt.com/*",
+    "aoqi.100bt.com/play/*",
+    "www.9aoqi.com/*",
+    "login.9aoqi.com/*",
+    "service.9aoqi.com/*",
 ]
 CDX_FIELDS = "timestamp,original,mimetype,statuscode,digest,length"
 SWF_MIMES = ("application/x-shockwave-flash", "application/futuresplash")
@@ -359,7 +356,7 @@ def cmd_coverage(a) -> None:
             missing.append(url)
         stats[category(url, a.depth)][state] += 1
     cols = ["wayback", "other", "captured-not-fetched", "missing"]
-    lines = ["| category | wanted | " + " | ".join(cols) + " | 2012 share |",
+    lines = ["| category | wanted | " + " | ".join(cols) + " | Wayback share |",
              "| --- | ---: | " + " | ".join("---:" for _ in cols) + " | ---: |"]
     tot = collections.Counter()
     for cat in sorted(stats, key=lambda c: -sum(stats[c].values())):
@@ -544,8 +541,8 @@ def main(argv=None) -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("scan", help="list captures via the CDX index")
-    s.add_argument("--pattern", action="append", help="CDX url pattern (repeatable); default: 100bt hosts")
-    s.add_argument("--from", dest="from_year", default="2010")
+    s.add_argument("--pattern", action="append", help="CDX url pattern (repeatable); default: the game's hosts")
+    s.add_argument("--from", dest="from_year", default="2012")
     s.add_argument("--to", dest="to_year", default="2014")
     s.add_argument("--page-size", type=int, default=5000)
     s.add_argument("--all-status", action="store_true", help="keep non-200 captures too")
@@ -554,7 +551,7 @@ def main(argv=None) -> None:
 
     s = sub.add_parser("histogram", help="SWF captures per month")
     s.add_argument("--cdx", default="work/cdx.jsonl")
-    s.add_argument("--year", type=int, default=2012)
+    s.add_argument("--year", type=int, default=2014)
     s.add_argument("--all-types", action="store_true", help="count every file type, not only SWF")
     s.set_defaults(fn=cmd_histogram)
 
@@ -587,7 +584,7 @@ def main(argv=None) -> None:
     s.add_argument("--missing-out", help="write missing URLs here")
     s.set_defaults(fn=cmd_coverage)
 
-    s = sub.add_parser("fill-live", help="fetch missing files from the live CDN (non-2012)")
+    s = sub.add_parser("fill-live", help="fetch missing files from the live CDN (later copies)")
     s.add_argument("--missing", required=True, help="file of URLs (coverage --missing-out)")
     s.add_argument("--mirror", default="mirror")
     s.add_argument("--index", default="work/index.jsonl")
@@ -597,8 +594,8 @@ def main(argv=None) -> None:
     s = sub.add_parser("fill-manifest", help="fetch a manifest's files from the live CDN, verified by XMP date")
     s.add_argument("--manifest", action="append", required=True, help="versiondata XML (repeatable)")
     s.add_argument("--patch", action="append", help="start.xml hot-patch lists applied after the manifest")
-    s.add_argument("--client-base", default="http://www.9aola.com/", help="where the client loads files from")
-    s.add_argument("--live-base", default="http://aola.100bt.com/play/", help="live CDN root holding the same paths")
+    s.add_argument("--client-base", default="http://aoqi.100bt.com/play/", help="where the client loads files from")
+    s.add_argument("--live-base", default="http://aoqi.100bt.com/play/", help="live CDN root holding the same paths")
     s.add_argument("--mirror", default="mirror")
     s.add_argument("--quarantine", default="mirror-unverified")
     s.add_argument("--index", default="work/index.jsonl")

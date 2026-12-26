@@ -14,7 +14,7 @@ Status words: **works**, **starts** (loads and runs, but waits for or lacks what
 | Start page, loader, manifest, configuration | works | the 2014 originals from the Wayback Machine |
 | Loading screen | works | the 2014 loader's own picture; its framed picture (`loader_res.swf?140929`) is lost: REBUILT with the promotion of the week of the 2014 client, the official site's banner 天空霸王圣光飞龙震撼登场 of 28 September 2014 (Wayback Machine), in place of the CDN copy's promotions of 2026 |
 | Libraries (`library/*`, `material/*`) | starts | rebuilt: 4,613 classes of the live libraries (2,182 of them stubs: mostly the live loader's; FairyGUI whole), the Flash components of 2014 (`fl.*`, from 2014 files) with drawn skins, the service container of 百田's framework, the 2014 service table (259 services, 21 of them stand-ins of later services that answer "none"); `uiskin` and `materialdata` are the live copies |
-| Login, 角色 | works | rebuilt; the panel stands on the 2014 loader's picture (no picture of the 2014 login screen survives). The 角色 kept in this browser (at most three) to pick, each drawn whole in the clothes it wears (update 16: the avatar service's figure, `IAvatarService.getFullAvatar`, in place of a drawn 新手), 删除 to remove one; 创建角色 shows the 新手 in the red clothes and asks a name (随机 gives one): no 男孩/女孩 choice any more, at the player's request (as they remember the 2014 activation; the 2014 code made a boy or a girl). The page's `?autologin=<name>` logs in at once (the automated tests) |
+| Login, 角色 | works | rebuilt; the panel stands on the 2014 loader's picture (no picture of the 2014 login screen survives). The 角色 kept in this browser (at most three) to pick, each drawn whole in the clothes it wears (update 16: the avatar service's figure, `IAvatarService.getFullAvatar`, in place of a drawn 新手), 删除 to remove one; 创建角色 shows the 新手 in the red clothes and asks a name (随机 gives one): no 男孩/女孩 choice any more (the project's choice; the 2014 code made a boy or a girl). The page's `?autologin=<name>` logs in at once (the automated tests) |
 | 存档: 导出, 导入 | works | not of 2014 (update 16): under the game, 导出存档 writes every save of this browser (the three 角色 and the account) into one file (`aoqi-revival-save-<date>.json`), 导入存档 checks such a file, asks, replaces the saves with it and loads the page again (the in-page server's writes are held while it does) |
 | Game server in the page | starts | login, rooms (join, leave, user variables, chat), the server's time, the start info, the player's things and clothes (a new player's: none), the VIP standing (made a VIP in the 工具箱, else not one), the player's 精灵, battles; any other request gets its command back with nothing else |
 | Boot after the login (`play.swf`) | starts | rebuilt: the 72 boot files load (10 of 2014, 62 later copies) and 4 resource libraries of 2014, the 113 services of the configuration start (table below) |
@@ -29,11 +29,11 @@ Status words: **works**, **starts** (loads and runs, but waits for or lacks what
 | 采集 (gathering) | works | the gathering points of the scenes (the live `gather/gather`, its points of 2012–2014: 海星草 in 蓝龙湾, 蓝龙圣殿 and 望龙台, and the others): a click asks "这是…，现在就采集吗？", the player walks there and gathers for five seconds, and the server gives the point's item (update 17, `gather.ts`; RECONSTRUCTED: one a gathering, five gatherings at a point a day; before, the gathering never ended); the items are in the 个人信息 card's 物品栏 (收集品) |
 | Music | works | each scene plays its 2014 piece (`mu` of the configuration, `music/ms_*`, 22 of the 23 pieces survive); the few rows without one, misspelt or with the lost `ms_zuma` play the town's `ms_home`; the page's 音乐 button switches it off and on |
 | Control bar, chat line, place plate, side icons | works | REBUILT from a January 2014 game screenshot (the 2014 modules are lost, the live ones are FairyGUI): the chat line talks to the room (the 2014 talk bubble), the place plate names the scene; every button opens its panel; 动作 plays the one action the 2012–2014 clothes carry (see "The 2014 interface"). Update 17: the 奇奇 in the VIP badge's pot is the 2014 one, on its own 2014 pictures and films (`robot/roboticonresource`: the plain 奇奇; `_vip`: the winged VIP 奇奇), REBUILT service (`robot/roboticonservice2014`; update 16 had a still picture cut from 2012 photos): it plays one of its films when the player comes, now and then, and under the pointer ("点我了解更多VIP特权！"); a click, like the badge's, opens VIP特权 |
-| Activity HUD (`CommonHud`) and the HUD icons | works | REBUILT on the surviving 2014 HUD activities (`commonhud/hudres/<key>/`: the icon, its panel and the panel's extra pages; 30 more of 2014 fetched from the CDN). The bars are kept as the player asked (update 12): the activities' icons are kept off them (空皇超进化, 大地主宰, 魔尊降临, 月夜狂欢, 每日好礼, 烈焰Y, 满级龙凤, 月签到, 活跃之星, 钻石任务: `IconServiceBase.HIDDEN_KEYS`; they stay known to the code that adds them), and so is the later 奇奇 time badge that came out at the top-left corner. The top-right row reads 精灵图鉴, 王者之路, 任务 with 任务 at the right edge (the book at its place in the January 2014 screenshot: the row's first icon; videos of the game of 2012–2014 show 任务 at the right, 王者之路 left of it, and 精灵图鉴 at the top left in 2012 and January 2013). 王者之路's picture is cut from a video of 28 September 2014 (`aoqi.100bt.com/shipin/194757.html`); 精灵图鉴's is drawn (in every video found it is under the uploader's watermark). 王者之路 opens its map, 精灵图鉴 the 图鉴 (next row) |
+| Activity HUD (`CommonHud`) and the HUD icons | works | REBUILT on the surviving 2014 HUD activities (`commonhud/hudres/<key>/`: the icon, its panel and the panel's extra pages; 30 more of 2014 fetched from the CDN). The bars are kept clear (update 12): the activities' icons are kept off them (空皇超进化, 大地主宰, 魔尊降临, 月夜狂欢, 每日好礼, 烈焰Y, 满级龙凤, 月签到, 活跃之星, 钻石任务: `IconServiceBase.HIDDEN_KEYS`; they stay known to the code that adds them), and so is the later 奇奇 time badge that came out at the top-left corner. The top-right row reads 精灵图鉴, 王者之路, 任务 with 任务 at the right edge (the book at its place in the January 2014 screenshot: the row's first icon; videos of the game of 2012–2014 show 任务 at the right, 王者之路 left of it, and 精灵图鉴 at the top left in 2012 and January 2013). 王者之路's picture is cut from a video of 28 September 2014 (`aoqi.100bt.com/shipin/194757.html`); 精灵图鉴's is drawn (in every video found it is under the uploader's watermark). 王者之路 opens its map, 精灵图鉴 the 图鉴 (next row) |
 | 精灵图鉴 | works | REBUILT (`petcollection/petcollection2014`: the 2012–2014 module is lost, the later ones are FairyGUI panels the 2014 client cannot show; no picture of the 2012–2014 panel was found): in the colours of the 2014 精灵背包, the 精灵 of 2012–2015 in the dictionary (1,681 of the 2,261 have a page there, in its order), 24 a page, those not had yet in grey; 全部 / 已拥有 / 未拥有, a 系 filter and a name search; the chosen one's figure, number, 系, 职业, height and weight, words and 获得方式; 已收集 N / 1,681. The server answers which 精灵 the player has had (`2_35_0` rids: those in the bag and the warehouse, and every one given or caught since update 12) |
 | Battles | works | the live battle module, rebuilt from its decompiled copy for the 2014 client (its 2014 copy is lost): the 2014 loading screen, battle backgrounds, battle figures and skill effects; the battle fought by the server by simple rules of this project (RECONSTRUCTED: the 2014 server and its rules are lost); the result panel, then back to the scene. Wild 精灵 stand in the scenes of the 2014 configuration (`wpconfig`, 81 scenes); clicking one fights it. The player's side is the 精灵 placed on the current formation (战术), at their cells (update 17; before: the bag's first three), the first three of the bag when none is placed. A win gives the fighting 精灵 experience (levels, and evolution along the pet dictionary's line: 小爆 → 爆爆 at 20 → 爆爆龙 at 50) and may catch the wild one (the battle's catch panel; it joins the bag, or the warehouse past six) (RECONSTRUCTED rules). Quest opponents fight too. Update 16: the 21st battle of a session (and every 31st after it) asks the 2014 anti-cheat question ("click the 精灵 shown"), whose picture (`anticheat/anticheatservice_res`, January 2014) was missing: every battle after the 20th waited for ever. Not yet: items |
 | Game calendar | works | a new world starts on 1 October 2014 (10:00, China time), the day after the 2014 configuration's, and runs on with the real clock (kept in the browser): the activities, the newbie quest's version, the rare wild 精灵 go by the 2014 dates; `?date=` sets another day |
-| 任务 (quests) | works | the 2014 quest panel 奥奇任务 (`taskpanel/taskpanel_res` of January 2014: its art and its whole code, the list and the page setter; only its service is lost: REBUILT, `taskpanel/taskpanel2014`, which loads it and puts it up): one list with two groups, 本周热点 (the quests that can be begun and those under way) and 冒险推荐 (the same and those finished this week), each row with its icon (`taskpanelicon/`) and its mark (new!, 进行中, 完成); a click shows the quest's page of 2014 (`taskpanelbg/`, `taskpanelres/tp*`: the story, the reward, 现在就去, and for a quest under way its steps, page by page); the panel opens on the 2014 picture 最精彩的故事! (`taskpanel/taskpaneldefaultbg`). Which quests are listed is the 2014 code's choice (a quest with a chapter, not daily, on; the chapters of the quests of 2012–2014 RECONSTRUCTED from the live list, `tools/gen_taskdefines2014.py`). The 576 quests of 2012–2014 (the live quest list cut to them, with the newbie quests 0 and 1 of 2012: `task/taskdefines` REBUILT), their 254 scripts (`taskext/`: 130 of 2014 from the CDN, 22 later copies, 2 REBUILT). The server keeps each player's quests: opening (the ones that open by themselves too), steps, finishing with a reward (RECONSTRUCTED: 金币; the newbie quests' 精灵), the steps the server checks (beating, catching 精灵, a quest's opponents). The newbie quests are those of 2012, REBUILT after the 2012 walkthrough (aoqi.100bt.com/gonglue/22580.html: its flow, its pictures and the first lines of its talks; the scripts of 2012–2014 are lost, the CDN keeps only the rewrite of 2016), with the quest's own tip panels that survive (`tasktips/tasktips0` of 2014, `tasktips1` a copy of May 2015 of the tips of before 2016): a new player starts with no 精灵 in the 精灵中心's copy; 乐飞 welcomes them and they choose 小酷, 小爆 or 小蓝 ("选择属于你的精灵吧!", the 2012 picture: the three standing on magic circles of their colours over the room's light-blue pad with its glowing ring, the room not darkened, the title in yellow-to-orange letters with 精灵 in blue; the one clicked gets the card of the picture on the pad: an orange band with a flame and its name, its figure on a faint magic circle, the dictionary's words, 就选它啦); 乐飞 sends them to buy 精灵球 (林林奇's tip, GO to the 道具店's copy); 林林奇's counter (初级精灵球 200 金币, 高级 500, "购买一个 精灵球"); 乐飞's tip; the catching lesson: a fight with a 小土猪 in the 精灵中心, caught for the ball; 格兰特's tip; his 战术 lesson (the 战术 button, the 小土猪 and a free cell of the grid, the close button) and a practice fight; 乐乐's tip; the 魔术之泉 of the 精灵医院's copy ("点击进行 补血"); 乐乐 gives 小迈 ("我们一起去冒险吧!"), and the player goes on in the 精灵医院. The pointers are drawn in the look of the 2012 pictures (`mmo.revival.newbie2012`). The other lines of the talks are written for this game. A player who had begun the 2016 copies has them ended where they were |
+| 任务 (quests) | the live quest list `task/taskdefines` cut to the quests that the 2014 files have (their `taskext/` scripts, `taskpanelres/` and `taskpanelbg/` pages, `tasktips/`); the 2014 quest panel `taskpanel/taskpanel_res` | 576 quests of 2012–2014 |
 | NPCs | starts | the scene NPCs stand in their scenes with their pictures and quest marks; clicking one shows its talk (the NPC panel's pictures: a later copy); menus to test |
 | 家园: 小屋 | works | the server's house (the house, the furniture placed in each room, saving changes, another house); a new player has the 奥奇小屋 with its fixed things, wallpaper and floor; the house bar lists the four NPC houses (林林奇, 诗诗, 乐乐, 咚咚), which open. Update 14: 一键装扮 (its kit pictures `furniturekit/kit1–7` fetched), 邮箱 with 我要提问 (its question bank, a later copy), 访客, 精灵; the 仓库 (精灵 warehouse) REBUILT in the 2014 bag's look (`petwarehousev2/petwarehouse2014`: the later one needs FairyGUI panels and pictures of 2026): the 精灵 kept there, 放入背包; the farm's door (an activity of later years, 活动已结束) goes to the 2014 farm again (`mmo.revival.Revival2014Farm`); update 17: the furniture reaches the furniture service in the shape it reads (`{id, tn, un}`: its start had thrown "没有家具： 0" at every boot), and the interface's right column (精灵手册, 精灵, 仓库 → 精灵仓库, 访客), laid out by the later art for a wider stage, is moved in from the stage's edge |
 | 明星好友 (the four NPC houses) | works | 林林奇, 乐乐, 诗诗 and 咚咚 in their houses with the live friends' module and its config (`npcbuddy/`, the friends' panels `npcbuddy/npcbuddyres/npcbuddy2/3/52/174` and games `npcbuddygame2/3/52`, fetched in update 14): 明星打工 (once a day each: 200 金币, a 大经验果, sometimes 200 or 500 more, favour +1), 专属祝福 (林林奇's fruit by favour level as his panel's table: from 10级 3 小经验果 to 50级 2 天星果; the others' battle blessing), 明星礼品店 (the config's gifts at its prices, the day's stock, favour by whether the friend likes it), 明星挑战 (from favour level 5 and 15, the battle fought by the server, the fight score and its exchange: 初级精灵球, 200 金币 and the friend's egg, 小梦气球 or 海贼王挂钟), each friend's game (林林奇's, 乐乐's 爱心答题, 诗诗's stars) and its reward by score, the favour-level prizes, 写信 (sent as feedback, as in 2014), talk. RECONSTRUCTED: the daily counts, the extra pay's chance, the games' and the level prizes' rewards, the friends' line-ups. The 工具箱's `friendFavour(id, favour)` sets a friend's favour for testing (read at the next login) |
@@ -42,10 +42,10 @@ Status words: **works**, **starts** (loads and runs, but waits for or lacks what
 | 宝石山: 宝石探险 | works | the only copy of 宝石山 is its picture of December 2014, where 宝石探险 (the jewel game) took the place of the mine of 2012–2014: the game of December 2014 (`jewel/game/jewelgame`, its guide and its eight panels fetched), through the live module's controller (REBUILT service `jewel/service/jewelservice2014`: the live service only says that 宝石探险 was taken down): five rounds a day, the rounds of the game, the gems dug (红 黄 蓝 烈焰 天空 王者 神之 时空宝石) given to the player, the level by rounds played, the 30 achievements and their 宝石积分, the exchange of 宝石积分 for its six clothes (once each), more rounds for 金币 or 钻石, the ranking (the player alone). 宝石山挖矿 (`interactext/digstone`), which works the mine of the earlier picture, is left out (the scene has no mine). 宝藏之旅 stands on the scene (its files fetched). RECONSTRUCTED: the rounds a day, 20 金币 a layer |
 | 宝石山港口 | works | the scene, its NPCs and exits; its 伟大航路 ship shows the later notice that 伟大航道 is offline: the 2014 module (`onepiece/onepiece`) survives only as an empty copy of 2025 (lost) |
 | 传奇真龙 (商业街) | works | the five trials of the dragon (金 木 水 火 土; 12 fights a day, 一键通关 and 一键获得 for their 钻石 prices, the 水 trial's damage range drawn again for 12 钻石), then the 精灵 传奇真龙: the 2014 script survives only as a copy of 2016, which opens its panel at once; the scene shows the dragon of its 2014 picture (`interactext/legenddragon/et_res`) and opens it on a click; its panels (`legenddragon_res`, `fightpanel`, `tips_res`) fetched. RECONSTRUCTED: the dragon's levels, the fights (the server's simple battle; the trials' special rules are not played), the 水 ranges' upper ends |
-| Activities | works for most | the activity service rebuilt for the 2014 configuration's 72 activities (the later lists it looked for are absent: none): their things stand in the scenes (`newactivitysceneobjectconfig`) and open their panels (update 16: 兑钻送海神波塞冬 / 火神普罗米修斯 on 奥奇广场 and VIP殿堂, 1钻经验步步高, and the scene scripts 修炼兑换 and 战斗力狂飙仪 on 奥奇广场 are left out at the player's request: `ConfigCompat.LEFT_OUT_OBJECTS`, `LEFT_OUT_SCRIPTS`); the activities of every scene (活跃之星, 强化之星, 圣灵系列精灵, 满级龙凤签到送 …) put their icons in the HUD; the login's activity scripts no longer open their panels at once (their later copies are purchase promotions). The server: 满级龙凤签到送's seven days of sign-in (RECONSTRUCTED rewards: 1,000 金币 a day, the 精灵 picked on the third and seventh); 1钻经验步步高 (three chances a day: 10,000 experience for 1 钻石, five rounds of ×1–×3 at the code's prices, given to a 精灵); the requests of the others get the empty answer of the shape their code reads (`data/answers2014.json`, worked out from the decompiled code of 625 requests: 232 shapes), so their panels open on their first state (rewards not yet given). Update 06: 圣灵系列精灵's 卡之灵 (the boss's card, the fight or 28 钻石 for the 精灵 卡之灵, then one of the three gifts: 2000 金币, 16 超级经验果, 3 小学习力药水; RECONSTRUCTED odds and boss); the counters and marks of `TempActivityExtension` (1005) that scene scripts read; answers worked out by hand where the inferred ones made a script stop (`data/answers2014-manual.json`: 圣灵系列精灵's other spirits, 满级五王, 在线守护, 小空, the later 五天礼包 hidden). Update 14: 32 files the 2014 activity configuration names that were not yet fetched are fetched (later copies: 宝藏之旅 on 宝石山, 百吉福's 神奇密码兑换 on 商业街, 挑战魔尊, 战斗力狂飙仪's 金球大战, 学习实验室, 超级天空霸王 …); a scene script whose file came after the player had left its scene no longer stops the next scene's scripts (they were left unstarted: no HUD icons, no scene things); the 年费倒数·次元圣使 icon (the year VIP of 2015, which a later login script put at the top left for a VIP) is kept off the bar |
+| Activities | works for most | the activity service rebuilt for the 2014 configuration's 72 activities (the later lists it looked for are absent: none): their things stand in the scenes (`newactivitysceneobjectconfig`) and open their panels (update 16: 兑钻送海神波塞冬 / 火神普罗米修斯 on 奥奇广场 and VIP殿堂, 1钻经验步步高, and the scene scripts 修炼兑换 and 战斗力狂飙仪 on 奥奇广场 are left out by choice: `ConfigCompat.LEFT_OUT_OBJECTS`, `LEFT_OUT_SCRIPTS`); the activities of every scene (活跃之星, 强化之星, 圣灵系列精灵, 满级龙凤签到送 …) put their icons in the HUD; the login's activity scripts no longer open their panels at once (their later copies are purchase promotions). The server: 满级龙凤签到送's seven days of sign-in (RECONSTRUCTED rewards: 1,000 金币 a day, the 精灵 picked on the third and seventh); 1钻经验步步高 (three chances a day: 10,000 experience for 1 钻石, five rounds of ×1–×3 at the code's prices, given to a 精灵); the requests of the others get the empty answer of the shape their code reads (`data/answers2014.json`, worked out from the decompiled code of 625 requests: 232 shapes), so their panels open on their first state (rewards not yet given). Update 06: 圣灵系列精灵's 卡之灵 (the boss's card, the fight or 28 钻石 for the 精灵 卡之灵, then one of the three gifts: 2000 金币, 16 超级经验果, 3 小学习力药水; RECONSTRUCTED odds and boss); the counters and marks of `TempActivityExtension` (1005) that scene scripts read; answers worked out by hand where the inferred ones made a script stop (`data/answers2014-manual.json`: 圣灵系列精灵's other spirits, 满级五王, 在线守护, 小空, the later 五天礼包 hidden). Update 14: 32 files the 2014 activity configuration names that were not yet fetched are fetched (later copies: 宝藏之旅 on 宝石山, 百吉福's 神奇密码兑换 on 商业街, 挑战魔尊, 战斗力狂飙仪's 金球大战, 学习实验室, 超级天空霸王 …); a scene script whose file came after the player had left its scene no longer stops the next scene's scripts (they were left unstarted: no HUD icons, no scene things); the 年费倒数·次元圣使 icon (the year VIP of 2015, which a later login script put at the top left for a VIP) is kept off the bar |
 | 王者之路 | works | REBUILT on its 2014 pictures (`kingroad/kingroadservice_res.swf`, 2014-08: the map of 王者之路, 七宝神殿 and 飞龙圣殿 with the guards in their states, the 挑战 panel with the guard's page of the pet dictionary, the box, 每日升级): the seven guards of 王者之路 one after another, each with four 精灵 of its scene (the first win gives the guard's 精灵 and 金币), the elite mode after the seven; 七宝神殿's six (8–13) fought in their 道 in any order (update 19, `daos.ts`), 飞龙圣殿's six (14–19) in their seals, the day's 升级 (RECONSTRUCTED rules; the 2014 module is lost and the later one is closed). Opened as in 2014 from 乐天's 冒险大全 (乐天庄园) → 精灵冒险 → 王者之路 (`interactext/adventure`, its 2014 panel fetched), from 奥奇指引 and the scene scripts that name it; the 道 scenes wait for its data (功夫道's own fight, `2_9_*`, is the eighth guard's); update 17: the seven guards of 王者之路 stand in their scenes (森林, 末日山, 蓝龙湾, 沙之城, 卡雅, 冰雪方舟, 落星草原: the 2014 configuration's scene script `interactext/kingroadguarder`, REBUILT, its CDN copy is an empty one of 2019), their big picture on a pedestal with "守护者 <name>"; a click opens their 挑战 panel; the panel's bubble names the guard (the art's placeholder 名字名字名字 was shown) and its GO opens the day's 升级; the fights are those of the current formation's 精灵; update 19: the order and numbers of 2014 (the 2015 module of the same pictures), the 七宝神殿 and 飞龙圣殿 pages' hover panels with GO |
 | Mini-games | works | the game service of the later game files (`game/gameservice`, whose code the later copies of the games use) starts with the game; the 游戏王 files of 2014 (`gameking/`: the start panel, each game's start picture and icon; 21 fetched) — a game's machine in its scene (精灵连连看 in 精灵中心 …) shows the 2014 start panel, the game loads and plays, and its end is paid by the server (金币 by the score: 精灵连连看 by its own panel's rule, score ÷ 9; the best scores kept) |
-| 工具箱, 沙盒 (under the game) | works | not of 2014, for testing (as in aola-revival): the 工具箱 gives any of the 2,261 精灵 of 2012–2015 (section below) at a level into the player's bag (the game's own bag shows them from the next login; its 出战 puts one on the current formation, first), 钻石, 金币 and 经验果, a piece of clothing by its number, and makes the player a VIP (成为 VIP: the level chosen, VIP 1 if none; or a level, or none, by 确定; for a year; see VIP below); the 沙盒 fights 精灵 of one's choice, or the wild 精灵 of the scene, with no reward |
+| 工具箱, 沙盒 (under the game) | works | not of 2014, for testing: the 工具箱 gives any of the 2,261 精灵 of 2012–2015 (section below) at a level into the player's bag (the game's own bag shows them from the next login; its 出战 puts one on the current formation, first), 钻石, 金币 and 经验果, a piece of clothing by its number, and makes the player a VIP (成为 VIP: the level chosen, VIP 1 if none; or a level, or none, by 确定; for a year; see VIP below); the 沙盒 fights 精灵 of one's choice, or the wild 精灵 of the scene, with no reward |
 | 战术: 阵型 | works | update 16: the formations have their 2014 levels again (the later classes keep every formation at level 10: 格挡阵【10】级 格挡率+20%): learned at level 1, 阵型升级 to 10 for 金币 (1000 × the level), the bonus growing with the level (格挡率+2% at level 1 … +20% at 10) (RECONSTRUCTED: costs and steps; tools/data/core-patches.json, `mmo.revival.FormationLevels2014`, the server's `2_2_13`); 智慧阵 and 奇迹阵 are had like the others (update 18: every player has all eleven from level 1); 阵型学习 in 战术空间, 大地空间 and 天空空间: the 九宫精灵 (弹弹, 问问, 当当, 绝绝, 双双, 魔魔, 闪闪, 准准) open the 2014 学习/挑战 panel again (REBUILT scene script `interactext/formationstudy`: the CDN keeps the rewrite of 2016, which only gave their eggs), with its story cartoons and pictures of 2014 (`formation/cartoon1–8_res`, `studysuc2–8_res`) and the 阵型升级 panel (`formation/upgradepanel_res`, a copy of 2022), and its quest teaches the formation when it ends. The formations stay 高阶 (the later class makes them so; their 升阶 is refused) |
 | Shops: 道具店, 服装店, 家具店 | works | update 16: the catalogs of the 2014 configuration have their pages (722 files: 小美优品, 钻石服装册, VIP服装册, 家具手册 …, mostly copies of January 2014) and buy through the 2014 buy panel; a VIP pays the goods table's VIP price as the panel shows ("VIP或者特价为你节省了"); the 道具店's counter, 精灵 egg machine and 材料手册, which the later scene class no longer wires, open the 商城's 道具 and 精灵 pages and the 材料手册 again, its 精灵球 machine has its panel (`shoppingpanelres/buyball`, a copy of 2025); the 家具店's two catalogs (优品家具, 精品家具) are put back on its wall from its scene file (`mmo.revival.SceneDoors2014`) |
 
@@ -58,7 +58,7 @@ What a player of 2012–2014 would find missing or not as it was, by why.
 | Lost | the 动作 panel, and actions other than the clothes' own | the 2014 panel is lost; the clothes of 2012–2014 hold standing, walking, riding and flying frames and one more row (5 frames: the figure blinks and moves its arms), which 动作 now plays (update 16); no sitting or dancing |
 | Lost | 伟大航道 (宝石山港口's ship) | `onepiece/onepiece` survives only as an empty copy of 2025; the ship shows the later notice that it is offline |
 | Lost | 宝石山挖矿 | the mine was in 宝石山's picture of 2012–2014; the only copy of the scene is its picture of December 2014 (宝石探险 in its place, which works) |
-| Lost | 雷霆塔, 家族领地, 精灵道, 萌地盘 and the other scenes in the scene table marked lost | no file survives |
+| Lost | 家族领地, 精灵道, 萌地盘 and the other scenes in the scene table marked lost | no file survives; 雷霆塔's scene does (`scene/tower.swf`, found in update 20), but the 2014 configuration names it `scene/towerr`, so it does not open yet |
 | Later look | the town around 奥奇广场 (中心大道, 商业街, 奥奇学院, 精灵医院, 奥奇银行, the shops, 图书馆) | the scene files are later redraws; the official site's articles of 2012–2014 show 商业街 and 中心大道 only darkened behind talk boxes or decorated for a season (see "The 2014 look of the scenes") |
 | Later look | panels that survive only as later copies (战术, 精灵仓库 before update 14, the farm's interface …) | their 2014 copies are lost; REBUILT in the 2014 look where 2014 pictures survive (精灵背包, 商城, 个人信息, 精灵图鉴, 王者之路, VIP特权, 仓库) |
 | Partly | activities whose requests the server answers with an empty answer of the right shape (`data/answers2014.json`) | their panels open on their first state, but their rewards are not given: the server rules of each are written one by one (done: 卡之灵, 满级龙凤, 1钻经验, 传奇真龙, the 明星 friends, 游泳, 宝石探险 …); seen in the visits of update 15 without rules: `ActivityExtension` 37_139, 37_164, 37_210, 37_269, 37_275, 37_316, 37_417; `NewTempActivityExtension` 90_23, 90_61, 90_65, 90_68, 90_142, 90_146, 90_193; `VipActivityExtension` 88_19; titles (11_4), pet gifts (107_00), the arena (16_*), 奇奇 (27_*), achievements (117_*), mail (62_*), mounts (129_*) |
@@ -84,6 +84,55 @@ What a player of 2012–2014 would find missing or not as it was, by why.
   numbered series: `formation/cartoon1`…, `aoqiguide/panelpageres/page1`…) and names in the code of
   later copies of 2014 files. Update 16 scanned the game's files for the names they load: 2,261 found on
   the CDN (1,825 of them copies of 2012–2015), see ARCHIVE.md.
+
+## Findings of update 17
+
+- **Wild 精灵**: a sweep of the 81 scenes of `wpconfig` (`aoqiRevivalWildCheck`) found every wild
+  精灵 standing where the player can walk, with its figure, but in 巨石阵 (白铃: its figure was missing,
+  fetched now) and 秘密森林 (hidden by its scene script). Scenes with wild 精灵 in the configuration
+  but no places for them (爱心岛, 光之空间, 未来空间, 合体空间 …) show none in 2014 too. Fights failed
+  mostly on the click: a wild 精灵 wanders, and the press and the release seldom both landed on it;
+  the walk to it now begins on the press. A hosted copy can also refuse files when a scene asks for
+  many at once: the service worker tries again (a wild 精灵 with only its shadow).
+- **龙城六灵**: the stones of 龙城 (巨灵神殿, 龙城之门, 醉花迷谷, 火云山, 桃源崖壁) did nothing (the
+  later scene classes that opened the panel are not used); they open the 龙城六灵 panel (the global
+  script `sixlinghud`, the 2014 picture), whose buttons go to the six places and 精灵团队力量. No
+  animation that fails to load was found behind them.
+- **The 2014 quest panel's groups**: the 2014 code fills 本周热点 and 冒险推荐 from the same lists; a
+  picture of November 2012 shows the week's new quests in the first and the others in the second,
+  which the rebuilt service does (RECONSTRUCTED).
+- **The boot**: the services asked for after the boot were started twice (by the container's
+  initOnGet and again by the boot); the boot no longer starts one the container has started, nor
+  waits for SceneService without a time limit. Eight <concurrentservice> services that miss the wait
+  in nearly every boot are started without being waited for. A module that cannot be loaded is
+  called back at once with no service (the container threw, and the boot waited 30 s). The later
+  interact helper's preload no longer throws in the 2014 loader at every boot.
+- **The cache**: each file's version is its content (SHA-1), so a fresh checkout (the GitHub
+  workflow) keeps the visitors' cached files; the page asks the browser for persistent storage, so
+  that the saves are not evicted with the cache.
+
+## Findings of update 18
+
+- **空间 activities** (失落之地's 光之空间, 暗夜空间, 过去空间, 未来空间, 合体空间): their 2014 scripts
+  asked the server for commands it had no rules for (`37_75`–`37_82`), so their panels showed
+  "undefined". The server now plays them (`spaces.ts`): 圣光羽 (calling 光羽 with 光明之星/晶/魂, its
+  fight, 5 levels twice a day, 天赋, the collecting game), 暗影翼 (five trials of the cannon game for
+  the 暗影翼精灵蛋, the follower's training), 疾雷刃 (the 记忆空间 game's 过去碎片, the seal: 2 大经验果,
+  200 金币 or 雷刃, 1 碎片 a level), 冰封盾 (时之印记, the catching clock and 冰甲's fight, the level
+  clock, 天赋) and 空间创造者 (the four 精灵 of 50 or more put in and gone in 创世合体, the 攻击, 防御
+  and 全能 challenges a day apart, 创世剑/盾, 空间之石 weakening it, 胖噜噜 leaving 空间之石).
+  Twelve panel and film files were missing (7 of 2014 fetched, 5 later copies). RECONSTRUCTED: the
+  odds, the games' item counts, the challenges' strengths (see `spaces.ts`).
+- **Battles**: beside each side's card stood a star with hp, shield and power bars: the later
+  battle's "representer" (a fighter standing for the player, of later years); it is kept unseen.
+  Clicking a wild 精灵 that walked on still often failed: the click that ended the press cancelled
+  the chase (the walk stopped where the 精灵 had been); it is kept from the scene now.
+- **精灵背包**: every 精灵 showed less than full hp (the server's own battle numbers were sent as its
+  hp); a 精灵 at full health now shows the client's own maximum, and 全体恢复 tells the client so.
+- **战术**: every player has all eleven 阵型 of 2014 from level 1 (the ways of learning them do not all
+  work here); levels raised are kept. The battle-item slot (精灵球) has server support (`3_1_1`–`3_1_4`)
+  but no place in the later 战术 panel yet: the later battle-item panel holds battle looks only.
+- **精灵 eggs** in 礼包 now hatch like eggs bought (圣光羽, 暗影翼, 疾雷刃, 冰封盾 礼包 …).
 
 ## Findings of update 19
 
@@ -123,54 +172,17 @@ What a player of 2012–2014 would find missing or not as it was, by why.
 - **Videos**: every video of the official site (66, May 2012 – April 2013; the site's lists end
   there) was fetched and looked through for this round: the 道 fights, 王者之路.
 
-## Findings of update 18
+## Findings of update 20
 
-- **空间 activities** (失落之地's 光之空间, 暗夜空间, 过去空间, 未来空间, 合体空间): their 2014 scripts
-  asked the server for commands it had no rules for (`37_75`–`37_82`), so their panels showed
-  "undefined". The server now plays them (`spaces.ts`): 圣光羽 (calling 光羽 with 光明之星/晶/魂, its
-  fight, 5 levels twice a day, 天赋, the collecting game), 暗影翼 (five trials of the cannon game for
-  the 暗影翼精灵蛋, the follower's training), 疾雷刃 (the 记忆空间 game's 过去碎片, the seal: 2 大经验果,
-  200 金币 or 雷刃, 1 碎片 a level), 冰封盾 (时之印记, the catching clock and 冰甲's fight, the level
-  clock, 天赋) and 空间创造者 (the four 精灵 of 50 or more put in and gone in 创世合体, the 攻击, 防御
-  and 全能 challenges a day apart, 创世剑/盾, 空间之石 weakening it, 胖噜噜 leaving 空间之石).
-  Twelve panel and film files were missing (7 of 2014 fetched, 5 later copies). RECONSTRUCTED: the
-  odds, the games' item counts, the challenges' strengths (see `spaces.ts`).
-- **Battles**: beside each side's card stood a star with hp, shield and power bars: the later
-  battle's "representer" (a fighter standing for the player, of later years); it is kept unseen.
-  Clicking a wild 精灵 that walked on still often failed: the click that ended the press cancelled
-  the chase (the walk stopped where the 精灵 had been); it is kept from the scene now.
-- **精灵背包**: every 精灵 showed less than full hp (the server's own battle numbers were sent as its
-  hp); a 精灵 at full health now shows the client's own maximum, and 全体恢复 tells the client so.
-- **战术**: every player has all eleven 阵型 of 2014 from level 1 (the ways of learning them do not all
-  work here); levels raised are kept. The battle-item slot (精灵球) has server support (`3_1_1`–`3_1_4`)
-  but no place in the later 战术 panel yet: the later battle-item panel holds battle looks only.
-- **精灵 eggs** in 礼包 now hatch like eggs bought (圣光羽, 暗影翼, 疾雷刃, 冰封盾 礼包 …).
-
-## Findings of update 17
-
-- **Wild 精灵**: a sweep of the 81 scenes of `wpconfig` (`aoqiRevivalWildCheck`) found every wild
-  精灵 standing where the player can walk, with its figure, but in 巨石阵 (白铃: its figure was missing,
-  fetched now) and 秘密森林 (hidden by its scene script). Scenes with wild 精灵 in the configuration
-  but no places for them (爱心岛, 光之空间, 未来空间, 合体空间 …) show none in 2014 too. Fights failed
-  mostly on the click: a wild 精灵 wanders, and the press and the release seldom both landed on it;
-  the walk to it now begins on the press. A hosted copy can also refuse files when a scene asks for
-  many at once: the service worker tries again (a wild 精灵 with only its shadow).
-- **龙城六灵**: the stones of 龙城 (巨灵神殿, 龙城之门, 醉花迷谷, 火云山, 桃源崖壁) did nothing (the
-  later scene classes that opened the panel are not used); they open the 龙城六灵 panel (the global
-  script `sixlinghud`, the 2014 picture), whose buttons go to the six places and 精灵团队力量. No
-  animation that fails to load was found behind them.
-- **The 2014 quest panel's groups**: the 2014 code fills 本周热点 and 冒险推荐 from the same lists; a
-  picture of November 2012 shows the week's new quests in the first and the others in the second,
-  which the rebuilt service does (RECONSTRUCTED).
-- **The boot**: the services asked for after the boot were started twice (by the container's
-  initOnGet and again by the boot); the boot no longer starts one the container has started, nor
-  waits for SceneService without a time limit. Eight <concurrentservice> services that miss the wait
-  in nearly every boot are started without being waited for. A module that cannot be loaded is
-  called back at once with no service (the container threw, and the boot waited 30 s). The later
-  interact helper's preload no longer throws in the 2014 loader at every boot.
-- **The cache**: each file's version is its content (SHA-1), so a fresh checkout (the GitHub
-  workflow) keeps the visitors' cached files; the page asks the browser for persistent storage, so
-  that the saves are not evicted with the cache.
+- **The archive** (`docs/ARCHIVE.md`, "Update 20"): every 周刊 issue that survives (128–136,
+  October to December 2014, and the rolling 周刊 of 2017), the files of 英雄岛 checked against its
+  副本 table (every one there; one more 2014 file found, `petexchange_res9`), the gaps of the
+  numbered series, and every name the 2014 client writes checked against `game/`: 397 files
+  added, 375 of them of 2013–2015. Most are not reached in the game yet: the 2014 modules found
+  (`alchemy/`, `challenge/`, `fishing/` …) are in no row of the service table, and the 周刊 opens
+  issue 127, the last the 2014 configuration names.
+- **雷霆塔**: its scene survives as `scene/tower.swf` (the export of 2024), under another name than
+  the 2014 configuration's `scene/towerr` (see "The scenes of 2014").
 
 ## The scenes of 2014
 
@@ -233,6 +245,9 @@ before it goes elsewhere.
 The mini-games of this table (吃豆, 连连看 … 打砖块) were visited as scenes; since update 11 the travel bar opens a
 mini-game's row as a game (连连看 checked), so their lines here are of the visit before.
 
+雷霆塔 (`tower`): update 20 found its scene on the CDN as `scene/tower.swf` (`mmo.scene.tower`, the
+export of 2024); the 2014 configuration names the file `scene/towerr`, so the visit still finds none.
+
 ## The 2014 interface
 
 The 2014 control bar, place plate and side icons are lost (`controlbar/`, `commonhud/` of 2014;
@@ -260,7 +275,7 @@ survives as image 98 of `interactext/spshieldfrog/frogcollectchipgame_res.swf` (
 | 奥奇指引 (star) | works: its 2013 panel (奥奇攻略: recommended 精灵, the player's battle power) |
 | VIP badge | works: grey unless the player is a VIP; a VIP's click opens the VIP handbook (VIP特权: REBUILT window, the 2014 pages), a non-VIP's says that the page's 工具箱 makes one a VIP for testing |
 | VIP | works for testing: the 2014 game sold VIP on the official site; the 工具箱 makes the player a VIP of a level for a year (the level table of 2014 is lost: 1–9 as the later code knows). The game then knows them as one: their standing (`21_1`, at each scene's start), their name in VIP colours for the room (the user variable `mtype`), their card (`17_0`), the VIP badge in colour; the game's "you are a VIP" panel (`21_3`) is not shown, its only copy is of 2026 |
-| Activity icons (`CommonHud`, `baseservice/iconservice`) | REBUILT: kept off the bars (the player's choice); the top-right row is 精灵图鉴, 王者之路, 任务 (see above) |
+| Activity icons (`CommonHud`, `baseservice/iconservice`) | REBUILT: kept off the bars (by choice); the top-right row is 精灵图鉴, 王者之路, 任务 (see above) |
 
 ## The 2014 look of the scenes
 
@@ -329,7 +344,7 @@ became 清涧森林, 无尽沙漠 went into 冰火迷城), and the January 2014 
 
 ## Boot time and a long session
 
-Measured in the automated browser (headless Chrome on this 2-core machine, the page without
+Measured in the automated browser (headless Chrome on a 2-core machine, the page without
 `?verbose=1`, a player who has finished the newbie quests): from the page opening to the first
 scene being ready took about 170 s before update 12 and takes about 40–50 s now.
 
@@ -546,22 +561,23 @@ the 工具箱; the 2014 configuration's scenes have no wild ones of them.
 
 ## The 2014 content that survives
 
-Files uploaded before 2015 that the CDN still serves (18,533, 1,665 MB, `docs/ARCHIVE.md`; with those of 2015 and the update 15 search, 23,917 files, 2,103 MB), by
-what they are. They need the services above (and the server's answers) before they can be shown.
+Files uploaded before 2015 that the CDN still serves, by what they are, as the first pass of the
+archive counted them (18,533, 1,665 MB; `game/` now holds 29,643 files, see `docs/ARCHIVE.md`). They
+need the services above (and the server's answers) before they can be shown.
 
 | Content | 2014 files | Needs |
 | --- | --: | --- |
 | 交互 scripts of NPCs and activities and their resources (`interactext/`) | 1,631 | InteractService, InteractHelper, NpcService; the scenes |
 | Battle effects, actions, buffs, movies and backgrounds (`battleeffect/`, `battleaction/`, `battlebuffer/`, `battlemovie/`, `battlebg/`) | 7,044 | used by the battles (above): the battle figures and skill effects of the 1,884 精灵 of 2012–2014 (those of the 精灵 of 2015 are later copies) |
 | Activities of 2014 (`newactivityext/`, `commonhud/hudres/`, `chargeactivity/`, `zodiacchalleng/` …) | 306 | NewActivityService, CommonHud, each activity's server side |
-| 精灵 (`fairy/`, `fairyicon/`, `fairyfb/`) | 202 | the fairy service of 2014 survives whole (`fairy/fairyservice`) |
+| 英雄岛 (`fairy/`, `fairyicon/`, `fairyfb/`, `fairyconfig/`) | 202 | the 英雄岛 service of 2014 survives whole (`fairy/fairyservice`), with its 副本 table (`docs/ARCHIVE.md`, "英雄岛 and its 副本") |
 | Items, clothes, pets' pictures (`item/`, `skin*/`, `suitview/`, `peticon/`, `petegg/`) | 6,305 | the material services (rebuilt), the user's bag on the server |
 | Shops and catalogues (`rmbshoppingmall/`, `catalog/`, `shoppingpoint/`) | 203 | BuyMaterialService, ShoppingPointService, prices on the server |
 | Quests (`taskext/`, `taskpanelres/`, `taskpanelbg/`, `tasktips/`, `aoqiguide/`) | 575 | TaskService, TaskExtManager, the task data (`task/taskdefines`) |
 | NPC pictures (`npcview/`) | 414 | NpcService |
 | Music (`music/`) | 23 | MusicService (2014, works with the scenes) |
 | Message boxes, titles, bags, mounts (`messagebox/`, `title/`, `packview/`, `ride/`) | 952 | their services (TitleService, PackService, RideService) |
-| Faces (`faceview/`) | 24 | FaceService (2014): the 表情 panel of the control bar asks for them; they do not show yet |
+| Faces (`faceview/`) | 24 | FaceService (2014): the 表情 button of the control bar shows them over the player |
 | 周刊, question bank, fossils, antiques, family monsters, clubs … | the rest | their services |
 
 ## Plan
@@ -577,13 +593,18 @@ are regenerated from them (`tools/boot_report.py`, `tools/scene_report.py`).
    survive); 战术 opens in the later panel since update 06.
 3. **The scenes that stop half way** (table above): each needs a later service whose module
    does not load yet or an answer of the server.
-4. **精灵 of 2012–2015** (section below): every 精灵 of those years in the battles and the
+4. **精灵 of 2012–2015** (section above): every 精灵 of those years in the battles and the
    工具箱, with its figure, skills and effects (those of 2015 added in update 10).
 5. **The world's life**: NPCs, wild 精灵, 任务, 家园 and NPC houses, activities, mini-games (next
    section, in its order).
-6. **Saves**: export and import, as in aola-revival.
+6. **Saves**: export and import (done in update 16: 导出存档, 导入存档).
 7. **More 2014 scene pictures**: a clean 2012–2014 screenshot of each scene of the town
    (中心大道, 商业街 …) would let `tools/restore_scene_art.py` put it back like 奥奇广场.
+8. **英雄岛**: its 2014 modules survive whole (`fairy/fairyservice`, its 副本 table
+   `fairyconfig/fairyconfig` and every file they name, `docs/ARCHIVE.md`), and the service table
+   has `FairyService`; the server has no rules for its requests yet.
+9. **The modules update 20 found** (`alchemy/`, `challenge/`, `fishing/`, `helixtower/` …, of
+   2014): rows in the service table, then their server side.
 
 ## Plan: the world's life (NPCs, wild 精灵, 任务, 家园 and NPC houses, activities, mini-games)
 
@@ -597,7 +618,7 @@ Where it stands (update 05): all nine parts are in the game as the rows of "Now"
 NPCs with their talk and menus, the wild 精灵 (with the rare ones at their dates), the quests and
 the newbie quests, the 小屋, the 农场, the four NPC houses, the scene scripts, the activities (their
 things in the scenes, their HUD icons and panels), the mini-games, 王者之路, and the start screen's
-three 角色 with the choice of boy or girl. Still to do: the rewards of most activities and scene
+three 角色 (then with the choice of boy or girl, which update 16 took out). Still to do: the rewards of most activities and scene
 scripts (their requests get empty answers of the right shape; 满级龙凤签到送, 1钻经验步步高 and
 功夫道 are written out), and the 7 scene scripts that stop on an error.
 
@@ -628,7 +649,7 @@ still throw (会员俱乐部 109_1, 机器人助手 88_66_0, 家族怪兽 7_10_9
 ### Order of work
 
 Each step names what the client asks (read from the later module that does it, decompiled into
-`dec/later-mods/`), what the server answers (`server/src/game/sfs2014/`), and what shows it works.
+a work folder), what the server answers (`server/src/game/sfs2014/`), and what shows it works.
 
 1. **NPCs in the scenes.** `NpcService` (live module, in the boot) places NPCs from the
    configuration's `<scenenpc>`. Make it start (it is passed over in the boot now: find what it

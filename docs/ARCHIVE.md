@@ -4,6 +4,24 @@ The target is the release of 30 September 2014, the last one whose whole boot
 chain the Wayback Machine saved (captures of 6 October 2014). Files of 2012 to
 the end of 2014 are taken wherever they survive, and since update 15 those of 2015 too.
 
+## What `game/` holds
+
+| Origin (`game/FILES.jsonl`) | Files | Size |
+| --- | --: | --: |
+| `capture`: the Wayback Machine's captures of the 2014 boot chain | 9 | 0.6 MB |
+| `era`: files of 2012–2015 that 百田's CDN still serves | 23,924 | 2,103 MB |
+| `later`: copies listed in `tools/data/later.jsonl`, each with its reason | 5,709 | 938 MB |
+| `restored`: a scene with its 2014 backdrop put back (`tools/restore_scene_art.py`) | 1 | 0.3 MB |
+| All | 29,643 | 3,042 MB |
+
+By upload date (the CDN's `Last-Modified`): 50 files of before 2014, 22,995 of 2014, 5,080 of
+2015 and 1,509 of 2016 or later (the 9 captures have no upload date). `later` holds files of every year: since update 16 the files
+found after the archive was made go in as later copies whatever their date, so that
+`tools/make_game_root.py` can fetch them by name.
+
+The sections below tell where each part comes from, in the order the archive was made, and what
+is lost.
+
 ## Sources
 
 ### The Wayback Machine: the boot chain
@@ -64,12 +82,12 @@ to 2010–2013). The rest are 2014 updates, month by month.
 What survives as of 2014, by folder: the 交互 scripts and their resources (`interactext/`, 1,631),
 battle effects, actions and buffs (`battleeffect/`, `battleaction/`,
 `battlebuffer/`: 1,137), the activities of 2014 (`newactivityext/`, 264),
-items (176), the 精灵 system (`fairy/` 39 modules and `fairyicon/` 100, all of
+items (176), 英雄岛 (the `fairy` system: `fairy/` 39 modules and `fairyicon/` 100, all of
 January–June 2014), clothes (`skin/`, `skinicon/`, `skinview/`, `suitview/`),
 the activity panels of the HUD (`commonhud/hudres/`, 106), the 游戏王 files of the
 mini-games (`gameking/`, 21), the shop, catalogues and music.
 
-### Update 15: 2015, and the names of the 2026 tables
+## Update 15: 2015, and the names of the 2026 tables
 
 The archive was taken on to the end of 2015 (files whose upload date is before 2016) and searched
 again with what the earlier passes did not have:
@@ -88,28 +106,6 @@ again with what the earlier passes did not have:
 
 The archive now holds **23,917 files of 2012–2015, 2,103 MB** (3,332 of them of 2015, 287 MB);
 all of them go into `game/` (origin `era`).
-
-### Lost
-
-The core of the client was replaced after 2014 and survives in no 2014 copy:
-
-- the libraries: `library/util`, `interfaces`, `common`, `socketserver`,
-  `socketclient`, `materialdata`, `uiskin`; `material/avatarservice`,
-  `materialservice` (the CDN has copies of 2024–2026, built for the 2026
-  loader with FairyGUI, Spine and an encrypted message layer);
-- the login (`login/loginservice`, `login_res`, `serverlist_res`) and the HUD
-  (`controlbar`, `commonhud/commonhud`, `chat/chatservice`);
-- most services the configuration loads after the login (`battle/battle`,
-  `pet/*`, `task/*`, `npc/npcservice`, `interact/interacthelper`, `map/*` …);
-- every scene: all 237 `scene/*.swf` were exported again on 28 March 2024
-  (SWF 18, no embedded date).
-
-Later copies are used only where nothing older survives and they fit the 2014
-code (`tools/data/later.jsonl`): the dialog pictures
-`library_res/common_res_dialog.swf` (2024). The loader's own picture survives
-in `loader.swf?20140930` (the dragon and 小奥奇 of the 2014 loading screen); the
-picture in its frame (`loader_res.swf?140929`, the news of the week) is lost,
-and the live copy (2026) shows a 2026 精灵, so the frame stays empty.
 
 ## Update 16: the names the client builds
 
@@ -134,7 +130,7 @@ more files on the CDN (1,825 of them copies of 2012–2015; listed in
   number 1–8 and `_res` or nothing after it: `formation/cartoon1_res` …
   `aoqiguide/panelpageres/page1` …, 200).
 
-## Update 20: every 周刊, and the files of 英雄岛
+## Update 20: every 周刊, 英雄岛, and the folders of 2014
 
 The CDN was asked again for two families in full, and for the gaps of every numbered series
 (`tools/gen_update20_candidates.py`: 14,797 names; asked with `tools/fasthead.py`, downloaded with
@@ -247,10 +243,39 @@ reads them as they are.
 
 `game/` now holds 29,643 files.
 
+## What is lost
+
+The core of the client was replaced after 2014 and survives in no 2014 copy:
+
+- the libraries: `library/util`, `interfaces`, `common`, `socketserver`,
+  `socketclient`, `materialdata`, `uiskin`; `material/avatarservice`,
+  `materialservice` (the CDN has copies of 2024–2026, built for the 2026
+  loader with FairyGUI, Spine and an encrypted message layer);
+- the login (`login/loginservice`, `login_res`, `serverlist_res`) and the HUD
+  (`controlbar`, `commonhud/commonhud`, `chat/chatservice`);
+- most services the configuration loads after the login (`battle/battle`,
+  `pet/*`, `task/*`, `npc/npcservice`, `interact/interacthelper`, `map/*` …);
+- every scene: the scene files on the CDN were exported again on 28 March 2024 or later
+  (SWF 18, no embedded date); `game/` holds 461 of them as later copies.
+
+Later copies are used only where nothing older survives and they fit the 2014
+code (`tools/data/later.jsonl`, each with its reason: the scenes, the later modules
+rebuilt for the 2014 client, the dialog pictures `library_res/common_res_dialog.swf` of
+2024 …). Update 20's check of the 2014 folders lists the names the 2014 client writes
+that no copy answers (above). The loader's own picture survives
+in `loader.swf?20140930` (the dragon and 小奥奇 of the 2014 loading screen); the
+picture in its frame (`loader_res.swf?140929`, the news of the week) is lost,
+and the live copy (2026) shows a 2026 精灵, so the frame shows a REBUILT picture: the
+official site's banner of 28 September 2014 (`docs/FEATURES.md`, "Loading screen").
+
 ## game/FILES.jsonl
 
-One line per file of `game/`: `path`, `size`, `sha1`, `origin` (`capture`,
-`era`, `later`), `lm` (the CDN's upload date), `ts` (the capture's time),
-`src` (where it was downloaded from), `added` (why a later copy is used).
+One line per file of `game/`, sorted by path: `path`, `size`, `sha1`, `origin`
+(`capture`, `era`, `later`, `restored`), `lm` (the CDN's upload date), `ts` (the
+capture's time), `src` (where it was downloaded from), `added` (why a later copy is
+used), `restored` (what `tools/restore_scene_art.py` put back).
 `tools/data/game-sources.jsonl` holds the same with the URLs
-`tools/fetch_game.py` downloads from.
+`tools/fetch_game.py` downloads from (`urls`); for a restored scene it gives the
+downloaded file (`sha1`, origin `later`) and the restored one (`restored_sha1`, `restore`).
+`tools/data/later.jsonl` lists the later copies (`path`, `why`), which
+`tools/make_game_root.py` fetches.

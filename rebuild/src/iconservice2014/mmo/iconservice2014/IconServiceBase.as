@@ -32,7 +32,7 @@ package mmo.iconservice2014
          this.init();
       }
       
-      /** REVIVAL: icons kept off the bars (the player's choice): the activities' icons of the HUD
+      /** REVIVAL: icons kept off the bars (by choice): the activities' icons of the HUD
        *  (空皇超进化 yingxiongkonghuang, 大地主宰 dadizhuzai, 魔尊降临 mozuncome, 月夜狂欢
        *  monthcarnival), 每日好礼 (zaixianshouhu, the online gift), 烈焰Y (simplepanelhud,
        *  奥奇广场's), 满级龙凤 (longfenglottery), 月签到 (monthlysignin), 活跃之星 (activestar),

@@ -1,4 +1,4 @@
-// The revival's 工具箱 and 沙盒 (not of the 2014 game; for testing, like aola-revival's): panels under
+// The revival's 工具箱 and 沙盒 (not of the 2014 game; for testing): panels under
 // the game, opened from the travel bar (index.html).
 //   工具箱: 领取精灵 (any 精灵 of 2014 by number or name, at a level) into the player's bag, which the
 //           server keeps (window.aoqi.toolbox, server/src/game/sfs2014/battle.ts); the first three of

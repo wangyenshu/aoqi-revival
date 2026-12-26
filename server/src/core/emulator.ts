@@ -63,7 +63,7 @@ export class Session {
       frames = this.splitter.push(chunk);
     } catch (e) {
       if (!(e instanceof FramingError)) throw e;
-      this.note(`framing error: ${e.message}; switch --framing or fix the spec`);
+      this.note(`framing error: ${e.message}; check the framing spec`);
       if (this.emu.recorder.keeps !== false) this.emu.recorder.record(frameRecord(this.id, this.port, "in", chunk, "unframed bytes"));
       this.close();
       return;

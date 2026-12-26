@@ -7,16 +7,16 @@
 | `game/` | 百田's files at the URLs the 2014 client asks for (`<host>/<path>`, a version query as `%3F<version>`), with `FILES.jsonl`. Not in the repository by default: `python3 tools/fetch_game.py` downloads it |
 | `rebuild/src/` | ActionScript of the rebuilt modules, one folder a module |
 | `rebuild/gen/core/` | the lost libraries' classes, written by `tools/gen_core.py` from the decompiled live libraries (in the repository: rebuilding them needs the live files and the decompiler) |
-| `rebuild/gen/map/`, `weekly/`, `aoqiguide/`, `housefurniture/`, `battle/` | the world map, the 周刊, 奥奇指引, the house furniture service and the battle module, written by `tools/gen_module.py` from the decompiled live modules with the patches of `tools/data/module-patches.json` |
+| `rebuild/gen/<module>/` | the later modules rebuilt for the 2014 client, written by `tools/gen_module.py` from the decompiled live modules with the patches of `tools/data/module-patches.json`: the world map (`map/`), the 周刊 (`weekly/`), 奥奇指引 (`aoqiguide/`), the house furniture service (`housefurniture/`), the battle module (`battle/`), the scene script service (`interact/`, `interacthelper/`), the activity service (`newactivity/`), the NPC service (`npc/`); and the quest list (`taskdefines/`, `tools/gen_taskdefines2014.py`) |
 | `rebuild/static/` | files the 2014 servers gave that are reconstructed (`login.9aoqi.com/start.xml`) |
 | `rebuild/build/` | `setup-toolchain.sh` (Apache Royale 0.9.12, playerglobal 10.1, JPEXS FFDec), `build-swf.sh`, `as3c.sh` |
-| `server/src/core/` | the emulator core (from aola-revival) |
+| `server/src/core/` | the emulator core: sessions, framing, AMF3, storage, the game clock, the frame recorder |
 | `server/src/game/sfs2014/` | the 2014 game server |
 | `server/src/browser/` | the in-page bundle (`entry.ts`), the service worker (`sw.ts`), the socket shim, IndexedDB |
-| `server/test/` | tests; `e2e/boot2014.mjs` boots the site in headless Chrome (screenshots, console, every request with its time); `e2e/scenes2014.mjs` visits every scene of the 2014 configuration (the switched-off ones too) and opens the world map; `e2e/hud2014.mjs` tries the rebuilt 2014 control bar (each button, with a picture; `--at x,y` names what is drawn at a point); `e2e/battle2014.mjs` gives 精灵 with the 工具箱, fights with the 沙盒 and, with `--wild --wildclick`, clicks a wild 精灵 of 风铃路口 (pictures of the battle, `--every`, `--lead`; `--bag` opens the page again and presses the game's 精灵 button) |
+| `server/test/` | the unit tests (`*.test.ts`) and the browser runs (`e2e/`, see Testing) |
 | `web/` | the page (`index.html`, `boot.js`, `config.js`, `tools.js`: the 工具箱 and the 沙盒) |
-| `scripts/` | `build-static.mjs` (dist/), `serve.mjs` |
-| `tools/` | `live_archive.py` (dates and downloads the CDN's files), `make_game_root.py` (assembles `game/`), `restore_scene_art.py` (puts 2014 backdrops back into redrawn scenes, list in `data/scene-art-2014.json`), `pack_game.py` (tar files of `game/` for a release), `gen_hud_mask.py` (the shapes of the 2014 control bar in the January 2014 screenshot), `make_map_bar2013.py` (the world map's 2013 bar of common places, cut at build time; `--make-mask` once), `fetch_game.py`, `swfinfo.py`, `add_missing.py` (adds the later copies a boot asked for, or the service table needs), `boot_report.py` and `scene_report.py` (the tables of FEATURES.md), `gen_pets2014.py` and `gen_wild2014.py` (the server's 精灵 of 2012–2015 and the scenes' wild 精灵, `server/src/game/sfs2014/data/`), `gen_standins.py` (the stand-ins of later services, `rebuild/src/interfaces/mmo/revival/standin/`), `cut_bag2014.py` (the 2014 精灵背包's buttons, cut at build time from the 2014 奥奇指引 book), `gen_mall2014.py` (the goods of the 2014 商城 and their prices, a VIP's too: `rebuild/src/mall2014/mmo/mall2014/Goods2014.as`, `server/src/game/sfs2014/data/mall2014.json`), `script_report.py` (what the scenes' scripts asked the server and where they failed, from a scene visit's console), `infer_answers.py` (the shapes of the answers those scripts read, guessed from their decompiled code: `server/src/game/sfs2014/data/answers2014.json`, the server's answer to a request it has no rules for); `data/`: the Wayback captures, the later copies used (`later.jsonl`), the later services kept (`later-services.txt`) and stood in for (`standin-services.txt`), the patches (`core-patches.json`, `module-patches.json`), the source list |
+| `scripts/` | `build-static.mjs` (`dist/`), `build-part.mjs` (a second site for some game folders), `serve.mjs` |
+| `tools/` | the archive, generation and report tools (see Tools); `data/`: their lists and patches |
 
 ## Building
 
@@ -27,13 +27,44 @@ npm run build:swf   # rebuild/out/ (logs, SWCs) and build/rebuilt/
 python3 tools/restore_scene_art.py   # the 2014 backdrops of redrawn scenes, into game/ (Java, FFDec, OpenCV)
 npm run build       # dist/: the page, emulator.js, sw.js, Ruffle, files/ (build/rebuilt above game/)
 npm run serve       # http://127.0.0.1:8080/
+```
+
+`build:swf` compiles each module with `as3c.sh` against `playerglobal.swc`
+and the SWCs of the modules before it (`rebuild/out/libswc/`): first the 2014
+loader, then the libraries in the order the loader loads them. A module that
+fails stops the build with its compiler log.
+
+The page reads `config.js` fresh on each visit and asks for its scripts by the build's revision;
+`scripts/serve.mjs` answers with `Cache-Control: no-cache` (as `web/_headers` asks of a host), and
+`boot.js` waits for the service worker of this build to take the page over (after an update the
+last build's worker served the last build's files).
+
+## Testing
+
+```bash
+npm test            # the server's unit tests (server/test/*.test.ts)
+npm run check       # type-check the server
 npm run e2e -- --login
 node server/test/e2e/scenes2014.mjs --map     # every scene (work/e2e-scenes/results.json), then the world map
 node server/test/e2e/hud2014.mjs              # the 2014 control bar, button by button (work/e2e-hud/)
 node server/test/e2e/battle2014.mjs --wild --wildclick   # the 工具箱, a 沙盒 battle, a wild 精灵 (work/e2e-battle/)
 node server/test/e2e/play2014.mjs --profile /tmp/p     # a session driven by commands added to /tmp/play/cmd.txt (shot, click, goto, eval, grep …)
-node server/test/e2e/play2014.mjs --manual --profile /tmp/new --query "verbose=1"   # the start screen left to the commands (角色, boy or girl)
+node server/test/e2e/play2014.mjs --manual --profile /tmp/new --query "verbose=1"   # the start screen left to the commands (角色)
 ```
+
+The browser runs (`server/test/e2e/`, in headless Chrome; the first four keep their pictures and
+logs under `work/`):
+
+- `boot2014.mjs` (`npm run e2e`) boots the site: screenshots, the console, every request with its
+  time.
+- `scenes2014.mjs` visits every scene of the 2014 configuration (the switched-off ones too) and
+  opens the world map.
+- `hud2014.mjs` tries the rebuilt 2014 control bar, each button with a picture; `--at x,y` names
+  what is drawn at a point.
+- `battle2014.mjs` gives 精灵 with the 工具箱 and fights with the 沙盒; with `--wild --wildclick` it
+  clicks a wild 精灵 of 风铃路口 (pictures of the battle, `--every`, `--lead`; `--bag` opens the page
+  again and presses the game's 精灵 button).
+- `play2014.mjs` is a session driven by commands added to a file (shot, click, goto, eval, grep …).
 
 The scene visit (`scenes2014.mjs --out DIR --from N --only a,b`) keeps the console of the visit
 (`DIR/console.txt`): `tools/script_report.py DIR/console.txt` lists the requests no rule answered
@@ -46,16 +77,66 @@ later, so that the console shows where it stopped (`Error in AVM2 timer callback
 A dungeon (fb…) or a mini-game entered by the travel bar can hold the page on its loading screen:
 visit them on their own.
 
-`build:swf` compiles each module with `as3c.sh` against `playerglobal.swc`
-and the SWCs of the modules before it (`rebuild/out/libswc/`): first the 2014
-loader, then the libraries in the order the loader loads them. A module that
-fails stops the build with its compiler log.
+The automated play (`server/test/e2e/play2014.mjs`) has, besides its clicks and shots, `grept TEXT`
+(console lines with the time they came), `dumpt FILE` (the whole console with times) and
+`profile N FILE` (a CPU profile of N seconds: the functions that took most time). `?renderer=canvas`
+(or `webgl`, `wgpu-webgl`, `webgpu`) picks Ruffle's renderer. The page's file list carries each
+file's version and `config.js` its revision (`rev`): a module put into `dist/files` by hand needs
+its version changed in `files/index.json` too, or the service worker keeps serving the copy it
+kept.
+
+The harness has `hover X Y` (the mouse over a stage point, for tips). The game answers the
+page's `aoqiPlayer.aoqiRevivalWhatIsAt(x, y)` (what takes the mouse there) and
+`aoqiRevivalDumpAt(x, y)` (every display object whose bounds hold the point, buttons and objects
+that take no mouse included); with `verbose=1` the log names each HUD icon added (`hud icon: key
+(tip)`, and whether it is kept off the bar).
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `fetch_game.py` | downloads `game/` from the source list, each file checked by its SHA-1 (`--verify-only`, `--keep-changed`) |
+| `live_archive.py` | dates the CDN's files by their `Last-Modified` and downloads them (`candidates`, `head`, `fetch`, `report`) |
+| `fasthead.py`, `fastfetch.py` | `head` and `fetch` over kept-alive connections, to the CDN addresses that answer |
+| `wayback.py` | lists and downloads the Wayback Machine's captures of the game's hosts |
+| `make_game_root.py` | assembles `game/` and the source list from the archive, the captures and `data/later.jsonl` |
+| `add_missing.py` | adds the later copies a boot asked for, or the service table needs |
+| `audit_folders2014.py` | lists the names the 2014 client writes that `game/` lacks |
+| `gen_update20_candidates.py` | the names update 20 asked the CDN for |
+| `pack_game.py` | tar files of `game/` for a release |
+| `restore_scene_art.py` | puts 2014 backdrops back into redrawn scenes (the list: `data/scene-art-2014.json`) |
+| `match_scene_art.py` | matches the scenes' backdrops against 2012–2014 pictures |
+| `gen_hud_mask.py` | the shapes of the 2014 control bar in the January 2014 screenshot |
+| `make_map_bar2013.py` | the world map's 2013 bar of common places, cut at build time (`--make-mask` once) |
+| `cut_bag2014.py` | the 2014 精灵背包's buttons, cut at build time from the 2014 奥奇指引 book |
+| `api_surface.py`, `gen_core.py` | the classes the 2014 modules name, and the lost libraries' classes (`rebuild/gen/core`) |
+| `gen_service_config.py` | the 2014 service table |
+| `gen_standins.py` | the stand-ins of later services (`rebuild/src/interfaces/mmo/revival/standin/`) |
+| `gen_module.py` | a later module, decompiled, as a module to rebuild (`rebuild/gen/<name>`, with `data/module-patches.json`) |
+| `gen_fl_skins.py` | the drawn skins of the Flash components (`rebuild/src/uiskin`) |
+| `gen_pets2014.py`, `gen_wild2014.py` | the server's 精灵 of 2012–2015 and the scenes' wild 精灵 (`server/src/game/sfs2014/data/`) |
+| `gen_petbook2015.py` | the 精灵图鉴's list |
+| `gen_petfb2014.py` | the 精灵副本 the server fights |
+| `gen_taskdefines2014.py` | the quest list module and the server's quest table |
+| `gen_seeds2014.py` | the farm's seeds |
+| `gen_mall2014.py` | the goods of the 2014 商城 and their prices, a VIP's too (`rebuild/src/mall2014/mmo/mall2014/Goods2014.as`, `server/src/game/sfs2014/data/mall2014.json`) |
+| `gen_scenes2015.py`, `gen_maptips2015.py` | the scenes of October 2014 to 2015, and the world map's tips |
+| `infer_answers.py` | the shapes of the answers the scenes' scripts read, guessed from their decompiled code (`server/src/game/sfs2014/data/answers2014.json`) |
+| `script_report.py` | what the scenes' scripts asked the server and where they failed, from a scene visit's console |
+| `boot_report.py`, `scene_report.py` | the boot and scene tables of `docs/FEATURES.md` |
+| `swfinfo.py`, `mirrorpath.py` | a SWF's dating facts (compression, version, embedded dates); an original URL's path in a mirror |
+| `pages-part.yml` | the workflow of a second GitHub Pages site for some game folders (`scripts/build-part.mjs`) |
+
+`tools/data/`: the Wayback captures (`wayback-2014.jsonl`), the source list (`game-sources.jsonl`),
+the later copies used (`later.jsonl`), the later services kept (`later-services.txt`) and stood in
+for (`standin-services.txt`), the patches (`core-patches.json`, `module-patches.json`), the scene
+art (`scene-art-2014.json`) and the scenes of 2015 (`scenes2015.json`).
 
 ## Remaking the archive
 
 ```bash
 python3 tools/live_archive.py head --candidates work/live/candidates.txt --log work/live/head.jsonl
-python3 tools/live_archive.py fetch --log work/live/head.jsonl --out archive --before 2015-01-01
+python3 tools/live_archive.py fetch --log work/live/head.jsonl --out archive --before 2016-01-01
 python3 tools/make_game_root.py --archive archive --wayback wayback
 python3 tools/restore_scene_art.py           # after every make_game_root: it puts the later copies back
 ```
@@ -161,20 +242,12 @@ dictionary. With `--until 2015` (the default) it keeps those
 of 2015 too: a figure uploaded in 2015, or a 图鉴 number of 2015's weekly releases (君焰 1525 to
 魂斗罗 1797); their figures, icons, skill effects and movies are later copies (`later.jsonl`).
 
-The automated play (`server/test/e2e/play2014.mjs`) has, besides its clicks and shots, `grept TEXT`
-(console lines with the time they came), `dumpt FILE` (the whole console with times) and
-`profile N FILE` (a CPU profile of N seconds: the functions that took most time). `?renderer=canvas`
-(or `webgl`, `wgpu-webgl`, `webgpu`) picks Ruffle's renderer. The page's file list carries each
-file's version and `config.js` its revision (`rev`): a module put into `dist/files` by hand needs
-its version changed in `files/index.json` too, or the service worker keeps serving the copy it
-kept.
-
 The scenes of October 2014 to 2015 come from the live configuration (fetch
 `config/config.swf`, export its binary data with FFDec):
 
 ```bash
 python3 tools/gen_scenes2015.py --live <export>/7_mmo.config.DocClass__configXmlClass.bin \
-    --cfg14 ../dec14/cfg/binaryData/6_mmo.config.DocClass__configXmlClass.bin
+    --cfg14 <decompiled 2014 config.swf>/binaryData/6_mmo.config.DocClass__configXmlClass.bin
 ```
 
 It writes `rebuild/src/shared/mmo/revival/Scenes2015.as` and `tools/data/scenes2015.json`; their
@@ -188,15 +261,7 @@ python3 tools/gen_maptips2015.py --live <export>/9_mmo.config.DocClass_tipsresou
 ```
 
 It writes `rebuild/src/shared/mmo/revival/MapTips2015.as`; the icons its tips name are in
-`tools/data/later.jsonl`. The harness has `hover X Y` (the mouse over a stage point, for tips). The game answers the
-page's `aoqiPlayer.aoqiRevivalWhatIsAt(x, y)` (what takes the mouse there) and
-`aoqiRevivalDumpAt(x, y)` (every display object whose bounds hold the point, buttons and objects
-that take no mouse included); with `verbose=1` the log names each HUD icon added (`hud icon: key
-(tip)`, and whether it is kept off the bar).
-The page reads `config.js` fresh on each visit and asks for its scripts by the build's revision;
-`scripts/serve.mjs` answers with `Cache-Control: no-cache` (as `web/_headers` asks of a host), and
-`boot.js` waits for the service worker of this build to take the page over (after an update the
-last build's worker served the last build's files).
+`tools/data/later.jsonl`.
 
 ## Later copies the game asks for
 

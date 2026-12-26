@@ -1,7 +1,7 @@
 // The game clock: the real time, as a live server's was. Its days are China days (UTC+8), as the
 // original servers counted them (a "once a day" starts again at midnight China time).
 //
-// Given an anchor (--date, AOLA_DATE, the page's ?date=, a test's), it starts at that day at each
+// Given an anchor (the page's ?date=, a test's), it starts at that day at each
 // start instead and runs on at normal speed: for trying a day of the era (its date-gated
 // activities) or the automated walk-throughs, not for playing (it goes back at every start).
 

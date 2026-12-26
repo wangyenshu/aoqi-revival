@@ -16,10 +16,9 @@
 // carry the same date), takes the new ones. The list (files/index.json: each file with its version,
 // and the list's revision, which config.js gives as rev) and every whole file fetched are kept in
 // Cache Storage: a file is fetched once until a build changes its version.
-// Without an index (the Node server's roots), each root is tried in turn and
+// Without an index, each root is tried in turn and
 // the server's emulated HTTP endpoints are the last resort.
 
-import { flvCodecs } from "../core/flv.ts";
 import { contentType, staticName, urlToRelpath, withoutQuery } from "../core/mirrorPath.ts";
 
 // Minimal service-worker typings (lib "webworker" clashes with lib "dom").
@@ -150,10 +149,8 @@ function respond(res: Response, rel: string): Response {
   return new Response(res.body, { status: res.status, headers });
 }
 
-const isFlv = (rel: string) => withoutQuery(rel).toLowerCase().endsWith(".flv");
-
 /**
- * A game file fetched from the static files or a root; an FLV with its codecs told (withVideoCodec).
+ * A game file fetched from the static files or a root.
  * A failure that may pass (no answer, 429 too many requests, a 5xx of the static host, as a hosted
  * copy gives when a scene asks for many files at once) is tried twice more after a pause: a file
  * the game asks for once (a wild 精灵's figure …) would otherwise be lost until the page is reloaded.
@@ -165,65 +162,7 @@ async function getFile(url: string, rel: string, range: string | null): Promise<
     res = await fetch(url, range ? { headers: { Range: range } } : undefined).catch(() => null);
     if (res && res.status !== 429 && res.status < 500) break;
   }
-  // A part of the file (Range) is passed on as it is: its offsets are the file's own.
-  return res?.ok && res.body && res.status === 200 && isFlv(rel) ? withVideoCodec(res) : res;
-}
-
-/**
- * An FLV whose onMetaData lacks videocodecid (218 of the 229 videos of 奥拉星's site: their
- * metadata are creationdate, duration, framerate, width, height, lastkeyframetimestamp and
- * lasttimestamp) plays in Ruffle with its sound and no picture. The first tags are read, and
- * videocodecid (and audiocodecid) are added to the metadata from the first video (and audio)
- * tag; the rest of the file follows as it comes. Anything else passes unchanged.
- */
-async function withVideoCodec(res: Response): Promise<Response> {
-  const reader = res.body!.getReader();
-  let head = new Uint8Array(0);
-  let ended = false;
-  let fixed: Uint8Array | null = null;
-  try {
-    for (;;) {
-      const r = flvCodecs(head, ended);
-      if (r !== "more") {
-        fixed = r;
-        break;
-      }
-      const c = await reader.read();
-      if (c.done) ended = true;
-      else {
-        const next = new Uint8Array(head.length + c.value.length);
-        next.set(head);
-        next.set(c.value, head.length);
-        head = next;
-      }
-    }
-  } catch {
-    return new Response(null, { status: 502 });
-  }
-  const first = fixed ?? head;
-  const body = new ReadableStream<Uint8Array>({
-    start(c) {
-      if (first.length) c.enqueue(first);
-      if (ended) c.close();
-    },
-    async pull(c) {
-      try {
-        const r = await reader.read();
-        if (r.done) c.close();
-        else c.enqueue(r.value);
-      } catch (e) {
-        c.error(e);
-      }
-    },
-    cancel(reason) {
-      return reader.cancel(reason);
-    },
-  });
-  const headers = new Headers(res.headers);
-  const len = Number(headers.get("Content-Length"));
-  if (len > 0) headers.set("Content-Length", String(len + first.length - head.length));
-  else headers.delete("Content-Length");
-  return new Response(body, { status: res.status, statusText: res.statusText, headers });
+  return res;
 }
 
 const CROSSDOMAIN = '<?xml version="1.0"?><cross-domain-policy><allow-access-from domain="*" to-ports="*"/></cross-domain-policy>';

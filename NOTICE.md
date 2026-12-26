@@ -27,9 +27,6 @@ ActionScript in `rebuild/src/` written for this project (files whose header
 says REBUILT, REVIVAL or RECONSTRUCTED and that do not say their code was
 taken from a 百田 module).
 
-`server/src/core/`, `server/src/browser/`, `scripts/`, parts of `tools/` and
-`rebuild/build/` come from aola-revival (GPL-3.0, the same author).
-
 ## Exceptions
 
 ### 百田's material (not GPL)
@@ -62,9 +59,12 @@ taken from a 百田 module).
   (`rebuild/src/shared/art/map2013-bar-mask.png`, `tools/make_map_bar2013.py`)
   and the walk areas of the restored 奥奇广场 (`mmo.revival.WalkAreas2014`).
 - The tar files `tools/pack_game.py` makes: they hold `game/`.
-- `rebuild/gen/map/` and `rebuild/gen/battle/`: the world map and the battle module
-  decompiled from the live `map/map_service.swf` and `battle/battle.swf` by
-  `tools/gen_module.py`, with this project's patches (`tools/data/module-patches.json`).
+- The other folders of `rebuild/gen/`: the later modules decompiled from their live
+  copies by `tools/gen_module.py` (the world map `map/`, the battle module `battle/`,
+  `weekly/`, `aoqiguide/`, `housefurniture/`, `interact/`, `interacthelper/`,
+  `newactivity/`, `npc/`), with this project's patches
+  (`tools/data/module-patches.json`); and the quest list `taskdefines/`, written from
+  the live `task/taskdefines.swf` by `tools/gen_taskdefines2014.py`.
 - `server/src/game/sfs2014/data/`: the 精灵 of 2014 and the scenes' wild 精灵, taken from
   百田's pet dictionary (`pet/petdictionarydata.swf`) and 2014 configuration by
   `tools/gen_pets2014.py` and `tools/gen_wild2014.py`. The battle rules of
@@ -84,7 +84,6 @@ Installed by `npm ci` (not in the repository):
 | Package | Used for | Licence |
 | --- | --- | --- |
 | `@ruffle-rs/ruffle` 0.7.1 | the Flash Player emulator; copied into `dist/ruffle/` | MIT or Apache-2.0 |
-| `ws` | WebSocket bridge of a Node server | MIT |
 | `esbuild` | bundles the emulator and the service worker | MIT |
 | `typescript` | type checking | Apache-2.0 |
 | `playwright` | automated browser tests | Apache-2.0 |
@@ -102,9 +101,8 @@ repository; checksums pinned):
 ## Acknowledgements
 
 - **百田 (广州百田信息科技有限公司)** made 奥奇传说 and still keeps thousands of
-  its 2012–2014 files on the game's CDN, with their upload dates.
+  its 2012–2015 files on the game's CDN, with their upload dates.
 - **The Internet Archive's Wayback Machine** kept the 2014 boot chain: the
   entry SWF, the loader, the manifest and the configuration.
-- **aola-revival** gave the architecture and the emulator core.
 - **Ruffle**, **JPEXS Free Flash Decompiler**, **Apache Royale** and
   **nexussays/playerglobal**.
